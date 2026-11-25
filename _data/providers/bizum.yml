@@ -2,7 +2,7 @@
 # schema contract and the verification rule — both apply here unchanged.
 #
 # Bizum is served by the shared PPRO provider in payment-service
-# (Payment.Provider/Providers/Ppro). One class covers Bizum, iDEAL and Bancontact;
+# (PaymentHood.Provider/Providers/Ppro). One class covers Bizum, iDEAL and Bancontact;
 # the PaymentProviderType selects the scheme. Everything in `integration:` below was
 # read from that code on 2026-08-15, not from PPRO's documentation.
 #
