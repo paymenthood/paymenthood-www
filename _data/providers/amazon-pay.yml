@@ -15,7 +15,17 @@
 
 name: Amazon Pay
 slug: amazon-pay
-status: live
+status: development     # live | development — only `live` may be published
+# Taken off the site on 2026-11-27: this file describes Amazon Pay, the checkout with an
+# Amazon account (US, Japan and Europe), which PaymentHood does not offer. PaymentHood's
+# Amazon adapter connects Amazon Payment Services, the former PayFort (payfort.com), whose
+# hosted page takes cards. Its page and its five integrations/*/amazon-pay/ pages carry
+# `published: false`, so none of them is built, and the Amazon Pay logo left the home
+# page (logo bar and provider mosaic) and _includes/providers-strip.html.
+# `integration:`, `currencies` and `methods` below already describe the Amazon Payment
+# Services adapter; the rest (name, summary, coverage, links, logo, FAQs, sources) is
+# Amazon Pay's and needs rewriting from Amazon Payment Services' own docs before
+# `status: live`, `published: false` removed and one added to `provider_count`.
 category: global
 region: US / Europe
 logo: /assets/images/home/providers-icon/amazon.webp
@@ -39,15 +49,12 @@ coverage: >-
   Ireland, Luxembourg, the Netherlands, Portugal, Sweden, Switzerland, Cyprus and Hungary.
 coverage_short: "US, JP & EU"
 
-currencies: [USD, EUR, GBP, JPY]
+currencies: [USD, EUR, GBP]
 
 methods:
-  - label: Amazon account
-    icon: wallet
-    detail: Checkout with the card and address already stored on the buyer's Amazon account
   - label: Cards
     icon: card
-    detail: The cards the buyer has on file with Amazon
+    detail: Card details the buyer enters on Amazon Payment Services' hosted payment page
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -58,10 +65,11 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Amazon (Amazon Payment Services: credentials, notices, cards only, JPY dropped).
 integration:
-  auth: Public key ID with a private key signing each request, held server-side in PaymentHood
-  webhook: Signed Instant Payment Notification, validated before an order is released
-  verification: Server-side charge status re-check against the Amazon Pay API before fulfilment
+  auth: Amazon Payment Services merchant identifier, access code and SHA request phrase, with an optional SHA response phrase, held server-side in PaymentHood; the request phrase signs every request PaymentHood sends
+  webhook: Each transaction notice's signature is recomputed with your SHA response phrase, or the request phrase when none is set, and compared in constant time; a notice without a valid one is refused, and a valid one only names the payment, whose state PaymentHood reads back from Amazon Payment Services
+  verification: Server-side charge status re-check against Amazon Payment Services' Check Status API before fulfilment
 
 faqs:
   - q: Where can I register as an Amazon Pay merchant?
@@ -73,6 +81,8 @@ faqs:
     a: >-
       Checkout completion. The buyer reuses the address and card already on their Amazon account,
       which removes the form-filling step where mobile checkouts most often get abandoned.
+      PaymentHood's Amazon connection does not offer that checkout: it sends the buyer to Amazon
+      Payment Services' hosted payment page to pay by card.
   - q: Is multi-currency supported?
     a: >-
       Only for accounts with a EUR or GBP ledger currency. If your ledger is another currency you

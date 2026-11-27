@@ -35,7 +35,7 @@ countries:
   - Ghana
   - Côte d'Ivoire
 
-currencies: [KES, TZS, UGX, RWF, ZMW, BWP, ETB, ZAR, NGN, USD, EUR, GBP]
+currencies: [KES, ZAR, NGN, GHS, USD]
 
 methods:
   - label: Cards
@@ -52,9 +52,10 @@ links:
   docs: https://docs.dpopay.com/dpo-pay-by-network/docs/overview
   pricing: https://dpogroup.com/online-payments/
 
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Dpo (currencies, credentials, webhook, currency answer).
 integration:
-  auth: Company token and service credentials, held server-side in PaymentHood
-  webhook: Callback validated and reconciled against the transaction record before the order is released
+  auth: Company token and service type, held server-side in PaymentHood; a live profile refuses DPO's published test company tokens
+  webhook: Push notification received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so it only identifies the payment and is never trusted for its status
   verification: Server-side transaction verification against DPO before fulfilment
 
 faqs:
@@ -75,7 +76,7 @@ faqs:
     a: >-
       DPO supports a broad set of African and major international currencies, including KES, TZS,
       UGX, RWF, ZMW, BWP, ETB, ZAR, NGN, USD, EUR and GBP. Your available set depends on your
-      account and market.
+      account and market. PaymentHood takes DPO payments in KES, ZAR, NGN, GHS and USD.
   - q: Does DPO support mobile money?
     a: >-
       Yes. Mobile money is offered alongside cards in the markets where DPO operates, which matters

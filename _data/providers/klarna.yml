@@ -55,6 +55,10 @@ methods:
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
+# The adapter saves the payer's Klarna method and charges each renewal with nobody present,
+# so a platform that bills renewals (WHMCS) shows "One-time & recurring" (2026-11-27).
+renewals: true
+
 links:
   website: https://www.klarna.com/
   docs: https://docs.klarna.com/
@@ -62,9 +66,10 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Klarna (auth names the market and its currency; Klarna sends no notice).
 integration:
-  auth: API username and password issued per market, held server-side in PaymentHood
-  webhook: Signed push notification, validated before an order is released
+  auth: API username and password plus the merchant's Klarna market, a country and its currency, held server-side in PaymentHood; the country picks Klarna's regional API, and the profile takes payments in that currency only
+  webhook: None. Klarna is given no notification address and PaymentHood takes no Klarna notice, so no inbound message can mark a payment paid; PaymentHood reads it from Klarna's API when the shopper returns and on its own scheduled checks
   verification: Server-side order status re-check against the Klarna API before fulfilment
 
 faqs:

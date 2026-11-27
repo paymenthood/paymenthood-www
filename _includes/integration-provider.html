@@ -35,6 +35,16 @@
 {%- assign labels = site.data.breadcrumb_labels -%}
 {%- comment %} See provider-detail.html: `billed_by` names who bills and onboards the merchant when it is not the provider itself. {% endcomment -%}
 {%- assign biller = d.billed_by | default: d.name -%}
+{%- comment %}
+  See provider-detail.html for `sandbox: false` and `methods_label`. `renewals: true` (optional)
+  marks a provider whose adapter saves the payer's method and charges each renewal with nobody
+  present (Authorize.Net, Klarna, PayPal, Revolut, Stripe on 2026-11-27). Only with it does a
+  platform that bills renewals (WHMCS) say "One-time & recurring"; without it the client pays
+  each renewal invoice at checkout, like the first payment.
+{% endcomment -%}
+{%- assign renews = false -%}
+{%- if p.supports_subscriptions and d.renewals -%}{%- assign renews = true -%}{%- endif -%}
+{%- if d.methods.size == 1 %}{% assign methods_label = 'payment method' %}{% else %}{% assign methods_label = 'payment methods' %}{% endif -%}
 
 {%- comment %} ---- derived tokens, mirroring integration-product.html ---- {% endcomment -%}
 {%- assign noun = p.noun | default: 'plugin' -%}
@@ -108,7 +118,7 @@
                     </div>
                     <div class="d-flex flex-wrap gap-3">
                         <div class="hero-stat-pill"><strong>{{ compat_name }}</strong>&nbsp;{{ p.compat }}</div>
-                        <div class="hero-stat-pill"><strong>{{ d.methods | size }}</strong>&nbsp;payment methods</div>
+                        <div class="hero-stat-pill"><strong>{{ d.methods | size }}</strong>&nbsp;{{ methods_label }}</div>
                         <div class="hero-stat-pill"><strong>Free</strong>&nbsp;{{ noun }}</div>
                     </div>
                 </div>
@@ -128,7 +138,7 @@
                         <div><dt>Platform</dt><dd>{{ compat_name }} {{ p.compat }}</dd></div>
                         <div><dt>Provider</dt><dd>{{ d.name }}</dd></div>
                         <div><dt>Install via</dt><dd>{{ p.install_path }}</dd></div>
-                        <div><dt>Billing</dt><dd>{% if p.supports_subscriptions %}One-time &amp; recurring{% else %}One-time{% endif %}</dd></div>
+                        <div><dt>Billing</dt><dd>{% if renews %}One-time &amp; recurring{% else %}One-time{% endif %}</dd></div>
                         <div><dt>PaymentHood fee</dt><dd>None</dd></div>
                     </dl>
                 </div>
@@ -196,7 +206,7 @@
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">Billing models</dt>
-                        <dd class="fact-value">{% if p.supports_subscriptions %}One-time checkout and recurring renewals — {{ p.platform }} generates both, and the {{ noun }} handles both.{% else %}One-time checkout payments. Recurring billing is not supported by the {{ p.platform }} {{ noun }} yet.{% endif %}</dd>
+                        <dd class="fact-value">{% if renews %}One-time checkout and recurring renewals — {{ p.platform }} generates both, and the {{ noun }} handles both.{% elsif p.supports_subscriptions %}One-time checkout payments. PaymentHood keeps no {{ d.name }} payment method to charge on its own, so the client pays each {{ p.platform }} renewal invoice at checkout, as they paid the first.{% else %}One-time checkout payments. Recurring billing is not supported by the {{ p.platform }} {{ noun }}.{% endif %}</dd>
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">Cost</dt>
@@ -213,7 +223,9 @@
                 claim and PaymentHood stands behind it. Coverage, currencies and
                 payment methods are not: they are reproduced from the provider's
                 published documentation and change when the provider changes
-                them. Saying so, and linking to the source on the same screen,
+                them. Since 2026-11-27 the currencies and methods are narrowed to
+                what PaymentHood's adapter offers, which the line below says too.
+                Saying so, and linking to the source on the same screen,
                 is both the honest framing and the useful one — a reader
                 checking a detail should land on the provider's own page, not
                 take ours on trust.
@@ -228,8 +240,8 @@
                 "documentation" would be a small lie repeated on many pages.
                 {%- endcomment -%}
                 <p class="source-note">
-                    Coverage, currencies and payment methods as published by {{ biller }}, who set
-                    and update them. For the current list see
+                    Coverage, currencies and payment methods as published by {{ biller }}, narrowed
+                    to the currencies and methods PaymentHood offers through it. For the current list see
                     {%- if d.links.docs and d.links.docs != d.links.website %}
                     <a href="{{ d.links.docs }}" target="_blank" rel="noopener">{{ biller }}'s own documentation<span class="visually-hidden"> (opens in new tab)</span></a>.
                     {%- else %}
@@ -248,7 +260,7 @@
             <div class="col-lg-8 text-center">
                 <div class="section-eyebrow">Payment methods</div>
                 <h2 class="h2 fw-bold txt-blue-600 mb-3">What {{ p.platform }} customers can pay with</h2>
-                <p class="lead mw-narrow">Each method {{ d.name }} supports appears in your {{ p.platform }} checkout. Enabling one is a PaymentHood dashboard setting — nothing changes on the {{ ecosystem }} side.</p>
+                <p class="lead mw-narrow">Each method below reaches your {{ p.platform }} checkout through PaymentHood's {{ d.name }} connection. Enabling one is a dashboard setting — nothing changes on the {{ ecosystem }} side.</p>
             </div>
         </div>
         <div class="method-grid">
@@ -332,7 +344,7 @@
                 <div class="how-step">
                     <div class="how-step-num">4</div>
                     <h3 class="h5">Enable and test</h3>
-                    <p>Paste your PaymentHood API key into the {{ noun }} settings, run a sandbox order end to end, then switch to live.</p>
+                    <p>Paste your PaymentHood API key into the {{ noun }} settings, {% if d.sandbox == false %}then run a small live order end to end: PaymentHood offers no {{ d.name }} sandbox.{% else %}run a sandbox order end to end, then switch to live.{% endif %}</p>
                 </div>
             </div>
         </div>
@@ -372,7 +384,6 @@
                 </dl>
                 <ul class="check-list list-unstyled p-0">
                     <li>Add a second provider without touching your {{ p.platform }} checkout</li>
-                    <li>Automatic failover when {{ d.name }} is unreachable, instead of a failed order</li>
                     <li>Idempotent charge creation, so a double-submitted order is not a double charge</li>
                     <li>One reconciliation view across every provider you run</li>
                     <li>Free and open source — <a href="https://github.com/paymenthood/{{ p.repo }}" target="_blank" rel="noopener">read the {{ noun }} on GitHub<span class="visually-hidden"> (opens in new tab)</span></a></li>

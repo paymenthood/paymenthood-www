@@ -39,15 +39,6 @@ methods:
   - label: Paga wallet
     icon: wallet
     detail: The customer authorises payment from their Paga wallet
-  - label: Bank USSD
-    icon: ussd
-    detail: One-time-use bank shortcode collection
-  - label: Payment links
-    icon: link
-    detail: A shareable link created through the payment request API
-  - label: Cards
-    icon: card
-    detail: Card payment through Paga Checkout
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -58,16 +49,18 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Paga (Paga wallet only; the credentials the config asks for).
 integration:
-  auth: Principal, credential and API key with request hashing, held server-side in PaymentHood
+  auth: Public ID and password, sent with every request to Paga's Collect API, and the HMAC key that hashes each request and checks Paga's callbacks, held server-side in PaymentHood
   webhook: Signed payment notification, validated before an order is released
   verification: Server-side transaction status query against the Paga API before fulfilment
 
 faqs:
   - q: Who does Paga reach that a card gateway does not?
     a: >-
-      Customers with no card and often no smartphone. Between the wallet, bank USSD and the agent
-      network, Paga can collect from people a card-only checkout simply cannot serve.
+      Customers with no card. Paga collects through its wallet, bank USSD and agent network, and
+      PaymentHood's Paga connection takes payment from the customer's Paga wallet, which reaches
+      people a card-only checkout cannot serve.
   - q: Are payment links useful for an online store?
     a: >-
       More than you would expect in Nigeria, where a lot of selling happens over WhatsApp and

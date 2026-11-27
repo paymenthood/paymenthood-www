@@ -58,9 +58,6 @@ methods:
   - label: QR
     icon: qr
     detail: Scan-to-pay at checkout
-  - label: Dedicated Virtual Account
-    icon: bank
-    detail: A persistent account number per customer, for recurring collections
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -72,6 +69,7 @@ links:
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual PaymentHood.Services provider implementation, not to the provider's docs.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Paystack (dropped the Dedicated Virtual Account method; XOF noted as not charged).
 integration:
   auth: Secret key, held server-side in PaymentHood — never exposed to the storefront
   webhook: HMAC SHA512 signature on the x-paystack-signature header, verified before any order is marked paid
@@ -83,6 +81,7 @@ faqs:
       Paystack supports merchants registered in Nigeria, Ghana, South Africa, Kenya and
       Côte d'Ivoire. You open the Paystack account yourself in your country of registration,
       then connect it to PaymentHood — PaymentHood does not resell or sit in the flow of funds.
+      PaymentHood does not charge in the West African CFA franc (XOF), Côte d'Ivoire's currency.
   - q: Which currencies does Paystack support?
     a: >-
       Nigerian Naira (NGN), Ghanaian Cedi (GHS), South African Rand (ZAR), Kenyan Shilling (KES)

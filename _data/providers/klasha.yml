@@ -96,9 +96,10 @@ links:
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual PaymentHood.Services provider implementation, not to the provider's docs.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Klasha (nothing set on the dashboard, masked fields, recurring answer).
 integration:
   auth: The merchant public key from the Klasha dashboard and the Klasha account's login, exchanged for a bearer token, plus the sub-merchant the payment links are created for; all held server-side in PaymentHood
-  webhook: Set once on the Klasha dashboard and received by PaymentHood. Klasha documents no signature, so a notification only prompts PaymentHood to look at the payment and is never trusted for its status
+  webhook: Nothing to set on the Klasha dashboard, as PaymentHood finds each payment by polling Klasha. Klasha documents no signature, so a notification only prompts PaymentHood to look at the payment and is never trusted for its status
   verification: Server-side lookup of the payment link's transactions on Klasha's API; an order is released only when Klasha lists a successful transaction for that link, and PaymentHood also polls so a missed webhook does not lose the payment
 
 faqs:
@@ -120,7 +121,7 @@ faqs:
       A Klasha account, the merchant public key from your Klasha dashboard (Settings, then Generate
       API Keys), the e-mail and password of that Klasha account, and the sub-merchant ID and name
       that the payment links are created for. You enter them in PaymentHood, which keeps them on the
-      server and never shows them in full again.
+      server and never shows the public key or the password in full again.
   - q: Do card details pass through my store or PaymentHood?
     a: >-
       No. PaymentHood sends the customer to a Klasha payment-link page, and the payment details are
@@ -144,8 +145,9 @@ faqs:
       in PaymentHood as a manual refund.
   - q: Does PaymentHood support Klasha recurring payments?
     a: >-
-      Not at the moment. Klasha offers recurrent payment links on its dashboard, but PaymentHood's
-      Klasha connection handles one-time payments.
+      No. Klasha offers recurrent payment links on its dashboard, but PaymentHood's Klasha
+      connection does not use them: every payment, a renewal invoice included, is paid by the
+      customer on a Klasha payment-link page.
   - q: Does PaymentHood charge extra on top of Klasha's fees?
     a: >-
       No. PaymentHood adds nothing to what Klasha charges: no percentage, no per-transaction

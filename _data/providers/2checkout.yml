@@ -15,7 +15,13 @@
 
 name: 2Checkout
 slug: 2checkout
-status: live
+status: development     # live | development — only `live` may be published
+# Taken off the site on 2026-11-27: PaymentHood does not offer 2Checkout, switched off
+# until its adapter is rebuilt from 2Checkout's docs (owner's decision that day). Its page
+# and its five integrations/*/2checkout/ pages carry `published: false`, so none of them is
+# built. To publish it again: `status: live`, delete those `published: false` lines, add
+# one to `provider_count` in _config.yml, and first re-check every claim below against
+# the rebuilt adapter.
 category: global
 region: Global
 logo: /assets/images/home/providers-icon/2checkout.webp

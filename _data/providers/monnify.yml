@@ -43,12 +43,6 @@ methods:
   - label: Cards
     icon: card
     detail: Verve, Mastercard and Visa with 3-D Secure
-  - label: USSD
-    icon: ussd
-    detail: A dial string returned alongside the account details
-  - label: Cash at agents
-    icon: mobile
-    detail: Payment in cash at a Moniepoint agent location
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -59,9 +53,10 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Monnify (card and transfer only; contract code named; no signature check; late-payment answer).
 integration:
-  auth: API key and secret key exchanged for a bearer token, held server-side in PaymentHood
-  webhook: Signed transaction completion webhook, validated before an order is released
+  auth: API key and secret key exchanged for a bearer token, plus the contract code each payment is made under, held server-side in PaymentHood
+  webhook: Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status
   verification: Server-side transaction status re-check against the Monnify API before fulfilment
 
 faqs:
@@ -73,13 +68,14 @@ faqs:
       abandoned checkout does not leave a payable account lying around.
   - q: What happens if the customer pays after the account expires?
     a: >-
-      This is the flow's main edge case and the thing worth testing before launch. Confirm
-      Monnify's current behaviour for late and partial transfers, and make sure your order
-      handling matches it.
+      PaymentHood takes the outcome from Monnify's API. If Monnify reports a payment paid after
+      PaymentHood closed it as expired, the payment is kept and held for your review until a
+      person on your team releases it. A transfer short of the amount is held the same way, and
+      one above it counts as paid.
   - q: Can customers pay in cash?
     a: >-
-      Yes, at Moniepoint agent locations nationwide — an unusual and genuinely useful option for
-      customers with no bank app.
+      PaymentHood's Monnify checkout offers card and bank transfer; Monnify's cash payment at
+      Moniepoint agent locations is not one of its methods.
   - q: Does PaymentHood charge extra on top of Monnify?
     a: >-
       No. PaymentHood adds nothing to what Monnify charges: no percentage, no per-transaction

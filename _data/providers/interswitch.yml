@@ -38,7 +38,7 @@ countries:
   - Uganda
   - Gambia
 
-currencies: [NGN, USD]
+currencies: [NGN]
 
 methods:
   - label: Cards
@@ -63,9 +63,10 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Interswitch (NGN only; merchant code and pay item ID named; no signature check).
 integration:
-  auth: Client ID and secret exchanged for an access token, held server-side in PaymentHood
-  webhook: Signed transaction notification, validated before an order is released
+  auth: Merchant code and pay item ID, which go to Interswitch's hosted page in the payment form, and a client ID and secret, held server-side in PaymentHood and exchanged for an access token only to refund a sandbox payment
+  webhook: Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status
   verification: Server-side transaction query against the Interswitch API before fulfilment
 
 faqs:
@@ -73,7 +74,7 @@ faqs:
     a: >-
       Naira is the primary settlement currency, with multi-currency acceptance and USD settlement
       available for eligible flows. Confirm your own account's currency support with Interswitch
-      rather than assuming it.
+      rather than assuming it. PaymentHood takes Interswitch payments in naira (NGN).
   - q: What is Verve and do I need to accept it?
     a: >-
       Verve is Nigeria's domestic card scheme and a large share of Nigerian debit cards carry it.

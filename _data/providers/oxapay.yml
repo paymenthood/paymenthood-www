@@ -38,7 +38,7 @@ coverage: >-
   its appeal to smaller merchants.
 coverage_short: "Global"
 
-currencies: [BTC, ETH, USDT, USDC, BNB, DAI, TON]
+currencies: [USD]
 
 methods:
   - label: Cryptocurrency
@@ -57,9 +57,10 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Oxapay (unsigned callback, USD invoices only).
 integration:
   auth: Merchant API key, held server-side in PaymentHood
-  webhook: Signed callback, validated before an order is released
+  webhook: Callback used only to find the payment; PaymentHood checks no signature on it and reads the invoice back from the OxaPay API
   verification: Server-side invoice status re-check against the OxaPay API before fulfilment
 
 faqs:
@@ -74,9 +75,9 @@ faqs:
       payment volume. A long list adds checkout choice paralysis without adding conversions.
   - q: Am I exposed to crypto price swings?
     a: >-
-      Only if you choose to be. These gateways quote the invoice in your pricing currency and lock
-      the rate for a short window, then settle to you in either fiat or crypto depending on your
-      setting. Settling in fiat removes the exposure; settling in crypto keeps it. Decide that
+      Only if you choose to be. PaymentHood creates every OxaPay invoice in US dollars, and OxaPay
+      quotes it in the coin the payer picks. You then hold that coin, or USDT where OxaPay's Auto
+      Convert is on: converting removes the exposure, holding the coin keeps it. Decide that
       before you switch it on.
   - q: Does PaymentHood charge extra on top of OxaPay?
     a: >-

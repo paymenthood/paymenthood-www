@@ -26,20 +26,22 @@ methods:
   - label: QR code
     icon: qr
     detail: Customer scans at checkout and approves in the SnapScan app
-  - label: Payment links
-    icon: link
-    detail: A shareable link for invoices, email and social selling
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
+
+# PaymentHood offers no SnapScan sandbox (PaymentProviderTypeLookup.SupportSandbox is false,
+# and a sandbox profile is refused), so the setup steps say to test live (2026-11-27).
+sandbox: false
 
 links:
   website: https://www.snapscan.co.za/
   docs: https://developer.snapscan.co.za/
   pricing: https://www.snapscan.co.za/
 
+# 2026-11-27: checked against PaymentHood.Provider/Providers/SnapScan (methods, credentials, webhook).
 integration:
-  auth: Merchant API key, held server-side in PaymentHood
-  webhook: Signed payment notification, validated before the order is released
+  auth: Merchant API key and SnapCode, held server-side in PaymentHood
+  webhook: Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so the payload only identifies the payment and is never trusted for its status
   verification: Server-side payment status re-check against the SnapScan merchant API before fulfilment
 
 faqs:

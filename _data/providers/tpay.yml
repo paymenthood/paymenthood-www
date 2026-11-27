@@ -15,7 +15,17 @@
 
 name: Tpay
 slug: tpay
-status: live
+status: development     # live | development — only `live` may be published
+# Taken off the site on 2026-11-27: this file describes TPAY MOBILE (tpaymobile.com,
+# carrier billing in the Middle East, Africa and Türkiye), which PaymentHood does not
+# offer. PaymentHood's Tpay adapter connects another company, the Polish Tpay
+# (api.tpay.com), and takes PLN only. Its page and its five integrations/*/tpay/ pages
+# carry `published: false`, so none of them is built, and Tpay left the MENA list of
+# payment-infrastructure/global-payments/index.html. `integration:`, `currencies` and
+# `methods` below already describe the Polish Tpay's adapter; the rest (summary,
+# region, countries, links, logo, colours, FAQs, sources) is TPAY MOBILE's and needs
+# rewriting from Tpay's own docs before `status: live`, `published: false` removed and
+# one added to `provider_count` in _config.yml.
 category: regional
 region: MENA / Africa
 logo: /assets/images/home/providers-icon/tpay.webp
@@ -54,18 +64,12 @@ countries:
   - Zimbabwe
   - Mozambique
 
-currencies: [EGP, SAR, AED, NGN, KES, GHS, TRY]
+currencies: [PLN]
 
 methods:
-  - label: Direct carrier billing
-    icon: mobile
-    detail: The purchase is charged to the customer's mobile phone account
-  - label: Mobile wallets
-    icon: wallet
-    detail: Regional wallet balances
-  - label: Mobile money
-    icon: mobile
-    detail: African mobile money networks
+  - label: Tpay's payment page
+    icon: link
+    detail: The payer picks how to pay on Tpay's own page, from the methods the merchant's Tpay account offers
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -76,9 +80,10 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Tpay (PLN only; the payer picks the method on Tpay's page; client ID and secret; Tpay sends no notice).
 integration:
-  auth: Merchant credentials issued per market, held server-side in PaymentHood
-  webhook: Signed billing notification, validated before an order is released
+  auth: Client ID and client secret exchanged for an access token, held server-side in PaymentHood
+  webhook: None. Tpay is given no notification address and PaymentHood takes no Tpay notice, so no inbound message can mark a payment paid; PaymentHood reads it from Tpay's API when the payer returns and on its own scheduled checks
   verification: Server-side transaction status re-check before fulfilment
 
 faqs:

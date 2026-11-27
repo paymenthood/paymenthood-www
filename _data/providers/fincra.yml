@@ -41,12 +41,9 @@ countries:
   - United Kingdom
   - United States
 
-currencies: [NGN, GHS, KES, UGX, ZAR, ZMW, GBP, EUR, USD]
+currencies: [NGN]
 
 methods:
-  - label: Virtual accounts
-    icon: bank
-    detail: Named accounts in GBP, EUR and NGN for local collection
   - label: Bank transfer
     icon: bank
     detail: Local bank rails in each supported market
@@ -63,9 +60,10 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Fincra (currencies, methods, credentials, webhook, two answers).
 integration:
-  auth: API key and business identifier, held server-side in PaymentHood
-  webhook: Signed collection webhook, validated before an order is released
+  auth: Secret API key, public key and business ID, held server-side in PaymentHood
+  webhook: Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so the payload only identifies the payment and is never trusted for its status
   verification: Server-side transaction status re-check against the Fincra API before fulfilment
 
 faqs:
@@ -73,11 +71,14 @@ faqs:
     a: >-
       Your UK or EU customer pays a local account in their own country and currency — no
       international wire, no correspondent fees, no three-day wait — while you collect in an
-      African market. That is the whole point of the product.
+      African market. That is the whole point of the product. PaymentHood's Fincra connection does
+      not issue these accounts: it takes NGN payments on Fincra's checkout page.
   - q: Which currencies can I collect in?
     a: >-
-      NGN, GHS, KES, UGX, ZAR and ZMW across Africa, plus GBP, EUR and USD. Virtual named accounts
-      are specifically available in GBP, EUR and NGN.
+      PaymentHood takes Fincra payments in NGN, on Fincra's checkout page. Fincra itself also
+      collects in GHS, KES, UGX, ZAR and ZMW across Africa, plus GBP, EUR and USD, and issues
+      virtual named accounts in GBP, EUR and NGN; PaymentHood offers neither those currencies nor
+      the accounts through Fincra.
   - q: Is Fincra a checkout gateway or a treasury tool?
     a: >-
       Mostly the latter. It is strongest at cross-border collection and payouts. For everyday

@@ -47,18 +47,13 @@ methods:
     detail: Visa, Mastercard, American Express, Discover, JCB and UnionPay
   - label: Digital wallets
     icon: wallet
-    detail: Apple Pay, Google Pay and Link
-  - label: Bank debits and transfers
-    icon: bank
-    detail: SEPA Direct Debit, ACH, BACS and local bank rails
-  - label: Local methods
-    icon: link
-    detail: iDEAL, Bancontact, Alipay, Przelewy24 and others by market
-  - label: Buy now, pay later
-    icon: bnpl
-    detail: Klarna, Afterpay and Affirm where Stripe offers them
+    detail: Apple Pay and Google Pay, which Stripe's checkout page takes as cards
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
+
+# The adapter saves the payer's card and charges each renewal with nobody present, so a
+# platform that bills renewals (WHMCS) shows "One-time & recurring" (2026-11-27).
+renewals: true
 
 links:
   website: https://stripe.com/
@@ -67,9 +62,10 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Stripe (cards only: Link, bank, local and pay-later methods dropped; both keys named; PaymentHood registers the webhook endpoint).
 integration:
-  auth: Restricted secret key, held server-side in PaymentHood and never exposed to the storefront
-  webhook: Signature on the Stripe-Signature header, verified with the endpoint secret before an order is released
+  auth: Secret key, standard or restricted, held server-side in PaymentHood and never exposed to the storefront, plus the publishable key Stripe's card form needs
+  webhook: PaymentHood registers its own webhook endpoint on your Stripe account and checks each notice's Stripe-Signature header with that endpoint's signing secret; a notice without a valid signature is refused, and a valid one only names the payment, whose status PaymentHood reads back from Stripe
   verification: Server-side PaymentIntent status re-check against the Stripe API before fulfilment
 
 faqs:
@@ -86,9 +82,10 @@ faqs:
       becomes a dashboard change instead of a second checkout build.
   - q: Does PaymentHood support Stripe's local payment methods?
     a: >-
-      The methods available to your Stripe account are offered through the same PaymentHood
-      checkout. Which ones you can enable depends on your Stripe account's country and approval
-      status, not on PaymentHood.
+      No. PaymentHood's Stripe connection takes cards only, with Apple Pay and Google Pay taken as
+      cards on Stripe's checkout page. Stripe's other methods, such as SEPA Direct Debit, iDEAL,
+      Klarna or Link, are not offered through it, even when your Stripe account has them turned
+      on. Alipay is the exception: it runs on the same Stripe account as a provider of its own.
   - q: Can I accept Alipay with my Stripe account?
     a: >-
       Yes. Alipay is available in PaymentHood as its own provider that runs on your Stripe

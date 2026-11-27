@@ -32,9 +32,6 @@ methods:
   - label: QR code
     icon: qr
     detail: Customer scans at checkout and confirms in the Zapper app
-  - label: Payment links
-    icon: link
-    detail: A shareable code or link that can be attached to invoices
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -43,9 +40,10 @@ links:
   docs: https://www.zapper.com/
   pricing: https://www.zapper.com/
 
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Zapper (methods, webhook).
 integration:
   auth: Merchant API credentials, held server-side in PaymentHood
-  webhook: Payment notification validated before the order is released
+  webhook: Received on a PaymentHood URL that carries a secret key. A hosted-page notification's signature is checked with the site's API key and refused if it does not hold; any notification only identifies the payment and is never trusted for its status
   verification: Server-side payment status re-check before fulfilment
 
 faqs:

@@ -193,6 +193,9 @@ for (const file of files) {
   const data = normalise(fs.readFileSync(path.join(DIR, file), 'utf8'));
   pages.push({
     slug,
+    // A provider PaymentHood does not offer is taken off the site: `status: development` in its
+    // data file and `published: false` on its stubs, so Jekyll builds none of its pages.
+    takenDown: /^published:\s*false/m.test(fm),
     published: !/^noindex:\s*true/m.test(fm),
     // `[^\S\n]*` not `\s*`: \s matches newlines, so `\s*\S` happily skipped an
     // empty `verified_by:` and matched the first character of the NEXT line —
@@ -216,11 +219,14 @@ if (!only.length) {
   }
 }
 
-const live = pages.filter((p) => p.published);
-const held = pages.filter((p) => !p.published);
+const down = pages.filter((p) => p.takenDown);
+const live = pages.filter((p) => !p.takenDown && p.published);
+const held = pages.filter((p) => !p.takenDown && !p.published);
 console.log('\nPUBLICATION STATUS');
 console.log(`  published (indexable) : ${live.length}` +
             (live.length ? `  ${live.map((p) => p.slug).join(', ')}` : ''));
+console.log(`  taken down (not built): ${down.length}` +
+            (down.length ? `  ${down.map((p) => p.slug).join(', ')}` : ''));
 console.log(`  held back (noindex)   : ${held.length}`);
 if (held.length) {
   const ready = held.filter((p) => p.signed).map((p) => p.slug);

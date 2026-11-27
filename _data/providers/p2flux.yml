@@ -74,6 +74,7 @@ links:
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual PaymentHood.Services provider implementation, not to the provider's docs.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/P2Flux (refund and subscription answers).
 integration:
   auth: No account or API key. The merchant's receiving wallet address is the whole setup, saved in PaymentHood and checked when it is saved
   webhook: Received on a PaymentHood URL that names the order. P2Flux does not sign its webhooks, so the notification is only a prompt to check the payment
@@ -110,12 +111,13 @@ faqs:
     a: >-
       On P2Flux a refund is a USDC transfer that you send from your own wallet back to the payer,
       so you pay the network fee, and partial refunds up to the original amount are allowed.
-      Refunds started from inside PaymentHood are not available for P2Flux yet; until they are,
-      refund from P2Flux directly.
+      PaymentHood neither sends nor sees that transfer: a refund started in PaymentHood has P2Flux
+      prepare a refund of the whole payment, and the payment stays refunding. To have the payment
+      show refunded, refund on P2Flux instead and record it in PaymentHood as a manual refund.
   - q: Does PaymentHood support P2Flux subscriptions?
     a: >-
-      Not at the moment. P2Flux offers recurring payments of its own, but PaymentHood's P2Flux
-      connection handles one-time payments.
+      No. P2Flux offers recurring payments of its own, but PaymentHood's P2Flux connection does not
+      use them: every payment, a renewal invoice included, is paid by the buyer on P2Flux's checkout.
   - q: Has P2Flux been audited?
     a: >-
       P2Flux states on its security page that its contracts have not yet had a paid third-party
