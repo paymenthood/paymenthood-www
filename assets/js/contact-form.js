@@ -8,6 +8,40 @@
  * Progressive enhancement only: without this script the form posts normally
  * to Formspree, which shows its own confirmation page.
  */
+
+/* A provider's request link (contact-us.html?provider=<slug>, on the pages of a
+ * provider PaymentHood connects on request) names that provider: the message
+ * starts with the request, and the email to support says which provider it is.
+ * Only a slug in the form's data-request-providers map fills anything in, so a
+ * hand-made link cannot put its own words in the message; nothing the visitor
+ * already typed is replaced.
+ */
+(function () {
+    'use strict';
+
+    var form = document.getElementById('contact-form');
+    if (!form || !window.URLSearchParams || !window.JSON) return;
+
+    var slug = new URLSearchParams(window.location.search).get('provider');
+    if (!slug) return;
+
+    var names;
+    try {
+        names = JSON.parse(form.getAttribute('data-request-providers') || '{}');
+    } catch (e) {
+        return;
+    }
+    if (!Object.prototype.hasOwnProperty.call(names, slug)) return;
+    var name = names[slug];
+
+    var message = form.elements.message;
+    if (message && !message.value.trim())
+        message.value = 'I would like to use ' + name + ' through PaymentHood. My store runs on: ';
+
+    var subject = form.elements._subject;
+    if (subject) subject.value = 'Provider request: ' + name + ' – paymenthood.com';
+})();
+
 (function () {
     'use strict';
 

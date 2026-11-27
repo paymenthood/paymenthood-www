@@ -93,6 +93,15 @@
         color: #f2d98d;
       }
     }
+
+    // ---- "Available on request" badge: the review banner's amber, translucent -------------------
+    // #f2d98d measures 7.76:1 or more on it over every dark surface it can sit on (the body, the
+    // .bg-light band, a card and a card's --blue-30 hover). A --plate badge keeps its light look.
+    .on-request-badge:not(.on-request-badge--plate) {
+      background: rgba(217, 158, 11, .18);
+      border-color: rgba(217, 158, 11, .4);
+      color: #f2d98d;
+    }
   }
 
   // ---- legacy inline <style> blocks ------------------------------------------------------------

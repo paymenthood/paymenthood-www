@@ -26,7 +26,7 @@
 
 name: Alipay
 slug: alipay
-status: live                 # live | development — only `live` may be published
+status: live                 # live | on-request | development; see the STATUS note in paystack.yml
 category: regional
 region: China
 # Alipay runs ONLY on the merchant's own Stripe account, so Stripe is who bills, onboards and

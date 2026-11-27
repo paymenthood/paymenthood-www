@@ -21,7 +21,7 @@ joomla: Joomla
 # _data/providers/<slug>.yml — slugs that capitalize correctly are deliberately
 # absent. Regenerate this block rather than editing it by hand.
 2checkout: 2Checkout
-amazon-pay: Amazon Pay
+amazon-payment-services: Amazon Payment Services
 authorize-net: Authorize.net
 binance: Binance Pay
 bitpay: BitPay

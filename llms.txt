@@ -40,7 +40,7 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · API documentation: 
 - [Hosting & VPN companies]({{ site.url }}/integrations/hosting/): Payments for hosting, VPN, domain and managed-service businesses, including WHMCS billing.
 
 ## Provider guides
-{% assign provider_pages = site.pages | where_exp: "p", "p.url contains '/providers/'" | where_exp: "p", "p.noindex != true" | sort: "title" %}
+{% assign provider_pages = site.pages | where_exp: "p", "p.url contains '/providers/'" | where_exp: "p", "p.noindex != true" | where_exp: "p", "p.title" | sort: "title" %}
 {%- if provider_pages.size == 0 %}
 _None published yet. Provider pages are drafted under /providers/<slug>/ and appear here once their
 data file has been human-verified and `noindex` removed._

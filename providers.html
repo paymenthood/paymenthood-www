@@ -19,8 +19,12 @@ description: Connect to 30+ payment providers through a single integration. Glob
 
       <div class="section-head wide text-center">
         <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">All Payment Providers</h2>
-        {%- assign live_count = 0 -%}{%- for e in site.data.providers -%}{%- if e[1].status == "live" -%}{%- assign live_count = live_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
-        <p class="lead animated" data-animate="fadeInUp" data-delay=".2">PaymentHood integrates with {{ live_count }} payment providers worldwide. Connect to global processors, regional gateways and crypto networks through a single, unified API.</p>
+        {%- assign live_count = 0 -%}{%- assign request_count = 0 -%}
+        {%- for e in site.data.providers -%}
+          {%- if e[1].status == "live" -%}{%- assign live_count = live_count | plus: 1 -%}
+          {%- elsif e[1].status == "on-request" -%}{%- assign request_count = request_count | plus: 1 -%}{%- endif -%}
+        {%- endfor %}
+        <p class="lead animated" data-animate="fadeInUp" data-delay=".2">PaymentHood integrates with {{ live_count }} payment providers worldwide{% if request_count > 0 %}, and connects {{ request_count }} more on request, marked below{% endif %}. Connect to global processors, regional gateways and crypto networks through a single, unified API.</p>
       </div>
 
       <div class="d-flex justify-content-center flex-wrap gap-3 mb-5 animated" data-animate="fadeInUp" data-delay=".2">
@@ -37,6 +41,8 @@ description: Connect to 30+ payment providers through a single integration. Glob
         markup, `provider_count` in _config.yml and a data file, in three places.
         Now the data file is the only declaration: `status: live` is what puts a
         provider on this page and what allows its /providers/<slug>/ page to exist.
+        `status: on-request` puts it here too, after every live one, its card marked
+        with the "Available on request" badge; it is not counted with the live ones.
 
         Two Liquid constraints shape this loop. A `for` collection cannot contain a
         filter, so the category order is assigned first; and site.data.providers is a
@@ -44,18 +50,29 @@ description: Connect to 30+ payment providers through a single integration. Glob
         Jekyll already yields data hashes in key order, which is why no sort is needed.
       {% endcomment -%}
       {%- assign groups = "global,regional,crypto" | split: "," -%}
+      {%- assign statuses = "live,on-request" | split: "," -%}
       <div class="providers-grid">
 {%- assign delay = 25 -%}
+{%- for status in statuses -%}
 {%- for group in groups -%}
 {%- for entry in site.data.providers -%}
 {%- assign prov = entry[1] -%}
-{%- if prov.status == "live" and prov.category == group -%}
+{%- if prov.status == status and prov.category == group -%}
 {%- assign delay = delay | plus: 5 -%}
+{%- if status == "live" %}
         <a href="/providers/{{ prov.slug }}/" class="provider-card text-decoration-none animated" data-animate="fadeInUp" data-delay=".{{ delay }}" data-category="{{ prov.category }}" aria-label="{{ prov.name }} payment gateway integration">
           <img src="{{ prov.logo | relative_url }}" alt="{{ prov.name }}" class="provider-logo" loading="lazy" decoding="async">
           <span class="provider-category category-{{ prov.category }}">{{ prov.region }}</span>
         </a>
+{%- else %}
+        <a href="/providers/{{ prov.slug }}/" class="provider-card text-decoration-none animated" data-animate="fadeInUp" data-delay=".{{ delay }}" data-category="{{ prov.category }}" aria-label="{{ prov.name }} payment gateway, available on request">
+          <img src="{{ prov.logo | relative_url }}" alt="{{ prov.name }}" class="provider-logo" loading="lazy" decoding="async">
+          <span class="provider-category category-{{ prov.category }}">{{ prov.region }}</span>
+          <span class="on-request-badge on-request-badge--plate">Available on request</span>
+        </a>
 {%- endif -%}
+{%- endif -%}
+{%- endfor -%}
 {%- endfor -%}
 {%- endfor %}
       </div>

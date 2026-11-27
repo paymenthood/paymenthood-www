@@ -42,6 +42,10 @@ const only = args.filter((a) => !a.startsWith('--'));
 const REQUIRED = ['name', 'slug', 'status', 'category', 'region', 'logo',
                   'accent', 'accent_rgb', 'accent_text', 'summary'];
 
+// `status` (the STATUS note in _data/providers/paystack.yml): `live` is offered, `on-request` is
+// listed and built with the "Available on request" badge, `development` is not built at all.
+const STATUSES = ['live', 'on-request', 'development'];
+
 // Claims that rot. Kept in sync with the "never assert a count" rule.
 const BANNED = [
   { re: /\b(?:over|more than|around|roughly|about|~)?\s*\d+\+?\s*(?:countries|currencies|markets|cryptocurrencies|coins|payment methods|channels|territories|regions)\b/i,
@@ -123,6 +127,23 @@ for (const file of files) {
   const issues = [];
 
   for (const k of REQUIRED) if (!d[k]) issues.push(`missing required field: ${k}`);
+  if (d.status && !STATUSES.includes(d.status)) issues.push(`status is not one of ${STATUSES.join(' | ')}: ${d.status}`);
+
+  // Only a `development` provider's stubs carry `published: false`: on a live or on-request
+  // one that line would silently take a listed page off the site.
+  if (STATUSES.includes(d.status)) {
+    const stubs = [path.join('providers', d.slug ?? '', 'index.html'),
+      ...(d.platforms || '').replace(/[[\]]/g, '').split(',').map((s) => s.trim()).filter(Boolean)
+        .map((plat) => path.join('integrations', plat, d.slug ?? '', 'index.html'))];
+    for (const stub of stubs) {
+      const full = path.join(ROOT, stub);
+      if (!fs.existsSync(full)) continue;
+      const down = /^published:\s*false/m.test(fs.readFileSync(full, 'utf8'));
+      if (down && d.status !== 'development') issues.push(`${stub} carries published: false, but status is ${d.status}`);
+      if (!down && d.status === 'development') issues.push(`${stub} has no published: false, but status is development`);
+    }
+  }
+
   if (d.accent && !/^#[0-9a-f]{6}$/i.test(d.accent)) issues.push(`accent is not a hex colour: ${d.accent}`);
   if (d.accent_text && !/^#[0-9a-f]{6}$/i.test(d.accent_text)) issues.push(`accent_text is not a hex colour: ${d.accent_text}`);
   if (!d.links.website) issues.push('missing links.website');
@@ -193,9 +214,11 @@ for (const file of files) {
   const data = normalise(fs.readFileSync(path.join(DIR, file), 'utf8'));
   pages.push({
     slug,
-    // A provider PaymentHood does not offer is taken off the site: `status: development` in its
-    // data file and `published: false` on its stubs, so Jekyll builds none of its pages.
+    // A provider in development is taken off the site: `status: development` in its data file
+    // and `published: false` on its stubs, so Jekyll builds none of its pages.
     takenDown: /^published:\s*false/m.test(fm),
+    // Listed and built, marked "Available on request" (the STATUS note in paystack.yml).
+    onRequest: /^status:\s*on-request/m.test(data),
     published: !/^noindex:\s*true/m.test(fm),
     // `[^\S\n]*` not `\s*`: \s matches newlines, so `\s*\S` happily skipped an
     // empty `verified_by:` and matched the first character of the NEXT line —
@@ -222,9 +245,12 @@ if (!only.length) {
 const down = pages.filter((p) => p.takenDown);
 const live = pages.filter((p) => !p.takenDown && p.published);
 const held = pages.filter((p) => !p.takenDown && !p.published);
+const requested = live.filter((p) => p.onRequest);
 console.log('\nPUBLICATION STATUS');
 console.log(`  published (indexable) : ${live.length}` +
             (live.length ? `  ${live.map((p) => p.slug).join(', ')}` : ''));
+console.log(`    of which on request : ${requested.length}` +
+            (requested.length ? `  ${requested.map((p) => p.slug).join(', ')}` : ''));
 console.log(`  taken down (not built): ${down.length}` +
             (down.length ? `  ${down.map((p) => p.slug).join(', ')}` : ''));
 console.log(`  held back (noindex)   : ${held.length}`);

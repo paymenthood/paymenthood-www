@@ -1,0 +1,18 @@
+---
+layout: none
+nav_active: providers
+slug: amazon-payment-services
+# This page was /providers/amazon-pay/ while it described Amazon Pay, and that address is
+# indexed: it redirects here.
+redirect_from: /providers/amazon-pay/
+title: "Amazon Payment Services Integration"
+description: "Accept Amazon Payment Services card payments through one PaymentHood integration — MENA. Free plugins, no PaymentHood transaction fee."
+---
+{% include header-secondary.html %}
+{% include breadcrumb.html %}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<style>
+#main-content{--pp-accent:#58a733;--pp-accent-text:#448127;--pp-accent-rgb:88,167,51;--pp-hero-end:#58a733;--pp-blob-rgb:88,167,51}
+</style>
+{% include provider-detail.html slug=page.slug %}
+{% include footer.html %}

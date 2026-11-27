@@ -15,13 +15,18 @@
 
 name: Quidax
 slug: quidax
-status: development     # live | development — only `live` may be published
-# Taken off the site on 2026-11-27: PaymentHood does not offer Quidax, switched off until
-# its adapter is rebuilt from Quidax's docs (owner's decision that day). Its page and its
-# five integrations/*/quidax/ pages carry `published: false`, so none of them is built. To
-# publish it again: `status: live`, delete those `published: false` lines, add one to
-# `provider_count` in _config.yml, and first re-check every claim below against the
-# rebuilt adapter (Quidax also offers no sandbox).
+status: on-request      # live | on-request | development; see the STATUS note in paystack.yml
+# Available on request since 2026-11-27 (decision 25 of PaymentHood's plan), after a few hours
+# taken off the site: Quidax's adapter calls endpoints Quidax's docs don't have, so PaymentHood
+# does not offer it as built and connects it on request. Its page and its five
+# integrations/*/quidax/ pages are built with the "Available on request" badge and a request
+# link, and say nothing of how PaymentHood's integration behaves; the `integration:` block is
+# gone, as nothing showed it true of that adapter. It is back, marked on request, in the crypto
+# lines of payment-infrastructure/global-payments/index.html, integrations/hosting/index.html,
+# _data/hosting.yml and _data/global_payments.yml. To offer it once the adapter is rebuilt from
+# Quidax's docs: `status: live`, one more `provider_count` in _config.yml, an `integration:`
+# block written from that adapter (Quidax also offers no sandbox, so `sandbox: false`), the FAQ
+# on asking for it replaced, and those lines' "on request" dropped.
 category: crypto
 region: Africa
 logo: /assets/images/home/providers-icon/quidax-light.webp
@@ -60,13 +65,6 @@ links:
   docs: https://www.quidax.io/c/stablecoin-api/
   pricing: https://www.quidax.io/c/business/
 
-# What PaymentHood does on the merchant's behalf — keep accurate to the actual
-# implementation, not to the provider's own marketing.
-integration:
-  auth: API key held server-side in PaymentHood
-  webhook: Signed event callback, validated before an order is released
-  verification: Server-side transaction status re-check before fulfilment
-
 faqs:
   - q: Why would an African business want stablecoin settlement?
     a: >-
@@ -81,8 +79,12 @@ faqs:
   - q: Is this a substitute for a normal payment gateway?
     a: >-
       No. It is a cross-border and treasury tool. For everyday domestic checkout in Nigeria or
-      South Africa you still want a conventional provider — which is exactly the case for running
-      both behind PaymentHood.
+      South Africa you still want a conventional provider.
+  - q: How do I get Quidax through PaymentHood?
+    a: >-
+      Ask for it: PaymentHood connects Quidax on request. <a href="/contact-us.html?provider=quidax">Request
+      Quidax</a> on our contact form, which names Quidax for you, and tell us the platform your
+      store runs on.
   - q: Does PaymentHood charge extra on top of Quidax?
     a: >-
       No. PaymentHood adds nothing to what Quidax charges: no percentage, no per-transaction

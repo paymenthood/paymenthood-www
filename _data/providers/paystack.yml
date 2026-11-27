@@ -13,11 +13,27 @@
 # checked against the linked sources, then delete `noindex`/`sitemap: false`
 # from providers/paystack/index.html. Until then the page builds but stays out
 # of the index.
+#
+# STATUS, for every file in this folder: `live | on-request | development`.
+#   live        PaymentHood offers it as built: listed in the providers directory,
+#               its page and its integrations/<platform>/<slug>/ pages built, and
+#               counted in `provider_count` in _config.yml.
+#   on-request  PaymentHood connects it only when a merchant asks: no adapter, or one
+#               known to fail every payment (decision 25 of PaymentHood's plan,
+#               2026-11-27). Listed and its pages built, each marked "Available on
+#               request" with a request link to the contact form named after it
+#               (contact-us.html?provider=<slug>), after the live ones wherever
+#               providers are listed; not counted in `provider_count`. Its pages keep
+#               what the provider is and offers, and say nothing of how PaymentHood's
+#               integration behaves: `integration:` is not rendered, nor any setup or
+#               billing step, and the note under its `status:` says why it is not
+#               offered. Never "coming soon", "soon" or a date.
+#   development Neither listed nor built: its stubs carry `published: false`.
 # ─────────────────────────────────────────────────────────────────────────────
 
 name: Paystack
 slug: paystack
-status: live                 # live | development — only `live` may be published
+status: live                 # live | on-request | development; see the STATUS note above
 category: regional
 region: Nigeria, Ghana, South Africa, Kenya & Côte d'Ivoire
 logo: /assets/images/home/providers-icon/paystack-light.webp

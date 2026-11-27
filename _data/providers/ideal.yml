@@ -13,7 +13,7 @@
 
 name: iDEAL
 slug: ideal
-status: live            # live | development - only `live` may be published.
+status: live            # live | on-request | development; see the STATUS note in paystack.yml
 # Flipped to live on 2026-08-16: the artwork landed as ideal.png (480x125, ratio
 # 3.84, transparent), the accent was re-sampled against it, and the review gates
 # were removed from providers/ideal/index.html and the five

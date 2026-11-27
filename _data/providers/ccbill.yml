@@ -21,16 +21,19 @@
 
 name: CCBill
 slug: ccbill
-status: development          # live | development — only `live` may be published
-# Taken off the site on 2026-11-27: PaymentHood takes no live CCBill payment. Its adapter
-# refuses every live sale (CCBillProvider.CreateSaleForHostedPage, decision 10 of the
-# owner's plan: CCBill's post signs neither the payment it names nor the price), so only
-# sandbox payments run. Its page and its five integrations/*/ccbill/ pages carry
-# `published: false`, so none of them is built, and the CCBill link in
-# _posts/2026-08-13-payment-provider-not-supported.md became plain text. To publish it
-# again once live sales run: `status: live`, delete those `published: false` lines, add
-# one to `provider_count` in _config.yml, and drop the sandbox-only words from
-# `integration.verification` and the webhook answer below.
+status: on-request           # live | on-request | development; see the STATUS note in paystack.yml
+# Available on request since 2026-11-27 (decision 25 of PaymentHood's plan), after a few hours
+# taken off the site: PaymentHood takes no live CCBill payment. Its adapter refuses every
+# live sale (CCBillProvider.CreateSaleForHostedPage, decision 10 of the owner's plan: CCBill's
+# post signs neither the payment it names nor the price), so only sandbox payments run. Its
+# page and its five integrations/*/ccbill/ pages are built with the "Available on request"
+# badge and a request link, the link in _posts/2026-08-13-payment-provider-not-supported.md is
+# back, and the pages say nothing of how PaymentHood's integration behaves: the FAQ answers on
+# PaymentHood's CCBill notices, currencies and one-time payments are gone, and `integration:`
+# below, kept as the adapter does it, is not rendered. JPY is back in `currencies`, as the
+# page now lists CCBill's own. To offer it once live sales run: `status: live`, one more
+# `provider_count` in _config.yml, the sandbox-only words dropped from
+# `integration.verification`, JPY dropped again, and the FAQ re-checked against the adapter.
 category: global
 region: Global
 
@@ -76,7 +79,7 @@ coverage: >-
   high-risk vertical support actually lives.
 coverage_short: "Global"
 
-currencies: [USD, EUR, GBP, CAD, AUD]
+currencies: [USD, EUR, GBP, CAD, AUD, JPY]
 
 methods:
   - label: Cards
@@ -106,6 +109,7 @@ links:
 # is FlexForms with a shared salt, a digest-signed webhook, and no polling API at
 # all. Re-read CCBillProvider.cs and CCBillHelpers.cs before editing these again.
 # 2026-11-27: checked against PaymentHood.Provider/Providers/CCBill (sandbox only, one-time only, which notices count, JPY dropped).
+# Not rendered while `status: on-request`; kept for the day CCBill is offered again.
 integration:
   auth: CCBill FlexForms with your account and sub-account numbers, FlexForm ID and a shared salt, the sub-account's encryption key; the salt is held server-side in PaymentHood and never exposed to the storefront — each redirect carries a form digest over the price, period and currency
   webhook: CCBill signs its sale post with a digest over the subscription id and approval flag; PaymentHood recomputes it from the salt, rejects a post that fails a constant-time comparison, and takes nothing from a notice that carries no digest it can check
@@ -122,27 +126,20 @@ faqs:
   - q: Which currencies does CCBill support?
     a: >-
       US Dollar (USD), Euro (EUR), British Pound (GBP), Canadian Dollar (CAD), Australian
-      Dollar (AUD) and Japanese Yen (JPY); PaymentHood takes CCBill payments in all of them but
-      JPY. Cards are accepted worldwide within those currencies; ACH is the exception, limited
-      to US customers and a small portion of Canadian customers, in USD only.
+      Dollar (AUD) and Japanese Yen (JPY). Cards are accepted worldwide within those currencies;
+      ACH is the exception, limited to US customers and a small portion of Canadian customers, in
+      USD only.
   - q: Does CCBill handle subscriptions and recurring payments?
     a: >-
-      CCBill does — recurring billing is what the platform is built around rather than an
-      add-on. CCBill raises separate events for successful and failed renewals, cancellations,
-      expiries and billing-date changes. PaymentHood's CCBill connection takes one-time
-      payments only: it sets up no rebill and takes nothing from those events.
-  - q: How are CCBill webhooks secured?
+      Yes — recurring billing is what the platform is built around rather than an add-on.
+      CCBill raises separate events for successful and failed renewals, cancellations, expiries
+      and billing-date changes, so a subscription's whole lifecycle is visible rather than just
+      the first sale.
+  - q: How do I get CCBill through PaymentHood?
     a: >-
-      CCBill signs its FlexForms approval post with a validation digest computed over the
-      subscription id, the approval flag and a salt that only CCBill and PaymentHood hold.
-      PaymentHood recomputes that digest on every approval post and compares it in constant time;
-      an approval with a missing or mismatched digest is rejected before it can touch the order,
-      and a notice that carries no digest it can check, such as a refund or a chargeback, changes
-      nothing. This matters more here than with most providers, because CCBill FlexForms has no
-      fetch-by-reference API to re-query — the verified webhook <em>is</em> the authorisation,
-      with no polling fallback behind it. As the digest signs neither the payment the post names
-      nor the price, PaymentHood starts no live CCBill payment: it takes CCBill payments in
-      sandbox mode only.
+      Ask for it: PaymentHood connects CCBill on request. <a href="/contact-us.html?provider=ccbill">Request
+      CCBill</a> on our contact form, which names CCBill for you, and tell us the platform your
+      store runs on.
   - q: Does PaymentHood charge extra on top of CCBill's fees?
     a: >-
       No. PaymentHood adds nothing to what CCBill charges: no percentage, no per-transaction
@@ -152,12 +149,6 @@ faqs:
       cost. See <a href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a> and <a
       href="https://ccbill.com/pricing" target="_blank" rel="noopener">CCBill's pricing
       page<span class="visually-hidden"> (opens in new tab)</span></a>.
-  - q: Can I switch from CCBill to another provider later?
-    a: >-
-      Yes. Your store talks to PaymentHood, not to CCBill, so switching provider is a change in
-      the PaymentHood dashboard. No plugin update, no code change and no second checkout
-      integration. Nothing recurring is left behind, as PaymentHood's CCBill connection takes
-      one-time payments only.
 
 verification:
   verified_on: 2026-08-15

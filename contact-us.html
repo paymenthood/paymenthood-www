@@ -116,7 +116,17 @@ contact_form_down: false
             and we'll get back to you as usual.
           </div>
           {%- endif %}
-          <form id="contact-form" action="https://formspree.io/f/xrpbjjrk" method="POST">
+          {%- comment -%}
+            A provider PaymentHood connects on request (`status: on-request` in _data/providers/)
+            links here as contact-us.html?provider=<slug>. This map, slug to name, is what
+            assets/js/contact-form.js reads to name that provider in the message and the subject;
+            a slug not in it fills in nothing.
+          {%- endcomment -%}
+          {%- capture request_providers -%}
+            {%- for e in site.data.providers -%}{%- if e[1].status == 'on-request' -%}{{ e[1].slug | jsonify }}:{{ e[1].name | jsonify }},{%- endif -%}{%- endfor -%}
+          {%- endcapture -%}
+          {%- assign request_providers = request_providers | prepend: '{' | append: '}' | replace: ',}', '}' %}
+          <form id="contact-form" action="https://formspree.io/f/xrpbjjrk" method="POST" data-request-providers="{{ request_providers | escape }}">
             <fieldset{% if page.contact_form_down %} disabled{% endif %}>
             <!-- Name Field -->
             <div class="mb-4 animated" data-animate="fadeInUp" data-delay=".3">

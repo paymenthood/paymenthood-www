@@ -26,7 +26,7 @@
 
 name: Flutterwave
 slug: flutterwave
-status: live                 # live | development — only `live` may be published
+status: live                 # live | on-request | development; see the STATUS note in paystack.yml
 category: regional
 region: Pan-Africa
 logo: /assets/images/home/providers-icon/flutterwave-light.webp

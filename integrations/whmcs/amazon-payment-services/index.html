@@ -1,0 +1,19 @@
+---
+layout: none
+platform: whmcs
+provider: amazon-payment-services
+# This page was /integrations/whmcs/amazon-pay/ while it described Amazon Pay: that address
+# redirects here.
+redirect_from: /integrations/whmcs/amazon-pay/
+nav_active: integrations
+title: "Amazon Payment Services for WHMCS"
+description: "Accept Amazon Payment Services card payments on WHMCS with the free PaymentHood module. Install in minutes, no gateway code."
+---
+{% include header-secondary.html %}
+{% include breadcrumb.html %}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<style>
+#main-content{--pp-accent:#58a733;--pp-accent-text:#448127;--pp-accent-rgb:88,167,51;--pp-hero-end:#58a733;--pp-blob-rgb:88,167,51}
+</style>
+{% include integration-provider.html platform=page.platform provider=page.provider %}
+{% include footer.html %}
