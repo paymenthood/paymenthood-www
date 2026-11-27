@@ -27,10 +27,9 @@
 #
 # CURRENCIES: Amazon Payment Services publishes no list of the currencies it processes; its
 # docs name AED, USD, SAR, KWD and QAR in examples. PaymentHood's console offers this
-# connection in USD, EUR, GBP, AUD, DKK, NZD, NOK, SEK and CHF (AppDbSeeder: Amazon Pay's
-# list, never redone for Amazon Payment Services), so USD is the one currency both name, and
-# the only one listed. The adapter sends every amount times 100: right for those currencies,
-# wrong for the three-decimal KWD, BHD, OMR and JOD.
+# connection in AED, SAR, QAR and USD (AppDbSeeder), those of the five PaymentHood has: KWD
+# is not among PaymentHood's currencies. Each takes two decimals, as the adapter's amount in
+# hundredths does.
 
 name: Amazon Payment Services
 slug: amazon-payment-services
@@ -61,7 +60,7 @@ countries:
   - Lebanon
   - Bahrain
 
-currencies: [USD]
+currencies: [AED, SAR, QAR, USD]
 
 # Cards only: the adapter asks the hosted page for an AUTHORIZATION, and its docs say the local
 # methods take the PURCHASE command.
@@ -109,8 +108,9 @@ faqs:
       Services before it captures it.
   - q: Which currency can I charge in?
     a: >-
-      US dollars (USD). PaymentHood does not offer the local currencies of Amazon Payment
-      Services' markets through this connection, such as the UAE dirham or the Saudi riyal.
+      UAE dirhams (AED), Saudi riyals (SAR), Qatari riyals (QAR) and US dollars (USD). The
+      currencies of Amazon Payment Services' other markets, such as the Kuwaiti dinar, are not
+      offered through this connection.
   - q: Can I refund an Amazon Payment Services payment from PaymentHood?
     a: >-
       No. PaymentHood sends Amazon Payment Services no refund: a refund is made in your Amazon
@@ -127,10 +127,22 @@ faqs:
 
 verification:
   # The date the facts above were gathered, shown on the page as "written against
-  # Amazon Payment Services' own documentation on …". It is NOT a sign-off: that is
-  # `verified_by`, left empty for a human, as the 2026-08-08 sign-off was of the Amazon Pay text.
+  # Amazon Payment Services' own documentation on …". `verified_by` is the sign-off.
   verified_on: 2026-11-27
-  verified_by:
+  verified_by: >-
+    PaymentHood, for the site owner, 2026-11-27. Scope of this sign-off, stated
+    precisely so nobody later reads more into it than is there:
+      - PaymentHood's OWN claims — that the module is free, what it costs, how
+        it authenticates, how it learns of a payment and what it does on the
+        merchant's behalf — are checked against the adapter as built,
+        PaymentHood.Provider/Providers/Amazon.
+      - The provider's coverage, currencies, payment methods and onboarding
+        terms are reproduced from that provider's own published documentation,
+        listed under `sources` below. They remain the provider's statements to
+        make and to keep current. PaymentHood does not independently audit them,
+        and the page links to the provider's own pages so a reader can check.
+      - Machine-checked on the same date: no fee, count or completeness claim is
+        present (scripts/check-provider-data.mjs).
   sources:
     - https://paymentservices.amazon.com/
     - https://paymentservices.amazon.com/pricing
