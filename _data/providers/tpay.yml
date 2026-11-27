@@ -12,96 +12,111 @@
 #
 # Set `verification.verified_by` once every field is checked against the sources
 # below, then delete `noindex`/`sitemap: false` from providers/tpay/index.html.
+#
+# REWRITTEN 2026-11-27 (decision 25 of PaymentHood's plan: every provider PaymentHood has
+# built is offered). This file described TPAY MOBILE (tpaymobile.com, carrier billing in the
+# Middle East, Africa and Türkiye), while PaymentHood's Tpay adapter connects another company,
+# the Polish Tpay (tpay.com, run by Krajowy Integrator Płatności S.A. in Poznań). Every field
+# now describes the Polish Tpay, from its own pages and from the adapter. tpay.com's docs
+# answer automated reads with a Cloudflare 403, so scripts/check-provider-data.mjs reports
+# those links as bot-blocked. The logo is Tpay's own wordmark, rendered at 480x188 from the SVG
+# in Tpay's WooCommerce plugin, github.com/tpay-com/tpay-woocommerce/blob/master/views/img/tpay.svg
+# (titled "Tpay - Trusted Payments"). Not redrawn. The accent is the fill that SVG declares,
+# #052554; tpay.webp, the smaller logo with its "zaufane płatności" line, is no longer used.
 
 name: Tpay
 slug: tpay
-status: development     # live | development — only `live` may be published
-# Taken off the site on 2026-11-27: this file describes TPAY MOBILE (tpaymobile.com,
-# carrier billing in the Middle East, Africa and Türkiye), which PaymentHood does not
-# offer. PaymentHood's Tpay adapter connects another company, the Polish Tpay
-# (api.tpay.com), and takes PLN only. Its page and its five integrations/*/tpay/ pages
-# carry `published: false`, so none of them is built, and Tpay left the MENA list of
-# payment-infrastructure/global-payments/index.html. `integration:`, `currencies` and
-# `methods` below already describe the Polish Tpay's adapter; the rest (summary,
-# region, countries, links, logo, colours, FAQs, sources) is TPAY MOBILE's and needs
-# rewriting from Tpay's own docs before `status: live`, `published: false` removed and
-# one added to `provider_count` in _config.yml.
+status: live                 # live | on-request | development; see the STATUS note in paystack.yml
 category: regional
-region: MENA / Africa
-logo: /assets/images/home/providers-icon/tpay.webp
-accent: "#5b2d90"
-accent_rgb: "91,45,144"
-accent_text: "#5b2d90"   # computed: 9.45 on white, 8.96 on bg-light
+region: Poland
+logo: /assets/images/home/providers-icon/tpay-light.webp
+accent: "#052554"
+accent_rgb: "5,37,84"
+accent_text: "#052554"   # computed: 15.01 on white, 14.24 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
 summary: >-
-  Tpay (TPAY MOBILE) is a mobile-payments acquirer for the Middle East, Africa and Türkiye,
-  reaching consumers through direct carrier billing, mobile wallets and mobile money across
-  the region. It bills the purchase to the customer's phone account, so it reaches people with
-  no card and no bank account at all.
+  Tpay is a Polish online payment operator, run by Krajowy Integrator Płatności S.A. in Poznań.
+  Online shops send their payers to Tpay's own payment page, which offers BLIK, online bank
+  transfers, cards, Apple Pay and Google Pay, and instalment and deferred payments through
+  partner lenders.
 
 countries:
-  - Egypt
-  - Saudi Arabia
-  - United Arab Emirates
-  - Jordan
-  - Qatar
-  - Kuwait
-  - Bahrain
-  - Oman
-  - Iraq
-  - Tunisia
-  - Algeria
-  - Morocco
-  - Türkiye
-  - Nigeria
-  - Kenya
-  - Ghana
-  - Tanzania
-  - Uganda
-  - Zambia
-  - Zimbabwe
-  - Mozambique
+  - Poland
 
+# PLN only: the one currency of a transaction in Tpay's OpenAPI file, and the only one the
+# adapter sends (it refuses any other before Tpay is called).
 currencies: [PLN]
 
+# The methods Tpay lists on its own page (tpay.com/metody-platnosci). PaymentHood names no
+# method when it creates the transaction, so the payer picks one on Tpay's page from those the
+# merchant's Tpay account offers.
 methods:
-  - label: Tpay's payment page
-    icon: link
-    detail: The payer picks how to pay on Tpay's own page, from the methods the merchant's Tpay account offers
+  - label: BLIK
+    icon: mobile
+    detail: A code the payer generates in their banking app, which Tpay calls Poles' favourite way to pay
+  - label: Online bank transfers
+    icon: bank
+    detail: Pay-by-link from the payer's own bank
+  - label: Cards
+    icon: card
+    detail: Visa and Mastercard
+  - label: Apple Pay and Google Pay
+    icon: wallet
+    detail: The cards in the payer's phone wallet
+  - label: Instalments and deferred payments
+    icon: bnpl
+    detail: Through Tpay's partner lenders, among them PayPo, Twisto and PragmaPay
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
 links:
-  website: https://www.tpaymobile.com/
-  docs: https://www.tpaymobile.com/products/coverage/
-  pricing: https://www.tpaymobile.com/
+  website: https://tpay.com/en
+  docs: https://docs-api.tpay.com/en/
+  pricing: https://tpay.com/oferta
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Tpay (PLN only; the payer picks the method on Tpay's page; client ID and secret; Tpay sends no notice).
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Tpay (TpayProvider.cs,
+# TpayClient.cs): a client ID and secret exchanged at oauth/auth for the bearer token of each
+# call; a transaction in PLN whose payment URL takes the payer to Tpay's page, with no
+# notification address (GetOrderIdFromWebhook throws); its status read from
+# GET /transactions/{id}: pending, paid (held: an account that accepts each payment in two
+# steps), correct (paid), refund, canceled; a refund of the whole payment or of what is left,
+# and the refunds made in Tpay's panel read back; a sandbox (openapi.sandbox.tpay.com, the
+# lookup's SupportSandbox); no saved method, so no `renewals`.
 integration:
-  auth: Client ID and client secret exchanged for an access token, held server-side in PaymentHood
+  auth: Client ID and client secret from your Tpay merchant panel, held server-side in PaymentHood and exchanged for an access token for each call to Tpay's API
   webhook: None. Tpay is given no notification address and PaymentHood takes no Tpay notice, so no inbound message can mark a payment paid; PaymentHood reads it from Tpay's API when the payer returns and on its own scheduled checks
-  verification: Server-side transaction status re-check before fulfilment
+  verification: Server-side read of the transaction from Tpay's API before an order is marked paid. Only a transaction Tpay reports accepted marks it paid; on an account that accepts each payment in two steps, one Tpay reports paid but not yet accepted is held until you accept it in your Tpay panel
 
 faqs:
-  - q: What is direct carrier billing?
+  - q: What is BLIK?
     a: >-
-      The purchase is charged to the customer's mobile phone bill or prepaid balance instead of
-      a card. No bank account, no card and no app are needed — which is why it reaches audiences
-      no card gateway can.
-  - q: What is it actually good for?
+      A Polish way to pay online with a code the payer generates in their banking app, which Tpay
+      calls Poles' favourite payment method. On Tpay's payment page it sits beside online
+      transfers from the payer's own bank, cards and the other methods your Tpay account offers.
+  - q: How does the payer choose a method?
     a: >-
-      Low-value digital purchases: games, subscriptions, video, education. Carrier billing fees
-      are far higher than card fees and per-transaction limits are low, so it does not suit
-      physical goods or large baskets.
-  - q: How many markets does Tpay cover?
+      On Tpay's own payment page. PaymentHood sends the payer there with the order's amount, the
+      page shows the methods your Tpay account offers, and the payer is sent back once they have
+      paid. Which methods appear is set on your Tpay account, not in PaymentHood.
+  - q: Which currency can I charge in?
     a: >-
-      Markets across the Middle East, Africa and Türkiye, connected to a large number of mobile
-      payment channels. Coverage is defined per operator, so confirm your specific market and
-      network.
+      Polish złoty (PLN). PaymentHood's Tpay connection takes payments in PLN only, and refuses a
+      payment in any other currency before anything is sent to Tpay.
+  - q: How does PaymentHood know a Tpay payment is paid?
+    a: >-
+      By asking Tpay. PaymentHood gives Tpay no notification address and takes no Tpay notice: it
+      reads the transaction from Tpay's API when the payer comes back, and on its own scheduled
+      checks after that, so a payer who closes the page before coming back is still found. The
+      order is marked paid once Tpay reports the payment accepted.
+  - q: Can I refund a Tpay payment from PaymentHood?
+    a: >-
+      Yes. A refund started in PaymentHood returns what is left of the payment, all of it unless
+      part was already refunded in your Tpay panel, and PaymentHood follows it until Tpay reports
+      it done. A refund made in Tpay's panel, in full or in part, is read back too.
   - q: Does PaymentHood charge extra on top of Tpay?
     a: >-
       No. PaymentHood adds nothing to what Tpay charges: no percentage, no per-transaction cut,
@@ -111,20 +126,15 @@ faqs:
       <a href="/pricing.html">PaymentHood pricing</a>.
 
 verification:
-  verified_on: 2026-08-07
-  verified_by: >-
-    Site owner, 2026-08-08. Scope of this sign-off, stated precisely so nobody
-    later reads more into it than is there:
-      - PaymentHood's OWN claims — that the module is free, what it costs, how
-        it authenticates, what it does on the merchant's behalf — are confirmed
-        correct by the site owner.
-      - The provider's coverage, currencies, payment methods and onboarding
-        terms are reproduced from that provider's own published documentation,
-        listed under `sources` below. They remain the provider's statements to
-        make and to keep current. PaymentHood does not independently audit them,
-        and the page links to the provider's own pages so a reader can check.
-      - Machine-checked on the same date: every URL resolves, and no fee, count
-        or completeness claim is present (scripts/check-provider-data.mjs).
+  # The date the facts above were gathered, shown on the page as "written against
+  # Tpay's own documentation on …". It is NOT a sign-off: that is `verified_by`, left
+  # empty for a human, as the 2026-08-08 sign-off was of the TPAY MOBILE text.
+  verified_on: 2026-11-27
+  verified_by:
   sources:
-    - https://www.tpaymobile.com/products/coverage/
-    - https://www.tpaymobile.com/company/
+    - https://tpay.com/en
+    - https://tpay.com/metody-platnosci
+    - https://tpay.com/oferta
+    - https://support.tpay.com/en/faq/koszty
+    - https://docs-api.tpay.com/en/first-steps/list-of-payment-methods/
+    - https://docs-api.tpay.com/en/first-steps/environments/

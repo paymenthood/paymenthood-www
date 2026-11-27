@@ -16,8 +16,9 @@ description: "Selling internationally is three problems: the method the customer
   Do not let this page grow into a second provider directory. Regions below name
   providers only as examples and link to the directory for the real list.
 
-  ACCURACY: every provider named here is `status: live` in _data/providers/ and
-  its region/method claims come from that file. PaymentHood routes BY currency
+  ACCURACY: every provider named here is `status: live` in _data/providers/, or
+  `status: on-request` and said to be available on request, and its region/method
+  claims come from that file. PaymentHood routes BY currency
   and does NOT convert currency - the provider does. Keep that distinction in
   any edit; it is the one claim on this page that is easy to get subtly wrong.
 {% endcomment %}
@@ -89,6 +90,7 @@ description: "Selling internationally is three problems: the method the customer
             <ul class="check-list list-unstyled p-0 mb-0">
               <li>Paystack, OPay, Monnify, Moniepoint</li>
               <li>PalmPay, Paga, Interswitch</li>
+              <li>Kuda, available on request</li>
               <li>USSD and virtual accounts, not just cards</li>
             </ul>
           </div>
@@ -121,6 +123,7 @@ description: "Selling internationally is three problems: the method the customer
             <p class="mb-3">Bank-redirect methods dominate specific countries so completely that offering only cards reads as a foreign site.</p>
             <ul class="check-list list-unstyled p-0 mb-0">
               <li>iDEAL in the Netherlands</li>
+              <li>Tpay for BLIK and bank transfers in Poland</li>
               <li>Bizum in Spain, Bancontact in Belgium</li>
               <li>Klarna for pay-later, Revolut across the UK and EU</li>
             </ul>
@@ -132,7 +135,7 @@ description: "Selling internationally is three problems: the method the customer
             <p class="mb-3">Real-time account-to-account rails have moved faster here than anywhere, and cards are a minority of consumer volume in several of these markets.</p>
             <ul class="check-list list-unstyled p-0 mb-0">
               <li>Razorpay for international cards in India</li>
-              <li>PayTabs and Tap Payments across MENA</li>
+              <li>PayTabs, Tap Payments and Amazon Payment Services across MENA</li>
               <li>SSLCommerz in Bangladesh</li>
             </ul>
           </div>
@@ -143,6 +146,7 @@ description: "Selling internationally is three problems: the method the customer
             <p class="mb-3">The only method on this page that does not care which market the customer is in — and the only one that cannot be charged back.</p>
             <ul class="check-list list-unstyled p-0 mb-0">
               <li>OxaPay, BitPay, Binance Pay</li>
+              <li>Quidax, available on request</li>
               <li>BitPay settles to your bank, so you never hold crypto</li>
               <li>Useful where card rails are unreliable</li>
             </ul>

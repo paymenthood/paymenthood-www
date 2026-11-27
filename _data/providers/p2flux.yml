@@ -27,7 +27,7 @@
 
 name: P2Flux
 slug: p2flux
-status: live                 # live | development — only `live` may be published
+status: live                 # live | on-request | development; see the STATUS note in paystack.yml
 category: crypto
 region: USDC on Base
 logo: /assets/images/home/providers-icon/p2flux.webp

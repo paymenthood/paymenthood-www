@@ -15,15 +15,18 @@
 
 name: Kuda
 slug: kuda
-status: development     # live | development — only `live` may be published
-# Taken off the site on 2026-11-27: PaymentHood does not offer Kuda. Its adapter refuses
-# every payment before anything is sent, as Kuda has no hosted checkout and its
-# Pay-with-Transfer needs a page PaymentHood does not have (owner's decision that day). Its
-# page and its five integrations/*/kuda/ pages carry `published: false`, so none of them
-# is built. To publish it again: `status: live`, delete those `published: false` lines,
-# add one to `provider_count` in _config.yml, put Kuda back in the Nigeria list of
-# payment-infrastructure/global-payments/index.html, and first re-check every claim below
-# against the adapter.
+status: on-request      # live | on-request | development; see the STATUS note in paystack.yml
+# Available on request since 2026-11-27 (decision 25 of PaymentHood's plan), after a few hours
+# taken off the site: Kuda's adapter refuses every payment before anything is sent, as Kuda
+# has no hosted checkout and its Pay-with-Transfer needs a page that shows the payer an account
+# number, which PaymentHood does not have. So PaymentHood does not offer it as built and
+# connects it on request. Its page and its five integrations/*/kuda/ pages are built with the
+# "Available on request" badge and a request link, and say nothing of how PaymentHood's
+# integration behaves; the `integration:` block is gone, as no payment runs through it. It is
+# back, marked on request, in the Nigeria list of
+# payment-infrastructure/global-payments/index.html. To offer it once that page exists:
+# `status: live`, one more `provider_count` in _config.yml, an `integration:` block written
+# from the adapter, the FAQ on asking for it replaced, and that list's "on request" dropped.
 category: regional
 region: Nigeria
 logo: /assets/images/home/providers-icon/kuda-light.webp
@@ -58,19 +61,12 @@ links:
   docs: https://kuda.com/en-ng/business/open-api/
   pricing: https://www.kuda.com/en-ng/business/api-pricing/
 
-# What PaymentHood does on the merchant's behalf — keep accurate to the actual
-# implementation, not to the provider's own marketing.
-integration:
-  auth: API key and client credentials, held server-side in PaymentHood
-  webhook: Signed credit notification, validated before an order is released
-  verification: Server-side transaction confirmation before fulfilment
-
 faqs:
   - q: Can I accept card payments through Kuda?
     a: >-
       No — and this is the thing to get straight before choosing it. The Kuda Open API is built
       around bank transfers and virtual accounts, not card acquiring. If you need cards, pair it
-      with a card provider; behind PaymentHood both run through one checkout.
+      with a card provider.
   - q: What is Kuda actually best at?
     a: >-
       Collections and payouts over Nigerian bank rails, with a real banking licence behind them.
@@ -82,6 +78,11 @@ faqs:
       offering a one-time virtual account number — the customer transfers from any bank app and
       the payment confirms in seconds — will convert materially better than one offering cards
       alone. It is the single most important local method to enable.
+  - q: How do I get Kuda through PaymentHood?
+    a: >-
+      Ask for it: PaymentHood connects Kuda on request. <a href="/contact-us.html?provider=kuda">Request
+      Kuda</a> on our contact form, which names Kuda for you, and tell us the platform your
+      store runs on.
   - q: Does PaymentHood charge extra on top of Kuda?
     a: >-
       No. PaymentHood adds nothing to what Kuda charges: no percentage, no per-transaction cut,

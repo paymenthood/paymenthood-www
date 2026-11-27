@@ -36,7 +36,7 @@
 
 name: Nexi XPay
 slug: nexi-xpay
-status: live                 # live | development — the review gate below, not this field, is what keeps the page unpublished
+status: live                 # live | on-request | development — the review gate below, not this field, is what keeps the page unpublished
 category: regional
 region: Italy
 # XPay reaches the merchant through their bank, which is also who contracts,

@@ -382,7 +382,11 @@ redirect_from: /features.html
                                 <span>All Payment Providers</span>
                                 <em class="ti ti-arrow-right ps-2"></em>
                             </a>
-                            <p class="animated" data-animate="fadeInUp" data-delay=".7">These are a handful of the providers you can connect. See the full list, by region and payment method.</p>
+                            {%- comment %} The providers PaymentHood connects on request (`status: on-request`), named from their data files. {% endcomment -%}
+                            {%- assign request_names = '' | split: '' -%}
+                            {%- for e in site.data.providers -%}{%- if e[1].status == 'on-request' -%}{%- assign request_names = request_names | push: e[1].name -%}{%- endif -%}{%- endfor -%}
+                            {%- assign request_last = request_names | last -%}{%- assign request_rest = request_names | pop %}
+                            <p class="animated" data-animate="fadeInUp" data-delay=".7">These are a handful of the providers you can connect. See the full list, by region and payment method{% if request_names.size > 1 %}, with {{ request_rest | join: ", " }} and {{ request_last }}, which PaymentHood connects on request{% elsif request_names.size == 1 %}, with {{ request_last }}, which PaymentHood connects on request{% endif %}.</p>
                         </div>
                         <div class="col-lg-6">
                             <ul class="provider-mosaic list-unstyled mb-0 animated" data-animate="fadeInUp" data-delay=".3">
