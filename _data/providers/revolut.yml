@@ -38,23 +38,24 @@ countries:
   - Australia
   - Singapore
 
-currencies: [GBP, EUR, USD, CAD, CHF, JPY, AUD, PLN, SEK, DKK, NOK, NZD, HKD, ZAR]
+currencies: [GBP, EUR, USD, CAD, CHF, AUD, PLN, SEK, DKK, NOK, NZD]
 
 methods:
   - label: Cards
     icon: card
-    detail: Visa and Mastercard, online and in person
+    detail: Visa and Mastercard
   - label: Revolut Pay
     icon: wallet
     detail: One-tap payment for Revolut account holders
   - label: Digital wallets
     icon: wallet
     detail: Apple Pay and Google Pay
-  - label: Payment links
-    icon: link
-    detail: Shareable links and invoices, in a wider currency set than card acceptance
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
+
+# The adapter saves the payer's card and charges each renewal with nobody present, so a
+# platform that bills renewals (WHMCS) shows "One-time & recurring" (2026-11-27).
+renewals: true
 
 links:
   website: https://www.revolut.com/business/
@@ -63,17 +64,19 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Revolut (no webhook taken; payment links, in-person cards and JPY, HKD and ZAR dropped).
 integration:
   auth: Merchant API secret key, held server-side in PaymentHood
-  webhook: Signed order webhook, validated before an order is released
+  webhook: None. Revolut is given no notification address and PaymentHood takes no Revolut notice, so no inbound message can mark a payment paid; PaymentHood reads each order from the Revolut Merchant API when the shopper returns and on its own scheduled checks
   verification: Server-side order status re-check against the Revolut Merchant API before fulfilment
 
 faqs:
   - q: How many currencies can I accept?
     a: >-
-      A Revolut merchant account accepts card payments in a defined set including GBP, EUR, USD,
-      CAD, CHF, JPY, AUD and ZAR. Payment links and invoices reach a wider set. The two limits
-      differ, so check Revolut's current list for the one that applies to your flow.
+      Through PaymentHood, Revolut payments can be charged in a set that includes GBP, EUR, USD,
+      CAD, CHF and AUD. Which of them your account accepts is up to Revolut, so check its current
+      list. Revolut's payment links and invoices are Revolut products of their own and do not run
+      through PaymentHood.
   - q: What is the real advantage over a standalone gateway?
     a: >-
       Settlement lands in the Revolut business account you already operate, in the currency you

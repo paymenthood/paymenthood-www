@@ -26,7 +26,7 @@ countries:
   - Zambia
   - Zimbabwe
 
-currencies: [KES, UGX, TZS, RWF, ZMW, USD, EUR, GBP]
+currencies: [KES, USD]
 
 methods:
   - label: Mobile money
@@ -46,9 +46,10 @@ links:
   docs: https://www.pesapal.com/business/online/api-plugins
   pricing: https://www.pesapal.com/business
 
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Pesapal (currencies, webhook, two answers).
 integration:
   auth: Consumer key and consumer secret exchanged for a bearer token, held server-side in PaymentHood
-  webhook: Registered IPN (Instant Payment Notification) callback, validated before the order is released
+  webhook: IPN (Instant Payment Notification) address registered by PaymentHood with each order, a PaymentHood URL that carries a secret key. PaymentHood checks no signature on the IPN, so it only identifies the payment and is never trusted for its status
   verification: Server-side transaction status re-check against Pesapal before fulfilment
 
 faqs:
@@ -62,13 +63,13 @@ faqs:
       who has no card can still complete the order.
   - q: Which currencies can I charge in?
     a: >-
-      Pesapal supports KES, UGX, TZS, RWF, ZMW, USD, EUR and GBP. Local-currency collection is
-      available in the markets where Pesapal operates directly.
+      PaymentHood takes Pesapal payments in KES and USD. Pesapal itself also supports UGX, TZS,
+      RWF, ZMW, EUR and GBP, which PaymentHood does not offer through it.
   - q: Do I need a separate integration for each East African country?
     a: >-
       No. One Pesapal account behind one PaymentHood integration covers the markets your account is
-      approved for. If you later add a second provider for a country Pesapal does not reach, that is
-      a dashboard change rather than a new checkout build.
+      approved for, charging in KES or USD. If you later add a second provider for a country Pesapal
+      does not reach, that is a dashboard change rather than a new checkout build.
   - q: Does PaymentHood take a cut of Pesapal transactions?
     a: >-
       No. PaymentHood adds nothing to what Pesapal charges: no percentage, no per-transaction

@@ -38,7 +38,7 @@ coverage: >-
   country your PayPal business account is registered in.
 coverage_short: "Worldwide"
 
-currencies: [USD, EUR, GBP, CAD, AUD, JPY]
+currencies: [USD, EUR, GBP, CAD, AUD]
 
 methods:
   - label: PayPal wallet
@@ -53,6 +53,10 @@ methods:
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
+# The adapter saves the payer's PayPal agreement and charges each renewal with nobody
+# present, so a platform that bills renewals (WHMCS) shows "One-time & recurring" (2026-11-27).
+renewals: true
+
 links:
   website: https://www.paypal.com/
   docs: https://developer.paypal.com/api/rest/
@@ -60,9 +64,10 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/PayPal (credentials, no webhook, JPY dropped).
 integration:
-  auth: OAuth client ID and secret, exchanged for a short-lived access token server-side in PaymentHood
-  webhook: Signed webhook event, verified against PayPal's published certificate before an order is released
+  auth: REST app client ID and secret, held server-side in PaymentHood and sent with each call to PayPal's API; PaymentHood checks them with PayPal when you save them
+  webhook: PaymentHood takes no PayPal webhook, so no notice can release an order; each order's state is read from PayPal's API instead
   verification: Server-side order capture and status re-check against the PayPal API before fulfilment
 
 faqs:
@@ -74,9 +79,10 @@ faqs:
       them.
   - q: Which currencies can I charge in?
     a: >-
-      PayPal supports the major world currencies including USD, EUR, GBP, CAD, AUD and JPY. Which ones
-      you can hold and withdraw depends on your account's registered country — check PayPal's own
-      list before committing to a currency.
+      PayPal supports the major world currencies including USD, EUR, GBP, CAD, AUD and JPY, and
+      PaymentHood takes PayPal payments in all of those but JPY. Which ones you can hold and withdraw
+      depends on your account's registered country — check PayPal's own list before committing to a
+      currency.
   - q: Can I run PayPal alongside a local provider?
     a: >-
       Yes, and that is usually the right setup. Route local-currency orders to your local provider

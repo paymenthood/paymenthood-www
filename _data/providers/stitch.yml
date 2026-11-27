@@ -23,24 +23,9 @@ countries:
 currencies: [ZAR]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Visa and Mastercard credit and debit cards
   - label: Bank APIs
     icon: bank
-    detail: Capitec Pay, Absa Pay and Nedbank Direct EFT
-  - label: Manual EFT
-    icon: bank
-    detail: Reference-matched bank transfer for customers who prefer it
-  - label: Mobile wallets
-    icon: wallet
-    detail: Apple Pay, Google Pay and Samsung Pay
-  - label: DebiCheck
-    icon: recurring
-    detail: Authenticated recurring debit orders
-  - label: Buy now, pay later
-    icon: bnpl
-    detail: Deferred-payment options at checkout
+    detail: Pay by bank, where the customer picks their bank on Stitch's page and authorises the payment from their own account
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -49,9 +34,10 @@ links:
   docs: https://stitch.money/
   pricing: https://stitch.money/
 
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Stitch (methods, credentials, webhook, two answers).
 integration:
-  auth: OAuth client credentials, held server-side in PaymentHood
-  webhook: Signed event callback, validated before the order is released
+  auth: OAuth client ID and client secret, exchanged for an access token, plus the bank account payments are paid into (account name, bank and account number), all held server-side in PaymentHood
+  webhook: Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so the payload only identifies the payment and is never trusted for its status
   verification: Server-side payment status re-check against Stitch before fulfilment
 
 faqs:
@@ -65,12 +51,13 @@ faqs:
     a: >-
       Two reasons. First, you keep the option of adding or swapping providers later without
       rebuilding your checkout. Second, PaymentHood handles the parts every direct integration has
-      to rebuild anyway — idempotency, webhook signature verification, server-side re-verification
-      and failover. If you will only ever use Stitch, a direct integration is a reasonable choice.
+      to rebuild anyway — idempotency and server-side re-verification against Stitch's API. If you
+      will only ever use Stitch, a direct integration is a reasonable choice.
   - q: Does Stitch support recurring payments?
     a: >-
-      Stitch supports DebiCheck authenticated debit orders for recurring collection. Whether that
-      fits your billing model depends on your product — check with Stitch before committing to it.
+      Stitch offers DebiCheck authenticated debit orders for recurring collection, but PaymentHood's
+      Stitch connection does not use them. It takes one-time pay-by-bank payments: every payment, a
+      renewal invoice included, is paid by the customer on Stitch's page.
   - q: Which currencies does Stitch support?
     a: >-
       South African Rand (ZAR). For cross-border currencies, add a second provider in your

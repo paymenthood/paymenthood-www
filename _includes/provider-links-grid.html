@@ -41,7 +41,7 @@
             <div class="col-lg-3 col-md-6">
                 <a href="/integrations/{{ plat }}/{{ prov.slug }}/" class="how-step">
                     <h3 class="h5">{{ prov.name }}</h3>
-                    <p>{{ prov.region }} · {{ prov.methods | size }} payment methods</p>
+                    <p>{{ prov.region }} · {{ prov.methods | size }} payment method{% if prov.methods.size != 1 %}s{% endif %}</p>
                     <span class="link-arrow">Setup guide
                         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
                     </span>

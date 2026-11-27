@@ -49,19 +49,21 @@ links:
   docs: https://developers.payfast.co.za/
   pricing: https://payfast.io/fees/
 
+# 2026-11-27: checked against PaymentHood.Provider/Providers/PayFast (credentials, webhook, verification, two answers).
 integration:
-  auth: Merchant ID and merchant key, held server-side in PaymentHood
-  webhook: ITN (Instant Transaction Notification) — signature validated, source IP confirmed against Payfast's published ranges
-  verification: Server-side confirmation before fulfilment; an ITN that fails any single check does not mark the order paid
+  auth: Merchant ID, merchant key and passphrase, held server-side in PaymentHood; the passphrase signs the checkout form and every API call
+  webhook: ITN (Instant Transaction Notification) received on a PaymentHood URL that carries a secret key. PaymentHood checks neither its signature nor its source IP, so the ITN only identifies the payment and is never trusted for its status
+  verification: Server-side lookup of the payment in Payfast's transaction history, through Payfast's signed API, before an order is marked paid; an ITN alone never marks it paid
 
 faqs:
   - q: What is Payfast ITN and why does it matter?
     a: >-
       ITN stands for Instant Transaction Notification — the server-to-server callback Payfast sends
-      when a payment completes. It is the only trustworthy signal that a payment succeeded, because
-      the browser redirect can be tampered with or simply never happen. A correct ITN handler must
-      validate the signature, confirm the request came from a Payfast IP address, and check that the
-      amount paid matches the order. PaymentHood performs all three before releasing an order.
+      when a payment completes. It matters because the browser redirect can be tampered with or
+      simply never happen. PaymentHood does not take the ITN's word for the payment either: it uses
+      the ITN only to find the payment, then reads that payment from Payfast's own transaction
+      history through Payfast's signed API, and releases the order only once Payfast lists the
+      money as received.
   - q: Which currencies does Payfast support?
     a: >-
       Payfast settles in South African Rand (ZAR). If you need to charge in other currencies,
@@ -73,9 +75,10 @@ faqs:
       Funds settle from Payfast into your own bank account; PaymentHood never holds merchant money.
   - q: Can I use Payfast and another South African provider at the same time?
     a: >-
-      Yes — that is the main reason to run Payfast behind PaymentHood. You can keep Payfast for
-      cards while sending Instant EFT to a different provider, or fail over automatically if one
-      provider has an outage, without touching your store's checkout.
+      Yes — that is the main reason to run Payfast behind PaymentHood. You can offer Payfast beside
+      a different provider, such as Ozow for Instant EFT, without touching your store's checkout:
+      each is its own option at checkout, and the customer picks one. PaymentHood sends the
+      customer to Payfast's page with the methods your Payfast account offers.
   - q: Does PaymentHood add a fee on top of Payfast?
     a: >-
       No. PaymentHood adds nothing to what Payfast charges: no percentage, no per-transaction

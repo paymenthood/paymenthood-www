@@ -49,8 +49,9 @@ links:
   docs: https://ozow.com/
   pricing: https://ozow.com/
 
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Ozow (credentials, failover answer).
 integration:
-  auth: API key and site code, signed per request; credentials stay server-side in PaymentHood
+  auth: API key, site code and private key; the private key signs each payment and refund request, and credentials stay server-side in PaymentHood
   webhook: Signed notification, validated before the order is released
   verification: Server-side status re-check against Ozow before fulfilment
 
@@ -74,9 +75,10 @@ faqs:
       and you can add or remove either without a code change.
   - q: What happens if Ozow is unavailable?
     a: >-
-      PaymentHood's routing can fail a transaction over to another configured South African provider
-      instead of showing the customer an error. That failover is configured in the dashboard — your
-      storefront code is unchanged.
+      PaymentHood does not move a payment to another provider on its own. Each provider you run is
+      its own option at checkout, so if you also run another South African provider, the customer
+      can choose it instead. Adding or removing a provider is a dashboard change — your storefront
+      code is unchanged.
   - q: Does PaymentHood charge extra on top of Ozow?
     a: >-
       No. PaymentHood adds nothing to what Ozow charges: no percentage, no per-transaction cut,

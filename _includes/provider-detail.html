@@ -26,8 +26,16 @@
   that is NOT the provider itself. Alipay runs only on the merchant's own Stripe account, so
   saying "Alipay bills you directly" or "register directly with Alipay" would be false. Unset
   for every other provider, where it falls back to the provider's own name and nothing changes.
+
+  `sandbox: false` (optional) marks a provider PaymentHood offers no sandbox for (its lookup's
+  SupportSandbox is false: Binance Pay, SnapScan), so the setup step does not tell the reader to
+  test in sandbox. Unset means PaymentHood has a sandbox mode for it.
+
+  `methods_label` is "payment method" or "payment methods", so a provider with one method does
+  not render "1 payment methods".
 {% endcomment -%}
 {%- assign biller = d.billed_by | default: d.name -%}
+{%- if d.methods.size == 1 %}{% assign methods_label = 'payment method' %}{% else %}{% assign methods_label = 'payment methods' %}{% endif -%}
 
 <main id="main-content" class="prose-links">
 <!-- Hero -->
@@ -64,7 +72,7 @@
                           which nobody is going to notice. The region does not go stale.
                         {% endcomment -%}
                         <div class="hero-stat-pill"><strong>{{ d.coverage_short | default: d.region }}</strong></div>
-                        <div class="hero-stat-pill"><strong>{{ d.methods | size }}</strong>&nbsp;payment methods</div>
+                        <div class="hero-stat-pill"><strong>{{ d.methods | size }}</strong>&nbsp;{{ methods_label }}</div>
                         <div class="hero-stat-pill"><strong>0%</strong>&nbsp;PaymentHood fee</div>
                     </div>
                 </div>
@@ -327,7 +335,6 @@
                 </dl>
                 <ul class="check-list list-unstyled p-0">
                     <li>Idempotent charge creation, so a retried request never double-charges a customer</li>
-                    <li>Automatic failover to another configured provider when {{ d.name }} is unreachable</li>
                     <li>One reconciliation view across {{ d.name }} and every other provider you run</li>
                     <li>Provider credentials never reach the storefront or the customer's browser</li>
                     <li>Adding or switching a provider later is a dashboard change, not a re-integration</li>
@@ -398,7 +405,7 @@
                 <div class="how-step">
                     <div class="how-step-num">3</div>
                     <h3 class="h5">Enable it at checkout</h3>
-                    <p>Install the PaymentHood plugin for your platform, paste your PaymentHood API key, and {{ d.name }} appears as a payment option. Test in sandbox, then switch to live.</p>
+                    <p>Install the PaymentHood plugin for your platform, paste your PaymentHood API key, and {{ d.name }} appears as a payment option. {% if d.sandbox == false %}PaymentHood offers no {{ d.name }} sandbox, so test with a small live payment.{% else %}Test in sandbox, then switch to live.{% endif %}</p>
                 </div>
             </div>
         </div>

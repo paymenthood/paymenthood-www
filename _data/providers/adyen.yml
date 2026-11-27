@@ -64,10 +64,11 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Adyen (every credential named; Basic auth and HMAC on notices, which set the state; routing by currency).
 integration:
-  auth: API key plus merchant account identifier, held server-side in PaymentHood
-  webhook: HMAC-signed notification, validated before an order is released
-  verification: Server-side payment result re-check against the Adyen API before fulfilment
+  auth: API key and merchant account, held server-side in PaymentHood, plus the client key and country code Adyen's payment form uses and, for live payments, your live endpoint prefix
+  webhook: Each notification must carry the Basic authentication user name and password set on your Adyen webhook and an HMAC signature that verifies with that webhook's HMAC key; one that fails is refused, and one that passes is taken as Adyen's word on the payment's state
+  verification: When the shopper returns, PaymentHood reads the session's result from Adyen's Checkout API before fulfilment; a notification that passes the webhook checks sets the payment's state on its own
 
 faqs:
   - q: Is Adyen a good fit for a small store?
@@ -82,8 +83,9 @@ faqs:
       in that market — the main reason large multi-market merchants choose it.
   - q: Can I use Adyen for some markets and another provider elsewhere?
     a: >-
-      Yes. Routing by country or currency is exactly what PaymentHood's orchestration layer is
-      for, and it is configured in the dashboard rather than in your checkout.
+      Yes, by currency. Each payment profile in PaymentHood takes one currency, so Adyen can take
+      the currencies you add it for while another provider takes the rest, and that is configured
+      in the dashboard rather than in your checkout.
   - q: Does PaymentHood charge extra on top of Adyen?
     a: >-
       No. PaymentHood adds nothing to what Adyen charges: no percentage, no per-transaction cut,

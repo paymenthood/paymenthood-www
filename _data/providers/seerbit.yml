@@ -41,7 +41,7 @@ countries:
   - Côte d'Ivoire
   - South Africa
 
-currencies: [NGN, GHS, KES, UGX, XOF, ZAR, USD]
+currencies: [NGN]
 
 methods:
   - label: Cards
@@ -53,12 +53,6 @@ methods:
   - label: Bank transfer
     icon: bank
     detail: Transfer confirmed against the order
-  - label: Direct debit
-    icon: recurring
-    detail: Authorised recurring debit from the customer's account
-  - label: Mobile money
-    icon: mobile
-    detail: Regional wallets in the markets where SeerBit operates
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -69,9 +63,10 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/SeerBit (currencies, methods, webhook, recurring answer).
 integration:
   auth: Public and secret keys exchanged for a bearer token, held server-side in PaymentHood
-  webhook: Signed transaction notification, validated before an order is released
+  webhook: Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it and refuses an encrypted one that does not decrypt with the secret key; the payload only identifies the payment and is never trusted for its status
   verification: Server-side transaction query against the SeerBit API before fulfilment
 
 faqs:
@@ -87,8 +82,9 @@ faqs:
       instead of five.
   - q: Does it support recurring billing?
     a: >-
-      Direct debit is supported for authorised recurring collection. Confirm the mandate rules for
-      your specific market with SeerBit before building a subscription product on it.
+      SeerBit offers direct debit for authorised recurring collection, but PaymentHood's SeerBit
+      connection does not use it. It takes one-time payments: every payment, a renewal invoice
+      included, is paid by the customer on SeerBit's page.
   - q: Does PaymentHood charge extra on top of SeerBit?
     a: >-
       No. PaymentHood adds nothing to what SeerBit charges: no percentage, no per-transaction

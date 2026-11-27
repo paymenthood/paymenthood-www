@@ -41,11 +41,12 @@ notes:
       site never receives the callback, so orders sit in pending even though the payment succeeded.
       Use sandbox mode on a publicly reachable URL when testing, not localhost.
 
-  - title: One-time orders only, for now
+  - title: One-time orders only
     body: >-
-      The WooCommerce plugin covers standard one-off checkout. It does not yet drive WooCommerce
-      Subscriptions renewals, so a subscription product will take its first payment but not rebill.
-      If you need recurring billing today, WHMCS is the PaymentHood integration that supports it.
+      The WooCommerce plugin covers standard one-off checkout and does not drive WooCommerce
+      Subscriptions renewals, so a subscription product takes its first payment but does not
+      rebill. PaymentHood's Paystack connection keeps no payment method to charge later either:
+      with Paystack, every payment, a renewal included, is paid by the customer at checkout.
 
 faqs:
   - q: Why is Paystack not appearing at my WooCommerce checkout?
@@ -56,8 +57,9 @@ faqs:
       PaymentHood dashboard but not enabled. Check the currency first — it is the most common cause.
   - q: Does the plugin work with WooCommerce Subscriptions?
     a: >-
-      Not yet. The WooCommerce plugin handles one-time checkout payments. Subscription renewals are
-      on the roadmap. WHMCS is currently the PaymentHood integration with recurring billing support.
+      No. The WooCommerce plugin handles one-time checkout payments. WHMCS is the PaymentHood
+      integration that bills renewals, and with Paystack the client pays each renewal invoice at
+      checkout, as PaymentHood keeps no Paystack payment method to charge on its own.
   - q: Can I offer Paystack and another provider in the same WooCommerce checkout?
     a: >-
       Yes, and it needs no plugin change. Enable both in your PaymentHood dashboard and they appear

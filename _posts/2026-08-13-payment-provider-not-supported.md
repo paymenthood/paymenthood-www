@@ -72,7 +72,7 @@ work lands.
 
 ## What that looks like in practice
 
-A merchant recently asked us for [CCBill](/providers/ccbill/), a payment
+A merchant recently asked us for CCBill, a payment
 facilitator built around subscription billing and the high-risk verticals most
 processors decline, not one of the mainstream names. It was live within 24 hours,
 and added to the platform itself rather than bolted onto that one account, so

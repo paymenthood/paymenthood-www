@@ -40,21 +40,12 @@ countries:
   - Oman
   - Egypt
 
-currencies: [SAR, KWD, AED, BHD, QAR, OMR, EGP, USD, EUR, GBP]
+currencies: [AED, USD]
 
 methods:
-  - label: Local schemes
-    icon: card
-    detail: mada, KNET, Benefit and Fawry
   - label: Cards
     icon: card
     detail: Visa, Mastercard and American Express
-  - label: Digital wallets
-    icon: wallet
-    detail: Apple Pay and Google Pay
-  - label: Buy now, pay later
-    icon: bnpl
-    detail: Tabby and regional instalment providers
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -65,21 +56,22 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Tap (cards only, in AED and USD; Tap sends no notice; the authorization is read back).
 integration:
   auth: Secret API key, held server-side in PaymentHood
-  webhook: Signed charge notification, validated before an order is released
-  verification: Server-side charge status re-check against the Tap API before fulfilment
+  webhook: None. Tap is given no notification address and PaymentHood takes no Tap notice, so no inbound message can mark a payment paid; PaymentHood reads it from Tap's API when the shopper returns and on its own scheduled checks
+  verification: Server-side status re-check of the card authorization, and of its capture, against the Tap API before fulfilment
 
 faqs:
   - q: Why can't I just accept Visa and Mastercard in the Gulf?
     a: >-
       You can, but you will leave volume behind. mada in Saudi Arabia and KNET in Kuwait are the
       debit schemes most consumers actually carry, and a checkout without them loses the shoppers
-      who have no international card at all.
+      who have no international card at all. Through PaymentHood, Tap takes card payments only.
   - q: Which countries does Tap cover?
     a: >-
       Saudi Arabia, Kuwait, the UAE, Bahrain, Qatar, Oman and Egypt, in the local currencies of
-      each plus USD, EUR and GBP.
+      each plus USD, EUR and GBP. PaymentHood takes Tap payments in AED and USD.
   - q: Do I need a local entity?
     a: >-
       For local acquiring in most Gulf markets, generally yes. Confirm the requirement with Tap

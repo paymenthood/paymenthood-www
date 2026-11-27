@@ -38,23 +38,21 @@ countries:
   - Australia
   - Europe
 
-currencies: [USD, CAD, GBP, EUR, AUD]
+currencies: [USD, GBP, EUR, AUD]
 
 methods:
   - label: Cards
     icon: card
     detail: Visa, Mastercard, American Express, Discover, JCB and Diners Club
-  - label: eCheck / ACH
-    icon: bank
-    detail: Bank debit for US merchants
-  - label: Digital wallets
-    icon: wallet
-    detail: Apple Pay and PayPal through the gateway
   - label: Recurring billing
     icon: recurring
-    detail: Automated Recurring Billing for subscription charges
+    detail: A card the payer saves on Authorize.net's own page, charged by PaymentHood for each renewal
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
+
+# The adapter saves the payer's card and charges each renewal with nobody present, so a
+# platform that bills renewals (WHMCS) shows "One-time & recurring" (2026-11-27).
+renewals: true
 
 links:
   website: https://www.authorize.net/
@@ -63,8 +61,9 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/AuthorizeNet (signature key, cards only, renewals, CAD dropped).
 integration:
-  auth: API login ID and transaction key, held server-side in PaymentHood
+  auth: API login ID, transaction key and signature key, held server-side in PaymentHood, which registers its notice address in your Authorize.net account and checks each notice with the signature key before using it
   webhook: Signed webhook notification, verified before an order is released
   verification: Server-side transaction status re-check against the Authorize.net API before fulfilment
 
@@ -81,8 +80,9 @@ faqs:
       payment relationship.
   - q: Does it support subscriptions?
     a: >-
-      Yes, through Automated Recurring Billing. Whether it fits depends on your billing model —
-      check the constraints with Authorize.net before you design around it.
+      Yes. The payer saves a card on Authorize.net's own page, in a customer profile on your
+      account, and PaymentHood charges that card for each renewal with no action from the payer.
+      Authorize.net's Automated Recurring Billing is not used.
   - q: Does PaymentHood charge extra on top of Authorize.net?
     a: >-
       No. PaymentHood adds nothing to what Authorize.net charges: no percentage, no per-

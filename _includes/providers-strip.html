@@ -16,7 +16,7 @@
             {% if include.description %}<p class="txt-white-soft mw-narrow">{{ include.description }}</p>{% endif %}
         </div>
         <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 justify-content-center">
-            {% assign providers = "paypal|PayPal,stripe|Stripe,authorize|Authorize.net,adyen|Adyen,braintree|Braintree,paytabs|PayTabs,tap|Tap,oxapay|Oxapay,amazon|Amazon Pay,binance|Binance Pay,revolut|Revolut,bitpay|BitPay" | split: "," %}
+            {% assign providers = "paypal|PayPal,stripe|Stripe,authorize|Authorize.net,adyen|Adyen,braintree|Braintree,paytabs|PayTabs,tap|Tap,oxapay|Oxapay,binance|Binance Pay,revolut|Revolut,bitpay|BitPay" | split: "," %}
             {% for p in providers %}
                 {% assign parts = p | split: "|" %}
                 <div class="col">

@@ -67,10 +67,11 @@ links:
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual provider implementation, not to PPRO's docs.
+# 2026-11-27: checked against PaymentHood.Provider/Providers/Ppro (no signature check on notices; each charge's notices name the payment).
 integration:
   auth: PPRO Global API bearer key plus a Merchant-Id header, held server-side in PaymentHood and never exposed to the storefront — sandbox and live keys are separate, and each is rejected by the other environment
-  webhook: Where a signing secret is configured, the PPRO-Signature header is verified as an HMAC-SHA256 over the timestamp and the exact raw body, inside a five-minute replay window; PPRO's older non-HMAC header is refused outright
-  verification: Status comes from re-reading the charge at PPRO rather than from the callback — PPRO's webhooks are configured per account and carry no merchant reference, so the server-side poll is what authorises fulfilment
+  webhook: Sent for each charge to the payment profile's own PaymentHood address, which carries a per-profile secret key. PaymentHood checks no PPRO-Signature, even with a signing secret saved in the profile, so a notice only names the payment and is never trusted for its status
+  verification: Status comes from re-reading the charge at PPRO rather than from the callback — a notice only names the payment, so the server-side read of the charge is what authorises fulfilment
 
 faqs:
   - q: How does a Bizum payment work at checkout?
@@ -90,10 +91,10 @@ faqs:
       after the payment.
   - q: How does PaymentHood know the payment succeeded?
     a: >-
-      By re-reading the charge at PPRO rather than by trusting an inbound callback. PPRO's webhooks
-      are configured per account and carry no merchant reference, so the server-side check is what
-      releases the order. Where a signing secret is configured, callbacks are additionally verified
-      as an HMAC over the exact raw body, inside a five-minute replay window.
+      By re-reading the charge at PPRO rather than by trusting an inbound callback. PPRO sends each
+      charge's notices to your payment profile's own PaymentHood address, and a notice only tells
+      PaymentHood which payment to read: its signature is not checked, so the server-side check is
+      what releases the order.
   - q: Does PaymentHood charge extra on top of Bizum?
     a: >-
       No. PaymentHood adds nothing to your processing cost: no percentage, no per-transaction cut,
