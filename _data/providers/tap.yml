@@ -52,7 +52,9 @@ platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 links:
   website: https://www.tap.company/
   docs: https://developers.tap.company/
-  pricing: https://www.tap.company/en/pricing
+  # Tap publishes no pricing page now (its /en/pricing answers 404, and no other was found): the
+  # site, as for the other providers with none, and the page names Tap instead of a pricing page
+  pricing: https://www.tap.company/
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.

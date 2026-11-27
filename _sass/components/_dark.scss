@@ -10,6 +10,8 @@
   :where(html[data-theme="dark"]) {
 
     // ---- cards and panels: white becomes the card surface -----------------------------------
+    // Not .combo-tile: it holds a provider's and a platform's own logos, drawn for a white ground,
+    // and a dark one (Kuda's wordmark) vanished on the card surface.
     .fact-table,
     .stats-bar,
     .feat-card,
@@ -19,7 +21,6 @@
     .faq-answer,
     .install-hero,
     .method-card,
-    .combo-tile,
     a.how-step,
     .chip {
       background: var(--gray-100);

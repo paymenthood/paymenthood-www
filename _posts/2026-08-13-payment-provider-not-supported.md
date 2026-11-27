@@ -2,6 +2,7 @@
 title: "Your Payment Provider Isn't Supported. What Now?"
 description: "Four options when the payment provider you need has no plugin for your platform: what each one actually costs, and how to tell which ones are open to you."
 date: 2026-08-13
+last_modified_at: 2026-11-27
 tags: [payments, integration]
 hero: /assets/images/blog/payment-provider-not-supported.jpg
 image: /assets/images/og/blog/payment-provider-not-supported.jpg
@@ -74,9 +75,9 @@ work lands.
 
 A merchant recently asked us for [CCBill](/providers/ccbill/), a payment
 facilitator built around subscription billing and the high-risk verticals most
-processors decline, not one of the mainstream names. It was live within 24 hours,
-and added to the platform itself rather than bolted onto that one account, so
-every other merchant got it at the same time.
+processors decline, not one of the mainstream names. PaymentHood connects CCBill
+on request: the work goes into the platform itself rather than being bolted onto
+that one account, so every other merchant gets it at the same time.
 
 The honest caveat: not every provider takes a day. One with unusual
 authentication, an awkward settlement model or a certification step takes longer,
