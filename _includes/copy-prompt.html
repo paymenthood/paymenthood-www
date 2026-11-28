@@ -22,10 +22,9 @@
   region, because swapping the label alone is invisible to a screen reader.
 
   MEASUREMENT
-  Each successful copy pushes { event: 'ai_prompt_copied', ai_tool: <name> } to
-  dataLayer. dataLayer is created up front in header.html, so the push queues even
-  before the container loads, and nothing personal is in it. Nothing consumes the
-  event until a GTM trigger is created for it.
+  Each successful copy sends Google Analytics ai_prompt_copied with ai_tool, the
+  tool's name, and nothing personal. gtag() is header.html's, which queues the event
+  even before the tag has loaded.
 
   DEEP LINKS
   Tabs are Bootstrap's own (data-bs-toggle="tab"). Bootstrap does not read the URL,
@@ -92,8 +91,7 @@
           button.classList.add('is-copied');
           if (label) label.textContent = 'Copied';
           announce(button, 'Prompt copied to the clipboard.');
-          (window.dataLayer = window.dataLayer || []).push({
-            event: 'ai_prompt_copied',
+          if (window.gtag) window.gtag('event', 'ai_prompt_copied', {
             ai_tool: button.getAttribute('data-copy-name') || ''
           });
         } else {

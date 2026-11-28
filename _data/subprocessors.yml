@@ -7,7 +7,7 @@
 #
 # `updated` drives the "last updated" date shown on the page. Bump it whenever
 # the list below changes - not on unrelated site deploys.
-updated: 2026-08-15
+updated: 2026-11-27
 notice_days: 30
 
 # role: "processor"            - acts on our instructions (Art. 28)
@@ -23,19 +23,11 @@ subprocessors:
     location: West US (California, United States)
     dpa: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
 
-  - name: Microsoft Corporation
-    service: Microsoft Clarity
-    role: processor
-    purpose: Website analytics and session recording on our marketing site. Loads only after cookie consent is granted.
-    data: Website usage, pages viewed, clicks, approximate location from IP, session recordings.
-    location: United States
-    dpa: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
-
   - name: Google LLC
-    service: Google Tag Manager and Google Analytics
+    service: Google Analytics
     role: processor
-    purpose: Website analytics on our marketing site. Loads only after cookie consent is granted.
-    data: Website usage, pages viewed, referrer, approximate location from IP, device and browser.
+    purpose: Analytics of our marketing site and our console. On the marketing site it stores nothing on the visitor's device until cookie consent is granted.
+    data: Pages viewed, referrer, approximate location from IP, device and browser, and events such as plugin downloads, sign-ups and sign-ins.
     location: United States
     dpa: https://business.safety.google/adsprocessorterms/
 
