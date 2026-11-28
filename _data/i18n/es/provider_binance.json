@@ -1,0 +1,23 @@
+{
+  "meta_title": "Integración de la pasarela de pago Binance Pay",
+  "meta_description": "Añade la pasarela de pago Binance Pay a WooCommerce, WHMCS y más con un solo plugin gratuito de PaymentHood, sin comisión adicional por transacción.",
+  "region": "Global",
+  "summary": "Binance Pay es un servicio de pagos para comercios que permite a los usuarios de Binance pagar con el saldo de su cuenta del exchange. Como la transferencia se hace dentro de Binance y no en una blockchain pública, se liquida al instante y no tiene comisión de gas de la red; la contrapartida es que solo llega a quienes ya tienen una cuenta de Binance.",
+  "coverage": "Disponible en todo el mundo donde opera Binance, aunque la normativa local lo restringe o prohíbe en algunas jurisdicciones. Confirma la disponibilidad en tu propio mercado antes de depender de él.",
+  "coverage_short": "Global",
+  "methods.1.label": "Billetera Binance",
+  "methods.1.detail": "El comprador paga con el saldo de su cuenta del exchange Binance",
+  "methods.2.label": "Código QR",
+  "methods.2.detail": "Escanear para pagar desde la app de Binance",
+  "integration.auth": "Clave de API, secreto e ID de comercio, con firma de solicitudes, guardados en el servidor de PaymentHood",
+  "integration.webhook": "PaymentHood no da a Binance Pay ninguna dirección de notificaciones ni comprueba ninguna firma de notificación; en su lugar, vuelve a leer cada pedido en la API de Binance Pay",
+  "integration.verification": "Nueva comprobación, desde el servidor, del estado del pedido en la API de Binance Pay antes de entregar el pedido",
+  "faqs.1.q": "¿Quién puede pagar realmente con Binance Pay?",
+  "faqs.1.a": "Solo las personas con una cuenta de Binance y saldo disponible. Es un público amplio en algunos mercados y casi inexistente en otros, así que plantéalo como un método adicional para un segmento concreto, no como uno de uso general.",
+  "faqs.2.q": "¿Por qué es más barato que un pago con criptomonedas on-chain?",
+  "faqs.2.a": "La transferencia se mueve entre cuentas de Binance y no a través de una blockchain, así que no hay comisión de red ni espera de confirmación. El precio es que ambas partes deben estar en Binance.",
+  "faqs.3.q": "¿Estoy expuesto a las fluctuaciones del precio de las criptomonedas?",
+  "faqs.3.a": "Apenas. PaymentHood acepta pagos con Binance Pay solo en dólares estadounidenses y crea cada pedido por el mismo importe en USDT, un USDT por dólar, así que no interviene ningún tipo de cambio y el dinero llega a tu cuenta de Binance en USDT, una stablecoin vinculada al dólar. Conservarlo o convertirlo depende de ti.",
+  "faqs.4.q": "¿Cobra PaymentHood algo extra sobre Binance Pay?",
+  "faqs.4.a": "No. PaymentHood no añade nada a lo que cobra Binance Pay: ni porcentaje, ni comisión por transacción, ni umbral de volumen a partir del cual eso cambie. Binance Pay te factura directamente sus propias comisiones de procesamiento, y esa relación sigue siendo tuya. El único plan de pago de PaymentHood es Premium, a [premium_price] al mes, que añade la marca blanca a la página de pago y nada a tu coste por transacción. Consulta los <a href=\"/pricing/\">precios de PaymentHood</a>."
+}

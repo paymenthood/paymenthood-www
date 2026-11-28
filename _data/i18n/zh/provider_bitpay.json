@@ -1,0 +1,23 @@
+{
+  "meta_title": "BitPay 支付网关集成",
+  "meta_description": "通过一次 PaymentHood 集成接受 BitPay 付款，适用地区：全球。免费插件，不收取 PaymentHood 交易手续费。",
+  "region": "全球",
+  "summary": "BitPay 是历史最悠久的加密货币支付处理商之一，接受多种加密货币，并以法币或加密货币向商户结算。它的突出特点是成熟的合规能力：在许多国家支持直接银行结算，并提供财务团队真正需要的报表。",
+  "coverage": "接受全球付款。直接银行结算仅在指定的国家列表中提供，加密货币结算的覆盖范围则广得多。请查看 BitPay 自己的列表，确认您所在的市场。",
+  "coverage_short": "全球",
+  "methods.1.label": "加密货币",
+  "methods.1.detail": "结账时可接受多种加密货币和代币",
+  "methods.2.label": "稳定币",
+  "methods.2.detail": "USDC、USDT、DAI、GUSD 及其他锚定美元的代币",
+  "integration.auth": "一个 BitPay API 令牌，保存在 PaymentHood 服务器端，并随 PaymentHood 创建和读取的每张账单一起发送",
+  "integration.webhook": "IPN 回调仅用于找到付款；PaymentHood 不校验其签名，而是从 BitPay API 读回账单",
+  "integration.verification": "履约前通过 BitPay API 在服务器端重新核查账单状态",
+  "faqs.1.q": "我可以收到法定货币吗？",
+  "faqs.1.a": "可以。BitPay 在许多国家以 USD、EUR 和 GBP 通过银行转账结算，因此您可以接受加密货币而无需持有它。您也可以选择以多种加密货币结算。",
+  "faqs.2.q": "BitPay 接受多少种加密货币？",
+  "faqs.2.a": "结账时支持的种类很多，包括主要的稳定币。请注意区别：买家可用于付款的币种列表远长于您可用于结算的列表，而且两份列表都会变化，因此应以 BitPay 自己的文档为准。",
+  "faqs.3.q": "我会受到加密货币价格波动的影响吗？",
+  "faqs.3.a": "仅当您选择承担时才会。这些支付网关以您的定价币种对账单报价，并在短时间内锁定汇率，然后根据您的设置以法定货币或加密货币向您结算。以法定货币结算可消除风险敞口；以加密货币结算则保留风险敞口。请在启用之前做出决定。",
+  "faqs.4.q": "PaymentHood 会在 BitPay 的费用之外额外收费吗？",
+  "faqs.4.a": "不会。PaymentHood 不会在 BitPay 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。BitPay 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+}

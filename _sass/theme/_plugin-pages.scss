@@ -97,7 +97,7 @@
   color: var(--blue-200);
   font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.075em;
+  letter-spacing: calc(0.075em * var(--ph-tracking));
 }
 
 // Two consecutive .wgs-title-s3 rules are an intentional cascade override:

@@ -6,10 +6,12 @@ You see one batch at a time, but the same label appears on several pages and mus
 RULES
 - "PaymentHood" and "OmegaHood LLC" never change: always Latin, never transliterated.
 - Every payment provider, platform, company or product name (Stripe, PayPal, Adyen, Klarna, Paystack, Amazon Payment Services, Binance Pay, WHMCS, WooCommerce, WordPress, Joomla, VirtueMart, Phoca Cart, J2Commerce, Apple Pay, Google Pay, Visa, Mastercard, Azure, Cloudflare, GitHub, LinkedIn, CSA STAR) is copied exactly as English writes it, in Latin, in every language and every string: never transliterated, never translated.
-- Acronyms and standards stay Latin as well: API, SDK, PCI DSS, 3-D Secure, SEPA, KYC, TLS, HTTPS, URL, GDPR, ISO 27001, SOC 2. Currency codes (USD, EUR, NGN) too.
+- Acronyms and standards stay Latin as well: API, SDK, PCI DSS, 3-D Secure, SEPA, KYC, TLS, HTTPS, URL, ISO 27001, SOC 2. Currency codes (USD, EUR, NGN) too. GDPR takes the regulation's own acronym where the language has one (RGPD in French, Spanish and Portuguese, DSGVO in German); elsewhere it stays GDPR.
 - Write each string in one script. A character from a script that is neither the target language's nor Latin means the output is corrupt — produce it again.
 - A word in square brackets ([name], [platform], [biller], [count], [premium_price], [provider_floor], [link], [host_console]) is a placeholder the site fills in at build time: keep it exactly as written, brackets included. It may move within the sentence; never translate or drop it.
 - HTML tags and their attributes stay exactly as written (<a href="…">, <strong>, <code>, <span class="…">); translate only the text between them. What is inside <code> is a placeholder and never changes.
+- months is the twelve month names, comma-separated, in the form a date uses (the genitive where the language declines them); date_format places [d], [month] and [y] as the language writes a date.
+- A label of a platform's own admin screens (a WordPress, WooCommerce, WHMCS or Joomla menu, button or setting) is written as that platform's own translation into the language shows it, when you know it for certain; otherwise in English, exactly as written.
 - Say exactly what English says about security and compliance: "certified", "audited" or "compliant" only where English has them. CSA STAR Level 1 is a published self-assessment.
 - Capitalization and punctuation are part of a string: one heading style, one punctuation convention, across every file.
 - Tone: business-to-business — plain, precise, confident, never hype. Never translate word for word.

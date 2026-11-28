@@ -1,0 +1,22 @@
+{
+  "meta_title": "Stitch 银行直付集成",
+  "meta_description": "借助一款免费的 PaymentHood 插件，为 WooCommerce、WHMCS 等平台添加 Stitch 支付网关，适用地区：南非，无额外交易手续费。",
+  "region": "南非",
+  "summary": "Stitch 是一个围绕直接银行 API 构建的南非支付平台。只需一次 Stitch 集成，即可覆盖银行卡、手动和直接 EFT、Capitec Pay、Absa Pay 和 Nedbank Direct 等银行原生通道，以及南非购物者期望的移动钱包和先买后付选项，商户无需与每家银行分别协商集成。",
+  "countries.1": "南非",
+  "methods.1.label": "银行 API",
+  "methods.1.detail": "银行直付：客户在 Stitch 页面上选择自己的银行，并从自己的账户授权付款",
+  "integration.auth": "OAuth 客户端 ID 和客户端密钥（用于换取访问令牌），以及收款银行账户（账户名、银行和账号），均保存在 PaymentHood 服务器端",
+  "integration.webhook": "通过带有密钥的 PaymentHood URL 接收。PaymentHood 不校验其签名，因此其载荷仅用于识别付款，从不作为付款状态的依据",
+  "integration.verification": "履约前通过 Stitch 在服务器端重新核查付款状态",
+  "faqs.1.q": "Stitch 能做到哪些普通银行卡支付网关做不到的事？",
+  "faqs.1.a": "Stitch 直接连接南非银行的 API，因此客户可以在自己银行的认证流程中付款（Capitec Pay、Absa Pay 或 Nedbank Direct EFT），而无需输入银行卡信息。在南非，银行原生通道的授权通过率通常高于银行卡，这是提供它们的现实理由。",
+  "faqs.2.q": "为什么通过 PaymentHood 路由 Stitch，而不是直接集成？",
+  "faqs.2.a": "有两个原因。第一，您保留了日后添加或更换支付服务商的选择，无需重建结账流程。第二，PaymentHood 处理了每个直接集成都必须重新实现的部分：幂等性以及通过 Stitch API 在服务器端重新验证。如果您永远只使用 Stitch，直接集成也是合理的选择。",
+  "faqs.3.q": "Stitch 支持周期性付款吗？",
+  "faqs.3.a": "Stitch 提供用于周期性收款的 DebiCheck 认证借记指令，但 PaymentHood 的 Stitch 连接不使用它。它接受一次性银行付款：每一笔付款，包括续费账单，都由客户在 Stitch 的页面上支付。",
+  "faqs.4.q": "Stitch 支持哪些币种？",
+  "faqs.4.a": "南非兰特（ZAR）。对于跨境币种，请在 PaymentHood 控制台中添加第二家支付服务商并按币种路由；您的结账集成无需改动。",
+  "faqs.5.q": "PaymentHood 会在 Stitch 的费用之外收费吗？",
+  "faqs.5.a": "不会。PaymentHood 不会在 Stitch 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Stitch 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>。"
+}

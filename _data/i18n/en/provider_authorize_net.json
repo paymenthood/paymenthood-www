@@ -22,5 +22,5 @@
   "faqs.3.q": "Does it support subscriptions?",
   "faqs.3.a": "Yes. The payer saves a card on Authorize.net's own page, in a customer profile on your account, and PaymentHood charges that card for each renewal with no action from the payer. Authorize.net's Automated Recurring Billing is not used.",
   "faqs.4.q": "Does PaymentHood charge extra on top of Authorize.net?",
-  "faqs.4.a": "No. PaymentHood adds nothing to what Authorize.net charges: no percentage, no per- transaction cut, and no volume threshold where that changes. Authorize.net bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.4.a": "No. PaymentHood adds nothing to what Authorize.net charges: no percentage, no per- transaction cut, and no volume threshold where that changes. Authorize.net bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
 }

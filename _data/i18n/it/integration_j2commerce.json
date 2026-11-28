@@ -1,0 +1,18 @@
+{
+  "meta_title": "Plugin gateway di pagamento per J2Commerce",
+  "meta_description": "Accetta pagamenti una tantum sul tuo negozio online Joomla con J2Commerce.",
+  "faqs.1.q": "Quali versioni di Joomla e J2Commerce supporta il plugin?",
+  "faqs.1.a": "PaymentHood per J2Commerce funziona su Joomla 4.0 o successivo con una release di J2Commerce supportata. È testato con le ultime versioni stabili di Joomla e J2Commerce.",
+  "faqs.2.q": "PaymentHood supporta abbonamenti o fatturazione ricorrente?",
+  "faqs.2.a": "Non al momento. La versione attuale supporta solo pagamenti una tantum al checkout. Il supporto per abbonamenti e fatturazione ricorrente è previsto in una versione futura.",
+  "faqs.3.q": "Come ottengo una chiave API di PaymentHood?",
+  "faqs.3.a": "Crea un account PaymentHood gratuito, aggiungi il provider di pagamento che hai scelto nella dashboard e genera una chiave API. Poi incolla la chiave nella pagina delle impostazioni del plugin J2Commerce.",
+  "faqs.4.q": "Posso testare i pagamenti prima di passare alla modalità live?",
+  "faqs.4.a": "Sì. Il plugin include un selettore per la modalità sandbox. Quando è attiva, tutte le transazioni passano per l'ambiente sandbox del tuo provider di pagamento, così puoi verificare l'intero flusso di checkout senza elaborare pagamenti reali.",
+  "faqs.5.q": "Come si installa il plugin su Joomla?",
+  "faqs.5.a": "Si installa come qualsiasi estensione Joomla. Scarica il pacchetto, vai in <em>Extensions → Manage → Install</em>, carica il file, quindi abilita il plugin di pagamento PaymentHood. Comparirà come metodo di pagamento in J2Commerce.",
+  "faqs.6.q": "L'uso del plugin ha un costo?",
+  "faqs.6.a": "No. Il plugin PaymentHood per J2Commerce è gratuito da scaricare e da usare. Paghi solo le commissioni per transazione applicate dal provider di pagamento che hai scelto. PaymentHood non trattiene alcuna percentuale né alcuna quota per transazione, a qualsiasi volume. Il <a href=\"/pricing/\" class=\"txt-blue-100\">piano Premium</a> opzionale aggiunge il branding white-label al checkout.",
+  "faqs.7.q": "Posso cambiare provider di pagamento senza reinstallare il plugin?",
+  "faqs.7.a": "Sì. Il cambio di provider avviene nella dashboard di PaymentHood: basta attivare lì un altro provider. Il plugin J2Commerce continua a funzionare senza alcuna modifica lato Joomla."
+}

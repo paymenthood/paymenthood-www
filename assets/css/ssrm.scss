@@ -55,7 +55,7 @@
   display: block;
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: calc(0.08em * var(--ph-tracking));
   text-transform: uppercase;
   color: var(--blue-200);
   margin-top: 0.2rem;
@@ -135,7 +135,7 @@
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: calc(0.04em * var(--ph-tracking));
   color: var(--blue-200);
 }
 

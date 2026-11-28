@@ -475,14 +475,14 @@
   font-weight: 600;
   color: var(--blue-400);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: calc(0.08em * var(--ph-tracking));
 }
 
 .customer-text-logo {
   font-size: 1.75rem;
   font-weight: 700;
   color: #4a5568;
-  letter-spacing: -0.03em;
+  letter-spacing: calc(-0.03em * var(--ph-tracking));
 
   .clt-bit {
     color: #1a5fcc;
@@ -561,7 +561,7 @@
     font-weight: 700;
     color: var(--blue-200);
     text-decoration: none;
-    letter-spacing: 0.02em;
+    letter-spacing: calc(0.02em * var(--ph-tracking));
   }
 }
 

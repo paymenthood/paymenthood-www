@@ -144,7 +144,7 @@
 // Currency codes read as data, so they get the tracking to match.
 .chip--code {
     font-variant-numeric: tabular-nums;
-    letter-spacing: .06em;
+    letter-spacing: calc(.06em * var(--ph-tracking));
     background: var(--blue-30);
     border-color: rgba(var(--pp-accent-rgb, 25, 64, 176), .28);
     color: var(--pp-accent-text, var(--pp-accent, var(--blue-200)));
@@ -368,7 +368,7 @@ a.how-step {
     color: #6b5312;
     font-size: .72rem;
     font-weight: 700;
-    letter-spacing: .05em;
+    letter-spacing: calc(.05em * var(--ph-tracking));
     line-height: 1.3;
     text-transform: uppercase;
     white-space: nowrap;
@@ -377,7 +377,7 @@ a.how-step {
 // The hero's size, beside its .hero-badge, whose line height it takes so the two match.
 .on-request-badge--hero {
     font-size: .8rem;
-    letter-spacing: .06em;
+    letter-spacing: calc(.06em * var(--ph-tracking));
     line-height: inherit;
     padding: 6px 16px;
     margin-bottom: 24px;

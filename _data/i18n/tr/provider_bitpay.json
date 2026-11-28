@@ -1,0 +1,23 @@
+{
+  "meta_title": "BitPay Ödeme Geçidi Entegrasyonu",
+  "meta_description": "Tek bir PaymentHood entegrasyonuyla BitPay ödemeleri kabul edin — Küresel. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
+  "region": "Küresel",
+  "summary": "BitPay, en eski kripto ödeme işlemcilerinden biridir; geniş bir kripto para yelpazesini kabul eder ve üye işyerine itibari para veya kripto para olarak hesaba aktarım yapar. Onu öne çıkaran, uyum alanındaki olgunluğudur: birçok ülkede doğrudan banka hesabına aktarım ve bir finans ekibinin gerçekten ihtiyaç duyduğu raporlama.",
+  "coverage": "Dünya genelinde ödeme kabul eder. Doğrudan banka hesabına aktarım belirli bir ülke listesinde, kripto para ile aktarım ise çok daha geniş bir alanda sunulur. Pazarınız için BitPay'in kendi listesine bakın.",
+  "coverage_short": "Dünya geneli",
+  "methods.1.label": "Kripto para",
+  "methods.1.detail": "Ödeme adımında kabul edilen geniş bir coin ve token yelpazesi",
+  "methods.2.label": "Stablecoin'ler",
+  "methods.2.detail": "USDC, USDT, DAI, GUSD ve dolara sabitlenmiş diğer token'lar",
+  "integration.auth": "Bir BitPay API token'ı; PaymentHood'da sunucu tarafında saklanır ve oluşturduğu ve okuduğu her faturayla birlikte gönderilir",
+  "integration.webhook": "Yalnızca ödemeyi bulmak için kullanılan IPN geri çağrısı; PaymentHood bunun imzasını kontrol etmez ve faturayı BitPay API'sinden geri okur",
+  "integration.verification": "Sipariş teslim edilmeden önce fatura durumunun BitPay API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
+  "faqs.1.q": "Ödemeyi normal parayla alabilir miyim?",
+  "faqs.1.a": "Evet. BitPay birçok ülkede USD, EUR ve GBP cinsinden banka havalesiyle hesaba aktarım yapar; böylece kripto parayı hiç elinizde tutmadan kabul edebilirsiniz. Dilerseniz bunun yerine çeşitli kripto paralarla hesaba aktarımı da seçebilirsiniz.",
+  "faqs.2.q": "BitPay kaç kripto parayı kabul ediyor?",
+  "faqs.2.a": "Ödeme sayfasında, büyük stablecoin'ler de dahil olmak üzere geniş bir yelpaze. Şu ayrıma dikkat edin: alıcının ödeme yapabileceği varlıkların listesi, sizin hesaba aktarım alabileceğiniz varlıkların listesinden çok daha uzundur ve iki liste de değişir; bu yüzden güvenilecek kaynak BitPay'in kendi dokümantasyonudur.",
+  "faqs.3.q": "Kripto para fiyat dalgalanmalarına maruz kalır mıyım?",
+  "faqs.3.a": "Ancak siz bunu seçerseniz. Bu ödeme geçitleri faturayı fiyatlandırma para biriminizde gösterir ve kuru kısa bir süre için sabitler, ardından ayarınıza göre size itibari para veya kripto para olarak hesaba aktarım yapar. İtibari parayla aktarım riski ortadan kaldırır; kripto parayla aktarım ise riski korur. Bunu, özelliği açmadan önce kararlaştırın.",
+  "faqs.4.q": "PaymentHood, BitPay ücretlerinin üzerine ek ücret alıyor mu?",
+  "faqs.4.a": "Hayır. PaymentHood, BitPay ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. BitPay kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\">PaymentHood fiyatlandırması</a>."
+}

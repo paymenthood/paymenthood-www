@@ -1,0 +1,22 @@
+{
+  "meta_title": "SnapScan Ödeme Geçidi Entegrasyonu",
+  "meta_description": "Tek bir PaymentHood entegrasyonuyla SnapScan ödemeleri kabul edin — Güney Afrika. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
+  "region": "Güney Afrika",
+  "summary": "SnapScan, Güney Afrikalı bir QR kod ile ödeme uygulamasıdır. Ödeme adımında müşteri SnapScan uygulamasıyla bir QR kodu tarar ve ödemeyi PIN veya biyometrik doğrulamayla onaylar; üye işyerinin sitesine hiçbir kart bilgisi girilmez. 2013'te kullanıma sunulan SnapScan, Güney Afrika'daki ilk mobil ödeme uygulamalarından biridir ve on binlerce üye işyeri tarafından kabul edilmektedir.",
+  "countries.1": "Güney Afrika",
+  "methods.1.label": "QR kod",
+  "methods.1.detail": "Müşteri ödeme adımında tarar ve SnapScan uygulamasında onaylar",
+  "integration.auth": "Üye işyeri API anahtarı ve SnapCode; PaymentHood'da sunucu tarafında saklanır",
+  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir. PaymentHood bunun imzasını kontrol etmez; bu yüzden içerik yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.verification": "Sipariş teslim edilmeden önce ödeme durumunun SnapScan üye işyeri API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
+  "faqs.1.q": "SnapScan ödemesi online ödeme adımında nasıl çalışır?",
+  "faqs.1.a": "Müşteri SnapScan'i seçer; üye işyeri SnapCode'unuzu, sipariş tutarını ve referansını içeren bir QR kod gösterilir ve müşteri bunu SnapScan uygulamasıyla tarar. PIN veya biyometrik doğrulamayla onaylar ve üye işyeri anında bilgilendirilir. Tutar ve sipariş referansı koda gömülü olduğu için müşteri hiçbir şeyi yeniden yazmaz.",
+  "faqs.2.q": "Müşterinin SnapScan uygulamasına ihtiyacı var mı?",
+  "faqs.2.a": "Evet; SnapScan uygulama tabanlı bir cüzdandır, bu yüzden yalnızca uygulamayı yüklemiş müşterilere ulaşır. Kartların ve bankayla ödemenin yerine geçmek yerine onların yanında yer almasının nedeni de tam olarak budur. PaymentHood, üçünü de tek entegrasyondan sunmanızı sağlar.",
+  "faqs.3.q": "SnapScan masaüstü ödeme sayfası için uygun mu?",
+  "faqs.3.a": "Çalışır; çünkü müşteri ekrandaki kodu telefonuyla tarar. En güçlü olduğu alan mobil ağırlıklı trafik ile ödeme bağlantısının doğrudan müşteriye gönderilebildiği fatura veya bağlantı tabanlı satıştır.",
+  "faqs.4.q": "SnapScan ve Zapper'ı birlikte kullanabilir miyim?",
+  "faqs.4.a": "Evet. Kullanıcı tabanları farklı, birbirine rakip QR cüzdanlarıdır ve PaymentHood arkasında ikisini birden sunmanın size ek bir maliyeti yoktur; ikisi de aynı ödeme sayfası entegrasyonu üzerinde konsolda yapılandırılır.",
+  "faqs.5.q": "PaymentHood, SnapScan ücretlerinin üzerine ücret alıyor mu?",
+  "faqs.5.a": "Hayır. PaymentHood, SnapScan ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. SnapScan kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood fiyatlandırması</a>."
+}

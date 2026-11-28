@@ -1,0 +1,67 @@
+Russian glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+Contact Us as the menu item (nav_contact) = Контакты: the header row has no room for more; elsewhere = Связаться с нами
+These are the ones a translator cannot get right from a single string alone.
+Premium = Premium (Latin, undeclined — never "Премиум")
+Free (plan name) = Бесплатно (in running text: бесплатный тариф)
+Start Free = Начать бесплатно · Get Started = Начать
+Create Free Account / Create Your Free Account = Создать бесплатный аккаунт
+Download Plugin / Download the Plugin = Скачать плагин · Download Module = Скачать модуль
+View Plugin = Перейти к плагину · View All = Смотреть все · Read more = Подробнее
+Browse all providers = Все провайдеры · All Payment Providers = Все платежные провайдеры
+Available on request = Доступен по запросу · On request = По запросу · Supported = Поддерживается · None = Нет
+Integrations = Интеграции · Providers = Провайдеры · Payment Providers = Платежные провайдеры · Pricing = Тарифы
+Trust Center = Центр доверия
+Shared Security Responsibility Model = Модель разделенной ответственности за безопасность
+Payment Infrastructure = Платежная инфраструктура · Launch Checklist = Чек-лист запуска
+Installation Guide / Install guide = Руководство по установке · Setup guide = Руководство по настройке · Setup = Настройка
+FAQ = Частые вопросы · Frequently Asked Questions = Часто задаваемые вопросы
+Payment methods = Способы оплаты · Fees = Комиссии · PaymentHood fee = Комиссия PaymentHood · Failover = Переключение при сбоях
+Colour theme = Цветовая тема · Default / Light / Dark = По умолчанию / Светлая / Темная
+We use cookies = Мы используем cookie · Cookie settings = Настройки cookie · Accept / Reject = Принять / Отклонить
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = оркестрация платежей (платформа / слой оркестрации)
+payment provider = платежный провайдер · payment gateway = платежный шлюз · payment processor = платежный процессор
+payment method = способ оплаты · local payment methods = локальные способы оплаты
+checkout = оплата / страница оплаты (never "чекаут") · hosted payment page = платежная страница провайдера
+merchant = мерчант · store = магазин · buyer, customer at checkout = покупатель · stored customer = клиент · payer = плательщик
+plugin = плагин · module (WHMCS) = модуль · extension (Joomla) = расширение · integration = интеграция
+console = консоль · app = приложение (тестовое / боевое) · sandbox = песочница · live mode = боевой режим
+API key = API-ключ · credentials = учетные данные · account = аккаунт · webhook = вебхук · notice, callback = уведомление
+signature / signed = подпись / подписанный · fulfilment = выполнение заказа (verify before ~ = проверить платеж до выполнения заказа)
+idempotent = идемпотентный · retry = повторная попытка · routing = маршрутизация · failover = переключение при сбое
+authorization = авторизация · capture = списание · settlement = расчеты · settlement currency = валюта расчетов · payout = выплата
+refund (full / partial) = возврат (полный / частичный) · chargeback = чарджбэк · dispute = спор · fraud = мошенничество · card testing = перебор карт
+recurring payment = рекуррентный платеж · subscription = подписка · renewal = продление · dunning = повторные списания при неоплате
+invoice = счет · billing = биллинг · billing engine = биллинговая система · reconciliation = сверка · multi-currency = мультивалютный
+approval rate = доля одобренных платежей · decline = отказ (hard / soft = безусловный / временный) · SCA = строгая аутентификация клиента
+saved card = сохраненная карта · tokenization = токенизация · white-label checkout = страница оплаты под вашим брендом
+transaction fee = комиссия за транзакцию · processing fee = комиссия за обработку · onboarding = подключение · compliance = соответствие требованиям
+PCI DSS scope = область применения PCI DSS · sub-processor = субобработчик данных · self-assessment = самооценка
+vulnerability disclosure = раскрытие уязвимостей · hall of fame = зал славы
+uptime = доступность · downtime = простой · outage = сбой · timeout = тайм-аут · rate limit = ограничение частоты запросов
+account hold = заморозка аккаунта · rolling reserve = скользящий резерв · statement descriptor = текст в банковской выписке
+crypto payments = криптоплатежи · stablecoin = стейблкоин · on-chain = ончейн · bank transfer = банковский перевод · cards = банковские карты
+digital wallets = цифровые кошельки · BNPL = «Купи сейчас — плати потом» · mobile money = мобильные деньги · QR payments = QR-платежи
+bank redirect = оплата с переходом в банк · instant EFT = Instant EFT (Latin) · AI app builder = ИИ-конструктор приложений · vibe coding = вайб-кодинг
+
+PROSE — preferred wording in running text; a preference, not a ban.
+провайдер by default; шлюз only where English says gateway
+payment: the act = оплата, a transaction = платеж, the adjective = платежный
+магазин, never "шоп" · feature(s) = возможности (not "функции") · plan = тариф
+
+KEYWORDS — meta_title and meta_description keys ONLY.
+Russian merchants search "платежный шлюз", "прием платежей на сайте", "оркестрация платежей",
+"платежный модуль для WHMCS", "платежный плагин WooCommerce", "несколько платежных систем".
+In those two keys "платежные системы" may stand for providers.
+
+RULES
+- The Premium label stays Latin even after a preposition ("Перейти на Premium").
+- Address the reader as вы, lowercase. Buttons in the infinitive (Начать, Скачать, Перейти).
+- Headings and labels in sentence case ("Центр доверия"). Quotes «…»; dash — with spaces.
+- ё only in всё, её, ещё and where е would be misread; elsewhere е (платежный, учетные, Темная).
+- Numbers: 10 000, 2,9; percent with no space (0%, 2,9%). A price comes from a placeholder: keep it where English has it; "/month" = "в месяц".
+- [noun] is плагин or модуль (masculine): "Бесплатный [noun]". Keep it nominative or accusative; rephrase otherwise ("[noun_cap] Cost" = "[noun_cap]: стоимость").
+- months = января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря; date_format = "[d] [month] [y]".

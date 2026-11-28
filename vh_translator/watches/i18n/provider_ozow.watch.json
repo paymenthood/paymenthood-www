@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Ozow Payment Gateway Integration",
+    "meta_description": "Accept Ozow payments through one PaymentHood integration — South Africa. Free plugins, no PaymentHood transaction fee.",
+    "region": "South Africa",
+    "summary": "Ozow is a South African pay-by-bank provider. Instead of entering card details, the customer picks their bank at checkout, authorises the payment inside their own online banking session, and the merchant is notified in real time. Because no card is involved there is nothing to charge back and no card data touches the merchant's site.",
+    "countries.1": "South Africa",
+    "methods.1.label": "Instant EFT",
+    "methods.1.detail": "Customer authorises a real-time bank transfer during checkout",
+    "methods.2.label": "Bank API payments",
+    "methods.2.detail": "Direct bank-API rails where the customer's bank supports them",
+    "integration.auth": "API key, site code and private key; the private key signs each payment and refund request, and credentials stay server-side in PaymentHood",
+    "integration.webhook": "Signed notification, validated before the order is released",
+    "integration.verification": "Server-side status re-check against Ozow before fulfilment",
+    "faqs.1.q": "What is pay-by-bank and how is it different from a card payment?",
+    "faqs.1.a": "With pay-by-bank the customer authorises a transfer straight from their bank account inside their own banking session — no card number is entered anywhere. For the merchant that means no card data to protect and no card chargeback route. The trade-off is that refunds are handled as outbound transfers rather than card reversals.",
+    "faqs.2.q": "Which South African banks work with Ozow?",
+    "faqs.2.a": "Ozow covers the major South African retail banks, including FNB, Absa, Standard Bank, Nedbank, RMB, Capitec, TymeBank, Investec, Discovery Bank and African Bank. Check <a href=\"https://ozow.com/\" target=\"_blank\" rel=\"noopener\">ozow.com<span class=\"visually-hidden\"> (opens in new tab)</span></a> for the current list before you rely on a specific bank.",
+    "faqs.3.q": "Should I offer Ozow instead of cards, or as well?",
+    "faqs.3.a": "As well. Pay-by-bank and cards suit different customers, and offering both measurably reduces abandoned checkouts. Running both behind PaymentHood means one integration rather than two, and you can add or remove either without a code change.",
+    "faqs.4.q": "What happens if Ozow is unavailable?",
+    "faqs.4.a": "PaymentHood does not move a payment to another provider on its own. Each provider you run is its own option at checkout, so if you also run another South African provider, the customer can choose it instead. Adding or removing a provider is a dashboard change — your storefront code is unchanged.",
+    "faqs.5.q": "Does PaymentHood charge extra on top of Ozow?",
+    "faqs.5.a": "No. PaymentHood adds nothing to what Ozow charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Ozow bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a>."
+  }
+}

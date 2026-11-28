@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "BitPay Payment Gateway Integration",
+    "meta_description": "Accept BitPay payments through one PaymentHood integration — Global. Free plugins, no PaymentHood transaction fee.",
+    "region": "Global",
+    "summary": "BitPay is one of the oldest crypto payment processors, accepting a wide range of cryptocurrencies and settling to the merchant in either fiat or crypto. Its distinguishing feature is compliance maturity: direct bank settlement in many countries and the reporting a finance team actually needs.",
+    "coverage": "Accepts payments worldwide. Direct bank settlement is available in a defined list of countries and crypto settlement far more widely. Check BitPay's own list for your market.",
+    "coverage_short": "Worldwide",
+    "methods.1.label": "Cryptocurrency",
+    "methods.1.detail": "A wide range of coins and tokens accepted at checkout",
+    "methods.2.label": "Stablecoins",
+    "methods.2.detail": "USDC, USDT, DAI, GUSD and other dollar-pegged tokens",
+    "integration.auth": "A BitPay API token, held server-side in PaymentHood and sent with each invoice it creates and reads",
+    "integration.webhook": "IPN callback used only to find the payment; PaymentHood checks no signature on it and reads the invoice back from the BitPay API",
+    "integration.verification": "Server-side invoice status re-check against the BitPay API before fulfilment",
+    "faqs.1.q": "Can I be paid in ordinary money?",
+    "faqs.1.a": "Yes. BitPay settles by bank transfer in USD, EUR and GBP across many countries, so you can accept crypto without ever holding it. You can also elect settlement in several cryptocurrencies instead.",
+    "faqs.2.q": "How many cryptocurrencies does BitPay accept?",
+    "faqs.2.a": "A wide range at checkout, including the major stablecoins. Note the distinction: what a buyer can pay with is a much longer list than what you can be settled in, and both lists change, so BitPay's own documentation is the one to trust.",
+    "faqs.3.q": "Am I exposed to crypto price swings?",
+    "faqs.3.a": "Only if you choose to be. These gateways quote the invoice in your pricing currency and lock the rate for a short window, then settle to you in either fiat or crypto depending on your setting. Settling in fiat removes the exposure; settling in crypto keeps it. Decide that before you switch it on.",
+    "faqs.4.q": "Does PaymentHood charge extra on top of BitPay?",
+    "faqs.4.a": "No. PaymentHood adds nothing to what BitPay charges: no percentage, no per-transaction cut, and no volume threshold where that changes. BitPay bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  }
+}

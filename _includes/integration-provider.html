@@ -485,7 +485,9 @@
           Gated stubs are skipped. They carry noindex, so a link into one is a
           link Google is asked to ignore.
         {% endcomment -%}
-        {%- assign family = site.pages | where: "provider", include.provider | sort: "platform" -%}
+        {%- comment -%} The English pages only (no lang): each has a clone per language, and a sibling is
+             linked once, into this page's own tree through ph_base. {%- endcomment -%}
+        {%- assign family = site.pages | where: "provider", include.provider | where_exp: "s", "s.lang == nil" | sort: "platform" -%}
         {%- assign siblings = '' | split: '' -%}
         {%- for s in family -%}
           {%- unless s.platform == include.platform or s.noindex -%}

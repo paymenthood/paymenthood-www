@@ -1,0 +1,73 @@
+Italian glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+These are the ones a translator cannot get right from a single string alone.
+Premium = Premium (never translated)
+Free (plan name) = Gratis (does not inflect) · Free Plugin = Plugin gratuito
+Start Free = Inizia gratis · Get Started = Inizia subito
+Create Free Account = Crea un account gratuito · Create Your Free Account = Crea il tuo account gratuito
+Download Plugin / Download the Plugin = Scarica il plugin · Download Module = Scarica il modulo
+View Plugin = Vedi il plugin · View All = Vedi tutto
+Read more = Leggi di più · Keep reading = Continua a leggere · Learn more = Scopri di più
+Browse all providers = Sfoglia tutti i provider · All Payment Providers = Tutti i provider di pagamento
+Available on request = Disponibile su richiesta · On request = Su richiesta · Supported = Supportato (badge, does not inflect)
+Integrations = Integrazioni · Providers = Provider · Payment Providers = Provider di pagamento · Pricing = Prezzi
+Trust Center = Trust Center (never Centro fiducia)
+Shared Security Responsibility Model = Modello di responsabilità condivisa per la sicurezza
+Payment Infrastructure = Infrastruttura di pagamento · Launch Checklist = Checklist di lancio
+Installation Guide / Install guide = Guida all'installazione · Setup guide = Guida alla configurazione
+Setup = Configurazione · 5-Minute Setup = Configurazione in 5 minuti
+How PaymentHood fits = Il ruolo di PaymentHood · Orchestration vs Single Gateway = Orchestrazione vs gateway singolo
+One-Time Payment = Pagamento una tantum · Subscription = Abbonamento
+Report a Vulnerability = Segnala una vulnerabilità · PaymentHood fee = Commissione PaymentHood
+Frequently Asked Questions = Domande frequenti
+Colour theme = Tema · Default = Predefinito · Light = Chiaro · Dark = Scuro · Reject = Rifiuta
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = orchestrazione dei pagamenti (platform = piattaforma, layer = livello)
+payment provider = provider di pagamento · payment gateway = gateway di pagamento
+payment method = metodo di pagamento (local = locali)
+checkout = checkout (il checkout) · hosted payment page = pagina di pagamento ospitata · white-label checkout = checkout white-label
+merchant = esercente · store = negozio online · buyer = acquirente · payer = pagatore
+extension (Joomla) = estensione · console = console (la console) · app = app (l'app sandbox, l'app live)
+sandbox = sandbox (la sandbox) · live mode = modalità live · API key = chiave API · webhook = webhook (il webhook)
+notice (a provider's) = notifica di pagamento · signature = firma
+verify a payment before fulfilment = verificare il pagamento prima di evadere l'ordine · fulfilment = evasione dell'ordine
+idempotency = idempotenza · retry = nuovo tentativo · failover = failover
+routing = instradamento · route a payment = instradare un pagamento · authorization = autorizzazione · capture = acquisizione
+settlement = regolamento · payout = accredito
+refund = rimborso (totale, parziale) · chargeback = chargeback · dispute = contestazione · card testing = card testing
+recurring payment = pagamento ricorrente · renewal = rinnovo · dunning = gestione dei solleciti di pagamento
+billing = fatturazione · billing engine = sistema di fatturazione · reconciliation = riconciliazione · multi-currency = multivaluta
+approval rate = tasso di approvazione · decline = rifiuto (declined = rifiutato)
+strong customer authentication = autenticazione forte del cliente (SCA) · saved card = carta salvata · tokenization = tokenizzazione
+transaction fee = commissione per transazione · processing fee = commissione di elaborazione · onboarding = onboarding
+compliance = conformità · PCI DSS scope = perimetro PCI DSS · sub-processor = sub-responsabile del trattamento
+shared responsibility = responsabilità condivisa · self-assessment = autovalutazione
+vulnerability disclosure = divulgazione responsabile delle vulnerabilità · hall of fame = Hall of Fame
+outage = interruzione del servizio · rate limit = limite di richieste
+account hold = blocco dell'account · rolling reserve = riserva rotativa · statement descriptor = descrizione sull'estratto conto
+crypto payments = pagamenti in criptovalute · Cards = Carte · Bank transfer = Bonifico bancario
+Digital wallets = Wallet digitali · Buy now, pay later = Compra ora, paga dopo
+QR payments = pagamenti tramite QR · QR code = codice QR · Bank redirect = Reindirizzamento bancario
+AI app builder = app builder AI (AI, not IA, in this sense) · vibe coding = vibe coding
+
+PROSE — preferred wording in running text; a preference, not a ban.
+provider vs gateway: "provider di pagamento" by default; "gateway" only where English says gateway.
+store/shop = negozio online (negozio once clear) · payment in compounds = "di pagamento"
+feature(s) = funzionalità (not "funzioni") · support = supporto (not "assistenza") · plan = piano/piani
+English loanwords take no plural -s: i provider, i plugin, i webhook, i gateway, i wallet.
+
+KEYWORDS — meta_title and meta_description keys ONLY.
+Italian merchants search "gateway di pagamento", "orchestrazione dei pagamenti", "accettare pagamenti online",
+"plugin di pagamento WooCommerce" / "gateway di pagamento WooCommerce" and
+"più provider di pagamento". Only where the English has the concept.
+
+RULES
+- "gratuito/gratuita" is an ordinary adjective for prose; the plan itself is always "Gratis".
+- Address the reader as "tu"; buttons and links in the imperative (Scarica, Inizia, Crea, Vedi).
+- Headings and labels in sentence case (Domande frequenti, Guida all'installazione); names keep their capitals.
+- Quotation marks « »; percentages without a space (100%, 2,9%); decimal comma.
+- Prices come from a placeholder: "[premium_price] / month" = "[premium_price] al mese", "/month" = "/mese".
+- months = gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
+- date_format = [d] [month] [y]

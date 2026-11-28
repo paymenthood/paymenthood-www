@@ -1,0 +1,20 @@
+{
+  "meta_title": "Paga 支付网关集成",
+  "meta_description": "通过一次 PaymentHood 集成接受 Paga 付款，适用地区：尼日利亚。免费插件，不收取 PaymentHood 交易手续费。",
+  "region": "尼日利亚",
+  "summary": "Paga 是尼日利亚运营时间最长的移动货币运营商之一，拥有钱包和覆盖全国的代理网络。其商户收款工具涵盖钱包付款、银行 USSD 和支付链接，能够触达既没有银行卡也没有智能手机银行应用的客户。",
+  "countries.1": "尼日利亚",
+  "methods.1.label": "Paga 钱包",
+  "methods.1.detail": "客户授权从其 Paga 钱包付款",
+  "integration.auth": "公共 ID 和密码（随每个请求发送至 Paga 的 Collect API），以及用于对每个请求进行哈希并校验 Paga 回调的 HMAC 密钥，均保存在 PaymentHood 服务器端",
+  "integration.webhook": "签名的支付通知，在放行订单前进行校验",
+  "integration.verification": "履约前通过 Paga API 在服务器端查询交易状态",
+  "faqs.1.q": "Paga 能覆盖哪些银行卡支付网关覆盖不到的人群？",
+  "faqs.1.a": "没有银行卡的客户。Paga 通过其钱包、银行 USSD 和代理网络收款，PaymentHood 的 Paga 连接从客户的 Paga 钱包收款，能够覆盖只支持银行卡的结账无法服务的人群。",
+  "faqs.2.q": "支付链接对在线商店有用吗？",
+  "faqs.2.a": "在尼日利亚比您想象的更有用，那里大量销售是通过 WhatsApp 和 Instagram 而非网店完成的。一个链接无需结账页面，就能把一次聊天变成一笔已付款的订单。",
+  "faqs.3.q": "为什么银行转账在尼日利亚如此重要？",
+  "faqs.3.a": "银行卡普及率低于转账使用率，银行卡交易被拒也很常见。提供一次性虚拟账号的结账页面（客户可从任意银行应用转账，付款在几秒内确认），其转化率会明显高于只提供银行卡的结账页面。这是最值得开启的本地支付方式。",
+  "faqs.4.q": "PaymentHood 会在 Paga 的费用之外额外收费吗？",
+  "faqs.4.a": "不会。PaymentHood 不会在 Paga 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Paga 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+}

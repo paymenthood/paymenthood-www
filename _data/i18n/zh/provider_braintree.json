@@ -1,0 +1,21 @@
+{
+  "meta_title": "Braintree 支付网关集成",
+  "meta_description": "通过一次 PaymentHood 集成接受 Braintree 付款，适用地区：美国 / 全球。免费插件，不收取 PaymentHood 交易手续费。",
+  "region": "美国 / 全球",
+  "summary": "Braintree 是 PayPal 的全栈支付平台，面向希望在一次集成中同时实现银行卡处理和 PayPal 收款的商户。它支持北美、欧洲、亚太和澳大利亚的商户，并可以多种币种展示价格，但账户默认按其本币配置。",
+  "coverage": "商户账户覆盖北美、欧洲、亚太和澳大利亚。多币种收款需要明确启用，默认并不开启。",
+  "coverage_short": "北美、欧洲和亚太",
+  "methods.1.label": "银行卡",
+  "methods.1.detail": "Visa、Mastercard、American Express、Discover 和 JCB",
+  "integration.auth": "商户 ID、商户账户 ID、公钥和私钥，保存在 PaymentHood 服务器端",
+  "integration.webhook": "无。PaymentHood 不接收 Braintree Webhook，因此任何入站消息都无法将付款标记为已支付；每笔交易的状态改为从 Braintree API 读取",
+  "integration.verification": "履约前通过 Braintree API 在服务器端重新核查交易状态",
+  "faqs.1.q": "Braintree 与直接使用 PayPal 有何不同？",
+  "faqs.1.a": "Braintree 通过一次集成和一个结算关系同时提供银行卡处理和 PayPal 收款，并让您对结账流程有更多控制。普通 PayPal 启用更快，但银行卡和钱包是分开处理的。通过 PaymentHood，Braintree 仅处理银行卡，PayPal 则是一个独立的支付服务商。",
+  "faqs.2.q": "我的 Braintree 账户会自动接受多币种吗？",
+  "faqs.2.a": "不会。Braintree 商户账户按其本币配置，其他币种需要专门添加。这常常让那些以为宣传中的币种数量从第一天起就适用于自己的商户措手不及。",
+  "faqs.3.q": "Braintree 还是 Stripe？",
+  "faqs.3.a": "通过 PaymentHood，两者都仅处理银行卡：Braintree 连接不接受 PayPal 或 Venmo，Stripe 连接也不接受 Stripe 的任何本地支付方式。PayPal 在 PaymentHood 中是一个独立的支付服务商，通过 Stripe 的 Alipay 也是如此，而且借助 PaymentHood，您不会被这一选择锁定。",
+  "faqs.4.q": "PaymentHood 会在 Braintree 的费用之外额外收费吗？",
+  "faqs.4.a": "不会。PaymentHood 不会在 Braintree 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Braintree 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+}

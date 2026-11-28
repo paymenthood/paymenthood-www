@@ -1,0 +1,23 @@
+{
+  "meta_title": "OxaPay-Payment-Gateway-Integration",
+  "meta_description": "Akzeptieren Sie Zahlungen mit OxaPay über eine einzige PaymentHood-Integration – weltweit. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
+  "region": "Weltweit",
+  "summary": "OxaPay ist ein Krypto-Payment-Gateway für kleine und mittlere Online-Unternehmen und unterstützt die wichtigsten Kryptowährungen, darunter USDT auf den Chains TRON, Ethereum und BNB. Sein Vorteil ist der geringe Aufwand: kein langwieriges Onboarding und fertige Plugins für die gängigen E-Commerce- und Hosting-Plattformen.",
+  "coverage": "Weltweit verfügbar. Die Aufnahme ist einfacher als bei den etablierten Zahlungsabwicklern, was einen großen Teil seines Reizes für kleinere Händler ausmacht.",
+  "coverage_short": "Weltweit",
+  "methods.1.label": "Kryptowährung",
+  "methods.1.detail": "Bitcoin, Ethereum, BNB, TON und weitere",
+  "methods.2.label": "Stablecoins",
+  "methods.2.detail": "USDT auf TRC-20, ERC-20 und BEP-20, dazu USDC und DAI",
+  "integration.auth": "Händler-API-Schlüssel, serverseitig in PaymentHood gespeichert",
+  "integration.webhook": "Callback, der nur dazu dient, die Zahlung zu finden; PaymentHood prüft keine Signatur darauf und liest die Rechnung über die API von OxaPay zurück",
+  "integration.verification": "Serverseitige erneute Prüfung des Rechnungsstatus über die API von OxaPay vor der Auftragserfüllung",
+  "faqs.1.q": "Warum spielt das USDT-Netzwerk eine Rolle?",
+  "faqs.1.a": "USDT gibt es auf mehreren Blockchains, und diese sind nicht austauschbar. TRC-20-Überweisungen kosten Cents; ERC-20-Überweisungen können zu Spitzenzeiten mehrere Dollar kosten. Das Netzwerk anzubieten, das Ihre Kunden tatsächlich nutzen, macht den Unterschied zwischen einer abgeschlossenen und einer abgebrochenen Zahlung.",
+  "faqs.2.q": "Welche Coins sollte ich aktivieren?",
+  "faqs.2.a": "Weniger, als Sie denken. USDT auf TRC-20 plus ein oder zwei große Coins decken den Großteil des realen Krypto-Zahlungsvolumens ab. Eine lange Liste sorgt im Checkout für Entscheidungslähmung, ohne Conversions zu bringen.",
+  "faqs.3.q": "Bin ich Kursschwankungen bei Krypto ausgesetzt?",
+  "faqs.3.a": "Nur wenn Sie es wollen. PaymentHood legt jede OxaPay-Rechnung in US-Dollar an, und OxaPay beziffert sie in dem Coin, den der Zahler wählt. Anschließend halten Sie diesen Coin, oder USDT, wenn Auto Convert von OxaPay aktiviert ist: Die Umrechnung beseitigt das Risiko, das Halten des Coins behält es bei. Entscheiden Sie das, bevor Sie es aktivieren.",
+  "faqs.4.q": "Erhebt PaymentHood zusätzlich zu OxaPay eigene Gebühren?",
+  "faqs.4.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von OxaPay auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. OxaPay stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\">Preise von PaymentHood</a>."
+}

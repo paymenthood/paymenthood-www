@@ -1,0 +1,22 @@
+{
+  "meta_title": "Integração do gateway de pagamento Monnify",
+  "meta_description": "Aceite pagamentos com Monnify por uma única integração do PaymentHood — Nigéria. Plugins grátis, sem taxa por transação do PaymentHood.",
+  "region": "Nigéria",
+  "summary": "O Monnify é o gateway de pagamento da Moniepoint para lojistas nigerianos, construído em torno de contas virtuais reservadas: cada transação recebe o próprio número de conta, o cliente transfere para ele a partir de qualquer app de banco e o pagamento é confirmado na hora. Cartões, USSD e dinheiro em pontos de agentes estão disponíveis junto com isso.",
+  "countries.1": "Nigéria",
+  "methods.1.label": "Transferência bancária",
+  "methods.1.detail": "Um número de conta virtual de uso único gerado para cada transação",
+  "methods.2.label": "Cartões",
+  "methods.2.detail": "Verve, Mastercard e Visa com 3-D Secure",
+  "integration.auth": "Chave de API e chave secreta trocadas por um token bearer, além do código de contrato sob o qual cada pagamento é feito, guardados no servidor do PaymentHood",
+  "integration.webhook": "Recebido em uma URL do PaymentHood que contém uma chave secreta; a assinatura da notificação não é verificada, então o payload só identifica o pagamento e nunca é considerado confiável quanto ao status",
+  "integration.verification": "Nova verificação, no servidor, do status da transação na API do Monnify antes de liberar o pedido",
+  "faqs.1.q": "Como funciona o fluxo de conta virtual?",
+  "faqs.1.a": "O Monnify gera um número de conta exclusivo para aquela transação específica. O cliente transfere o valor exato de qualquer app de banco nigeriano ou código USSD, e o pagamento é identificado e confirmado automaticamente. A conta dura pouco — cerca de 40 minutos —, então um checkout abandonado não deixa uma conta pagável esquecida por aí.",
+  "faqs.2.q": "O que acontece se o cliente pagar depois que a conta expirar?",
+  "faqs.2.a": "O PaymentHood obtém o resultado pela API do Monnify. Se o Monnify informar um pagamento como pago depois que o PaymentHood o encerrou como expirado, o pagamento é mantido e fica retido para sua análise até que alguém da sua equipe o libere. Uma transferência abaixo do valor fica retida da mesma forma, e uma acima dele conta como paga.",
+  "faqs.3.q": "Os clientes podem pagar em dinheiro?",
+  "faqs.3.a": "O checkout Monnify do PaymentHood oferece cartão e transferência bancária; o pagamento em dinheiro do Monnify nos pontos de agentes da Moniepoint não é uma das suas formas de pagamento.",
+  "faqs.4.q": "O PaymentHood cobra algo a mais além do Monnify?",
+  "faqs.4.a": "Não. O PaymentHood não acrescenta nada ao que o Monnify cobra: nenhum percentual, nenhuma parcela por transação e nenhum volume a partir do qual isso mude. O Monnify cobra de você diretamente as próprias taxas de processamento, e esse relacionamento continua sendo seu. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que adiciona a marca do checkout white-label e nada ao custo das suas transações. Veja <a href=\"/pricing/\">os preços do PaymentHood</a>."
+}

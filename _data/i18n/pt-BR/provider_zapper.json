@@ -1,0 +1,22 @@
+{
+  "meta_title": "Integração do gateway de pagamento Zapper",
+  "meta_description": "Aceite pagamentos com Zapper por uma única integração do PaymentHood — África do Sul. Plugins grátis, sem taxa por transação do PaymentHood.",
+  "region": "África do Sul",
+  "summary": "O Zapper é um app sul-africano de pagamento por QR code. O cliente escaneia um código no checkout — na tela, em uma fatura ou em um ponto de venda — e confirma o pagamento dentro do app Zapper, então nenhum dado de cartão é digitado no site do lojista. Ele concorre diretamente com o SnapScan e tem uma base instalada expressiva no varejo e na hotelaria da África do Sul.",
+  "countries.1": "África do Sul",
+  "methods.1.label": "QR code",
+  "methods.1.detail": "O cliente escaneia o código no checkout e confirma no app Zapper",
+  "integration.auth": "Credenciais de API de lojista, guardadas no servidor do PaymentHood",
+  "integration.webhook": "Recebido em uma URL do PaymentHood que contém uma chave secreta. A assinatura de uma notificação da página hospedada é verificada com a chave de API do site e recusada se não for válida; qualquer notificação só identifica o pagamento e nunca é considerada confiável quanto ao status",
+  "integration.verification": "Nova verificação, no servidor, do status do pagamento antes de liberar o pedido",
+  "faqs.1.q": "Qual a diferença entre o Zapper e o SnapScan?",
+  "faqs.1.a": "Ambos são carteiras de QR code sul-africanas e funcionam do mesmo jeito do lado do cliente — escanear, confirmar no app, pronto. Eles diferem principalmente na base instalada e nas redes de lojistas que os adotaram. Como nenhum dos dois alcança todos os clientes, a maioria dos lojistas que oferece pagamentos por QR code oferece os dois, o que, com o PaymentHood, é uma opção no painel, não uma segunda integração.",
+  "faqs.2.q": "Preciso de uma conta de lojista Zapper?",
+  "faqs.2.a": "Sim. Você se cadastra diretamente no Zapper e conecta as credenciais de lojista ao PaymentHood. Os fundos são liquidados do Zapper para sua conta bancária; o PaymentHood nunca fica com o dinheiro do lojista.",
+  "faqs.3.q": "Onde o pagamento por QR code realmente ajuda a conversão?",
+  "faqs.3.a": "Em tráfego predominantemente mobile e em vendas por fatura ou redes sociais, em que enviar um código escaneável é mais rápido do que pedir ao cliente que digite os dados do cartão no celular. Em um checkout B2B predominantemente desktop, cartões e pagamento pelo banco normalmente concentram mais volume.",
+  "faqs.4.q": "Posso usar o Zapper junto com cartões e Instant EFT?",
+  "faqs.4.a": "Sim, e você deveria. Cada forma de pagamento alcança clientes que as outras não alcançam. O PaymentHood apresenta todas as formas de pagamento configuradas em um único checkout e uma única integração.",
+  "faqs.5.q": "O PaymentHood fica com uma parte das transações do Zapper?",
+  "faqs.5.a": "Não. O PaymentHood não acrescenta nada ao que o Zapper cobra: nenhum percentual, nenhuma parcela por transação e nenhum volume a partir do qual isso mude. O Zapper cobra de você diretamente as próprias taxas de processamento, e esse relacionamento continua sendo seu. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que adiciona a marca do checkout white-label e nada ao custo das suas transações. Veja <a href=\"/pricing/\" class=\"txt-blue-100\">os preços do PaymentHood</a>."
+}

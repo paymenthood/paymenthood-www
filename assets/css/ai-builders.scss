@@ -224,7 +224,7 @@
     dt {
         font-size: .74rem;
         font-weight: 700;
-        letter-spacing: .08em;
+        letter-spacing: calc(.08em * var(--ph-tracking));
         text-transform: uppercase;
         color: var(--blue-400);
         margin-bottom: 4px;

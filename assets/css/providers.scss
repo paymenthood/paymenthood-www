@@ -64,7 +64,7 @@
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: .5px;
+  letter-spacing: calc(.5px * var(--ph-tracking));
   opacity: .5;
   transition: opacity .3s ease-in-out;
 }

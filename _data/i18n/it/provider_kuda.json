@@ -1,0 +1,21 @@
+{
+  "meta_title": "Integrazione del gateway di pagamento Kuda su richiesta",
+  "meta_description": "PaymentHood collega Kuda su richiesta — Nigeria. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
+  "region": "Nigeria",
+  "summary": "Kuda è una banca digitale nigeriana autorizzata la cui Business Open API offre agli esercenti conti virtuali, bonifici e regolamento istantaneo. È un'API bancaria e non un gateway per carte — la distinzione è importante, perché l'accettazione delle carte non è il suo scopo.",
+  "countries.1": "Nigeria",
+  "methods.1.label": "Conti virtuali",
+  "methods.1.detail": "Un numero di conto dedicato per cliente o per transazione",
+  "methods.2.label": "Bonifico bancario",
+  "methods.2.detail": "Incasso e regolamento istantaneo sui circuiti bancari nigeriani",
+  "faqs.1.q": "Posso accettare pagamenti con carta tramite Kuda?",
+  "faqs.1.a": "No, ed è la cosa da chiarire prima di sceglierlo. La Kuda Open API è costruita attorno a bonifici bancari e conti virtuali, non all'acquiring di carte. Se ti servono le carte, affiancagli un provider di carte.",
+  "faqs.2.q": "In cosa è davvero forte Kuda?",
+  "faqs.2.a": "Incassi e accrediti sui circuiti bancari nigeriani, con una vera licenza bancaria alle spalle. I conti virtuali per cliente rendono semplice la riconciliazione, ed è per questo che è adatto agli incassi ricorrenti e agli accrediti dei marketplace.",
+  "faqs.3.q": "Perché il bonifico bancario conta così tanto in Nigeria?",
+  "faqs.3.a": "La diffusione delle carte è inferiore all'uso dei bonifici, e i rifiuti delle carte sono frequenti. Un checkout che offre un numero di conto virtuale monouso (il cliente trasferisce da qualsiasi app bancaria e il pagamento si conferma in pochi secondi) converte sensibilmente meglio di uno che offre solo carte. È il metodo locale più importante da attivare.",
+  "faqs.4.q": "Come ottengo Kuda tramite PaymentHood?",
+  "faqs.4.a": "Richiedilo: PaymentHood collega Kuda su richiesta. <a href=\"/contact-us/?provider=kuda\">Richiedi Kuda</a> dal nostro modulo di contatto, che indica già Kuda per te, e dicci su quale piattaforma gira il tuo negozio online.",
+  "faqs.5.q": "PaymentHood aggiunge costi a quelli di Kuda?",
+  "faqs.5.a": "No. PaymentHood non aggiunge nulla a quanto addebita Kuda: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. Kuda ti fattura direttamente le proprie commissioni di elaborazione e il rapporto commerciale resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il branding white-label del checkout e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\">i prezzi di PaymentHood</a>."
+}

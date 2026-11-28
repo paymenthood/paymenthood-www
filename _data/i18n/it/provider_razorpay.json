@@ -1,0 +1,20 @@
+{
+  "meta_title": "Integrazione del gateway di pagamento Razorpay",
+  "meta_description": "Accetta pagamenti Razorpay con un'unica integrazione PaymentHood — India. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
+  "region": "India",
+  "summary": "Razorpay è il principale gateway di pagamento dell'India, e la sua funzionalità decisiva è UPI — il circuito in tempo reale da conto a conto che oggi gestisce la maggior parte dei pagamenti digitali indiani. Un checkout in India senza UPI non offre il metodo che la maggior parte dei clienti cerca per primo.",
+  "countries.1": "India",
+  "methods.1.label": "Carte",
+  "methods.1.detail": "Visa, Mastercard, American Express, RuPay e Diners Club",
+  "integration.auth": "Key ID e key secret, custoditi lato server in PaymentHood",
+  "integration.webhook": "Non viene usato alcun webhook; PaymentHood rilegge invece ogni link di pagamento e il relativo pagamento dall'API di Razorpay",
+  "integration.verification": "Nuova verifica lato server dello stato del pagamento tramite l'API di Razorpay prima dell'evasione dell'ordine",
+  "faqs.1.q": "Devo supportare UPI?",
+  "faqs.1.a": "Se vendi ai consumatori indiani, di fatto sì. UPI gestisce la maggior parte del volume dei pagamenti digitali in India e costa meno da accettare rispetto alle carte. Un checkout indiano con sole carte perde una quota consistente di ordini. Il collegamento Razorpay di PaymentHood, però, non offre UPI: non accetta INR, ma solo valute estere come USD, EUR e GBP, per i pagamenti con carte internazionali.",
+  "faqs.2.q": "Posso accettare pagamenti internazionali?",
+  "faqs.2.a": "Sì: Razorpay supporta un'ampia gamma di valute per le carte internazionali, con regolamento in INR sul tuo conto bancario indiano. L'accettazione internazionale di solito richiede un'approvazione separata, quindi verificala prima del lancio.",
+  "faqs.3.q": "Mi serve una società indiana?",
+  "faqs.3.a": "In genere sì. Razorpay attiva aziende registrate in India. Se vendi in India senza averne una, un provider merchant of record è di solito la strada più pratica.",
+  "faqs.4.q": "PaymentHood applica costi aggiuntivi oltre a quelli di Razorpay?",
+  "faqs.4.a": "No. PaymentHood non aggiunge nulla a quanto addebita Razorpay: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. Razorpay ti fattura direttamente le proprie commissioni di elaborazione, e quel rapporto resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il checkout white-label con il tuo marchio e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\">i prezzi di PaymentHood</a>."
+}

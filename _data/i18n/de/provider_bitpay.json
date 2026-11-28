@@ -1,0 +1,23 @@
+{
+  "meta_title": "BitPay-Payment-Gateway-Integration",
+  "meta_description": "Akzeptieren Sie Zahlungen mit BitPay über eine einzige PaymentHood-Integration – weltweit. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
+  "region": "Weltweit",
+  "summary": "BitPay ist einer der ältesten Zahlungsabwickler für Krypto-Zahlungen. Er akzeptiert eine große Auswahl an Kryptowährungen und rechnet mit dem Händler wahlweise in Fiat oder Krypto ab. Sein Unterscheidungsmerkmal ist ausgereifte Compliance: direkte Auszahlung auf Bankkonten in vielen Ländern und das Reporting, das eine Finanzabteilung tatsächlich braucht.",
+  "coverage": "Akzeptiert Zahlungen weltweit. Die direkte Abrechnung auf ein Bankkonto ist in einer festgelegten Liste von Ländern möglich, die Abrechnung in Krypto deutlich breiter. Prüfen Sie die Liste von BitPay für Ihren Markt.",
+  "coverage_short": "Weltweit",
+  "methods.1.label": "Kryptowährung",
+  "methods.1.detail": "Eine große Auswahl an Coins und Tokens im Checkout",
+  "methods.2.label": "Stablecoins",
+  "methods.2.detail": "USDC, USDT, DAI, GUSD und weitere an den Dollar gekoppelte Tokens",
+  "integration.auth": "Ein BitPay-API-Token, serverseitig in PaymentHood gespeichert und mit jeder Rechnung gesendet, die PaymentHood erstellt und abruft",
+  "integration.webhook": "IPN-Callback, der nur dazu dient, die Zahlung zu finden; PaymentHood prüft keine Signatur darauf und liest die Rechnung über die API von BitPay zurück",
+  "integration.verification": "Serverseitige erneute Prüfung des Rechnungsstatus über die API von BitPay vor der Auftragserfüllung",
+  "faqs.1.q": "Kann ich in gewöhnlichem Geld bezahlt werden?",
+  "faqs.1.a": "Ja. BitPay rechnet in vielen Ländern per Banküberweisung in USD, EUR und GBP ab, sodass Sie Krypto akzeptieren können, ohne sie je zu halten. Alternativ können Sie die Abrechnung in mehreren Kryptowährungen wählen.",
+  "faqs.2.q": "Wie viele Kryptowährungen akzeptiert BitPay?",
+  "faqs.2.a": "Eine große Auswahl im Checkout, einschließlich der wichtigsten Stablecoins. Beachten Sie den Unterschied: Die Liste dessen, womit ein Käufer zahlen kann, ist viel länger als die Liste dessen, worin Sie abgerechnet werden können, und beide Listen ändern sich. Maßgeblich ist daher die Dokumentation von BitPay.",
+  "faqs.3.q": "Bin ich Kursschwankungen bei Krypto ausgesetzt?",
+  "faqs.3.a": "Nur wenn Sie es wollen. Diese Payment-Gateways stellen die Rechnung in Ihrer Preiswährung aus, fixieren den Kurs für ein kurzes Zeitfenster und rechnen dann je nach Ihrer Einstellung in Fiat oder Krypto mit Ihnen ab. Die Abrechnung in Fiat beseitigt das Risiko, die Abrechnung in Krypto behält es bei. Entscheiden Sie das, bevor Sie es aktivieren.",
+  "faqs.4.q": "Erhebt PaymentHood zusätzlich zu BitPay eigene Gebühren?",
+  "faqs.4.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von BitPay auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. BitPay stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\">Preise von PaymentHood</a>."
+}

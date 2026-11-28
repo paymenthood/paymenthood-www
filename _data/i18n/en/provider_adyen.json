@@ -23,5 +23,5 @@
   "faqs.3.q": "Can I use Adyen for some markets and another provider elsewhere?",
   "faqs.3.a": "Yes, by currency. Each payment profile in PaymentHood takes one currency, so Adyen can take the currencies you add it for while another provider takes the rest, and that is configured in the dashboard rather than in your checkout.",
   "faqs.4.q": "Does PaymentHood charge extra on top of Adyen?",
-  "faqs.4.a": "No. PaymentHood adds nothing to what Adyen charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Adyen bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.4.a": "No. PaymentHood adds nothing to what Adyen charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Adyen bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
 }

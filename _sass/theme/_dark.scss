@@ -266,6 +266,28 @@
       background: rgba(var(--blue-100-rgb), .2);
       color: #7cc7ff;
     }
+
+    // ---- the language selector, the same look --------------------------------------------------
+    .menu-lang-btn {
+      border-color: rgba(var(--blue-400-rgb), .55);
+      color: var(--blue-400);
+    }
+
+    .menu-lang .dropdown-menu {
+      border-color: var(--bs-border-color);
+      background: var(--gray-100);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+    }
+
+    .menu-lang .dropdown-item:hover,
+    .menu-lang .dropdown-item:focus {
+      background: rgba(var(--blue-100-rgb), .1);
+    }
+
+    .menu-lang .dropdown-item.active {
+      background: rgba(var(--blue-100-rgb), .2);
+      color: #7cc7ff;
+    }
   }
 
   @media (min-width: 992px) {
@@ -275,7 +297,8 @@
   }
 
   // Header over the hero keeps its white control; the stuck header follows the theme.
-  html[data-theme="dark"] .is-transparent:not(.has-fixed) .theme-switch-btn {
+  html[data-theme="dark"] .is-transparent:not(.has-fixed) .theme-switch-btn,
+  html[data-theme="dark"] .is-transparent:not(.has-fixed) .menu-lang-btn {
     border-color: rgba(255, 255, 255, .45);
     color: #fff;
   }

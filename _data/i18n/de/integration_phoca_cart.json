@@ -1,0 +1,19 @@
+{
+  "meta_title": "Payment-Gateway-Plugin für Phoca Cart",
+  "meta_description": "Akzeptieren Sie Einmalzahlungen in Ihrem Joomla-Shop über Phoca Cart.",
+  "product.hero_title_html": "Das Payment-Gateway,<br>gemacht für <span class=\"txt-blue-50\">Joomla-Shops</span>",
+  "faqs.1.q": "Welche Joomla- und Phoca-Cart-Versionen unterstützt das Plugin?",
+  "faqs.1.a": "PaymentHood für Phoca Cart erfordert Joomla 4.0 oder höher und eine aktuelle stabile Version von Phoca Cart. Getestet wird es mit Joomla 4 und Joomla 5 und den jeweils geforderten PHP-8.x-Versionen.",
+  "faqs.2.q": "Unterstützt PaymentHood wiederkehrende Zahlungen oder Abonnementzahlungen?",
+  "faqs.2.a": "Derzeit nicht. Die aktuelle Version unterstützt ausschließlich Einmalzahlungen im Checkout. Unterstützung für wiederkehrende Rechnungsstellung und Abonnements ist für eine künftige Version geplant.",
+  "faqs.3.q": "Wie erhalte ich einen PaymentHood-API-Schlüssel?",
+  "faqs.3.a": "Erstellen Sie ein kostenloses PaymentHood-Konto, verbinden Sie im Dashboard den gewünschten Zahlungsanbieter und generieren Sie einen API-Schlüssel. Fügen Sie diesen Schlüssel in die Einstellungen des PaymentHood-Plugins in Ihrer Joomla-Administration ein.",
+  "faqs.4.q": "Kann ich Zahlungen testen, bevor ich live gehe?",
+  "faqs.4.a": "Ja. Das Plugin hat einen Schalter für den Sandbox-Modus. Ist er aktiviert, laufen alle Transaktionen über die Testumgebung Ihres Zahlungsanbieters, sodass Sie den gesamten Checkout-Ablauf prüfen können, ohne echte Zahlungen abzuwickeln.",
+  "faqs.5.q": "Beeinflusst das Plugin das Bestell- und Rechnungssystem von Phoca Cart?",
+  "faqs.5.a": "Nein. Das Plugin dient ausschließlich als Brücke für die Zahlung. Alle Standardfunktionen von Phoca Cart (Aktualisierung des Bestellstatus, PDF-Rechnungen, E-Mail-Benachrichtigungen und Lagerverwaltung) funktionieren weiterhin genau so, wie Sie sie konfiguriert haben.",
+  "faqs.6.q": "Kostet die Nutzung des Plugins etwas?",
+  "faqs.6.a": "Nein. Das PaymentHood-Plugin für Phoca Cart lässt sich kostenlos herunterladen und nutzen. Sie zahlen nur die Transaktionsgebühren Ihres gewählten Zahlungsanbieters. PaymentHood erhebt weder einen Prozentsatz noch eine Gebühr pro Transaktion – unabhängig vom Volumen. Der optionale <a href=\"/pricing/\" class=\"txt-blue-100\">Premium-Tarif</a> ergänzt White-Label-Branding für den Checkout.",
+  "faqs.7.q": "Kann ich den Zahlungsanbieter wechseln, ohne das Plugin neu zu installieren?",
+  "faqs.7.a": "Ja. Der Anbieterwechsel erfolgt vollständig in Ihrem PaymentHood-Dashboard. Aktivieren Sie dort einfach einen anderen Anbieter; das Joomla-Plugin und die Konfiguration von Phoca Cart bleiben unverändert."
+}

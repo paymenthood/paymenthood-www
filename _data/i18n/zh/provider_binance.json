@@ -1,0 +1,23 @@
+{
+  "meta_title": "Binance Pay 支付网关集成",
+  "meta_description": "借助一款免费的 PaymentHood 插件，为 WooCommerce、WHMCS 等平台添加 Binance Pay 支付网关，无额外交易手续费。",
+  "region": "全球",
+  "summary": "Binance Pay 是一项商户支付服务，让 Binance 用户使用其交易所余额付款。由于转账在 Binance 内部完成，而不是在公共区块链上进行，因此即时结算且不产生网络 Gas 费；代价是它只能覆盖已经拥有 Binance 账户的用户。",
+  "coverage": "在 Binance 运营的全球各地均可使用，但在部分司法管辖区受当地法规限制或禁止。在依赖它之前，请先确认您所在市场是否可用。",
+  "coverage_short": "全球",
+  "methods.1.label": "Binance 钱包",
+  "methods.1.detail": "买家使用其 Binance 交易所余额付款",
+  "methods.2.label": "二维码",
+  "methods.2.detail": "在 Binance 应用中扫码支付",
+  "integration.auth": "API 密钥、私密密钥和商户 ID，请求经过签名，均保存在 PaymentHood 服务器端",
+  "integration.webhook": "PaymentHood 不向 Binance Pay 提供通知地址，也不校验通知签名，而是从 Binance Pay API 读回每笔订单",
+  "integration.verification": "履约前通过 Binance Pay API 在服务器端重新核查订单状态",
+  "faqs.1.q": "实际上谁可以使用 Binance Pay 付款？",
+  "faqs.1.a": "仅限拥有 Binance 账户且账户有余额的用户。这一群体在某些市场规模很大，在另一些市场则几乎为零，因此应将其视为面向特定人群的补充支付方式，而非通用支付方式。",
+  "faqs.2.q": "为什么它比链上加密货币支付更便宜？",
+  "faqs.2.a": "转账在 Binance 账户之间进行，而不经过区块链，因此没有网络费用，也无需等待确认。代价是双方都必须使用 Binance。",
+  "faqs.3.q": "我会受到加密货币价格波动的影响吗？",
+  "faqs.3.a": "几乎不会。PaymentHood 仅以美元接受 Binance Pay 付款，并为每笔订单创建等额的 USDT 金额（1 USDT 对应 1 美元），因此不涉及汇率，款项以 USDT（一种美元稳定币）进入您的 Binance 账户。持有还是兑换由您决定。",
+  "faqs.4.q": "PaymentHood 会在 Binance Pay 的费用之外额外收费吗？",
+  "faqs.4.a": "不会。PaymentHood 不会在 Binance Pay 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Binance Pay 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+}

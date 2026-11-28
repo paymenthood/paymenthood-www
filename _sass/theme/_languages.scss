@@ -1,0 +1,188 @@
+// What the translated pages need, as VpnHood.www has it: the tracking switch, the language selector,
+// and the few right-to-left rules a mirrored stylesheet cannot work out by itself.
+//
+// No class here contains "bg-": base.scss gives every [class*='bg-'] element position:relative.
+
+// ---- decorative tracking ---------------------------------------------------------------------
+// Letter-spacing is a Latin, Cyrillic and CJK decoration; it tears apart the joined letters of
+// Persian, Arabic and Hindi. Every decorative letter-spacing is written
+// `calc(<value> * var(--ph-tracking))`, so it folds to 0 there (VpnHood.www's --vh-tracking).
+:root {
+  --ph-tracking: 1;
+}
+
+[dir="rtl"],
+[lang="hi"] {
+  --ph-tracking: 0;
+}
+
+// ---- the language selector (_includes/lang-selector.html) -------------------------------------
+// The theme switch's look beside it: a pill with the globe and the page's language code that opens
+// a panel of the thirteen languages, each named in itself. Bootstrap's dropdown opens it, placed by
+// CSS (data-bs-display="static"), so a right-to-left page gets it mirrored like everything else.
+.menu-lang {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menu-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(var(--blue-400-rgb), .4);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--blue-400);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+  // Bootstrap's caret: the globe already says what the button is.
+  &:after {
+    display: none;
+  }
+
+  &:hover {
+    border-color: var(--blue-100);
+    background: rgba(var(--blue-100-rgb), .12);
+    color: var(--blue-100);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--blue-100);
+    outline-offset: 2px;
+  }
+}
+
+// Over the hero the header is a navy bar with white text.
+.is-transparent:not(.has-fixed) .menu-lang-btn {
+  border-color: rgba(255, 255, 255, .45);
+  color: #fff;
+
+  &:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+  }
+}
+
+// Placed here, not by Bootstrap's [data-bs-popper] rules: only the script adds that attribute, so
+// PurgeCSS, which reads the HTML, would strip them.
+.menu-lang .dropdown-menu {
+  top: 100%;
+  right: 0;
+  left: auto;
+  min-width: 12rem;
+  max-height: min(70vh, 36rem);
+  margin-top: 12px;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid #dbe4f7;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(var(--blue-600-rgb), .18);
+}
+
+.menu-lang .dropdown-item {
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: var(--blue-400);
+  font-size: 15px;
+  line-height: 1.2;
+
+  &:hover,
+  &:focus {
+    background: var(--blue-30);
+    color: var(--blue-400);
+  }
+
+  &.active {
+    background: rgba(var(--blue-100-rgb), .14);
+    color: #0a5fa3;
+    font-weight: 500;
+  }
+}
+
+// Inside the slide-in menu (below 992px): a full-width row, the languages listed under it in two
+// columns, as the theme switch lays out its three options.
+@media (max-width: 991px) {
+  .menu-btns > .menu-lang {
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-lang-btn {
+    justify-content: center;
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  // The slide-in menu is white even while the bar over the hero is navy: the button keeps its
+  // own colours there, not the white of the bar.
+  .is-transparent:not(.has-fixed) .menu-lang-btn {
+    border-color: rgba(var(--blue-400-rgb), .4);
+    color: var(--blue-400);
+  }
+
+  .menu-lang .dropdown-menu {
+    position: static;
+    width: 100%;
+    max-height: none;
+    margin-top: 6px;
+    box-shadow: none;
+  }
+
+  .menu-lang .dropdown-menu.show {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+}
+
+// ---- right to left (Persian, Arabic) ---------------------------------------------------------
+// Those pages load the *.rtl.css twin of every stylesheet, which scripts/rtl-css.mjs makes from the
+// built CSS with RTLCSS, so every left and right of the theme and of Bootstrap is swapped there with
+// no rule here. Below is only what a swap cannot know; RTLCSS leaves the block as written.
+/*! rtl:begin:ignore */
+[dir="rtl"] {
+  // Written left to right in every language: addresses, codes, and the prompts in code boxes.
+  input[type="email"],
+  input[type="url"],
+  input[type="tel"] {
+    direction: ltr;
+  }
+
+  code,
+  kbd,
+  samp {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  pre {
+    direction: ltr;
+    text-align: left;
+  }
+
+  // The logo strip is pictures moved by a Web Animation in the direction its script measures.
+  .linear-slider-block {
+    direction: ltr;
+  }
+
+  // An arrow points the way the reader goes. The glyph turns, not its box: the box's padding (the
+  // gap to the text, already mirrored) stays where it is.
+  .ti-arrow-right:before,
+  .ti-arrow-left:before,
+  .ti-angle-right:before,
+  .ti-angle-left:before {
+    display: inline-block;
+    transform: scaleX(-1);
+  }
+}
+/*! rtl:end:ignore */

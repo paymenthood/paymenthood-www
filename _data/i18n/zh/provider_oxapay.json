@@ -1,0 +1,23 @@
+{
+  "meta_title": "OxaPay 支付网关集成",
+  "meta_description": "通过一次 PaymentHood 集成接受 OxaPay 付款，适用地区：全球。免费插件，不收取 PaymentHood 交易手续费。",
+  "region": "全球",
+  "summary": "OxaPay 是一家面向中小型在线企业的加密货币支付网关，支持主流加密货币，包括 TRON、Ethereum 和 BNB 链上的 USDT。它的吸引力在于低门槛：无需冗长的入驻流程，并为常见的电子商务和主机平台提供现成插件。",
+  "coverage": "全球可用。入驻流程比老牌支付处理商更简便，这正是它吸引小型商户的主要原因。",
+  "coverage_short": "全球",
+  "methods.1.label": "加密货币",
+  "methods.1.detail": "Bitcoin、Ethereum、BNB、TON 等",
+  "methods.2.label": "稳定币",
+  "methods.2.detail": "TRC-20、ERC-20 和 BEP-20 上的 USDT，以及 USDC 和 DAI",
+  "integration.auth": "商户 API 密钥，保存在 PaymentHood 服务器端",
+  "integration.webhook": "回调仅用于找到付款；PaymentHood 不校验其签名，而是从 OxaPay API 读回账单",
+  "integration.verification": "履约前通过 OxaPay API 在服务器端重新核查账单状态",
+  "faqs.1.q": "为什么 USDT 网络很重要？",
+  "faqs.1.a": "USDT 存在于多条区块链上，且彼此不可互换。TRC-20 转账只需几美分；ERC-20 转账在繁忙时段可能花费数美元。提供客户实际使用的网络，决定了一笔付款是完成还是被放弃。",
+  "faqs.2.q": "我应该开启哪些币种？",
+  "faqs.2.a": "比您想象的少。TRC-20 上的 USDT 加上一两种主流币，就能覆盖现实中大部分加密货币支付交易量。冗长的列表只会让结账时难以选择，而不会提升转化。",
+  "faqs.3.q": "我会受到加密货币价格波动的影响吗？",
+  "faqs.3.a": "仅当您选择承担时才会。PaymentHood 以美元创建每张 OxaPay 账单，OxaPay 以付款人选择的币种报价。之后您持有该币种，或在开启 OxaPay 的 Auto Convert 时持有 USDT：兑换可消除风险敞口，持有该币种则保留风险敞口。请在启用之前做出决定。",
+  "faqs.4.q": "PaymentHood 会在 OxaPay 的费用之外额外收费吗？",
+  "faqs.4.a": "不会。PaymentHood 不会在 OxaPay 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。OxaPay 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+}

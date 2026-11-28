@@ -1,0 +1,21 @@
+{
+  "meta_title": "免费的 WHMCS 支付网关模块",
+  "meta_description": "为 WHMCS 添加支付网关，接受一次性和周期性付款。",
+  "product.audience": "客户",
+  "product.noun": "模块",
+  "product.hero_title_html": "您的 <span class=\"txt-blue-50\">WHMCS</span> 值得拥有的<br>支付网关",
+  "faqs.1.q": "PaymentHood 是否支持 WHMCS 订阅/自动付款？",
+  "faqs.1.a": "支持。当客户使用支持协议的支付方式（例如 PayPal、Stripe 或 Authorize.net）时，PaymentHood 会直接在服务商处创建订阅协议。WHMCS 之后生成的续费账单将自动扣款，客户无需任何操作。",
+  "faqs.2.q": "支持哪些 WHMCS 版本？",
+  "faqs.2.a": "PaymentHood 需要 WHMCS 8.0 或更高版本。它使用官方的 WHMCS 网关回调 API，因此升级后依然保持兼容。",
+  "faqs.3.q": "我需要 PaymentHood 账户吗？",
+  "faqs.3.a": "需要，使用该模块需要一个免费的 PaymentHood 账户。在 WHMCS 中启用该网关时，您会被重定向到 PaymentHood，使用您的电子邮件地址或 Google、Apple 账户注册。整个过程不到 30 秒，您的沙箱应用和正式应用会自动创建。",
+  "faqs.4.q": "可以在不重新安装模块的情况下切换支付服务商吗？",
+  "faqs.4.a": "当然可以。无论您使用哪家服务商，模块都保持不变。您在 PaymentHood 控制台中更换当前服务商，WHMCS 便会自动通过新服务商路由付款，无需重新配置。",
+  "faqs.5.q": "该模块免费吗？是否收取交易手续费？",
+  "faqs.5.a": "WHMCS 模块免费且开源（MIT 许可证），所有支付功能也都免费。无论交易量多大，PaymentHood 都不收取任何百分比或按笔费用。您只需支付所选支付服务商设定的支付处理费。可选的<a href=\"/pricing/\" class=\"txt-blue-100\">高级版套餐</a>可提供白标结账品牌定制。",
+  "faqs.6.q": "订阅付款失败会怎样？",
+  "faqs.6.a": "PaymentHood 会通过标准回调将失败的付款报告给 WHMCS。随后 WHMCS 会像对待其他任何网关一样，遵循其自身的重试和暂停规则。您可以在 WHMCS 的 Automation Settings 中配置这些规则。",
+  "faqs.7.q": "在哪里可以找到安装指南？",
+  "faqs.7.a": "完整的分步安装指南见<a href=\"/integrations/whmcs/installation/\" class=\"txt-blue-100\">WHMCS 安装指南</a>页面。其中每一步都配有截图，涵盖下载、上传、启用、注册和正式上线。"
+}

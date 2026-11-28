@@ -1,0 +1,22 @@
+{
+  "meta_title": "Zapper Ödeme Geçidi Entegrasyonu",
+  "meta_description": "Tek bir PaymentHood entegrasyonuyla Zapper ödemeleri kabul edin — Güney Afrika. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
+  "region": "Güney Afrika",
+  "summary": "Zapper, Güney Afrikalı bir QR kod ile ödeme uygulamasıdır. Müşteri ödeme adımında bir kodu (ekranda, bir faturada veya bir satış noktasında) tarar ve ödemeyi Zapper uygulamasında onaylar; böylece üye işyerinin sitesine hiçbir kart bilgisi girilmez. SnapScan ile doğrudan rekabet eder ve Güney Afrika'nın perakende ve konaklama sektörlerinde önemli bir kullanıcı tabanına sahiptir.",
+  "countries.1": "Güney Afrika",
+  "methods.1.label": "QR kod",
+  "methods.1.detail": "Müşteri ödeme adımında tarar ve Zapper uygulamasında onaylar",
+  "integration.auth": "Üye işyeri API kimlik bilgileri; PaymentHood'da sunucu tarafında saklanır",
+  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir. Barındırılan sayfa bildiriminin imzası sitenin API anahtarıyla kontrol edilir ve tutmazsa reddedilir; her bildirim yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.verification": "Sipariş teslim edilmeden önce ödeme durumunun sunucu tarafında yeniden kontrol edilmesi",
+  "faqs.1.q": "Zapper, SnapScan'den nasıl farklıdır?",
+  "faqs.1.a": "İkisi de Güney Afrika'nın QR cüzdanlarıdır ve müşteri tarafında aynı şekilde çalışır: tarayın, uygulamada onaylayın, bitti. Aralarındaki fark esas olarak kullanıcı tabanında ve onları benimseyen üye işyeri ağlarındadır. Hiçbiri her müşteriye ulaşmadığından, QR kod ile ödeme sunan üye işyerlerinin çoğu ikisini de sunar; PaymentHood arkasında bu ikinci bir entegrasyon değil, konsolda açıp kapatılan bir ayardır.",
+  "faqs.2.q": "Zapper üye işyeri hesabına ihtiyacım var mı?",
+  "faqs.2.a": "Evet. Doğrudan Zapper'a kaydolur ve üye işyeri kimlik bilgilerini PaymentHood'a bağlarsınız. Para Zapper'dan banka hesabınıza aktarılır; PaymentHood üye işyerinin parasını hiçbir zaman tutmaz.",
+  "faqs.3.q": "QR kod ile ödeme dönüşüme gerçekte nerede katkı sağlar?",
+  "faqs.3.a": "Mobil ağırlıklı trafikte ve fatura ya da sosyal medya üzerinden satışta; taranabilir bir kod göndermek, müşteriden telefonda kart bilgisi yazmasını istemekten daha hızlı olduğunda. Masaüstü ağırlıklı bir B2B ödeme sayfasında ise kartlar ve bankayla ödeme genellikle daha fazla hacim taşır.",
+  "faqs.4.q": "Zapper'ı kartlar ve anlık EFT ile birlikte çalıştırabilir miyim?",
+  "faqs.4.a": "Evet, hatta yapmalısınız. Her yöntem, diğerlerinin kaçırdığı müşterilere ulaşır. PaymentHood yapılandırılmış tüm yöntemleri tek ödeme sayfası ve tek entegrasyon üzerinden sunar.",
+  "faqs.5.q": "PaymentHood, Zapper işlemlerinden pay alıyor mu?",
+  "faqs.5.a": "Hayır. PaymentHood, Zapper ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Zapper kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood fiyatlandırması</a>."
+}

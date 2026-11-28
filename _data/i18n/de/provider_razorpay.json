@@ -1,0 +1,20 @@
+{
+  "meta_title": "Razorpay-Payment-Gateway-Integration",
+  "meta_description": "Akzeptieren Sie Zahlungen mit Razorpay über eine einzige PaymentHood-Integration – Indien. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
+  "region": "Indien",
+  "summary": "Razorpay ist das führende Payment-Gateway Indiens, und sein entscheidendes Merkmal ist UPI – das Echtzeit-Konto-zu-Konto-Verfahren, über das inzwischen die Mehrheit der digitalen Zahlungen in Indien läuft. Einem Checkout in Indien ohne UPI fehlt die Zahlungsart, zu der die meisten Kunden zuerst greifen.",
+  "countries.1": "Indien",
+  "methods.1.label": "Karten",
+  "methods.1.detail": "Visa, Mastercard, American Express, RuPay und Diners Club",
+  "integration.auth": "Key ID und Key Secret, serverseitig in PaymentHood gespeichert",
+  "integration.webhook": "Es wird kein Webhook verwendet; PaymentHood liest jeden Zahlungslink und die zugehörige Zahlung stattdessen über die API von Razorpay zurück",
+  "integration.verification": "Serverseitige erneute Prüfung des Zahlungsstatus über die API von Razorpay vor der Auftragserfüllung",
+  "faqs.1.q": "Muss ich UPI unterstützen?",
+  "faqs.1.a": "Wenn Sie an indische Verbraucher verkaufen, praktisch ja. Über UPI läuft der Großteil des digitalen Zahlungsvolumens in Indien, und die Annahme kostet weniger als bei Karten. Ein indischer Checkout nur mit Karten verliert einen großen Teil der Bestellungen. Die Razorpay-Anbindung von PaymentHood bietet UPI allerdings nicht an: Sie nimmt keine INR an, sondern nur Fremdwährungen wie USD, EUR und GBP für internationale Kartenzahlungen.",
+  "faqs.2.q": "Kann ich internationale Zahlungen akzeptieren?",
+  "faqs.2.a": "Ja. Razorpay unterstützt für internationale Karten eine große Zahl an Währungen, mit Abrechnung in INR auf Ihr indisches Bankkonto. Die internationale Annahme erfordert meist eine separate Freigabe; klären Sie sie daher vor dem Livegang.",
+  "faqs.3.q": "Brauche ich eine indische Gesellschaft?",
+  "faqs.3.a": "In der Regel ja. Razorpay nimmt in Indien registrierte Unternehmen auf. Wenn Sie ohne ein solches nach Indien verkaufen, ist ein Anbieter als Merchant of Record meist der praktikablere Weg.",
+  "faqs.4.q": "Erhebt PaymentHood zusätzlich zu Razorpay eigene Gebühren?",
+  "faqs.4.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von Razorpay auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. Razorpay stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\">Preise von PaymentHood</a>."
+}

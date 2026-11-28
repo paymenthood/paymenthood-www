@@ -32,7 +32,7 @@
 .integrations-menu-head {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: .14em;
+  letter-spacing: calc(.14em * var(--ph-tracking));
   text-transform: uppercase;
   color: rgba(255, 255, 255, .55);
   padding: 14px 16px 8px;

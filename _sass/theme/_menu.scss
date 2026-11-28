@@ -399,3 +399,26 @@
     padding: 10px 15px;
   }
 }
+
+// ---- narrow desktop spacing (992-1199px) ----
+// The tightest desktop row. With the longest languages' labels (French, Portuguese, Russian,
+// Turkish), 10px a side at 15px folded a label and pushed the "Start free" button onto a second line, and
+// the taller header covered the page title. Measured in every language at 992, 1100 and 1199px, with
+// room left for another system's wider font metrics (+0.3px letter-spacing still fits).
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .menu > .menu-item > a {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 14px;
+  }
+  .menu-btns {
+    margin-left: 4px;
+  }
+  .menu-btns > li {
+    padding: 6px 4px;
+  }
+  .menu-btns .vh-btn {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}

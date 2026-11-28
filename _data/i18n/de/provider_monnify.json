@@ -1,0 +1,22 @@
+{
+  "meta_title": "Monnify-Payment-Gateway-Integration",
+  "meta_description": "Akzeptieren Sie Zahlungen mit Monnify über eine einzige PaymentHood-Integration – Nigeria. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
+  "region": "Nigeria",
+  "summary": "Monnify ist das Payment-Gateway von Moniepoint für nigerianische Händler und basiert auf reservierten virtuellen Konten: Jede Transaktion erhält eine eigene Kontonummer, der Kunde überweist aus einer beliebigen Banking-App darauf, und die Zahlung wird sofort bestätigt. Daneben gibt es Karten, USSD und Bargeld bei Agenten.",
+  "countries.1": "Nigeria",
+  "methods.1.label": "Banküberweisung",
+  "methods.1.detail": "Eine einmalige virtuelle Kontonummer, für jede Transaktion neu erzeugt",
+  "methods.2.label": "Karten",
+  "methods.2.detail": "Verve, Mastercard und Visa mit 3-D Secure",
+  "integration.auth": "API-Schlüssel und Secret Key, die gegen ein Bearer-Token getauscht werden, plus der Vertragscode, unter dem jede Zahlung erfolgt, serverseitig in PaymentHood gespeichert",
+  "integration.webhook": "Empfang über eine PaymentHood-URL mit geheimem Schlüssel; die Signatur der Zahlungsbenachrichtigung wird nicht geprüft, daher identifizieren ihre Nutzdaten nur die Zahlung, und ihrem Status wird nie vertraut",
+  "integration.verification": "Serverseitige erneute Prüfung des Transaktionsstatus über die API von Monnify vor der Auftragserfüllung",
+  "faqs.1.q": "Wie funktioniert der Ablauf mit virtuellem Konto?",
+  "faqs.1.a": "Monnify erzeugt für genau diese Transaktion eine eigene Kontonummer. Der Kunde überweist den exakten Betrag aus jeder nigerianischen Banking-App oder per USSD-Code, und die Zahlung wird automatisch zugeordnet und bestätigt. Das Konto ist kurzlebig, etwa 40 Minuten, sodass ein abgebrochener Checkout kein zahlbares Konto zurücklässt.",
+  "faqs.2.q": "Was passiert, wenn der Kunde nach Ablauf des Kontos zahlt?",
+  "faqs.2.a": "PaymentHood übernimmt das Ergebnis aus der API von Monnify. Meldet Monnify eine Zahlung als bezahlt, nachdem PaymentHood sie als abgelaufen geschlossen hat, wird die Zahlung behalten und zu Ihrer Prüfung zurückgehalten, bis eine Person aus Ihrem Team sie freigibt. Eine Überweisung unter dem Betrag wird ebenso zurückgehalten, eine darüber gilt als bezahlt.",
+  "faqs.3.q": "Können Kunden bar bezahlen?",
+  "faqs.3.a": "Der Monnify-Checkout von PaymentHood bietet Karte und Banküberweisung an; die Barzahlung von Monnify an Standorten von Moniepoint-Agenten gehört nicht zu seinen Zahlungsarten.",
+  "faqs.4.q": "Erhebt PaymentHood zusätzlich zu Monnify eigene Gebühren?",
+  "faqs.4.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von Monnify auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. Monnify stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\">Preise von PaymentHood</a>."
+}

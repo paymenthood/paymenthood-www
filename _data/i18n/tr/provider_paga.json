@@ -1,0 +1,20 @@
+{
+  "meta_title": "Paga Ödeme Geçidi Entegrasyonu",
+  "meta_description": "Tek bir PaymentHood entegrasyonuyla Paga ödemeleri kabul edin — Nijerya. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
+  "region": "Nijerya",
+  "summary": "Paga, cüzdanı ve ülke çapındaki temsilci ağıyla Nijerya'nın en köklü mobil para operatörlerinden biridir. Üye işyeri tahsilat araçları cüzdan ödemelerini, banka USSD'sini ve ödeme bağlantılarını kapsar; bunlar ne kartı ne de akıllı telefon bankacılık uygulaması olan müşterilere ulaşır.",
+  "countries.1": "Nijerya",
+  "methods.1.label": "Paga cüzdanı",
+  "methods.1.detail": "Müşteri ödemeyi Paga cüzdanından onaylar",
+  "integration.auth": "Paga'nın Collect API'sine giden her istekle gönderilen genel kimlik ve parola, ayrıca her isteğin hash'ini oluşturan ve Paga'nın geri çağrılarını kontrol eden HMAC anahtarı; PaymentHood'da sunucu tarafında saklanır",
+  "integration.webhook": "İmzalı ödeme bildirimi; sipariş serbest bırakılmadan önce doğrulanır",
+  "integration.verification": "Sipariş teslim edilmeden önce işlem durumunun Paga API'sinde sunucu tarafında sorgulanması",
+  "faqs.1.q": "Paga, bir kart ödeme geçidinin ulaşamadığı kimlere ulaşır?",
+  "faqs.1.a": "Kartı olmayan müşteriler. Paga cüzdanı, banka USSD'si ve acente ağı üzerinden tahsilat yapar; PaymentHood'un Paga bağlantısı ödemeyi müşterinin Paga cüzdanından alır ve yalnızca kart sunan bir ödeme sayfasının hizmet veremediği kişilere ulaşır.",
+  "faqs.2.q": "Ödeme bağlantıları online bir mağaza için faydalı mı?",
+  "faqs.2.a": "Satışın büyük kısmının bir mağaza vitrini yerine WhatsApp ve Instagram üzerinden yapıldığı Nijerya'da, beklediğinizden daha faydalıdır. Bir bağlantı, ödeme sayfası olmadan bir sohbeti ödenmiş bir siparişe dönüştürür.",
+  "faqs.3.q": "Nijerya'da banka havalesi neden bu kadar önemli?",
+  "faqs.3.a": "Kart kullanımı havale kullanımından düşüktür ve kart reddi sık görülür. Tek seferlik sanal hesap numarası sunan bir ödeme sayfası (müşteri herhangi bir bankacılık uygulamasından transfer yapar ve ödeme saniyeler içinde onaylanır), yalnızca kart sunan bir sayfadan belirgin şekilde daha iyi dönüşüm sağlar. Etkinleştirilmesi gereken en önemli yerel yöntem budur.",
+  "faqs.4.q": "PaymentHood, Paga ücretlerinin üzerine ek ücret alıyor mu?",
+  "faqs.4.a": "Hayır. PaymentHood, Paga ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Paga kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\">PaymentHood fiyatlandırması</a>."
+}

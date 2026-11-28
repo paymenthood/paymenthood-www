@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Klarna Payment Gateway Integration",
+    "meta_description": "Accept Klarna payments through one PaymentHood integration — Europe / US. Free plugins, no PaymentHood transaction fee.",
+    "region": "Europe / US",
+    "summary": "Klarna is a buy-now-pay-later provider: the shopper splits the purchase into instalments or defers it, and the merchant is paid in full up front with Klarna carrying the credit risk. It raises average order value on considered purchases, which is why it sits alongside cards rather than replacing them.",
+    "countries.1": "Sweden",
+    "countries.2": "Norway",
+    "countries.3": "Denmark",
+    "countries.4": "Finland",
+    "countries.5": "Germany",
+    "countries.6": "United Kingdom",
+    "countries.7": "United States",
+    "methods.1.label": "Pay in instalments",
+    "methods.1.detail": "The order is split into scheduled payments",
+    "methods.2.label": "Pay later",
+    "methods.2.detail": "The shopper is invoiced after delivery",
+    "methods.3.label": "Pay now",
+    "methods.3.detail": "Immediate payment through Klarna's checkout",
+    "integration.auth": "API username and password plus the merchant's Klarna market, a country and its currency, held server-side in PaymentHood; the country picks Klarna's regional API, and the profile takes payments in that currency only",
+    "integration.webhook": "None. Klarna is given no notification address and PaymentHood takes no Klarna notice, so no inbound message can mark a payment paid; PaymentHood reads it from Klarna's API when the shopper returns and on its own scheduled checks",
+    "integration.verification": "Server-side order status re-check against the Klarna API before fulfilment",
+    "faqs.1.q": "Do I carry the credit risk with Klarna?",
+    "faqs.1.a": "No. Klarna pays you the full order value and takes on the customer's repayment risk, which is the core of the product. In exchange Klarna's per-transaction fee is materially higher than a card fee.",
+    "faqs.2.q": "Which markets does Klarna cover?",
+    "faqs.2.a": "The Nordics, Germany, the United Kingdom and the United States, in SEK, NOK, DKK, EUR, GBP and USD. Availability is defined per market, so confirm your specific one with Klarna.",
+    "faqs.3.q": "When is buy-now-pay-later worth the higher fee?",
+    "faqs.3.a": "On considered purchases with a large enough basket that the instalment option changes the decision — furniture, electronics, travel. On low-value repeat purchases the fee rarely pays for itself.",
+    "faqs.4.q": "Does PaymentHood charge extra on top of Klarna?",
+    "faqs.4.a": "No. PaymentHood adds nothing to what Klarna charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Klarna bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  }
+}

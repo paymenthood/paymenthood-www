@@ -30,7 +30,7 @@
   "faqs.3.q": "How do I switch payment providers?",
   "faqs.3.a": "You activate the new provider in your PaymentHood dashboard and it takes effect immediately. There is no code change, no redeployment and no new plugin to install, because your integration talks to PaymentHood rather than to the provider directly. Stored customer tokens stay valid because they were issued by the provider, not by us.",
   "faqs.4.q": "Does PaymentHood charge extra for using a payment provider?",
-  "faqs.4.a": "No. PaymentHood takes no percentage and no per-transaction cut at any volume, whichever providers you enable. Each provider bills you directly for its own processing fees on the terms you agreed with them. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost.",
+  "faqs.4.a": "No. PaymentHood takes no percentage and no per-transaction cut at any volume, whichever providers you enable. Each provider bills you directly for its own processing fees on the terms you agreed with them. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost.",
   "faqs.5.q": "Which payment provider should I choose?",
   "faqs.5.a": "Start from where your customers actually are rather than from a fee table. The provider that settles in your customers' currency and supports the methods they already use will usually beat a cheaper one they cannot pay with. Because switching later costs nothing, the first choice matters far less than it does with a direct integration.",
   "faqs.6.q": "What is the difference between a payment gateway and payment orchestration?",

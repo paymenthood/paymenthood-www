@@ -1,0 +1,22 @@
+{
+  "meta_title": "Stitch Bankayla Ödeme Entegrasyonu",
+  "meta_description": "Tek bir ücretsiz PaymentHood eklentisiyle Stitch ödeme geçidini WooCommerce, WHMCS ve daha fazlasına ekleyin — Güney Afrika, ek işlem ücreti yok.",
+  "region": "Güney Afrika",
+  "summary": "Stitch, doğrudan banka API'leri üzerine kurulu Güney Afrikalı bir ödeme platformudur. Tek bir Stitch entegrasyonu kartlara, manuel ve doğrudan EFT'ye, Capitec Pay, Absa Pay ve Nedbank Direct gibi bankaların kendi ödeme altyapılarına ve Güney Afrikalı alıcıların beklediği mobil cüzdanlara ve şimdi al, sonra öde seçeneklerine ulaşır; üye işyerinin her bankayla ayrı bir entegrasyon pazarlığı yapmasına gerek kalmaz.",
+  "countries.1": "Güney Afrika",
+  "methods.1.label": "Banka API'leri",
+  "methods.1.detail": "Bankayla ödeme: müşteri Stitch'in sayfasında bankasını seçer ve ödemeyi kendi hesabından onaylar",
+  "integration.auth": "Bir erişim token'ı karşılığında kullanılan OAuth istemci kimliği ve istemci sırrı, ayrıca ödemelerin yatırıldığı banka hesabı (hesap adı, banka ve hesap numarası); tümü PaymentHood'da sunucu tarafında saklanır",
+  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir. PaymentHood bunun imzasını kontrol etmez; bu yüzden içerik yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.verification": "Sipariş teslim edilmeden önce ödeme durumunun Stitch üzerinden sunucu tarafında yeniden kontrol edilmesi",
+  "faqs.1.q": "Stitch, normal bir kart ödeme geçidinin yapmadığı neyi yapar?",
+  "faqs.1.a": "Stitch doğrudan Güney Afrika bankalarının API'lerine bağlanır; böylece müşteri kart bilgisi girmek yerine kendi bankasının kimlik doğrulama akışı içinden (Capitec Pay, Absa Pay veya Nedbank Direct EFT) ödeme yapabilir. Güney Afrika'da bankaların kendi altyapıları genellikle kartlardan daha yüksek oranda onay alır; bunları sunmanın pratik nedeni de budur.",
+  "faqs.2.q": "Stitch'i doğrudan entegre etmek yerine neden PaymentHood üzerinden yönlendirmeli?",
+  "faqs.2.a": "İki neden var. Birincisi, ödeme sayfanızı yeniden kurmadan ileride sağlayıcı ekleme veya değiştirme seçeneğini korursunuz. İkincisi, PaymentHood her doğrudan entegrasyonun zaten yeniden kurmak zorunda olduğu kısımları üstlenir: idempotency ve Stitch'in API'sine karşı sunucu tarafında yeniden doğrulama. Yalnızca Stitch kullanacaksanız doğrudan entegrasyon makul bir seçimdir.",
+  "faqs.3.q": "Stitch tekrarlayan ödemeleri destekliyor mu?",
+  "faqs.3.a": "Stitch, tekrarlayan tahsilat için DebiCheck ile doğrulanmış otomatik ödeme talimatları sunar, ancak PaymentHood'un Stitch bağlantısı bunları kullanmaz. Tek seferlik bankayla ödemeler alır: yenileme faturası dahil her ödeme, müşteri tarafından Stitch'in sayfasında yapılır.",
+  "faqs.4.q": "Stitch hangi para birimlerini destekliyor?",
+  "faqs.4.a": "Güney Afrika Randı (ZAR). Sınır ötesi para birimleri için PaymentHood konsolunuzda ikinci bir sağlayıcı ekleyip para birimine göre yönlendirin; ödeme sayfası entegrasyonunuz değişmez.",
+  "faqs.5.q": "PaymentHood, Stitch ücretlerinin üzerine ücret alıyor mu?",
+  "faqs.5.a": "Hayır. PaymentHood, Stitch ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Stitch kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood fiyatlandırması</a>."
+}

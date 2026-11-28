@@ -1,0 +1,63 @@
+Brazilian Portuguese glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+Contact Us as the menu item (nav_contact) = Contato: the header row has no room for more; elsewhere = Fale Conosco
+These are the ones a translator cannot get right from a single string alone.
+Premium = Premium (never translated) · Free (plan name) = Grátis
+Start Free = Começar grátis · Get Started = Começar · Create Free Account = Criar conta grátis · Create Your Free Account = Crie sua conta grátis
+Download Plugin = Baixar plugin · Download Module = Baixar módulo · View Plugin = Ver plugin · Free Plugin = Plugin grátis
+Read more = Leia mais · View All = Ver tudo · Browse all providers = Ver todos os provedores · + More Providers = + Mais provedores
+Available on request = Disponível mediante solicitação · On request = Mediante solicitação · Supported = Suportado
+Integrations = Integrações · Providers = Provedores · Payment Providers = Provedores de pagamento · Pricing = Preços
+Trust Center = Central de Confiança · Shared Security Responsibility Model = Modelo de responsabilidade compartilhada pela segurança
+Payment Infrastructure = Infraestrutura de pagamentos · Launch Checklist = Checklist de lançamento
+Installation Guide / Install guide = Guia de instalação · Setup guide = Guia de configuração · Setup = Configuração
+Payment methods = Formas de pagamento · One-Time Payment = Pagamento único · Subscription = Assinatura · PaymentHood fee = Taxa do PaymentHood
+As VpnHood.www has them: Contact Us = Fale Conosco · About Us = Sobre Nós · Frequently Asked Questions = Perguntas Frequentes · Terms of Use = Termos de Uso · Privacy Policy = Política de Privacidade · Home = Início · Back to Home = Voltar ao início · (opens in new tab) = (abre em nova aba)
+Legal (footer) = Jurídico · Quick Access = Acesso rápido · Report a Vulnerability = Relatar uma vulnerabilidade
+Colour theme = Tema de cores · Default = Padrão · Light = Claro · Dark = Escuro · Reject = Rejeitar · Cookie settings = Configurações de cookies
+Start Chatting → = Iniciar conversa → · Typically replies instantly = Costuma responder na hora
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = orquestração de pagamentos (plataforma / camada de orquestração)
+payment provider = provedor de pagamento · payment gateway = gateway de pagamento · payment processor = processador de pagamentos
+payment method = forma de pagamento (never método) · hosted payment page = página de pagamento hospedada
+checkout = checkout · white-label checkout = checkout white-label · merchant = lojista · buyer / payer = comprador / pagador
+module = módulo · extension (Joomla) = extensão · console = console · dashboard = painel
+app (a merchant's sandbox and live apps) = app (never aplicativo) · sandbox = sandbox · live mode = modo de produção
+API key = chave de API · webhook = webhook · notice / notification = notificação · signature / signed = assinatura / assinado ("assinatura do webhook" where subscription could be read)
+fulfilment = liberação do pedido · verify a payment before fulfilment = verificar o pagamento antes de liberar o pedido
+retry = nova tentativa · failover = failover · routing / route = roteamento / rotear
+settlement = liquidação · payout = repasse · refund = reembolso (total, parcial) · chargeback = chargeback · dispute = contestação · card testing = teste de cartões
+recurring payment = pagamento recorrente · subscription = assinatura · dunning = recuperação de pagamentos recusados
+invoice = fatura · billing (engine) = (sistema de) faturamento · reconciliation = conciliação
+multi-currency = multimoeda · settlement currency = moeda de liquidação · approval rate = taxa de aprovação · decline / declined = recusa / recusado
+strong customer authentication = autenticação forte do cliente · saved card = cartão salvo
+transaction fee = taxa por transação · processing fee = taxa de processamento · onboarding = onboarding · compliance = conformidade
+PCI DSS scope = escopo do PCI DSS · sub-processor = suboperador (LGPD's word) · data controller = controlador · self-assessment = autoavaliação
+vulnerability disclosure = divulgação de vulnerabilidades · hall of fame = Hall da Fama · outage = interrupção
+uptime / downtime = disponibilidade / indisponibilidade · rate limit = limite de requisições
+account hold = bloqueio da conta · rolling reserve = reserva rotativa · statement descriptor = descrição na fatura do cartão
+Kept in English: timeout, stablecoin, on-chain, mobile money, Instant EFT, vibe coding.
+digital wallets = carteiras digitais · buy now, pay later = compre agora, pague depois · QR payments = pagamentos por QR code
+bank redirect = redirecionamento bancário · crypto payments = pagamentos em cripto · AI app builder = criador de apps com IA
+cardholder data = dados do titular do cartão
+
+PROSE — preferred wording in running text; a preference, not a ban.
+provider = provedor for the company; gateway only where English says gateway · store / shop = loja
+"payment" in compounds: plural for the field (orquestração de pagamentos), singular for one payment's things (página de pagamento)
+download (verb) = baixar · website = site · open source = código aberto
+
+KEYWORDS — meta_title and meta_description keys ONLY. Brazilian merchants search "gateway de pagamento",
+"orquestração de pagamentos", "receber pagamentos online", "plugin de pagamento WooCommerce",
+"módulo de pagamento WHMCS" and "vários gateways de pagamento".
+
+RULES
+- Address the reader as "você"; possessives without the article ("seu provedor", "sua loja").
+- Buttons use the infinitive ("Baixar plugin", "Ver tudo"), fixed NAMES excepted; instructions in running text use the "você" imperative ("Instale", "Acesse").
+- Headings and buttons in sentence case, NAMES excepted; after a colon, lower case unless a name follows.
+- Genders: o PaymentHood, o gateway, o checkout, o webhook, o app, a API. [noun] is plugin or módulo, both masculine ("o [noun]", "[noun] gratuito").
+- Before [name], [biller] or [platform] use no gendered article: "com [name]", or put a noun first ("o provedor [name]", "a plataforma [platform]").
+- Prices come from placeholders: "[premium_price]/mês". Numbers 1.000 and 2,5; percentages without a space ("0%").
+- Quotation marks in prose are “ ”. Brazilian words, never Portugal's (contato, equipe, usuário, tela).
+- months = janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro (lower case) · date_format = [d] de [month] de [y]

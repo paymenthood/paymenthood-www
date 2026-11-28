@@ -136,7 +136,10 @@
     });
     document.addEventListener('visibilitychange', schedule);
 
-    // Swipe on touch screens.
+    // A right-to-left page (Persian, Arabic) reads, swipes and places the controls the other way.
+    var rtl = document.documentElement.dir === 'rtl';
+
+    // Swipe on touch screens: towards the start of the line is the next slide.
     var startX = 0;
     var startY = 0;
     root.addEventListener('touchstart', function (event) {
@@ -149,7 +152,7 @@
         var dx = touch.clientX - startX;
         var dy = touch.clientY - startY;
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-            show(index + (dx < 0 ? 1 : -1));
+            show(index + ((dx < 0) !== rtl ? 1 : -1));
             setPaused(true);
         }
     }, { passive: true });
@@ -165,7 +168,8 @@
         var x = 0, y = 0, el = anchor;
         while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
         if (el !== root) return;
-        ctrl.style.left = (x + anchor.offsetWidth + 14) + 'px';
+        // After the button in the reading direction: on its left on a right-to-left page.
+        ctrl.style.left = (rtl ? x - ctrl.offsetWidth - 14 : x + anchor.offsetWidth + 14) + 'px';
         ctrl.style.top = Math.round(y + (anchor.offsetHeight - ctrl.offsetHeight) / 2) + 'px';
     }
 

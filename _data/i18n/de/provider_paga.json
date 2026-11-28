@@ -1,0 +1,20 @@
+{
+  "meta_title": "Paga-Payment-Gateway-Integration",
+  "meta_description": "Akzeptieren Sie Zahlungen mit Paga über eine einzige PaymentHood-Integration – Nigeria. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
+  "region": "Nigeria",
+  "summary": "Paga ist einer der am längsten tätigen Mobile-Money-Anbieter Nigerias, mit einer Wallet und einem landesweiten Agentennetz. Seine Inkasso-Werkzeuge für Händler umfassen Wallet-Zahlungen, Bank-USSD und Zahlungslinks und erreichen Kunden, die weder eine Karte noch eine Banking-App auf dem Smartphone haben.",
+  "countries.1": "Nigeria",
+  "methods.1.label": "Paga-Wallet",
+  "methods.1.detail": "Der Kunde autorisiert die Zahlung aus seiner Paga-Wallet",
+  "integration.auth": "Public ID und Passwort, die mit jeder Anfrage an die Collect API von Paga gesendet werden, und der HMAC-Schlüssel, der jede Anfrage hasht und die Callbacks von Paga prüft, serverseitig in PaymentHood gespeichert",
+  "integration.webhook": "Signierte Zahlungsbenachrichtigung, geprüft, bevor eine Bestellung freigegeben wird",
+  "integration.verification": "Serverseitige Abfrage des Transaktionsstatus über die API von Paga vor der Auftragserfüllung",
+  "faqs.1.q": "Wen erreicht Paga, den ein Karten-Gateway nicht erreicht?",
+  "faqs.1.a": "Kunden ohne Karte. Paga kassiert über seine Wallet, Bank-USSD und sein Agentennetz, und die Paga-Anbindung von PaymentHood nimmt Zahlungen aus der Paga-Wallet des Kunden an. Damit erreicht sie Menschen, die ein Checkout nur mit Karten nicht bedienen kann.",
+  "faqs.2.q": "Sind Zahlungslinks für einen Online-Shop nützlich?",
+  "faqs.2.a": "Mehr, als Sie erwarten würden, in Nigeria, wo viel über WhatsApp und Instagram verkauft wird statt in einem Online-Shop. Ein Link macht aus einem Chat eine bezahlte Bestellung, ganz ohne Checkout-Seite.",
+  "faqs.3.q": "Warum ist die Banküberweisung in Nigeria so wichtig?",
+  "faqs.3.a": "Karten sind weniger verbreitet als Überweisungen, und Kartenablehnungen sind häufig. Ein Checkout, der eine einmalige virtuelle Kontonummer anbietet, bei der der Kunde aus jeder Banking-App überweist und die Zahlung in Sekunden bestätigt wird, konvertiert deutlich besser als einer, der nur Karten anbietet. Es ist die wichtigste lokale Zahlungsart, die Sie aktivieren können.",
+  "faqs.4.q": "Erhebt PaymentHood zusätzlich zu Paga eigene Gebühren?",
+  "faqs.4.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von Paga auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. Paga stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\">Preise von PaymentHood</a>."
+}

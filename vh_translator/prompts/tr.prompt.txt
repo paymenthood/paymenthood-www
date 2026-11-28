@@ -1,0 +1,71 @@
+Turkish glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+Contact Us as the menu item (nav_contact) = İletişim: the header row has no room for more; elsewhere = Bize Ulaşın
+These are the ones a translator cannot get right from a single string alone.
+Premium = Premium (never translated; suffixes take an apostrophe: Premium'a, Premium'da)
+Free (plan name) = Ücretsiz · Free Plugin = Ücretsiz Eklenti · Free & Open Source = Ücretsiz ve Açık Kaynak
+Start Free = Ücretsiz Başlayın · Get Started = Hemen Başlayın · Ready to Get Started? = Başlamaya Hazır mısınız?
+Create Free Account = Ücretsiz Hesap Oluşturun
+Download (the) Plugin = Eklentiyi İndirin · Download Module = Modülü İndirin · View Plugin = Eklentiyi İnceleyin
+Read more = Devamını okuyun · View All = Tümünü Görün
+Browse all providers = Tüm sağlayıcılara göz atın · Browse providers = Sağlayıcılara göz atın
+Report a Vulnerability = Güvenlik Açığı Bildirin · Start Chatting → = Sohbete Başlayın →
+Available on request = Talep üzerine sunulur · On request = Talep üzerine · Supported = Destekleniyor · None = Yok
+Integrations = Entegrasyonlar · Providers = Sağlayıcılar · Pricing = Fiyatlandırma
+Trust Center = Güven Merkezi · Shared Security Responsibility Model = Paylaşılan Güvenlik Sorumluluğu Modeli
+Payment Infrastructure = Ödeme Altyapısı · Launch Checklist = Canlıya Geçiş Kontrol Listesi
+Installation Guide = Kurulum Kılavuzu · Install guide / Setup guide = Kurulum kılavuzu · Setup / Installation = Kurulum
+Orchestration vs Single Gateway = Orkestrasyon ve Tek Ödeme Geçidi · How PaymentHood fits = PaymentHood nerede devreye girer?
+One-Time Payment = Tek Seferlik Ödeme · Subscription = Abonelik · Refunds = İadeler · Credentials = Kimlik Bilgileri
+Compliance = Uyum · Compatibility = Uyumluluk (two labels, never the same word)
+Colour theme = Renk teması · Light = Açık · Dark = Koyu · Default = Varsayılan
+We use cookies = Çerez kullanıyoruz · Accept = Kabul Edin · Reject = Reddedin · Cookie settings = Çerez ayarları
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = ödeme orkestrasyonu (layer: orkestrasyon katmanı)
+payment provider = ödeme sağlayıcısı · payment gateway = ödeme geçidi · payment processor = ödeme işlemcisi
+payment method = ödeme yöntemi · local payment methods = yerel ödeme yöntemleri
+checkout = ödeme sayfası (the step: ödeme adımı) · hosted payment page = barındırılan ödeme sayfası
+merchant = üye işyeri (to the reader: işletmeniz) · store / shop = mağaza
+buyer / customer / payer = alıcı / müşteri / ödemeyi yapan
+plugin = eklenti · module (WHMCS) = modül · extension (Joomla) = uzantı
+console / dashboard (PaymentHood's) = konsol (PaymentHood konsolu) · a provider's own Dashboard = panel ([biller] panelinizde)
+app = uygulama · sandbox = sandbox · live mode = canlı mod
+API key = API anahtarı · credentials = kimlik bilgileri · webhook = webhook · notice / notification = ödeme bildirimi
+signature, signed = imza, imzalı · verify a payment before fulfilment = siparişi teslim etmeden önce ödemeyi doğrulamak · fulfilment = sipariş teslimi
+idempotency, idempotent = kept in English
+failover = yedeğe geçiş (never yük devretme) · routing = yönlendirme · route a payment = ödemeyi yönlendirmek
+authorization = provizyon · capture = tahsilat · settlement = hesaba aktarım · payout = hak ediş ödemesi
+refund (full, partial) = iade (tam iade, kısmi iade) · chargeback = ters ibraz · dispute = itiraz · fraud = dolandırıcılık · card testing = kart testi saldırısı
+recurring payment = tekrarlayan ödeme · dunning = tahsilat takibi · billing = faturalandırma · billing engine = faturalandırma motoru
+reconciliation = mutabakat · multi-currency = çoklu para birimi
+approval rate = onay oranı · decline = red (reddedilen ödeme) · strong customer authentication = güçlü müşteri kimlik doğrulaması (SCA)
+saved card = kayıtlı kart · tokenization = tokenizasyon · white-label checkout = white-label ödeme sayfası
+transaction fee = işlem ücreti · processing fee = işlem komisyonu · onboarding = başvuru süreci
+PCI DSS scope = PCI DSS kapsamı · sub-processor = alt işleyen · shared responsibility = paylaşılan sorumluluk · self-assessment = öz değerlendirme
+vulnerability disclosure = güvenlik açığı bildirimi · hall of fame = Onur Listesi
+uptime = uptime · downtime = kesinti süresi · outage = kesinti · rate limit = istek sınırı
+account hold = hesap blokesi · rolling reserve = döner teminat · statement descriptor = ekstrede görünen ad
+crypto payments = kripto ödemeler · stablecoin = stablecoin · on-chain = zincir üstü
+bank transfer = banka havalesi · digital wallets = dijital cüzdanlar · buy now, pay later = şimdi al, sonra öde
+mobile money = mobil para · QR payments = QR kod ile ödeme (QR code = QR kod) · bank redirect = banka yönlendirmeli ödeme · instant EFT = anlık EFT
+AI app builder = yapay zekâ uygulama oluşturucu · vibe coding = vibe coding
+
+PROSE — preferred wording in running text; a preference, not a ban.
+provider over gateway: a named company is a sağlayıcı; ödeme geçidi only where English says gateway.
+store = mağaza (never dükkân) · payment in compounds = ödeme (ödeme sayfası, ödeme yöntemi), never tahsilat for "payment"
+
+KEYWORDS — meta_title and meta_description only.
+Merchants search: ödeme geçidi, sanal POS, ödeme orkestrasyonu, online ödeme alma, birden fazla ödeme sağlayıcısı,
+WooCommerce ödeme eklentisi, WHMCS ödeme modülü, Joomla ödeme eklentisi. One per tag, never stacked.
+
+RULES
+- Address the reader as siz.
+- Buttons use the second-person plural ("Başlayın", "İndirin") on every button.
+- Where English uses Title Case (nav, buttons, section and plan names, headings), capitalise each word; ve, ile, veya stay lowercase.
+- Capital of i is İ and of ı is I ("İndirin"); suffixes on Latin names take an apostrophe (Stripe'ın, WooCommerce'te).
+- The percent sign precedes the number, with a decimal comma: "%2,9", "%100 ücretsiz", never "2.9%". Thousands take a dot: 1.000.
+- Prices come from a placeholder ([premium_price]): keep it as is; "/month" = "/ay", "per month" = "aylık".
+- Quotation marks are “ ”.
+- months = Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık · date_format = [d] [month] [y]

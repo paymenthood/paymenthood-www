@@ -22,6 +22,11 @@ module PhI18nPages
       languages.each do |lang|
         sources.each { |page| site.pages << clone(site, page, lang) }
       end
+      # Every source page and each of its clones knows the languages it exists in, so hreflang and
+      # the language selector read a list of twelve instead of scanning every page of the site on
+      # every page (4,000 pages in 13 trees took a build past ten minutes).
+      sources.each { |page| page.data["ph_langs"] = languages }
+      site.pages.each { |page| page.data["ph_langs"] = languages if page.data["lang"] && page.data["i18n"] }
     end
 
     private

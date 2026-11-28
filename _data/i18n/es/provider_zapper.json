@@ -1,0 +1,22 @@
+{
+  "meta_title": "Integración de la pasarela de pago Zapper",
+  "meta_description": "Acepta pagos con Zapper mediante una sola integración de PaymentHood (Sudáfrica). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
+  "region": "Sudáfrica",
+  "summary": "Zapper es una app sudafricana de pagos con código QR. El cliente escanea un código en el pago (en pantalla, en una factura o en un punto de venta) y confirma el pago en la app de Zapper, así que no introduce datos de tarjeta en el sitio del comercio. Compite directamente con SnapScan y tiene una base de usuarios considerable en el comercio minorista y la hostelería de Sudáfrica.",
+  "countries.1": "Sudáfrica",
+  "methods.1.label": "Código QR",
+  "methods.1.detail": "El cliente escanea en el pago y confirma en la app de Zapper",
+  "integration.auth": "Credenciales de API de comercio, guardadas en el servidor de PaymentHood",
+  "integration.webhook": "Se recibe en una URL de PaymentHood que lleva una clave secreta. La firma de una notificación de la página alojada se comprueba con la clave de API del sitio y se rechaza si no es válida; cualquier notificación solo identifica el pago y nunca se da por fiable para su estado",
+  "integration.verification": "Nueva comprobación, desde el servidor, del estado del pago antes de entregar el pedido",
+  "faqs.1.q": "¿En qué se diferencia Zapper de SnapScan?",
+  "faqs.1.a": "Ambas son billeteras QR sudafricanas y, para el cliente, funcionan igual: escanear, confirmar en la aplicación y listo. Se diferencian sobre todo en su base de usuarios y en las redes de comercios que las han adoptado. Como ninguna llega a todos los clientes, la mayoría de los comercios que ofrecen pagos con QR ofrecen ambas, y con PaymentHood eso es un interruptor en la consola, no una segunda integración.",
+  "faqs.2.q": "¿Necesito una cuenta de comercio de Zapper?",
+  "faqs.2.a": "Sí. Te registras directamente con Zapper y conectas las credenciales de comercio a PaymentHood. Los fondos se liquidan de Zapper a tu cuenta bancaria; PaymentHood nunca retiene el dinero del comercio.",
+  "faqs.3.q": "¿Dónde ayuda realmente el pago con QR a la conversión?",
+  "faqs.3.a": "Con tráfico mayoritariamente móvil y en ventas por factura o por redes sociales, donde enviar un código escaneable es más rápido que pedir al cliente que escriba los datos de su tarjeta en el teléfono. En una página de pago B2B con tráfico mayoritariamente de escritorio, las tarjetas y el pago a través del banco suelen mover más volumen.",
+  "faqs.4.q": "¿Puedo usar Zapper junto a las tarjetas e Instant EFT?",
+  "faqs.4.a": "Sí, y deberías hacerlo. Cada método llega a clientes a los que los demás no llegan. PaymentHood presenta todos los métodos configurados en una sola página de pago y con una sola integración.",
+  "faqs.5.q": "¿PaymentHood se queda con una parte de las transacciones de Zapper?",
+  "faqs.5.a": "No. PaymentHood no añade nada a lo que cobra Zapper: ningún porcentaje, ninguna parte por transacción y ningún umbral de volumen a partir del cual eso cambie. Zapper te factura directamente sus propias comisiones de procesamiento, y esa relación sigue siendo tuya. El único plan de pago de PaymentHood es Premium, a [premium_price] al mes, que añade la página de pago de marca blanca y nada a tu coste por transacción. Consulta <a href=\"/pricing/\" class=\"txt-blue-100\">los precios de PaymentHood</a>."
+}

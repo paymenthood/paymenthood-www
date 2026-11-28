@@ -1,0 +1,18 @@
+{
+  "meta_title": "Plugin de gateway de pagamento para VirtueMart",
+  "meta_description": "Aceite pagamentos únicos na sua loja Joomla através do VirtueMart.",
+  "faqs.1.q": "Que versões do Joomla e do VirtueMart são suportadas pelo plugin?",
+  "faqs.1.a": "O PaymentHood para VirtueMart funciona no Joomla 4.0 ou superior com uma versão suportada do VirtueMart 4. É testado com as versões estáveis mais recentes do Joomla e do VirtueMart.",
+  "faqs.2.q": "O PaymentHood suporta subscrições ou faturação recorrente?",
+  "faqs.2.a": "De momento, não. A versão atual suporta apenas pagamentos únicos no checkout. O suporte para subscrições e faturação recorrente está previsto para uma versão futura.",
+  "faqs.3.q": "Como obtenho uma chave de API do PaymentHood?",
+  "faqs.3.a": "Crie uma conta grátis no PaymentHood, adicione o fornecedor de pagamentos que escolheu no painel e gere uma chave de API. Depois, cole essa chave na página de definições do método de pagamento do VirtueMart.",
+  "faqs.4.q": "Posso testar pagamentos antes de passar ao modo de produção?",
+  "faqs.4.a": "Sim. O plugin inclui um interruptor do modo sandbox. Quando está ativado, todas as transações são encaminhadas para o ambiente sandbox do seu fornecedor de pagamentos, para que possa verificar todo o fluxo de checkout sem processar pagamentos reais.",
+  "faqs.5.q": "Como se instala o plugin no Joomla?",
+  "faqs.5.a": "Instala-se como qualquer extensão do Joomla. Transfira o pacote, aceda a <em>Extensions → Manage → Install</em>, carregue o ficheiro e ative o plugin de pagamento do PaymentHood. A partir daí, aparece como método de pagamento no VirtueMart.",
+  "faqs.6.q": "A utilização do plugin tem algum custo?",
+  "faqs.6.a": "Não. O plugin do PaymentHood para VirtueMart é gratuito para transferir e utilizar. Paga apenas as taxas por transação cobradas pelo fornecedor de pagamentos que escolher. O PaymentHood não cobra qualquer percentagem nem comissão por transação, seja qual for o volume. Um <a href=\"/pricing/\" class=\"txt-blue-100\">plano Premium</a> opcional acrescenta um checkout white-label com a sua marca.",
+  "faqs.7.q": "Posso mudar de fornecedor de pagamentos sem reinstalar o plugin?",
+  "faqs.7.a": "Sim. A mudança de fornecedor faz-se no seu painel do PaymentHood: basta ativar lá outro fornecedor. O seu plugin VirtueMart continua a funcionar sem qualquer alteração do lado do Joomla."
+}
