@@ -5,16 +5,12 @@
 
   Published at two URLs on purpose:
     /.well-known/security.txt  — the location RFC 9116 requires; canonical.
-    /security.txt              — the legacy location. OpenBugBounty verifies
-                                 domain ownership by fetching exactly this URL
-                                 and matching the OpenBugBounty: line below, so
-                                 it is a functional requirement, not a fallback.
+    /security.txt              — the legacy location, for tools that still look there.
 
-  `OpenBugBounty:` is not a registered RFC 9116 field and conforming parsers must
-  ignore it, which is why the same URL is also given as a `Policy:` — that is the
-  registered field for "the terms we accept reports under", so standards-based
-  tooling still finds the programme. Keep both lines: dropping the Policy hides
-  it from tools, dropping the OpenBugBounty line breaks domain verification.
+  Reports reach us alone: support@paymenthood.com and the contact page, under the
+  disclosure page's policy. No personal address and no programme on a person's own
+  OpenBugBounty account (owner, 2026-11-28: the former developer, removed
+  "from everywhere", with his address and his OpenBugBounty programme).
 
   `Acknowledgments:` is the RFC 9116 spelling — American, no middle "e". The
   British "Acknowledgements" appeared in the pre-RFC drafts and conforming
