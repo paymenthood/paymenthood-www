@@ -1,0 +1,21 @@
+{
+  "meta_title": "Modulo gateway di pagamento gratuito per WHMCS",
+  "meta_description": "Aggiungi un gateway di pagamento a WHMCS e accetta pagamenti una tantum e ricorrenti.",
+  "product.audience": "clienti",
+  "product.noun": "modulo",
+  "product.hero_title_html": "Il gateway di pagamento<br>che il tuo <span class=\"txt-blue-50\">WHMCS</span> merita",
+  "faqs.1.q": "PaymentHood supporta gli abbonamenti e i pagamenti automatici di WHMCS?",
+  "faqs.1.a": "Sì. Quando un cliente usa un metodo di pagamento che supporta gli accordi (come PayPal, Stripe o Authorize.net), PaymentHood crea un accordo di abbonamento direttamente presso il provider. Le successive fatture di rinnovo generate da WHMCS vengono addebitate automaticamente, senza alcuna azione da parte del cliente.",
+  "faqs.2.q": "Quali versioni di WHMCS sono supportate?",
+  "faqs.2.a": "PaymentHood richiede WHMCS 8.0 o successivo. Usa l'API di callback ufficiale dei gateway WHMCS, quindi la compatibilità si mantiene da un aggiornamento all'altro.",
+  "faqs.3.q": "Mi serve un account PaymentHood?",
+  "faqs.3.a": "Sì, per usare il modulo serve un account PaymentHood gratuito. Quando attivi il gateway in WHMCS, vieni reindirizzato a PaymentHood per registrarti con il tuo indirizzo email o con il tuo account Google o Apple. La procedura richiede meno di 30 secondi e le tue app sandbox e live vengono create automaticamente.",
+  "faqs.4.q": "Posso cambiare provider di pagamento senza reinstallare il modulo?",
+  "faqs.4.a": "Certo. Il modulo resta lo stesso qualunque provider tu usi. Cambi il provider attivo nella dashboard di PaymentHood e WHMCS instrada automaticamente i pagamenti tramite il nuovo provider, senza alcuna riconfigurazione.",
+  "faqs.5.q": "Il modulo è gratuito? Ci sono commissioni per transazione?",
+  "faqs.5.a": "Il modulo WHMCS è gratuito e open source (licenza MIT), come ogni funzionalità di pagamento. PaymentHood non applica alcuna percentuale né alcuna commissione per transazione, a qualsiasi volume. Paghi solo le commissioni di elaborazione del provider di pagamento che hai scelto. Il <a href=\"/pricing/\" class=\"txt-blue-100\">piano Premium</a> opzionale aggiunge il branding white-label al checkout.",
+  "faqs.6.q": "Cosa succede se un pagamento dell'abbonamento non va a buon fine?",
+  "faqs.6.a": "PaymentHood comunica il pagamento non riuscito a WHMCS tramite il callback standard. WHMCS applica quindi le proprie regole di nuovo tentativo e di sospensione, esattamente come farebbe con qualsiasi altro gateway. Puoi configurare queste regole in WHMCS Automation Settings.",
+  "faqs.7.q": "Dove trovo la guida all'installazione?",
+  "faqs.7.a": "La guida all'installazione completa, passo per passo, è disponibile nella pagina <a href=\"/integrations/whmcs/installation/\" class=\"txt-blue-100\">Guida all'installazione di WHMCS</a>. Include screenshot per ogni passaggio e copre download, caricamento, attivazione, registrazione e passaggio alla modalità live."
+}

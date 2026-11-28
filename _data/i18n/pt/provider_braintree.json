@@ -1,0 +1,21 @@
+{
+  "meta_title": "Integração do gateway de pagamento Braintree",
+  "meta_description": "Aceite pagamentos Braintree com uma única integração PaymentHood — EUA / Global. Plugins grátis, sem taxa por transação do PaymentHood.",
+  "region": "EUA / Global",
+  "summary": "O Braintree é a plataforma de pagamentos completa do PayPal para comerciantes que querem processamento de cartões e aceitação de PayPal numa única integração. Suporta comerciantes na América do Norte, na Europa, na Ásia-Pacífico e na Austrália e pode apresentar preços em muitas moedas, embora, por predefinição, uma conta seja configurada para a sua moeda de origem.",
+  "coverage": "Há contas de comerciante disponíveis na América do Norte, na Europa, na Ásia-Pacífico e na Austrália. A aceitação multimoeda tem de ser ativada explicitamente — não vem ativa por predefinição.",
+  "coverage_short": "América do Norte, Europa e APAC",
+  "methods.1.label": "Cartões",
+  "methods.1.detail": "Visa, Mastercard, American Express, Discover e JCB",
+  "integration.auth": "ID de comerciante, ID da conta de comerciante, chave pública e chave privada, guardados do lado do servidor no PaymentHood",
+  "integration.webhook": "Nenhum. O PaymentHood não recebe webhooks do Braintree, pelo que nenhuma mensagem recebida pode marcar um pagamento como pago; em vez disso, o estado de cada transação é lido na API do Braintree",
+  "integration.verification": "Nova verificação, do lado do servidor, do estado da transação na API do Braintree antes do processamento da encomenda",
+  "faqs.1.q": "Em que é que o Braintree difere de usar o PayPal diretamente?",
+  "faqs.1.a": "O Braintree dá-lhe processamento de cartões e aceitação de PayPal numa única integração e numa única relação de liquidação, com mais controlo sobre o checkout. O PayPal por si só é mais rápido de ativar, mas mantém os cartões e a carteira como questões separadas. Através do PaymentHood, o Braintree aceita apenas cartões, e o PayPal é um fornecedor à parte.",
+  "faqs.2.q": "A minha conta Braintree aceita várias moedas automaticamente?",
+  "faqs.2.a": "Não. Uma conta de comerciante Braintree é configurada para a sua moeda de origem, e as moedas adicionais têm de ser adicionadas deliberadamente. Isto apanha desprevenidos os comerciantes que presumem que o número de moedas anunciado se aplica a eles desde o primeiro dia.",
+  "faqs.3.q": "Braintree ou Stripe?",
+  "faqs.3.a": "Através do PaymentHood, ambos aceitam apenas cartões: a ligação ao Braintree não aceita PayPal nem Venmo, e a ligação à Stripe não aceita nenhum dos métodos locais da Stripe. O PayPal é um fornecedor à parte no PaymentHood, tal como o Alipay através da Stripe, e com o PaymentHood não fica preso a esta decisão.",
+  "faqs.4.q": "O PaymentHood cobra algo além das taxas do Braintree?",
+  "faqs.4.a": "Não. O PaymentHood não acrescenta nada ao que o Braintree cobra: nenhuma percentagem, nenhuma comissão por transação e nenhum limiar de volume a partir do qual isso mude. O Braintree fatura-lhe diretamente as suas próprias taxas de processamento, e essa relação continua a ser sua. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que acrescenta a marca white-label ao checkout e nada ao custo das suas transações. Consulte <a href=\"/pricing/\">os preços do PaymentHood</a>."
+}

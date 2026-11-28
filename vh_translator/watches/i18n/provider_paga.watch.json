@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Paga Payment Gateway Integration",
+    "meta_description": "Accept Paga payments through one PaymentHood integration — Nigeria. Free plugins, no PaymentHood transaction fee.",
+    "region": "Nigeria",
+    "summary": "Paga is one of Nigeria's longest-running mobile money operators, with a wallet and a nationwide agent network. Its merchant collection tools cover wallet payments, bank USSD and payment links, which reach customers who have neither a card nor a smartphone banking app.",
+    "countries.1": "Nigeria",
+    "methods.1.label": "Paga wallet",
+    "methods.1.detail": "The customer authorises payment from their Paga wallet",
+    "integration.auth": "Public ID and password, sent with every request to Paga's Collect API, and the HMAC key that hashes each request and checks Paga's callbacks, held server-side in PaymentHood",
+    "integration.webhook": "Signed payment notification, validated before an order is released",
+    "integration.verification": "Server-side transaction status query against the Paga API before fulfilment",
+    "faqs.1.q": "Who does Paga reach that a card gateway does not?",
+    "faqs.1.a": "Customers with no card. Paga collects through its wallet, bank USSD and agent network, and PaymentHood's Paga connection takes payment from the customer's Paga wallet, which reaches people a card-only checkout cannot serve.",
+    "faqs.2.q": "Are payment links useful for an online store?",
+    "faqs.2.a": "More than you would expect in Nigeria, where a lot of selling happens over WhatsApp and Instagram rather than on a storefront. A link converts a chat into a paid order without a checkout page.",
+    "faqs.3.q": "Why does bank transfer matter so much in Nigeria?",
+    "faqs.3.a": "Card penetration is lower than transfer usage, and card declines are common. A checkout offering a one-time virtual account number — the customer transfers from any bank app and the payment confirms in seconds — will convert materially better than one offering cards alone. It is the single most important local method to enable.",
+    "faqs.4.q": "Does PaymentHood charge extra on top of Paga?",
+    "faqs.4.a": "No. PaymentHood adds nothing to what Paga charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Paga bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  }
+}

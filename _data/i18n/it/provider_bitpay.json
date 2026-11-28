@@ -1,0 +1,23 @@
+{
+  "meta_title": "Integrazione del gateway di pagamento BitPay",
+  "meta_description": "Accetta pagamenti BitPay con un'unica integrazione PaymentHood — Globale. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
+  "region": "Globale",
+  "summary": "BitPay è uno dei processor di pagamenti in criptovalute più longevi: accetta un'ampia gamma di criptovalute e regola i fondi all'esercente in valuta fiat o in crypto. Il suo tratto distintivo è la maturità sul fronte della conformità: regolamento bancario diretto in molti paesi e la reportistica di cui un team finanziario ha davvero bisogno.",
+  "coverage": "Accetta pagamenti da tutto il mondo. Il regolamento diretto su conto bancario è disponibile in un elenco definito di paesi, quello in criptovalute molto più ampiamente. Controlla l'elenco di BitPay per il tuo mercato.",
+  "coverage_short": "In tutto il mondo",
+  "methods.1.label": "Criptovalute",
+  "methods.1.detail": "Un'ampia gamma di coin e token accettati al checkout",
+  "methods.2.label": "Stablecoin",
+  "methods.2.detail": "USDC, USDT, DAI, GUSD e altri token ancorati al dollaro",
+  "integration.auth": "Un token API BitPay, custodito lato server in PaymentHood e inviato con ogni fattura che crea e legge",
+  "integration.webhook": "Callback IPN usata solo per individuare il pagamento; PaymentHood non ne verifica alcuna firma e rilegge la fattura dall'API di BitPay",
+  "integration.verification": "Nuova verifica lato server dello stato della fattura tramite l'API di BitPay prima dell'evasione dell'ordine",
+  "faqs.1.q": "Posso essere pagato in moneta tradizionale?",
+  "faqs.1.a": "Sì. BitPay regola tramite bonifico bancario in USD, EUR e GBP in molti paesi, quindi puoi accettare criptovalute senza mai detenerle. In alternativa puoi scegliere il regolamento in diverse criptovalute.",
+  "faqs.2.q": "Quante criptovalute accetta BitPay?",
+  "faqs.2.a": "Un'ampia gamma al checkout, comprese le principali stablecoin. Nota la distinzione: le valute con cui un acquirente può pagare sono un elenco molto più lungo di quelle in cui puoi ricevere il regolamento, ed entrambi gli elenchi cambiano, quindi la fonte di cui fidarti è la documentazione di BitPay.",
+  "faqs.3.q": "Sono esposto alle oscillazioni di prezzo delle criptovalute?",
+  "faqs.3.a": "Solo se scegli di esserlo. Questi gateway quotano la fattura nella valuta dei tuoi prezzi e bloccano il tasso per una breve finestra, poi ti regolano in valuta fiat o in criptovalute a seconda della tua impostazione. Il regolamento in fiat elimina l'esposizione; quello in criptovalute la mantiene. Decidilo prima di attivarlo.",
+  "faqs.4.q": "PaymentHood applica costi aggiuntivi oltre a quelli di BitPay?",
+  "faqs.4.a": "No. PaymentHood non aggiunge nulla a quanto addebita BitPay: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. BitPay ti fattura direttamente le proprie commissioni di elaborazione, e quel rapporto resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il checkout white-label con il tuo marchio e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\">i prezzi di PaymentHood</a>."
+}

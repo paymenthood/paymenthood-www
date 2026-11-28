@@ -21,5 +21,5 @@
   "faqs.4.q": "Can I accept Alipay with my Stripe account?",
   "faqs.4.a": "Yes. Alipay is available in PaymentHood as its own provider that runs on your Stripe account, with the same Stripe secret key you use for cards. See <a href=\"/providers/alipay/\">Alipay through Stripe</a> for who can use it, which currencies it takes and how refunds work.",
   "faqs.5.q": "Does PaymentHood charge extra on top of Stripe?",
-  "faqs.5.a": "No. PaymentHood adds nothing to what Stripe charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Stripe bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.5.a": "No. PaymentHood adds nothing to what Stripe charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Stripe bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
 }

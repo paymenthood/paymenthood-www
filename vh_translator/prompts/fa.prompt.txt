@@ -1,0 +1,74 @@
+Persian glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+Premium = ویژه (never پرمیوم / پریمیوم) · Free (plan name) = رایگان · per month (under a price) = ماهانه
+Start Free = رایگان شروع کنید · Get Started = شروع کنید · Ready to Get Started? = آماده شروع هستید؟
+Create Free Account = ایجاد حساب رایگان · Create Your Free Account = حساب رایگان خود را بسازید
+Download Plugin / Download the Plugin = دانلود افزونه · Download Module = دانلود ماژول · View Plugin = مشاهده افزونه
+View All = مشاهده همه · Browse all providers = همه ارائه‌دهندگان پرداخت · Read more / Keep reading = بیشتر بخوانید · Learn more = بیشتر بدانید
+Available on request / On request = در صورت درخواست · Supported = پشتیبانی می‌شود
+Integrations = یکپارچه‌سازی‌ها · Providers = ارائه‌دهندگان · Payment Providers = ارائه‌دهندگان پرداخت · Pricing = تعرفه‌ها
+Trust Center = مرکز اعتماد · Shared Security Responsibility Model = مدل مسئولیت مشترک امنیت
+Payment Infrastructure = زیرساخت پرداخت · Launch Checklist = چک‌لیست راه‌اندازی
+Installation Guide / Install guide = راهنمای نصب · Setup guide = راهنمای راه‌اندازی · Setup = راه‌اندازی
+FAQ / Frequently Asked Questions = سؤالات متداول (never سوالات پر تکرار)
+Orchestration vs Single Gateway = ارکستراسیون در برابر درگاه واحد · 5-Minute Setup = راه‌اندازی ۵ دقیقه‌ای
+Status (status page) = وضعیت سرویس · Blog = وبلاگ
+Colour theme = حالت نمایش · Default = پیش‌فرض · Light = روشن · Dark = تاریک
+We use cookies = ما از کوکی استفاده می‌کنیم · Accept = پذیرش · Reject = رد · Cookie settings = تنظیمات کوکی
+Skip to main content = رفتن به محتوای اصلی · Toggle menu = باز و بسته کردن منو · Start Chatting → = شروع گفتگو ← (arrow points left in RTL)
+Local methods = روش‌های پرداخت محلی · One-Time Payment = پرداخت یک‌باره ·Refunds = استرداد وجه · Fees = کارمزدها
+Cards = کارت‌های بانکی · Bank transfer = انتقال بانکی · Digital wallets = کیف پول‌های دیجیتال · Mobile money = پول همراه
+Buy now, pay later = اکنون بخرید، بعداً بپردازید · Bank redirect = هدایت به بانک · Instant EFT = EFT آنی
+Crypto / Cryptocurrency = رمزارز · Stablecoins = استیبل‌کوین‌ها · AI app builder = اپلیکیشن‌ساز هوش مصنوعی
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = ارکستراسیون پرداخت (پلتفرم / لایه ارکستراسیون پرداخت)
+payment provider = ارائه‌دهنده پرداخت · payment gateway = درگاه پرداخت · payment processor = پردازشگر پرداخت
+processor (data-protection role) = پردازنده · sub-processor = پردازنده فرعی · payment method = روش پرداخت
+checkout = صفحه پرداخت · hosted payment page = صفحه پرداخت میزبانی‌شده
+white-label checkout = صفحه پرداخت با برند اختصاصی (in a sentence با برند خودتان, as VpnHood.www)
+merchant = فروشنده · store = فروشگاه · buyer / customer = مشتری · payer = پرداخت‌کننده
+integration = یکپارچه‌سازی · plugin, Joomla extension = افزونه · WHMCS module = ماژول
+console = کنسول · app (sandbox / live app) = اپلیکیشن · sandbox = سندباکس · live mode = حالت عملیاتی
+API key = کلید API · credentials = اطلاعات احراز هویت · webhook = وب‌هوک
+notice (a provider's payment notice) = اعلان پرداخت · signature / signed = امضا / امضاشده
+verify a payment = تأیید پرداخت · fulfilment = تحویل سفارش
+idempotency = idempotency (Latin, no Persian word in use; idempotent = «درخواست تکراری دوباره اجرا نمی‌شود»)
+retry = تلاش مجدد · failover = جایگزینی خودکار · routing / route a payment = مسیریابی پرداخت
+authorization = مجوز تراکنش · capture = برداشت نهایی · settlement = تسویه · payout = واریز به حساب
+refund = استرداد وجه (کامل / جزئی) · chargeback = چارج‌بک · dispute = اعتراض به تراکنش · fraud = تقلب
+card testing = حمله تست کارت · recurring payment = پرداخت دوره‌ای · renewal = تمدید
+dunning = پیگیری پرداخت‌های ناموفق (never دانینگ) · invoice = فاکتور · billing = صورتحساب · billing engine = سیستم صورتحساب
+reconciliation = مغایرت‌گیری · currency = ارز · multi-currency = چندارزی · settlement currency = ارز تسویه
+approval rate = نرخ تأیید تراکنش · decline = رد تراکنش · strong customer authentication = احراز هویت قوی مشتری
+saved card = کارت ذخیره‌شده · tokenization = توکن‌سازی · transaction fee = کارمزد تراکنش · processing fee = کارمزد پردازش
+onboarding (with a provider) = فرایند پذیرش · compliance = انطباق · PCI DSS scope = دامنه PCI DSS
+shared responsibility = مسئولیت مشترک · self-assessment = خودارزیابی · vulnerability disclosure = افشای آسیب‌پذیری
+hall of fame = تالار افتخار · uptime = آپتایم · downtime / outage = قطعی سرویس · timeout = تایم‌اوت
+rate limit = محدودیت نرخ درخواست · account hold = مسدودی حساب · rolling reserve = ذخیره چرخشی
+statement descriptor = عنوان تراکنش در صورتحساب بانکی · crypto payments = پرداخت با رمزارز · on-chain = آن‌چین
+QR payments = پرداخت با کد QR · vibe coding = وایب کدینگ
+
+PROSE — preferred wording in running text; a preference, not a ban.
+provider = ارائه‌دهنده پرداخت; درگاه پرداخت only where English says gateway (and in KEYWORDS)
+store / shop = فروشگاه · payment in compounds = پرداخت (never پیمنت) · app = اپلیکیشن (not برنامه)
+feature(s) = امکانات · plan = پلن
+
+KEYWORDS — meta_title and meta_description keys ONLY.
+Merchants search درگاه پرداخت, not ارائه‌دهنده. There, payment gateway / payment providers = درگاه پرداخت,
+accept payments online = دریافت پرداخت آنلاین, a platform's plugin = افزونه درگاه پرداخت WooCommerce / ماژول درگاه
+پرداخت WHMCS, multiple payment providers = چند درگاه پرداخت; keep ارکستراسیون پرداخت.
+
+RULES
+- Unlike VpnHood.www, no name goes into Persian letters: LinkedIn, Google Pay, Apple Pay, WordPress stay Latin.
+- Address the reader as شما (کنید). Buttons are a noun phrase (دانلود افزونه) or an imperative (شروع کنید), as
+  NAMES has them. Quotation marks « ». Persian comma ، and question mark ؟. Headings take no final period.
+- Persian digits (۰۱۲۳) everywhere, percentages as ۲.۹٪ (Latin dot, ٪ with no space).
+  "[premium_price]/month" = ماهانه [premium_price]. The ONE exception is a number inside a Latin name:
+  Joomla 4.0+, ISO 27001, SOC 2, CSA STAR Level 1 stay Latin.
+- months = ژانویه,فوریه,مارس,آوریل,مه,ژوئن,ژوئیه,اوت,سپتامبر,اکتبر,نوامبر,دسامبر (Gregorian, ASCII commas, no
+  spaces: the site splits on them). date_format = [d] [month] [y], the order English has.
+- Never end a sentence or clause on را by dropping its verb: write the verb out. In a contrast with نه, drop the را.
+- No ezafe ی where Persian writes none (صفحه پرداخت); a needed one is ZWNJ + ی, never هٔ.
+- Do not insert bidi marks (LRM U+200E, RLM U+200F) yourself.

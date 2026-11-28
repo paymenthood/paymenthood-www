@@ -1,0 +1,22 @@
+{
+  "meta_title": "Moniepoint 支付网关集成",
+  "meta_description": "借助一款免费的 PaymentHood 插件，为 WooCommerce、WHMCS 等平台添加 Moniepoint 支付网关，适用地区：尼日利亚，无额外交易手续费。",
+  "region": "尼日利亚",
+  "summary": "Moniepoint 是尼日利亚的一家企业银行和支付集团，以其代理银行网络闻名，该网络处理着该国很大一部分线下交易。对于在线商户，它提供银行卡、转账和代理点现金收款，并以 Monnify 作为面向开发者的支付网关。",
+  "countries.1": "尼日利亚",
+  "methods.1.label": "银行转账",
+  "methods.1.detail": "虚拟账户收款，实时确认",
+  "methods.2.label": "银行卡",
+  "methods.2.detail": "Verve、Mastercard 和 Visa",
+  "integration.auth": "用于换取 Bearer 令牌的 API 凭据，以及每笔付款所依据的合约代码，保存在 PaymentHood 服务器端",
+  "integration.webhook": "通过带有密钥的 PaymentHood URL 接收；不校验通知的签名，因此其载荷仅用于识别付款，从不作为付款状态的依据",
+  "integration.verification": "履约前在服务器端重新核查交易状态",
+  "faqs.1.q": "Moniepoint 与 Monnify 是什么关系？",
+  "faqs.1.a": "Monnify 是 Moniepoint 的支付网关产品，即面向开发者的收款 API。如果您集成在线支付，您使用的是 Monnify；Moniepoint 则是围绕它的更广泛的银行与代理业务。",
+  "faqs.2.q": "代理网络能为在线商户带来什么？",
+  "faqs.2.a": "现金覆盖：Moniepoint 的代理点可以向没有银行应用的客户收取现金。不过，代理点现金收款并不是 PaymentHood 的 Moniepoint 结账所提供的支付方式，后者提供银行卡和银行转账。",
+  "faqs.3.q": "为什么银行转账在尼日利亚如此重要？",
+  "faqs.3.a": "银行卡普及率低于转账使用率，银行卡交易被拒也很常见。提供一次性虚拟账号的结账页面（客户可从任意银行应用转账，付款在几秒内确认），其转化率会明显高于只提供银行卡的结账页面。这是最值得开启的本地支付方式。",
+  "faqs.4.q": "PaymentHood 会在 Moniepoint 的费用之外额外收费吗？",
+  "faqs.4.a": "不会。PaymentHood 不会在 Moniepoint 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Moniepoint 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+}

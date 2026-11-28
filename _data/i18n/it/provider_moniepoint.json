@@ -1,0 +1,22 @@
+{
+  "meta_title": "Integrazione del gateway di pagamento Moniepoint",
+  "meta_description": "Aggiungi il gateway di pagamento Moniepoint a WooCommerce, WHMCS e altre piattaforme con un unico plugin PaymentHood gratuito — Nigeria, nessuna commissione aggiuntiva per transazione.",
+  "region": "Nigeria",
+  "summary": "Moniepoint è un gruppo nigeriano di servizi bancari e di pagamento per le aziende, noto soprattutto per la rete di agent banking che elabora una quota consistente delle transazioni in presenza del paese. Per gli esercenti online offre incassi con carta, bonifico e contanti presso agenti, con Monnify come gateway dedicato agli sviluppatori.",
+  "countries.1": "Nigeria",
+  "methods.1.label": "Bonifico bancario",
+  "methods.1.detail": "Incasso tramite conto virtuale confermato in tempo reale",
+  "methods.2.label": "Carte",
+  "methods.2.detail": "Verve, Mastercard e Visa",
+  "integration.auth": "Credenziali API scambiate con un bearer token e il contract code con cui viene effettuato ogni pagamento, custoditi lato server in PaymentHood",
+  "integration.webhook": "Ricevuto su un URL di PaymentHood che contiene una chiave segreta; la firma della notifica non viene verificata, quindi il suo payload identifica soltanto il pagamento e non viene mai considerato attendibile per il suo stato",
+  "integration.verification": "Nuova verifica lato server dello stato della transazione prima dell'evasione dell'ordine",
+  "faqs.1.q": "Che rapporto c'è tra Moniepoint e Monnify?",
+  "faqs.1.a": "Monnify è il prodotto gateway di pagamento di Moniepoint, l'API di incasso pensata per gli sviluppatori. Se stai integrando pagamenti online lavori con Monnify; Moniepoint è la più ampia attività bancaria e di rete di agenti che gli sta intorno.",
+  "faqs.2.q": "Cosa aggiunge la rete di agenti per un esercente online?",
+  "faqs.2.a": "La copertura del contante: gli agenti di Moniepoint ricevono contanti dai clienti che non hanno un'app bancaria. L'incasso in contanti tramite agenti non è però un metodo del checkout Moniepoint di PaymentHood, che offre carta e bonifico bancario.",
+  "faqs.3.q": "Perché il bonifico bancario conta così tanto in Nigeria?",
+  "faqs.3.a": "La diffusione delle carte è inferiore all'uso dei bonifici, e i rifiuti delle carte sono frequenti. Un checkout che offre un numero di conto virtuale monouso (il cliente trasferisce da qualsiasi app bancaria e il pagamento si conferma in pochi secondi) converte sensibilmente meglio di uno che offre solo carte. È il metodo locale più importante da attivare.",
+  "faqs.4.q": "PaymentHood applica costi aggiuntivi oltre a quelli di Moniepoint?",
+  "faqs.4.a": "No. PaymentHood non aggiunge nulla a quanto addebita Moniepoint: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. Moniepoint ti fattura direttamente le proprie commissioni di elaborazione, e quel rapporto resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il checkout white-label con il tuo marchio e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\">i prezzi di PaymentHood</a>."
+}

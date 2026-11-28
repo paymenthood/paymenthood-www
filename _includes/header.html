@@ -203,10 +203,12 @@
       Canonicals stay per language: a translation never canonicalizes to English. With _data/i18n/
       holding only en/, the scan is skipped. og:locale:alternate is the Open Graph counterpart, from
       the same scan and the og_locale of _data/languages.yml; og:locale itself is seo-tag's. {%- endcomment -%}
-    {%- if site.data.i18n.size > 1 -%}
+    {%- if site.data.i18n.size > 1 and page.ph_langs -%}
     {%- assign ph_locales = '' -%}
-    {%- capture ph_alternates %}{% for ph_p in site.pages %}{% if ph_p.lang %}{% capture ph_p_prefix %}/{{ ph_p.lang }}{% endcapture %}{% assign ph_p_base = ph_p.url | remove_first: ph_p_prefix %}{% if ph_p_base == ph_base_url %}{% assign ph_locales = ph_locales | append: ph_p.lang | append: ',' %}
-    <link rel="alternate" hreflang="{{ ph_p.lang }}" href="{{ ph_p.url | absolute_url }}">{% endif %}{% endif %}{% endfor %}{% endcapture -%}
+    {%- comment -%} page.ph_langs: the languages this page exists in, set by _plugins/i18n-pages.rb, in
+      the order the clones are made; a page without translations has none. {%- endcomment -%}
+    {%- capture ph_alternates %}{% for ph_l in page.ph_langs %}{% assign ph_locales = ph_locales | append: ph_l | append: ',' %}{% capture ph_l_url %}/{{ ph_l }}{{ ph_base_url }}{% endcapture %}
+    <link rel="alternate" hreflang="{{ ph_l }}" href="{{ ph_l_url | absolute_url }}">{% endfor %}{% endcapture -%}
     {%- if ph_alternates != "" %}
     <link rel="alternate" hreflang="en" href="{{ ph_base_url | absolute_url }}">{{ ph_alternates }}
     <link rel="alternate" hreflang="x-default" href="{{ ph_base_url | absolute_url }}">

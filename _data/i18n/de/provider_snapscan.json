@@ -1,0 +1,22 @@
+{
+  "meta_title": "SnapScan-Payment-Gateway-Integration",
+  "meta_description": "Akzeptieren Sie Zahlungen mit SnapScan über eine einzige PaymentHood-Integration – Südafrika. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
+  "region": "Südafrika",
+  "summary": "SnapScan ist eine südafrikanische QR-Code-Zahlungs-App. Im Checkout scannt der Kunde einen QR-Code mit der SnapScan-App und bestätigt die Zahlung per PIN oder biometrisch – auf der Website des Händlers werden keine Kartendaten eingegeben. SnapScan wurde 2013 eingeführt, war eine der ersten mobilen Zahlungs-Apps in Südafrika und wird von Zehntausenden Händlern akzeptiert.",
+  "countries.1": "Südafrika",
+  "methods.1.label": "QR-Code",
+  "methods.1.detail": "Der Kunde scannt im Checkout und bestätigt in der SnapScan-App",
+  "integration.auth": "Händler-API-Schlüssel und SnapCode, serverseitig in PaymentHood gespeichert",
+  "integration.webhook": "Empfang über eine PaymentHood-URL mit geheimem Schlüssel. PaymentHood prüft keine Signatur darauf, daher identifizieren die Nutzdaten nur die Zahlung, und ihrem Status wird nie vertraut",
+  "integration.verification": "Serverseitige erneute Prüfung des Zahlungsstatus über die Händler-API von SnapScan vor der Auftragserfüllung",
+  "faqs.1.q": "Wie funktioniert eine SnapScan-Zahlung im Online-Checkout?",
+  "faqs.1.a": "Der Kunde wählt SnapScan, ein QR-Code mit Ihrem Händler-SnapCode sowie Bestellbetrag und Referenz wird angezeigt, und er scannt ihn mit der SnapScan-App. Er bestätigt per PIN oder biometrisch, und der Händler wird in Echtzeit benachrichtigt. Da Betrag und Bestellreferenz im Code enthalten sind, muss der Kunde nichts abtippen.",
+  "faqs.2.q": "Braucht der Kunde die SnapScan-App?",
+  "faqs.2.a": "Ja. SnapScan ist eine App-basierte Wallet und erreicht daher nur Kunden, die sie installiert haben. Genau deshalb gehört sie neben Karten und Pay-by-Bank, statt sie zu ersetzen. Mit PaymentHood bieten Sie alle drei über eine Integration an.",
+  "faqs.3.q": "Eignet sich SnapScan für einen Desktop-Checkout?",
+  "faqs.3.a": "Es funktioniert, da der Kunde den Code auf dem Bildschirm mit seinem Smartphone scannt. Am stärksten ist es bei überwiegend mobilem Traffic und beim Verkauf per Rechnung oder Link, wo der Zahlungslink direkt an den Kunden gesendet werden kann.",
+  "faqs.4.q": "Kann ich SnapScan und Zapper zusammen nutzen?",
+  "faqs.4.a": "Ja. Es sind konkurrierende QR-Wallets mit unterschiedlichen Nutzerbasen, und beide anzubieten kostet Sie hinter PaymentHood nichts extra: Beide werden im Dashboard für dieselbe Checkout-Integration eingerichtet.",
+  "faqs.5.q": "Erhebt PaymentHood Gebühren zusätzlich zu denen von SnapScan?",
+  "faqs.5.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von SnapScan auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. SnapScan stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\" class=\"txt-blue-100\">Preise von PaymentHood</a>."
+}

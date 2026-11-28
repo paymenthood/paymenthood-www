@@ -1,0 +1,56 @@
+European Portuguese glossary: Portuguese as written in Portugal (AO90 spelling), never Brazilian Portuguese.
+Brazilian readers have their own pt-BR pages; these are read in Portugal and the African Portuguese-speaking countries.
+
+NAMES — same wording everywhere, including mid-sentence.
+Contact Us as the menu item (nav_contact) = Contactos: the header row has no room for more; elsewhere = Contacte-nos
+Free (plan name) = Grátis · Premium = Premium · Free & Open Source = Grátis e de código aberto
+Start Free = Começar grátis · Get Started = Começar · Create Free Account = Criar conta grátis · Create Your Free Account = Criar a sua conta grátis
+Download Plugin / Download the Plugin = Transferir o plugin · Download Module = Transferir o módulo · View Plugin = Ver o plugin
+Read more = Ler mais · Keep reading = Continue a ler · View All = Ver tudo · Browse all providers = Ver todos os fornecedores
+Available on request = Disponível mediante pedido · On request = Mediante pedido · Supported = Suportado
+Providers = Fornecedores · Pricing = Preços · Integrations = Integrações · Trust Center = Centro de confiança
+Shared Security Responsibility Model = Modelo de responsabilidade partilhada pela segurança · Payment Infrastructure = Infraestrutura de pagamentos
+Launch Checklist = Lista de verificação para o lançamento · Install guide / Installation Guide = Guia de instalação · Setup guide = Guia de configuração · Setup = Configuração
+Best for = Ideal para · One-Time Payment = Pagamento único
+Colour theme = Tema de cores · Default / Light / Dark = Predefinido / Claro / Escuro · We use cookies = Utilizamos cookies · Accept / Reject = Aceitar / Recusar
+Legal = Informação legal
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = orquestração de pagamentos
+payment provider = fornecedor de pagamentos (never provedor) · payment gateway = gateway de pagamento (o gateway) · payment processor = processador de pagamentos
+payment method = método de pagamento · local payment methods = métodos de pagamento locais · checkout = o checkout · hosted payment page = página de pagamento alojada
+merchant = comerciante · store, shop = loja · buyer / customer / payer = comprador / cliente / pagador · plugin / module / extension = plugin / módulo / extensão
+console = consola · sandbox = o sandbox · live mode = modo de produção (live app = app de produção) · API key = chave de API · credentials = credenciais
+webhook = o webhook · a provider's notice = notificação de pagamento · fulfilment / fulfil = processamento / processar a encomenda
+retry = nova tentativa · failover = o failover · routing / route = encaminhamento / encaminhar
+settlement = liquidação · payout = transferência para o comerciante · refund (full, partial) = reembolso (total, parcial)
+chargeback = o chargeback (never estorno) · dispute = disputa · card testing = ataques de teste de cartões · recurring payment = pagamento recorrente
+subscription = subscrição · renewal = renovação · dunning = recuperação de pagamentos falhados · invoice = fatura · billing (engine) = (motor de) faturação
+multi-currency = multimoeda · settlement currency = moeda de liquidação · approval rate = taxa de aprovação · decline = recusa
+strong customer authentication = autenticação forte do cliente · saved card = cartão guardado · white-label checkout = checkout white-label
+transaction fee = taxa por transação · processing fee = taxa de processamento · onboarding = processo de adesão · compliance = conformidade · PCI DSS scope = âmbito do PCI DSS
+sub-processor = subcontratante (the data-protection page's label Processor = Subcontratante) · controller = responsável pelo tratamento
+self-assessment = autoavaliação · vulnerability disclosure = divulgação de vulnerabilidades
+uptime = disponibilidade · downtime = tempo de inatividade · outage = interrupção do serviço · rate limit = limite de pedidos
+account hold = bloqueio da conta · rolling reserve = reserva rotativa · statement descriptor = descrição no extrato · crypto = cripto(moedas)
+stablecoin = a stablecoin · digital wallets = carteiras digitais · buy now, pay later = compre agora, pague depois · mobile money = dinheiro móvel
+QR code = código QR · bank redirect = redirecionamento bancário · AI app builder = criador de apps com IA · vibe coding, on-chain, Instant EFT stay English
+Genders: o PaymentHood, a consola, a app.
+
+PROSE
+- Provider is fornecedor; gateway only where English says gateway. Compounds: "de pagamento" for one thing (método), "de pagamentos" for the field (fornecedor, infraestrutura).
+- Portugal's words, never Brazil's: utilizador, ecrã, equipa, partilhar, transferir, registo, contacto, programador, definições, iniciar sessão, encomenda (an order).
+
+KEYWORDS — meta_title and meta_description keys ONLY.
+Portugal searches "gateway de pagamento", "aceitar pagamentos online", "plugin de pagamento WooCommerce", "orquestração de pagamentos". WooCommerce payment gateway = gateway de pagamento para WooCommerce; multiple payment providers = vários fornecedores de pagamentos.
+
+RULES
+- Address the reader formally without "você": leave the subject out, use the third person and "o seu / a sua" ("Ligue a sua loja"); never "tu".
+- Buttons use the infinitive ("Começar grátis"); instructions in running text use the formal imperative ("Instale", "Cole a chave de API").
+- Possessives take the article ("os seus clientes"). Continuous actions are "estar a" + infinitive, never the gerund. "em um / em uma" is "num / numa".
+- Pronouns follow the verb in an affirmative main clause ("permite-lhe"), before it after não, que, já.
+- Spelling is Portugal's AO90: deteção, receção, faturação, ativo, facto.
+- Headings and buttons in sentence case: only the first word and names take a capital. After a colon, a title goes on in lower case unless a name follows.
+- Quotation marks in prose are «». A why-question is "Porque é que…?", never "Por que…?".
+- Prices come from placeholders ([premium_price]); "/month" = "/mês". Decimal comma, space between thousands (2,9%, 10 000); no space before %.
+- months = janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro. date_format = [d] de [month] de [y].

@@ -72,7 +72,7 @@
     color: #fff;
     font-size: .8rem;
     font-weight: 600;
-    letter-spacing: .06em;
+    letter-spacing: calc(.06em * var(--ph-tracking));
     text-transform: uppercase;
     padding: 6px 16px;
     border-radius: 50px;
@@ -190,7 +190,7 @@
     font-size: .75rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: .05em;
+    letter-spacing: calc(.05em * var(--ph-tracking));
     color: rgba(255,255,255,.7);
 }
 .ptype-title {

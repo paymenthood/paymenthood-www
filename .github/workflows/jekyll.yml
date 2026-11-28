@@ -13,9 +13,10 @@ on:
   schedule:
     - cron: "17 4 1 * *"
 
-# Permissions required by the official Pages deploy actions.
+# Permissions required by the official Pages deploy actions, and contents: write for the
+# translator's results, committed back to main as VpnHood.www's workflow does.
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -41,6 +42,56 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
 
+      # VpnHood.www's translation steps, with VpnHood.www's GEMINI_API_KEY (owner, 2026-11-27: "lets
+      # use gemini for worse case if we miss something, use the same api key as vpnhood"). Every new or
+      # changed English string is translated by hand before its commit; Gemini only fills what was
+      # missed, incremental through the committed vh_translator/watches/, so it is a no-op when nothing
+      # is stale. The secret is needed even then. continue-on-error, so whatever it finished is checked
+      # and committed below before an incomplete run stops the deploy.
+      - name: Set up .NET (vhtranslator)
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Translate stale strings
+        id: translate
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          dotnet tool restore
+          dotnet tool run vhtranslator
+
+      # A translation must carry its English source's placeholders ([premium_price], a code name and
+      # the <code> around it) byte for byte, or the page shows a wrong price or command. One that
+      # changed them is swapped for its English source, and committed with the rest.
+      - name: Check placeholders in translations
+        run: python3 scripts/check-placeholders.py --heal
+
+      # The translator's outputs back to main, so nothing is translated twice. Pushes made with
+      # GITHUB_TOKEN start no workflow; [skip ci] as well.
+      - name: Commit translations back
+        run: |
+          git add _data/i18n vh_translator
+          if git diff --cached --quiet; then
+            echo "translations already current"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: translate changed strings [skip ci]"
+            git push || (git pull --rebase && git push)
+          fi
+
+      # Only now may an incomplete translation stop the run: a partly translated site is never
+      # published, and Pages keeps serving the previous deploy.
+      - name: Stop if translation was incomplete
+        if: steps.translate.outcome == 'failure'
+        run: |
+          echo "::error::vhtranslator did not finish. Whatever it completed has been committed; \
+          re-run this workflow to translate the rest. Skipping deploy so a partly \
+          translated site is never published."
+          exit 1
+
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
@@ -51,7 +102,7 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Strip unused CSS (vendor.bundle.css / style.css)
+      - name: Strip unused CSS, mirror it for right-to-left pages, hash it
         run: |
           npm ci
           npm run purge-css

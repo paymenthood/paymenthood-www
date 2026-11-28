@@ -1,0 +1,77 @@
+German glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+Premium = Premium (never translated, never "Premium-Version")
+Free (plan name) = Kostenlos · Free Plugin = Kostenloses Plugin · Free & Open Source = Kostenlos & Open Source
+Start Free = Kostenlos starten · Get Started = Jetzt starten
+Create Free Account = Kostenloses Konto erstellen · Create Your Free Account = Ihr kostenloses Konto erstellen
+Download Plugin / Download the Plugin = Plugin herunterladen · Download Module = Modul herunterladen
+View Plugin = Plugin ansehen · View All = Alle anzeigen · View all payment plugins = Alle Zahlungs-Plugins anzeigen
+Browse all providers = Alle Anbieter ansehen · Browse providers = Anbieter ansehen
+Read more / Keep reading = Weiterlesen · Contact Us = Kontakt
+Available on request = Auf Anfrage verfügbar · On request = Auf Anfrage · Supported = Unterstützt
+Integrations = Integrationen · Providers = Anbieter · Payment Providers = Zahlungsanbieter · Pricing = Preise
+Trust Center = Trust Center
+Shared Security Responsibility Model = Modell der geteilten Sicherheitsverantwortung
+Payment Infrastructure = Zahlungsinfrastruktur · Launch Checklist = Checkliste für den Livegang
+Installation Guide / Install guide = Installationsanleitung · Setup guide = Einrichtungsanleitung · Setup = Einrichtung
+Webhook security = Webhook-Sicherheit
+One-Time Payment = Einmalzahlung · Refunds = Rückerstattungen
+Cardholder data = Karteninhaberdaten · Incident Response = Reaktion auf Sicherheitsvorfälle
+Report a Vulnerability = Schwachstelle melden
+Colour theme = Farbschema · Default / Light / Dark = Standard / Hell / Dunkel
+Cookie settings = Cookie-Einstellungen · We use cookies = Wir verwenden Cookies · Accept / Reject = Akzeptieren / Ablehnen
+(opens in new tab) = (öffnet in neuem Tab)
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = Payment-Orchestrierung · platform = Payment-Orchestrierungsplattform · layer = Orchestrierungsschicht
+payment provider = Zahlungsanbieter · payment gateway = Payment-Gateway (das) · payment processor = Zahlungsabwickler
+payment method = Zahlungsart · local payment methods = lokale Zahlungsarten
+checkout = Checkout (der) · hosted payment page = gehostete Zahlungsseite
+merchant = Händler · store = Shop · buyer = Käufer · customer = Kunde · payer = Zahler
+plugin = Plugin (das) · module = Modul · extension (Joomla) = Erweiterung
+console = Konsole · app = App · sandbox = Sandbox · live mode = Live-Modus
+API key = API-Schlüssel · credentials = Zugangsdaten · webhook = Webhook (der)
+notice / notification (a provider's) = Zahlungsbenachrichtigung · signature = Signatur
+fulfilment = Auftragserfüllung · verify a payment before fulfilment = die Zahlung vor der Auftragserfüllung prüfen
+idempotency = Idempotenz · retry = erneuter Versuch
+failover = Failover (der) · routing = Routing · route a payment = eine Zahlung an einen Anbieter leiten
+authorization = Autorisierung · capture = Erfassung (erfassen) · settlement = Abrechnung · settlement currency = Abrechnungswährung
+payout = Auszahlung · refund = Rückerstattung (full: vollständige Rückerstattung; partial: Teilerstattung)
+chargeback = Chargeback (der) · dispute = Anfechtung · fraud = Betrug · card testing = Kartentests
+recurring payment = wiederkehrende Zahlung · subscription = Abonnement · renewal = Verlängerung
+dunning = Mahnwesen (dunning schedule = Mahnstufen) · invoice = Rechnung · billing = Rechnungsstellung
+billing engine = Billing-System · reconciliation = Abgleich · multi-currency = Mehrwährungs-
+approval rate = Autorisierungsrate · decline = Ablehnung
+strong customer authentication = starke Kundenauthentifizierung (SCA) · 3-D Secure stays as written, outside compounds
+saved card = gespeicherte Karte · tokenization = Tokenisierung · white-label checkout = White-Label-Checkout
+transaction fee = Transaktionsgebühr · processing fee = Bearbeitungsgebühr
+PCI DSS scope = PCI-DSS-Umfang · sub-processor = Unterauftragsverarbeiter
+shared responsibility = geteilte Verantwortung · self-assessment = Selbstbewertung
+vulnerability disclosure = Offenlegung von Schwachstellen · hall of fame = Hall of Fame
+uptime = Verfügbarkeit · downtime = Ausfallzeit · outage = Ausfall · timeout = Zeitüberschreitung · rate limit = Ratenlimit
+account hold = Kontosperre · rolling reserve = rollierende Reserve · statement descriptor = Buchungstext
+crypto payments = Krypto-Zahlungen · bank transfer = Banküberweisung
+digital wallets = digitale Wallets · buy now, pay later = Buy Now, Pay Later · mobile money = Mobile Money
+QR payments = QR-Zahlungen · bank redirect = Bankweiterleitung · instant EFT = Instant EFT
+AI app builder = KI-App-Builder (AI is KI everywhere) · vibe coding = Vibe Coding
+
+PROSE — preferred wording in running text; a preference, not a ban.
+provider vs gateway: Zahlungsanbieter (or Anbieter) for the company; Payment-Gateway only where English says gateway.
+store = Shop / Online-Shop (not "Laden", "Geschäft") · payment in compounds = Zahlungs- (Zahlungsseite, Zahlungsdaten)
+plan = Tarif/Tarife (not "Plan" or "Abo") · open source = Open Source
+Compounds with an acronym or English word take hyphens: API-Schlüssel, PCI-DSS-Umfang, WooCommerce-Plugin, WHMCS-Modul.
+
+KEYWORDS — meta_title and meta_description keys ONLY.
+Germans search: Payment Gateway, Zahlungsanbieter, Payment Orchestration, Online-Zahlungen akzeptieren,
+"WooCommerce Payment Gateway" / Zahlungsanbieter für WooCommerce, mehrere Zahlungsanbieter. Never stuff.
+
+RULES
+- Percentages take a space: "100 % kostenlos", never "100%". Decimal comma, thousands point: "99,9 %", "1.000".
+- A price comes ready-made from its placeholder: "[premium_price] pro Monat"; never move or re-format the amount.
+- Headings follow German capitalisation (first word and nouns), never English title case.
+- Quotation marks are „…“.
+- Buttons use the infinitive ("Kostenlos starten"), never the Sie-imperative, on all buttons.
+- Address the reader as Sie everywhere else (Sie, Ihr, Ihnen; "Verbinden Sie …"), never du, dich, dir, dein.
+- months = Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember
+- date_format = [d]. [month] [y]

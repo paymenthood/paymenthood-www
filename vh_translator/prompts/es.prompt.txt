@@ -1,0 +1,72 @@
+Spanish glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+These are the ones a translator cannot get right from a single string alone.
+Premium = Premium (never translated) · Free (plan name) = Gratis · Free vs Premium = Gratis vs Premium
+Start Free = Empezar gratis · Get Started = Comenzar · Ready to Get Started? = ¿Todo listo para empezar?
+Create Free Account = Crear cuenta gratuita · Create Your Free Account = Crear tu cuenta gratuita
+Download Plugin = Descargar plugin · Download the Plugin = Descargar el plugin · Download Module = Descargar módulo
+View Plugin = Ver plugin · Free Plugin = Plugin gratuito · Free & Open Source = Gratis y de código abierto
+Read more = Leer más · View All = Ver todo · View all payment plugins = Ver todos los plugins de pago
+Browse all providers = Explorar todos los proveedores · Browse providers = Explorar proveedores
+Available on request = Disponible bajo solicitud · On request = Bajo solicitud · Request [name] = Solicitar [name]
+Supported = Compatible · Live (provider status) = Activo · PaymentHood fee = Comisión de PaymentHood
+None (its value) = Ninguna (agrees with comisión)
+Integrations = Integraciones · Providers = Proveedores · Pricing = Precios · Trust Center = Centro de confianza
+Shared Security Responsibility Model = Modelo de responsabilidad compartida en seguridad
+Payment Infrastructure = Infraestructura de pagos · Launch Checklist = Lista de verificación para el lanzamiento
+Installation Guide / Install guide = Guía de instalación · Setup guide = Guía de configuración · Setup = Configuración
+5-Minute Setup = Configuración en 5 minutos · One-Time Payment = Pago único · Fees = Comisiones · Cost = Coste
+Encryption = Cifrado (never encriptación) · Report a Vulnerability = Notificar una vulnerabilidad
+Frequently Asked Questions / FAQ = Preguntas frecuentes · Contact Us = Contacto · About Us = Quiénes somos
+Colour theme = Tema de color · Default = Predeterminado · Light = Claro · Dark = Oscuro
+We use cookies = Usamos cookies · Cookie settings = Configuración de cookies · Accept = Aceptar · Reject = Rechazar
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = orquestación de pagos (plataforma / capa de orquestación de pagos)
+payment provider = proveedor de pagos · payment gateway = pasarela de pago · payment processor = procesador de pagos
+payment method = método de pago · local payment methods = métodos de pago locales
+checkout = página de pago (the step: proceso de pago; at checkout = en el pago; never "checkout")
+hosted payment page = página de pago alojada · white-label checkout = página de pago de marca blanca
+merchant = comercio · store / shop / storefront = tienda (tienda online) · customer = cliente · buyer = comprador · payer = pagador
+plugin = plugin (m., pl. plugins) · module (WHMCS) = módulo · extension (Joomla) = extensión
+console / PaymentHood dashboard = consola (la consola de PaymentHood); a provider's own dashboard = panel de [biller]
+app = aplicación (aplicación sandbox / aplicación de producción) · sandbox = sandbox (kept, m.) · live mode = modo de producción
+API key = clave de API · webhook = webhook (kept, m.) · notice = notificación de pago · signed = firmado
+fulfilment = entrega del pedido (verify before fulfilment = verificar el pago antes de entregar el pedido)
+idempotency = idempotencia · idempotent = idempotente · retry = reintento / reintentar
+failover = failover (kept; gloss as cambio automático a otro proveedor where needed)
+routing = enrutamiento · route a payment = enrutar un pago · authorization = autorización · capture = captura · void = anular
+settlement = liquidación · settlement currency = moneda de liquidación · payout = desembolso
+refund = reembolso (total / parcial) · chargeback = contracargo · dispute = disputa · card testing = pruebas de tarjetas robadas
+recurring payment = pago recurrente · renewal = renovación · dunning = gestión de impagos
+billing = facturación · billing engine = motor de facturación · reconciliation = conciliación
+currency = moneda · multi-currency = multidivisa · approval rate = tasa de aprobación · decline = rechazo (pago rechazado)
+strong customer authentication = autenticación reforzada de clientes · saved card = tarjeta guardada · tokenization = tokenización
+transaction fee = comisión por transacción · processing fee = comisión de procesamiento · onboarding = proceso de alta
+compliance = cumplimiento normativo · PCI DSS scope = alcance de PCI DSS · cardholder data = datos del titular de la tarjeta
+sub-processor = subencargado del tratamiento · self-assessment = autoevaluación · hall of fame = Salón de la fama
+vulnerability disclosure = divulgación de vulnerabilidades (responsible disclosure = divulgación responsable)
+uptime = disponibilidad · downtime = tiempo de inactividad · outage = caída del servicio · timeout = tiempo de espera agotado
+rate limit = límite de solicitudes · account hold = bloqueo de la cuenta · rolling reserve = reserva rotativa
+statement descriptor = descriptor del extracto · crypto payments = pagos con criptomonedas · stablecoin(s), on-chain = kept
+digital wallets = billeteras digitales · buy now, pay later = compra ahora, paga después · mobile money = dinero móvil
+QR payments = pagos con QR · bank redirect = redirección bancaria · Instant EFT = Instant EFT (method name)
+AI app builder = creador de apps con IA · vibe coding = vibe coding
+
+PROSE — preferred wording in running text; a preference, not a ban.
+proveedor (de pagos) is the general word; pasarela only where English says gateway.
+"payment" in compounds: de pago for one payment's things (método, página, pasarela, plugin de pago); de pagos for the business or system (proveedor, orquestación, infraestructura de pagos).
+feature(s) = funciones · open source = código abierto · free (adjective) = gratuito/gratuita, agreeing; gratis as plan name and adverb.
+[noun] / [noun_cap] is plugin or módulo, both masculine: articles and adjectives masculine.
+
+KEYWORDS — meta_title and meta_description keys ONLY.
+Merchants search: pasarela de pago, orquestación de pagos, aceptar pagos online, pasarela de pago para WooCommerce / módulo de pago para WHMCS / plugin de pago para [platform], varios proveedores de pago. Use them where they fit; never stuff.
+
+RULES
+- Address the reader as tú (tu tienda, tus clientes); never usted, vosotros or ustedes.
+- Buttons and links use the infinitive ("Descargar plugin"), never the tú imperative ("Descárgalo").
+- Headings and labels in sentence case: capital on the first word and on names only. Premium always capitalised.
+- Quotation marks «…»; opening ¿ and ¡ always.
+- Percentages: number, no-break space, % ("0 %", "2,9 %"); decimal comma. Prices come from placeholders: "[premium_price] / month" = "[premium_price] / mes"; per month = al mes.
+- months = enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre; date_format = [d] de [month] de [y].

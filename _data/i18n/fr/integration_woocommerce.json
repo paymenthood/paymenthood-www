@@ -1,0 +1,18 @@
+{
+  "meta_title": "Plugin de passerelle de paiement WooCommerce",
+  "meta_description": "Acceptez des paiements uniques sur votre boutique WordPress avec WooCommerce.",
+  "faqs.1.q": "Quelles versions de WooCommerce le plugin prend-il en charge ?",
+  "faqs.1.a": "PaymentHood pour WooCommerce nécessite WooCommerce 8.0 ou version ultérieure sur WordPress 6.0+, avec PHP 8.0+. Il est testé jusqu'à WooCommerce 10.8.",
+  "faqs.2.q": "PaymentHood prend-il en charge WooCommerce Subscriptions ?",
+  "faqs.2.a": "Pas pour le moment. La version actuelle prend en charge uniquement les paiements uniques à la commande. La prise en charge des abonnements et de la facturation récurrente est prévue dans une prochaine version.",
+  "faqs.3.q": "Comment obtenir une clé API PaymentHood ?",
+  "faqs.3.a": "Créez un compte PaymentHood gratuit, ajoutez le prestataire de paiement de votre choix dans le tableau de bord et générez une clé API. Collez ensuite cette clé dans la page des paramètres du plugin WooCommerce.",
+  "faqs.4.q": "Puis-je tester les paiements avant de passer en production ?",
+  "faqs.4.a": "Oui. Le plugin comprend une option d'activation du mode sandbox. Lorsqu'elle est activée, toutes les transactions passent par l'environnement sandbox de votre prestataire de paiement : vous vérifiez ainsi l'ensemble du parcours de paiement sans traiter de paiements réels.",
+  "faqs.5.q": "Le plugin fonctionne-t-il avec la page de paiement en blocs (Block Checkout) de WooCommerce ?",
+  "faqs.5.a": "Oui. PaymentHood s'enregistre comme passerelle de paiement WooCommerce standard et est compatible à la fois avec la page de paiement classique (Classic Checkout) et avec la page de paiement en blocs, plus récente.",
+  "faqs.6.q": "L'utilisation du plugin est-elle payante ?",
+  "faqs.6.a": "Non. Le plugin PaymentHood pour WooCommerce est gratuit à télécharger et à utiliser. Vous payez uniquement les frais de transaction facturés par le prestataire de paiement de votre choix. PaymentHood ne prélève aucun pourcentage ni aucune commission par transaction, quel que soit le volume. L'<a href=\"/pricing/\" class=\"txt-blue-100\">offre Premium</a>, facultative, ajoute une page de paiement en marque blanche à vos couleurs.",
+  "faqs.7.q": "Puis-je changer de prestataire de paiement sans réinstaller le plugin ?",
+  "faqs.7.a": "Oui. Le changement de prestataire se fait dans votre tableau de bord PaymentHood : il suffit d'y activer un autre prestataire. Votre plugin WooCommerce continue de fonctionner sans aucune modification côté WordPress."
+}

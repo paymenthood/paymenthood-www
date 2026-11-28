@@ -1,0 +1,23 @@
+{
+  "meta_title": "Integración de la pasarela de pago BitPay",
+  "meta_description": "Acepta pagos con BitPay mediante una sola integración de PaymentHood (global). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
+  "region": "Global",
+  "summary": "BitPay es uno de los procesadores de pagos con criptomonedas más antiguos: acepta una amplia variedad de criptomonedas y liquida al comercio en moneda fiduciaria o en criptomonedas. Lo que lo distingue es la madurez de su cumplimiento normativo: liquidación bancaria directa en muchos países y los informes que de verdad necesita un equipo financiero.",
+  "coverage": "Acepta pagos en todo el mundo. La liquidación directa en cuenta bancaria está disponible en una lista concreta de países, y la liquidación en criptomonedas, en muchos más. Consulta la lista de BitPay para tu mercado.",
+  "coverage_short": "Todo el mundo",
+  "methods.1.label": "Criptomonedas",
+  "methods.1.detail": "Una amplia variedad de monedas y tokens aceptados en el pago",
+  "methods.2.label": "Stablecoins",
+  "methods.2.detail": "USDC, USDT, DAI, GUSD y otros tokens vinculados al dólar",
+  "integration.auth": "Un token de API de BitPay, guardado en el servidor de PaymentHood y enviado con cada factura que crea y consulta",
+  "integration.webhook": "Devolución de llamada IPN que solo sirve para localizar el pago; PaymentHood no comprueba ninguna firma en ella y vuelve a leer la factura en la API de BitPay",
+  "integration.verification": "Nueva comprobación, desde el servidor, del estado de la factura en la API de BitPay antes de entregar el pedido",
+  "faqs.1.q": "¿Puedo cobrar en dinero convencional?",
+  "faqs.1.a": "Sí. BitPay liquida por transferencia bancaria en USD, EUR y GBP en muchos países, así que puedes aceptar criptomonedas sin llegar a tenerlas nunca. También puedes optar por la liquidación en varias criptomonedas.",
+  "faqs.2.q": "¿Cuántas criptomonedas acepta BitPay?",
+  "faqs.2.a": "Una amplia variedad en el pago, incluidas las principales stablecoins. Ten en cuenta la diferencia: la lista de lo que un comprador puede usar para pagar es mucho más larga que la de las monedas en las que puedes recibir la liquidación, y ambas cambian, así que la documentación de BitPay es la fuente fiable.",
+  "faqs.3.q": "¿Estoy expuesto a las fluctuaciones del precio de las criptomonedas?",
+  "faqs.3.a": "Solo si tú lo decides. Estas pasarelas expresan la factura en tu moneda de precios y fijan el tipo de cambio durante un breve periodo, y después te liquidan en moneda fiduciaria o en criptomonedas según tu configuración. Liquidar en moneda fiduciaria elimina la exposición; liquidar en criptomonedas la mantiene. Decídelo antes de activarlo.",
+  "faqs.4.q": "¿Cobra PaymentHood algo extra sobre BitPay?",
+  "faqs.4.a": "No. PaymentHood no añade nada a lo que cobra BitPay: ni porcentaje, ni comisión por transacción, ni umbral de volumen a partir del cual eso cambie. BitPay te factura directamente sus propias comisiones de procesamiento, y esa relación sigue siendo tuya. El único plan de pago de PaymentHood es Premium, a [premium_price] al mes, que añade la marca blanca a la página de pago y nada a tu coste por transacción. Consulta los <a href=\"/pricing/\">precios de PaymentHood</a>."
+}

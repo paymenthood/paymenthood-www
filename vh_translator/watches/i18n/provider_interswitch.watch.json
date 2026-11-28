@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Interswitch Payment Gateway Integration",
+    "meta_description": "Accept Interswitch payments through one PaymentHood integration — Nigeria / Africa. Free plugins, no PaymentHood transaction fee.",
+    "region": "Nigeria / Africa",
+    "summary": "Interswitch is the payments infrastructure company much of Nigeria's card and switching network runs on, and its Interswitch Payment Gateway offers merchants cards, USSD, bank transfer and QR through one integration. Being the incumbent switch rather than a challenger is its distinguishing characteristic — depth of bank connectivity over product polish.",
+    "countries.1": "Nigeria",
+    "countries.2": "Ghana",
+    "countries.3": "Kenya",
+    "countries.4": "Uganda",
+    "countries.5": "Gambia",
+    "methods.1.label": "Cards",
+    "methods.1.detail": "Verve, Visa and Mastercard, local and international",
+    "methods.2.label": "USSD",
+    "methods.2.detail": "Bank shortcodes for customers without a smartphone",
+    "methods.3.label": "Bank transfer",
+    "methods.3.detail": "Direct transfer confirmed against the order",
+    "methods.4.label": "QR",
+    "methods.4.detail": "Scan-to-pay at checkout",
+    "integration.auth": "Merchant code and pay item ID, which go to Interswitch's hosted page in the payment form, and a client ID and secret, held server-side in PaymentHood and exchanged for an access token only to refund a sandbox payment",
+    "integration.webhook": "Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status",
+    "integration.verification": "Server-side transaction query against the Interswitch API before fulfilment",
+    "faqs.1.q": "What currency does Interswitch settle in?",
+    "faqs.1.a": "Naira is the primary settlement currency, with multi-currency acceptance and USD settlement available for eligible flows. Confirm your own account's currency support with Interswitch rather than assuming it. PaymentHood takes Interswitch payments in naira (NGN).",
+    "faqs.2.q": "What is Verve and do I need to accept it?",
+    "faqs.2.a": "Verve is Nigeria's domestic card scheme and a large share of Nigerian debit cards carry it. A checkout that only takes Visa and Mastercard will decline a meaningful number of otherwise-good Nigerian cards.",
+    "faqs.3.q": "Why does bank transfer matter so much in Nigeria?",
+    "faqs.3.a": "Card penetration is lower than transfer usage, and card declines are common. A checkout offering a one-time virtual account number — the customer transfers from any bank app and the payment confirms in seconds — will convert materially better than one offering cards alone. It is the single most important local method to enable.",
+    "faqs.4.q": "Does PaymentHood charge extra on top of Interswitch?",
+    "faqs.4.a": "No. PaymentHood adds nothing to what Interswitch charges: no percentage, no per- transaction cut, and no volume threshold where that changes. Interswitch bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  }
+}

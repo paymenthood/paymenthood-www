@@ -1,0 +1,86 @@
+Chinese (Simplified) glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+These are the ones a translator cannot get right from a single string alone.
+Free (plan name) = 免费版 · Premium = 高级版 · Free Plugin = 免费插件 · Free & Open Source = 免费且开源
+Start Free = 免费开始 · Get Started = 立即开始 · Ready to Get Started? = 准备好开始了吗？
+Create Free Account = 免费创建账户 · Create Your Free Account = 免费创建您的账户
+Download Plugin / Download the Plugin = 下载插件 · Download Module = 下载模块 · View Plugin = 查看插件
+View all payment plugins = 查看所有支付插件 · Payment plugins by platform = 按平台分类的支付插件
+Read more = 阅读更多 · Keep reading = 继续阅读 · Learn more = 了解更多 · View All = 查看全部
+Browse all providers = 浏览所有支付服务商 · Browse providers = 浏览支付服务商
+All Payment Providers = 所有支付服务商 · Supported Providers = 支持的支付服务商 · + More Providers = + 更多服务商
+Available on request = 可应要求开通 · On request = 应要求开通 · Supported (badge, eyebrow) = 支持
+Integrations = 集成 · Providers / Payment Providers = 支付服务商 · Provider (table label) = 服务商
+Pricing = 定价 · Trust Center = 信任中心
+Shared Security Responsibility Model = 安全责任共担模型 · The Three Parties = 三方职责
+Payment Infrastructure = 支付基础设施 · Launch Checklist = 上线检查清单 · Global Payments = 全球支付
+Orchestration vs Single Gateway = 支付编排与单一网关对比 · Why PaymentHood = 为什么选择 PaymentHood
+Installation Guide / Install guide = 安装指南 · Setup guide = 配置指南
+Setup (nav, eyebrow) = 配置流程 · 5-Minute Setup = 5 分钟完成配置
+FAQ = 常见问题 · Frequently Asked Questions = 常见问题解答
+Support = 支持 · PaymentHood Support = PaymentHood 支持团队 · Legal = 法律信息 · Hosting = 主机服务商
+Colour theme = 颜色主题 · Default = 默认 · Light = 浅色 · Dark = 深色
+We use cookies = 我们使用 Cookie · Cookie settings = Cookie 设置 · Accept = 接受 · Reject = 拒绝
+Change language = 切换语言 · Main menu = 主菜单 · Close menu = 关闭菜单 · Toggle menu = 展开或收起菜单
+Skip to main content = 跳至主要内容 · (opens in new tab) = （在新标签页中打开）
+Open chat = 打开聊天 · Start chat = 开始聊天 · Typically replies instantly = 通常即时回复
+Fact-table labels: Best for = 适用场景 · Coverage = 覆盖范围 · Currencies = 币种 · Fees = 费用
+· Specifics = 具体说明 · Website = 官网 · PaymentHood fee = PaymentHood 费用 · Global / Worldwide = 全球
+· Regional / Local = 区域 / 本地 · Pan-Africa = 泛非地区 · MENA = 中东和北非
+
+TERMS — the industry's words: one rendering per concept, in every string.
+payment orchestration = 支付编排 (platform 支付编排平台, layer 支付编排层)
+payment provider = 支付服务商 · payment gateway = 支付网关 · payment processor = 支付处理商
+payment method = 支付方式 · local payment methods / Local methods = 本地支付方式
+checkout = 结账 (checkout page = 结账页面) · hosted payment page = 托管支付页面 · white-label = 白标
+merchant = 商户 (never 商人) · store = 商店 · buyer = 买家 · customer = 客户 · payer = 付款人
+integration = 集成 · plugin = 插件 · module = 模块 · extension (Joomla) = 扩展
+console (PaymentHood's dashboard) = 控制台 · app = 应用 (sandbox app / live app = 沙箱应用 / 正式应用)
+sandbox = 沙箱 (never 沙盒) · live mode = 正式模式 · API key = API 密钥 · credentials = 凭据
+webhook = Webhook (stays Latin, as Chinese developer docs write it; never 网络钩子)
+notice / notification (a provider's payment notice) = 支付通知 · signature = 签名 · signed = 签名的
+verify a payment before fulfilment = 履约前验证支付 · fulfilment = 履约 (发货 only where English says ship)
+idempotency = 幂等性 · idempotent = 幂等 · retry = 重试 · failover = 故障转移
+routing = 路由 · route a payment = 将支付路由至……
+authorization = 授权 · capture = 请款 (never 捕获) · settlement = 结算 · payout = 打款
+refund = 退款 (full 全额退款, partial 部分退款) · chargeback = 拒付 · dispute = 争议
+fraud = 欺诈 · card testing = 盗卡测试 · decline = 交易被拒 · approval rate = 授权通过率
+recurring payment = 周期性付款 · subscription = 订阅 · renewal = 续费 · dunning = 催缴
+invoice = 账单 (never 发票: in China that is the tax fapiao) · billing = 计费 · billing engine = 计费系统
+reconciliation = 对账 · currency = 币种 · multi-currency = 多币种 · settlement currency = 结算币种
+strong customer authentication = 强客户认证 · saved card = 已保存的银行卡
+tokenization = 令牌化 · token = 令牌 · cardholder data = 持卡人数据
+transaction fee = 交易手续费 · processing fee = 支付处理费 · onboarding = 入驻
+compliance = 合规 · PCI DSS scope = PCI DSS 合规范围 · sub-processor = 子处理方 · Processor (its role) = 处理方
+shared responsibility = 责任共担 · self-assessment = 自评估 · vulnerability disclosure = 漏洞披露
+hall of fame = 致谢名单 · uptime = 正常运行时间 · downtime = 停机时间 · outage = 服务中断
+timeout = 超时 · rate limit = 速率限制 · account hold = 账户冻结 · rolling reserve = 滚动保证金
+statement descriptor = 账单描述符 · incident response = 事件响应 · Fraud & Risk = 欺诈与风险
+crypto payments = 加密货币支付 · Crypto / Cryptocurrency = 加密货币 · stablecoin = 稳定币 · on-chain = 链上
+cards = 银行卡 · bank transfer = 银行转账 · digital wallets = 电子钱包 · buy now, pay later = 先买后付
+mobile money = 移动货币 · QR payments = 扫码支付 · QR / QR code = 二维码 · bank redirect = 银行跳转支付
+instant EFT = 即时 EFT · AI app builder = AI 应用构建平台 · vibe coding = Vibe Coding (as developers write it)
+
+PROSE — preferred wording in running text; a preference, not a ban.
+provider = 支付服务商 (short 服务商); 支付网关 only where English says gateway · store and shop = 商店
+"payment" in compounds = 支付 (支付方式、支付页面、支付请求); 付款 for the payer's act (付款人、一次性付款)
+feature(s) = 功能 · plan = 套餐
+
+KEYWORDS — meta_title and meta_description keys ONLY.
+Chinese merchants search 支付网关, 在线收款, 支付编排 and the platform with its word: "WooCommerce 支付网关",
+"WooCommerce 支付插件", "WHMCS 支付网关". Multiple payment providers = 多家支付服务商 / 多支付渠道 (渠道 here
+only). Use them where the English has that idea; never stack them. Never 聚合支付 or 第四方支付: they name
+licensed aggregators that hold funds. Never add a claim the English does not make (no 首选, 最好).
+
+RULES
+- Address the reader as 您 everywhere (您, 您的), never 你.
+- Full-width punctuation in Chinese text — （）、，。：“” — never half-width; never mixed.
+- One space between Chinese characters and Latin words or numbers: "PaymentHood 控制台",
+  "5 分钟", "WooCommerce 4.0 及以上", "2.9% 手续费". No space before %; none before full-width punctuation.
+- Buttons and links: a short verb phrase without 请 (立即下载, 免费开始, 查看插件).
+- Headings: no full stop at the end; Latin names keep their own case. Arrows (→, &rarr;) stay.
+- Prices come from placeholders and stay as written: "[premium_price]/month" = "每月 [premium_price]",
+  "per month" = "每月".
+- months = 1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月 (no spaces, an exception to the spacing rule).
+- date_format = [y]年[month][d]日 (no spaces: "2026年11月27日").

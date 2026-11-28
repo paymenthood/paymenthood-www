@@ -1,0 +1,71 @@
+French glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+Contact Us as the menu item (nav_contact) = Contact: the header row has no room for more; elsewhere = Nous contacter
+These are the ones a translator cannot get right from a single string alone.
+Premium = Premium (never translated)
+Free (plan name) = Gratuit · Free Plugin = Plugin gratuit · Free [noun] = [noun] gratuit
+Start Free = Commencer gratuitement · Get Started = Commencer
+Create Free Account = Créer un compte gratuit · Create Your Free Account = Créer votre compte gratuit
+Download Plugin / Download the Plugin = Télécharger le plugin · Download Module = Télécharger le module · View Plugin = Voir le plugin
+Read more = Lire la suite · View All = Tout voir
+Browse all providers = Parcourir tous les prestataires · + More Providers = + d'autres prestataires
+Available on request = Disponible sur demande · On request = Sur demande · Supported = Pris en charge
+Integrations = Intégrations · Providers = Prestataires · Payment Providers = Prestataires de paiement
+Pricing = Tarifs · Trust Center = Centre de confiance · Status = Statut
+Shared Security Responsibility Model = Modèle de responsabilité partagée en matière de sécurité
+Payment Infrastructure = Infrastructure de paiement · Launch Checklist = Check-list de lancement
+Install guide / Installation Guide = Guide d'installation · Setup guide = Guide de configuration · Setup = Configuration
+Orchestration vs Single Gateway = Orchestration ou passerelle unique · How PaymentHood fits = La place de PaymentHood
+Ready to Get Started? = Prêt à vous lancer ?
+One-Time Payment = Paiement unique · Failover = Basculement · Local methods = Moyens locaux
+Credentials = Identifiants · Encryption = Chiffrement (never cryptage)
+Frequently Asked Questions = Foire aux questions · FAQ = FAQ
+Legal = Informations légales · Colour theme = Thème de couleurs · Reject = Refuser
+Toggle menu = Afficher ou masquer le menu · Open chat = Ouvrir le chat · Start chat / Start Chatting → = Démarrer le chat (→ kept)
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = orchestration des paiements (plateforme / couche d'orchestration des paiements)
+payment provider = prestataire de paiement · payment gateway = passerelle de paiement · payment processor = processeur de paiement
+payment method = moyen de paiement (never méthode de paiement) · local payment methods = moyens de paiement locaux
+checkout = page de paiement (the page) / parcours de paiement (the flow) · hosted payment page = page de paiement hébergée
+white-label checkout = page de paiement en marque blanche
+merchant = marchand · store = boutique (never magasin) · buyer = acheteur · customer = client · payer = payeur
+plugin = plugin (le) · module = module (WHMCS) · extension = extension (Joomla) · console = console (la) · app = application
+sandbox = sandbox (la) · live mode = mode production · API key = clé API · credentials = identifiants · webhook = webhook (le)
+notice = notification de paiement · verify a payment before fulfilment = vérifier le paiement avant d'exécuter la commande
+fulfilment = exécution de la commande · idempotency = idempotence · retry = nouvelle tentative (verb réessayer)
+routing = routage · route a payment = router un paiement · authorization = autorisation · void = annulation
+settlement = règlement · settlement currency = devise de règlement · payout = versement
+refund = remboursement (total / partiel) · chargeback = chargeback (le) · dispute = litige
+card testing = test de cartes · decline = refus (paiement refusé) · approval rate = taux d'acceptation
+recurring payment = paiement récurrent · renewal = renouvellement · dunning = relance des impayés
+billing = facturation · billing engine = moteur de facturation · reconciliation = rapprochement (never réconciliation)
+currency = devise (never monnaie) · multi-currency = multidevise
+strong customer authentication = authentification forte du client (SCA) · saved card = carte enregistrée · tokenization = tokenisation
+transaction fee = frais de transaction · processing fee = frais de traitement
+onboarding = onboarding (l'; never intégration, which is integration) · compliance = conformité · PCI DSS scope = périmètre PCI DSS
+sub-processor = sous-traitant ultérieur · self-assessment = auto-évaluation · vulnerability disclosure = divulgation des vulnérabilités
+hall of fame = Hall of Fame · uptime = disponibilité · downtime = indisponibilité · outage = panne
+timeout = expiration du délai · rate limit = limite de débit · account hold = gel du compte · rolling reserve = réserve glissante
+statement descriptor = libellé de relevé bancaire · crypto payments = paiements en crypto · cryptocurrency = cryptomonnaie
+stablecoin = stablecoin (le) · on-chain = on-chain · digital wallets = portefeuilles numériques · mobile money = mobile money
+buy now, pay later = paiement fractionné ou différé (BNPL) · QR payments = paiements par QR code · bank redirect = redirection bancaire
+instant EFT = Instant EFT · AI app builder = générateur d'applications IA · vibe coding = vibe coding
+
+PROSE — preferred wording in running text; a preference, not a ban.
+provider = prestataire; passerelle only where English says gateway · shop = boutique
+accept payments = accepter des paiements (encaisser where money lands) · payment in compounds = de paiement
+feature(s) = fonctionnalités · plan = offre/offres · dashboard = tableau de bord
+
+KEYWORDS — meta_title and meta_description keys ONLY.
+French merchants search "solution de paiement en ligne", "passerelle de paiement", "orchestration des paiements",
+"accepter les paiements en ligne" and, per platform, "plugin de paiement WooCommerce" / "module de paiement WHMCS".
+Multiple payment providers = plusieurs prestataires de paiement (multi-PSP).
+RULES
+- Address the reader as vous. Buttons use the infinitive ("Télécharger"), never the vous imperative ("Téléchargez"); headings may use it.
+- Headings and labels in sentence case: capital on the first word and proper nouns only.
+- A space before ; : ! ? and inside « » (quotes are « … », never "…").
+- Percentages take a space: "0 %", "100 % gratuit". A price stays its placeholder: "[premium_price] / mois"; per month = par mois.
+- months = janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre
+- date_format = [d] [month] [y]

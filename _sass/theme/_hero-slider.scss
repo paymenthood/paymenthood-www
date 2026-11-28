@@ -102,7 +102,7 @@
   color: #fff;
   font-size: .78rem;
   font-weight: 600;
-  letter-spacing: .06em;
+  letter-spacing: calc(.06em * var(--ph-tracking));
   text-transform: uppercase;
 
   svg {

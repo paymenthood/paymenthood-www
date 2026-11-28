@@ -20,5 +20,5 @@
   "faqs.4.q": "How does PaymentHood know the payment succeeded?",
   "faqs.4.a": "By re-reading the charge at PPRO rather than by trusting an inbound callback. PPRO sends each charge's notices to your payment profile's own PaymentHood address, and a notice only tells PaymentHood which payment to read: its signature is not checked, so the server-side check is what releases the order.",
   "faqs.5.q": "Does PaymentHood charge extra on top of Bizum?",
-  "faqs.5.a": "No. PaymentHood adds nothing to your processing cost: no percentage, no per-transaction cut, and no volume threshold where that changes. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a>."
+  "faqs.5.a": "No. PaymentHood adds nothing to your processing cost: no percentage, no per-transaction cut, and no volume threshold where that changes. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a>."
 }

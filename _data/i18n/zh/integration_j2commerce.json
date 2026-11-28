@@ -1,0 +1,18 @@
+{
+  "meta_title": "J2Commerce 支付网关插件",
+  "meta_description": "通过 J2Commerce 在您的 Joomla 商店中在线收取一次性付款。",
+  "faqs.1.q": "该插件支持哪些 Joomla 和 J2Commerce 版本？",
+  "faqs.1.a": "PaymentHood for J2Commerce 可在 Joomla 4.0 及以上版本、搭配受支持的 J2Commerce 版本运行，并已针对最新稳定版 Joomla 和 J2Commerce 进行测试。",
+  "faqs.2.q": "PaymentHood 是否支持订阅或周期性计费？",
+  "faqs.2.a": "目前不支持。当前版本仅支持一次性结账付款。订阅/周期性计费功能计划在未来版本中推出。",
+  "faqs.3.q": "如何获取 PaymentHood API 密钥？",
+  "faqs.3.a": "免费创建 PaymentHood 账户，在控制台中添加您选择的支付服务商，然后生成 API 密钥。再将该密钥粘贴到 J2Commerce 插件的设置页面。",
+  "faqs.4.q": "正式上线前可以测试支付吗？",
+  "faqs.4.a": "可以。插件提供沙箱模式开关。启用后，所有交易都会通过您的支付服务商的沙箱环境进行，您无需处理真实付款即可验证完整的结账流程。",
+  "faqs.5.q": "如何在 Joomla 上安装该插件？",
+  "faqs.5.a": "安装方式与其他 Joomla 扩展相同。下载安装包，进入 <em>Extensions → Manage → Install</em>，上传文件，然后启用 PaymentHood 支付插件。之后它会作为一种支付方式出现在 J2Commerce 中。",
+  "faqs.6.q": "使用该插件需要付费吗？",
+  "faqs.6.a": "不需要。PaymentHood J2Commerce 插件可免费下载和使用。您只需支付所选支付服务商收取的交易手续费。无论交易量多大，PaymentHood 都不抽取任何百分比，也不按笔分成。可选的<a href=\"/pricing/\" class=\"txt-blue-100\">高级版套餐</a>可提供白标结账品牌定制。",
+  "faqs.7.q": "可以在不重新安装插件的情况下切换支付服务商吗？",
+  "faqs.7.a": "可以。服务商切换在您的 PaymentHood 控制台中完成，只需在那里启用另一家服务商即可。您的 J2Commerce 插件会继续正常工作，Joomla 端无需任何改动。"
+}

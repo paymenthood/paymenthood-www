@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "PayPal Payment Gateway Integration",
+    "meta_description": "Accept PayPal payments through one PaymentHood integration — Global. Free plugins, no PaymentHood transaction fee.",
+    "region": "Global",
+    "summary": "PayPal is a global payment provider that lets shoppers pay from a PayPal balance, a linked bank account or a card without entering card details on the merchant's site. Its reach is the widest of any provider here, which makes it the default way to accept a payment from a market you have no local acquiring in.",
+    "coverage": "Available in most countries and regions. Which features and payout options you get depends on the country your PayPal business account is registered in.",
+    "coverage_short": "Worldwide",
+    "methods.1.label": "PayPal wallet",
+    "methods.1.detail": "Pay from a PayPal balance, linked bank account or stored card",
+    "methods.2.label": "Cards",
+    "methods.2.detail": "Visa, Mastercard, American Express and Discover, including guest checkout",
+    "methods.3.label": "Pay Later",
+    "methods.3.detail": "Instalment options where PayPal offers them in the buyer's market",
+    "integration.auth": "REST app client ID and secret, held server-side in PaymentHood and sent with each call to PayPal's API; PaymentHood checks them with PayPal when you save them",
+    "integration.webhook": "PaymentHood takes no PayPal webhook, so no notice can release an order; each order's state is read from PayPal's API instead",
+    "integration.verification": "Server-side order capture and status re-check against the PayPal API before fulfilment",
+    "faqs.1.q": "Why offer PayPal when I already accept cards?",
+    "faqs.1.a": "Reach and trust. PayPal covers markets where you have no local acquiring, and a meaningful share of shoppers will abandon a checkout that asks for card details but complete the same order through a wallet they already trust. It is an addition to cards, not a replacement for them.",
+    "faqs.2.q": "Which currencies can I charge in?",
+    "faqs.2.a": "PayPal supports the major world currencies including USD, EUR, GBP, CAD, AUD and JPY, and PaymentHood takes PayPal payments in all of those but JPY. Which ones you can hold and withdraw depends on your account's registered country — check PayPal's own list before committing to a currency.",
+    "faqs.3.q": "Can I run PayPal alongside a local provider?",
+    "faqs.3.a": "Yes, and that is usually the right setup. Route local-currency orders to your local provider where the fees and authorisation rates are better, and let PayPal cover everything else. In PaymentHood that routing is a dashboard rule, not a code change.",
+    "faqs.4.q": "Does PaymentHood charge extra on top of PayPal?",
+    "faqs.4.a": "No. PaymentHood adds nothing to what PayPal charges: no percentage, no per-transaction cut, and no volume threshold where that changes. PayPal bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  }
+}

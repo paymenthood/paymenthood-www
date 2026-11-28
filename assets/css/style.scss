@@ -26,4 +26,5 @@
 @use "theme/ai-banner";      // home banner that points vibe coders at /integrations/ai-builders/
 @use "theme/theme-switch";   // colour theme selector: header button, panel, mobile row
 @use "theme/a11y";          // focus, anchors, link underlines, reduced motion, the strip's pause button
+@use "theme/languages";     // tracking switch, language selector, right-to-left rules RTLCSS cannot know
 @use "theme/dark";           // dark theme (html[data-theme=dark]); must stay LAST

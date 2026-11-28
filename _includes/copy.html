@@ -15,12 +15,19 @@
   {%- capture ph_copy_privacy %}href="{{ ph_base }}/privacy.html{% endcapture -%}
   {%- capture ph_copy_terms %}href="{{ ph_base }}/terms.html{% endcapture -%}
   {%- capture ph_copy_blog %}href="{{ ph_base }}/blog/{% endcapture -%}
-  {%- assign ph_copy = ph_copy | replace: ph_copy_privacy, 'href="/privacy.html' | replace: ph_copy_terms, 'href="/terms.html' | replace: ph_copy_blog, 'href="/blog/' -%}
+  {%- comment -%} Files no language tree has: security.txt (/.well-known/) and the assets. {%- endcomment -%}
+  {%- capture ph_copy_wellknown %}href="{{ ph_base }}/.well-known/{% endcapture -%}
+  {%- capture ph_copy_assets %}href="{{ ph_base }}/assets/{% endcapture -%}
+  {%- assign ph_copy = ph_copy | replace: ph_copy_privacy, 'href="/privacy.html' | replace: ph_copy_terms, 'href="/terms.html' | replace: ph_copy_blog, 'href="/blog/' | replace: ph_copy_wellknown, 'href="/.well-known/' | replace: ph_copy_assets, 'href="/assets/' -%}
 {%- endif -%}
 {%- if ph_copy contains '[' -%}
   {%- for ph_code in site.data.code -%}
     {%- assign ph_copy_token = '[' | append: ph_code[0] | append: ']' -%}
     {%- assign ph_copy = ph_copy | replace: ph_copy_token, ph_code[1] -%}
   {%- endfor -%}
+  {%- comment -%} The site-wide values any string may name, wherever it is rendered: the prices
+       (_data/pricing.yml) and the provider claim (_config.yml), so a FAQ answer from a data file
+       states them as the page copy does. {%- endcomment -%}
+  {%- assign ph_copy = ph_copy | replace: '[free_price]', site.data.pricing.free_price | replace: '[premium_price]', site.data.pricing.premium_price | replace: '[provider_floor]', site.provider_floor -%}
 {%- endif -%}
 {{ ph_copy -}}

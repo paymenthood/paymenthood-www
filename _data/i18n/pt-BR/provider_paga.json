@@ -1,0 +1,20 @@
+{
+  "meta_title": "Integração do gateway de pagamento Paga",
+  "meta_description": "Aceite pagamentos com Paga por uma única integração do PaymentHood — Nigéria. Plugins grátis, sem taxa por transação do PaymentHood.",
+  "region": "Nigéria",
+  "summary": "O Paga é um dos operadores de mobile money mais antigos da Nigéria, com uma carteira e uma rede nacional de agentes. Suas ferramentas de recebimento para lojistas cobrem pagamentos com a carteira, USSD bancário e links de pagamento, que alcançam clientes que não têm cartão nem app de banco no smartphone.",
+  "countries.1": "Nigéria",
+  "methods.1.label": "Carteira Paga",
+  "methods.1.detail": "O cliente autoriza o pagamento com a carteira Paga",
+  "integration.auth": "Public ID e senha, enviados em cada requisição à Collect API do Paga, e a chave HMAC que gera o hash de cada requisição e verifica os callbacks do Paga, guardados no servidor do PaymentHood",
+  "integration.webhook": "Notificação de pagamento assinada, validada antes de um pedido ser liberado",
+  "integration.verification": "Consulta, no servidor, do status da transação na API do Paga antes de liberar o pedido",
+  "faqs.1.q": "Quem o Paga alcança que um gateway de cartões não alcança?",
+  "faqs.1.a": "Clientes sem cartão. O Paga recebe pela carteira, pelo USSD bancário e pela rede de agentes, e a conexão do PaymentHood com o Paga recebe o pagamento da carteira Paga do cliente, o que alcança pessoas que um checkout só com cartões não consegue atender.",
+  "faqs.2.q": "Links de pagamento são úteis para uma loja online?",
+  "faqs.2.a": "Mais do que você imagina na Nigéria, onde muitas vendas acontecem pelo WhatsApp e pelo Instagram, não em uma loja virtual. Um link transforma uma conversa em um pedido pago sem página de checkout.",
+  "faqs.3.q": "Por que a transferência bancária importa tanto na Nigéria?",
+  "faqs.3.a": "O uso de cartões é menor do que o de transferências, e recusas de cartão são comuns. Um checkout que oferece um número de conta virtual de uso único — o cliente transfere de qualquer app de banco e o pagamento é confirmado em segundos — converte bem melhor do que um que oferece só cartões. É a forma de pagamento local mais importante a ativar.",
+  "faqs.4.q": "O PaymentHood cobra algo a mais além do Paga?",
+  "faqs.4.a": "Não. O PaymentHood não acrescenta nada ao que o Paga cobra: nenhum percentual, nenhuma parcela por transação e nenhum volume a partir do qual isso mude. O Paga cobra de você diretamente as próprias taxas de processamento, e esse relacionamento continua sendo seu. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que adiciona a marca do checkout white-label e nada ao custo das suas transações. Veja <a href=\"/pricing/\">os preços do PaymentHood</a>."
+}

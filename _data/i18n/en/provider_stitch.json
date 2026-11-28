@@ -18,5 +18,5 @@
   "faqs.4.q": "Which currencies does Stitch support?",
   "faqs.4.a": "South African Rand (ZAR). For cross-border currencies, add a second provider in your PaymentHood dashboard and route by currency; your checkout integration does not change.",
   "faqs.5.q": "Does PaymentHood charge on top of Stitch's fees?",
-  "faqs.5.a": "No. PaymentHood adds nothing to what Stitch charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Stitch bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a>."
+  "faqs.5.a": "No. PaymentHood adds nothing to what Stitch charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Stitch bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a>."
 }

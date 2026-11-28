@@ -17,5 +17,5 @@
   "faqs.3.q": "Braintree or Stripe?",
   "faqs.3.a": "Through PaymentHood both take cards only: the Braintree connection takes no PayPal or Venmo, and the Stripe connection none of Stripe's local methods. PayPal is a provider of its own in PaymentHood, as is Alipay through Stripe, and behind PaymentHood you are not locked into the decision.",
   "faqs.4.q": "Does PaymentHood charge extra on top of Braintree?",
-  "faqs.4.a": "No. PaymentHood adds nothing to what Braintree charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Braintree bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.4.a": "No. PaymentHood adds nothing to what Braintree charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Braintree bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
 }

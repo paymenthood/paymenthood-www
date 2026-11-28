@@ -1,0 +1,69 @@
+Hindi glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+These are the ones a translator cannot get right from a single string alone.
+Free (plan name) = मुफ़्त (always with the nukta; never मुफ्त, never फ्री) · Premium = प्रीमियम
+Start Free = मुफ़्त शुरू करें · Get Started = शुरू करें
+Create Free Account = मुफ़्त अकाउंट बनाएं · Create Your Free Account = अपना मुफ़्त अकाउंट बनाएं (account = अकाउंट, never खाता)
+Download Plugin / Download the Plugin = प्लगइन डाउनलोड करें · Download Module = मॉड्यूल डाउनलोड करें
+View Plugin = प्लगइन देखें · View All = सभी देखेंBrowse all providers = सभी प्रोवाइडर देखें · Browse providers = प्रोवाइडर देखें · All Payment Providers = सभी पेमेंट प्रोवाइडर
+Read more = और पढ़ें · Learn more = और जानें
+Available on request = अनुरोध पर उपलब्ध · On request = अनुरोध पर · Supported = समर्थित
+Integrations = इंटीग्रेशन · Providers = प्रोवाइडर · Payment Providers = पेमेंट प्रोवाइडर
+Pricing = मूल्य निर्धारण (as a name; in running text कीमत)
+Trust Center = ट्रस्ट सेंटर · Payment Infrastructure = पेमेंट इंफ्रास्ट्रक्चर · Launch Checklist = लॉन्च चेकलिस्ट
+Shared Security Responsibility Model = साझा सुरक्षा ज़िम्मेदारी मॉडल
+Installation Guide = इंस्टॉलेशन गाइड · Install guide = इंस्टॉल गाइड · Setup guide = सेटअप गाइड
+Support = सहायता · Contact Us = संपर्क करें
+Frequently Asked Questions / FAQ = अक्सर पूछे जाने वाले सवाल · (opens in new tab) = (नए टैब में खुलता है)
+One-Time Payment = वन-टाइम पेमेंट · Orchestration vs Single Gateway = ऑर्केस्ट्रेशन बनाम सिंगल गेटवे
+Colour theme = कलर थीम · Default = डिफ़ॉल्ट · Light = लाइट · Dark = डार्क
+We use cookies = हम कुकीज़ का उपयोग करते हैं · Cookie settings = कुकी सेटिंग्स · Accept = स्वीकार करें · Reject = अस्वीकार करें
+
+TERMS — the industry's words: one rendering per concept, in every string.
+payment orchestration = पेमेंट ऑर्केस्ट्रेशन (platform = प्लेटफ़ॉर्म, layer = लेयर)
+payment provider = पेमेंट प्रोवाइडर (never प्रदाता) · payment gateway = पेमेंट गेटवे · payment processor = पेमेंट प्रोसेसर
+payment method = पेमेंट मेथड · local payment methods = लोकल पेमेंट मेथड
+checkout = चेकआउट · hosted payment page = होस्टेड पेमेंट पेज · white-label checkout = व्हाइट-लेबल चेकआउट
+merchant = मर्चेंट (never व्यापारी) · store / shop = स्टोर · buyer = खरीदार · customer = ग्राहक · payer = भुगतानकर्ता
+integration = इंटीग्रेशन · plugin = प्लगइन · module = मॉड्यूल · extension (Joomla) = एक्सटेंशन
+console (PaymentHood's dashboard) = कंसोल · app (sandbox / live) = ऐप (सैंडबॉक्स ऐप / लाइव ऐप)
+sandbox = सैंडबॉक्स · live mode = लाइव मोड · API key = API की (never कुंजी) · credentials = क्रेडेंशियल्स
+webhook = वेबहुक · payment notice / notification = पेमेंट नोटिफ़िकेशन · signature = सिग्नेचर · signed = साइन किया हुआ
+verify a payment = पेमेंट वेरिफ़ाई करना · payment verification = पेमेंट वेरिफ़िकेशन · fulfilment = ऑर्डर पूरा करना
+idempotency / idempotent = आइडेम्पोटेंसी / आइडेम्पोटेंट · retry = रीट्राई · failover = फ़ेलओवर · routing / route a payment = रूटिंग / पेमेंट रूट करना
+authorization = ऑथराइज़ेशन · capture = कैप्चर · settlement = सेटलमेंट · payout = पेआउट
+refund = रिफ़ंड (full = पूरा रिफ़ंड, partial = आंशिक रिफ़ंड) · chargeback = चार्जबैक · dispute = डिस्प्यूट
+fraud = फ़्रॉड · card testing = कार्ड टेस्टिंग · decline = डिक्लाइन · approval rate = अप्रूवल रेट
+recurring payment = रिकरिंग पेमेंट · subscription = सब्सक्रिप्शन · renewal = रिन्यूअल · dunning = डनिंग
+invoice = इनवॉइस · billing = बिलिंग · billing engine = बिलिंग इंजन · reconciliation = रिकंसिलिएशन
+currency = करेंसी (never मुद्रा) · multi-currency = मल्टी-करेंसी · settlement currency = सेटलमेंट करेंसी
+strong customer authentication = स्ट्रॉन्ग कस्टमर ऑथेंटिकेशन (SCA) · saved card = सेव किया गया कार्ड · tokenization = टोकनाइज़ेशन
+fee = शुल्क (never फ़ीस) · transaction fee = ट्रांज़ैक्शन शुल्क · processing fee = प्रोसेसिंग शुल्क · PaymentHood fee = PaymentHood शुल्क
+onboarding = ऑनबोर्डिंग · compliance = कंप्लायंस (never अनुपालन) · PCI DSS scope = PCI DSS स्कोप · sub-processor = सब-प्रोसेसर
+shared responsibility = साझा ज़िम्मेदारी · self-assessment = सेल्फ़-असेसमेंट
+vulnerability disclosure = वल्नरेबिलिटी डिस्क्लोज़र · Report a Vulnerability = वल्नरेबिलिटी रिपोर्ट करें · hall of fame = हॉल ऑफ़ फ़ेम
+uptime = अपटाइम · downtime = डाउनटाइम · outage = आउटेज · timeout = टाइमआउट · rate limit = रेट लिमिट
+account hold = अकाउंट होल्ड · rolling reserve = रोलिंग रिज़र्व · statement descriptor = स्टेटमेंट डिस्क्रिप्टर
+crypto payments = क्रिप्टो पेमेंट · cryptocurrency = क्रिप्टोकरेंसी · stablecoin = स्टेबलकॉइन · on-chain = ऑन-चेन
+cards = कार्ड · bank transfer = बैंक ट्रांसफ़र · digital wallets = डिजिटल वॉलेट · mobile money = मोबाइल मनी
+buy now, pay later = अभी खरीदें, बाद में भुगतान करें · QR payments = QR पेमेंट · bank redirect = बैंक रीडायरेक्ट · instant EFT = इंस्टेंट EFT
+AI app builder = AI ऐप बिल्डर · vibe coding = वाइब कोडिंग
+
+PROSE — preferred wording in running text; a preference, not a ban.
+payment (the noun, alone and in every compound) = पेमेंट · to pay = भुगतान करना
+provider and gateway stay apart as English has them: प्रोवाइडर is not गेटवे
+security = सुरक्षा · plan = प्लान
+
+KEYWORDS — meta_title and meta_description only; name the terms, never stuff them.
+पेमेंट गेटवे · पेमेंट ऑर्केस्ट्रेशन · ऑनलाइन पेमेंट स्वीकार करें · WooCommerce पेमेंट गेटवे / WHMCS पेमेंट प्लगइन · कई पेमेंट प्रोवाइडर
+
+RULES
+- Devanagari or Latin only. Never emit Arabic, Cyrillic, Hangul or CJK characters — past
+  outputs mixed those in mid-word and had to be repaired by hand.
+- Names and acronyms stay Latin — never पेमेंटहुड, स्ट्राइप, वूकॉमर्स, एपीआई.
+- Address the reader as आप; buttons in the polite imperative ending -एं (करें, बनाएं, जाएं; never -एँ).
+- Keep the nukta on borrowed sounds: फ़ीचर, रिफ़ंड, ज़िम्मेदारी.
+- Western digits; percentages as English writes them, no space (2.9%). "$29" comes from a placeholder; per month = /माह.
+- Sentences end with । ; quotation marks “ ”.
+- months = जनवरी,फ़रवरी,मार्च,अप्रैल,मई,जून,जुलाई,अगस्त,सितंबर,अक्टूबर,नवंबर,दिसंबर · date_format = [d] [month] [y]

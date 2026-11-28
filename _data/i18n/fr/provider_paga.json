@@ -1,0 +1,20 @@
+{
+  "meta_title": "Intégration de la passerelle de paiement Paga",
+  "meta_description": "Acceptez les paiements Paga via une seule intégration PaymentHood — Nigeria. Plugins gratuits, sans frais de transaction PaymentHood.",
+  "region": "Nigeria",
+  "summary": "Paga est l'un des plus anciens opérateurs de mobile money du Nigeria, avec un portefeuille et un réseau d'agents national. Ses outils d'encaissement pour marchands couvrent les paiements par portefeuille, l'USSD bancaire et les liens de paiement, qui touchent les clients n'ayant ni carte ni application bancaire sur smartphone.",
+  "countries.1": "Nigeria",
+  "methods.1.label": "Portefeuille Paga",
+  "methods.1.detail": "Le client autorise le paiement depuis son portefeuille Paga",
+  "integration.auth": "Identifiant public et mot de passe, envoyés avec chaque requête à l'API Collect de Paga, et la clé HMAC qui hache chaque requête et vérifie les rappels de Paga, conservés côté serveur dans PaymentHood",
+  "integration.webhook": "Notification de paiement signée, validée avant la libération d'une commande",
+  "integration.verification": "Interrogation côté serveur du statut de la transaction auprès de l'API Paga avant l'exécution de la commande",
+  "faqs.1.q": "Qui Paga touche-t-il qu'une passerelle de cartes ne touche pas ?",
+  "faqs.1.a": "Les clients sans carte. Paga encaisse via son portefeuille, l'USSD bancaire et son réseau d'agents, et la connexion Paga de PaymentHood prend le paiement depuis le portefeuille Paga du client, ce qui touche des personnes qu'une page de paiement limitée aux cartes ne peut pas servir.",
+  "faqs.2.q": "Les liens de paiement sont-ils utiles pour une boutique en ligne ?",
+  "faqs.2.a": "Plus que vous ne le pensez au Nigeria, où une grande partie des ventes se fait sur WhatsApp et Instagram plutôt que sur une boutique en ligne. Un lien transforme une conversation en commande payée sans page de paiement.",
+  "faqs.3.q": "Pourquoi le virement bancaire compte-t-il autant au Nigeria ?",
+  "faqs.3.a": "La pénétration des cartes est inférieure à l'usage du virement, et les refus de carte sont fréquents. Une page de paiement proposant un numéro de compte virtuel à usage unique (le client vire depuis n'importe quelle application bancaire et le paiement se confirme en quelques secondes) convertira nettement mieux qu'une page limitée aux cartes. C'est le moyen local le plus important à activer.",
+  "faqs.4.q": "PaymentHood facture-t-il un supplément en plus de Paga ?",
+  "faqs.4.a": "Non. PaymentHood n'ajoute rien à ce que facture Paga : aucun pourcentage, aucune commission par transaction, et aucun seuil de volume à partir duquel cela change. Paga vous facture directement ses propres frais de traitement, et vous conservez cette relation. La seule offre payante de PaymentHood est Premium, à [premium_price] par mois, qui ajoute une page de paiement en marque blanche et rien à votre coût de transaction. Consultez les <a href=\"/pricing/\">tarifs de PaymentHood</a>."
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "2Checkout Payment Gateway Integration on Request",
+    "meta_description": "PaymentHood connects 2Checkout on request — Global. Free plugins, no PaymentHood transaction fee.",
+    "region": "Global",
+    "summary": "2Checkout, now part of Verifone, sells as a merchant of record: it becomes the seller on the buyer's statement and takes on tax calculation, remittance and compliance in each market. For software and digital-goods businesses selling worldwide, that removes the VAT and sales-tax burden entirely.",
+    "coverage": "Sells into most countries and territories worldwide, with a broad set of payment methods and billing currencies. The available set narrows by region, and 2Checkout's own documentation is authoritative on what your account can actually use.",
+    "coverage_short": "Worldwide",
+    "methods.1.label": "Cards",
+    "methods.1.detail": "Global and regional card schemes",
+    "methods.2.label": "Digital wallets",
+    "methods.2.detail": "PayPal and regional wallets",
+    "methods.3.label": "Local methods",
+    "methods.3.detail": "Market-specific rails, which vary by buyer country",
+    "methods.4.label": "Bank transfer",
+    "methods.4.detail": "Where offered in the buyer's market",
+    "faqs.1.q": "What does merchant of record mean for me?",
+    "faqs.1.a": "2Checkout is the legal seller for the transaction, so it calculates, collects and remits sales tax and VAT in each market and appears on the buyer's statement. You avoid registering for tax in every country you sell into — the reason it is popular with SaaS and digital goods.",
+    "faqs.2.q": "What is the trade-off?",
+    "faqs.2.a": "Cost and ownership. Merchant-of-record pricing is well above a plain gateway's, and the customer relationship, refunds and chargebacks sit partly with 2Checkout rather than with you.",
+    "faqs.3.q": "Is it a good fit for physical goods?",
+    "faqs.3.a": "Rarely. The model is built for digital goods and subscriptions, where tax treatment is the hard part. For physical goods a conventional gateway is usually both cheaper and simpler.",
+    "faqs.4.q": "How do I get 2Checkout through PaymentHood?",
+    "faqs.4.a": "Ask for it: PaymentHood connects 2Checkout on request. <a href=\"/contact-us/?provider=2checkout\">Request 2Checkout</a> on our contact form, which names 2Checkout for you, and tell us the platform your store runs on.",
+    "faqs.5.q": "Does PaymentHood charge extra on top of 2Checkout?",
+    "faqs.5.a": "No. PaymentHood adds nothing to what 2Checkout charges: no percentage, no per-transaction cut, and no volume threshold where that changes. 2Checkout bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  }
+}

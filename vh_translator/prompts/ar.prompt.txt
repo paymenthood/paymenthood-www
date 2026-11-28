@@ -1,0 +1,70 @@
+Arabic glossary.
+
+NAMES — same wording everywhere, including mid-sentence.
+These are the ones a translator cannot get right from a single string alone.
+Premium = المميز (never بريميوم) · Free (plan name) = المجاني
+Start Free = ابدأ مجانًا · Get Started = ابدأ الآن · Ready to Get Started? = هل أنت مستعد للبدء؟
+Create Free Account = أنشئ حسابًا مجانيًا · Create Your Free Account = أنشئ حسابك المجاني
+Download Plugin / Download the Plugin = حمّل الإضافة · Download Module = حمّل الوحدة · Free Plugin = إضافة مجانية
+View Plugin = عرض الإضافة · View All = عرض الكل · Read more = اقرأ المزيد · Learn more = اعرف المزيد · Keep reading = تابع القراءة
+Browse all providers = تصفّح جميع المزوّدين · All Payment Providers = جميع مزوّدي الدفع · Payment Providers = مزوّدو الدفع
+Available on request = متاح عند الطلب · On request = عند الطلب · Supported = مدعوم
+Integrations = التكاملات · Providers = المزوّدون · Pricing = الأسعار · Trust Center = مركز الثقة
+Shared Security Responsibility Model = نموذج المسؤولية الأمنية المشتركة · Payment Infrastructure = البنية التحتية للمدفوعات
+Launch Checklist = قائمة التحقق قبل الإطلاق · Installation Guide / Install guide = دليل التثبيت · Setup guide = دليل الإعداد · Setup = الإعداد
+Frequently Asked Questions / FAQ = الأسئلة الشائعة · Documentation = التوثيق · Features = الميزات (not المميزات)
+(opens in new tab) = (يفتح في علامة تبويب جديدة)
+Colour theme = سمة الألوان · Default = افتراضي · Light = فاتح · Dark = داكن
+We use cookies = نستخدم ملفات تعريف الارتباط · Cookie settings = إعدادات ملفات تعريف الارتباط · Accept = قبول · Reject = رفض
+
+TERMS — one rendering per concept, in every string.
+payment orchestration = تنسيق المدفوعات (منصة / طبقة تنسيق المدفوعات)
+payment provider = مزوّد الدفع (plural مزوّدو / مزوّدي الدفع) · payment gateway = بوابة الدفع · payment processor = معالج الدفع
+payment method = طريقة الدفع (plural طرق الدفع) · local payment methods = طرق الدفع المحلية
+checkout = صفحة الدفع (the step: إتمام الشراء) · hosted payment page = صفحة دفع مستضافة · white-label checkout = صفحة دفع بعلامتك التجارية
+merchant = التاجر · store = المتجر (never المحل) · buyer = المشتري · customer = العميل · payer = الدافع
+integration = التكامل · plugin = إضافة (as WordPress says) · module (WHMCS, VirtueMart) = وحدة · extension (Joomla) = امتداد
+console (PaymentHood's dashboard) = لوحة التحكم · app = التطبيق (sandbox app = تطبيق الاختبار, live app = التطبيق المباشر)
+sandbox = بيئة الاختبار · live mode = الوضع المباشر · API key = مفتاح API · credentials = بيانات الاعتماد
+webhook = Webhook (kept Latin, as Arab developers say it; الـ Webhook) · notice (a provider's payment notice) = إشعار الدفع
+signature = التوقيع · signed = موقَّع · verify a payment = التحقق من الدفعة · fulfilment = تنفيذ الطلب
+idempotency = منع التكرار (idempotency key = مفتاح منع التكرار) · retry = إعادة المحاولة · failover = التحويل عند الفشل
+routing = التوجيه · route a payment = توجيه الدفعة · authorization = التفويض · capture = التحصيل
+settlement = التسوية · settlement currency = عملة التسوية · payout = تحويل المستحقات · reconciliation = المطابقة
+refund = الاسترداد (استرداد كامل / جزئي) · chargeback = Chargeback (kept Latin, as acquirers say it) · dispute = نزاع
+fraud = الاحتيال · card testing = اختبار البطاقات المسروقة · decline = الرفض · approval rate = نسبة الموافقة
+recurring payment = الدفع المتكرر · subscription = الاشتراك · renewal = التجديد · dunning = متابعة الدفعات المتعثرة
+invoice = الفاتورة · billing = الفوترة · billing engine = نظام الفوترة · currency = العملة · multi-currency = متعدد العملات
+strong customer authentication = المصادقة القوية للعميل · saved card = البطاقة المحفوظة · tokenization = الترميز
+transaction fee = رسوم المعاملة · processing fee = رسوم المعالجة · onboarding = إجراءات الانضمام · compliance = الامتثال
+PCI DSS scope = نطاق PCI DSS · sub-processor = معالج فرعي · shared responsibility = المسؤولية المشتركة · self-assessment = تقييم ذاتي
+vulnerability disclosure = الإفصاح عن الثغرات · hall of fame = قائمة الشرف
+uptime = نسبة التوافر · downtime = فترة التوقف · outage = انقطاع الخدمة · timeout = انتهاء المهلة · rate limit = حد معدل الطلبات
+account hold = تجميد الحساب · rolling reserve = الاحتياطي المتجدد · statement descriptor = الاسم الظاهر في كشف الحساب
+crypto payments = مدفوعات العملات المشفرة · stablecoin = عملة مستقرة · on-chain = على السلسلة
+cards = البطاقات · bank transfer = التحويل البنكي · digital wallets = المحافظ الرقمية · buy now, pay later = اشترِ الآن وادفع لاحقًا
+mobile money = الأموال عبر الهاتف المحمول · QR payments = الدفع عبر رمز QR · bank redirect = التحويل إلى صفحة البنك
+Instant EFT = Instant EFT · AI app builder = منشئ التطبيقات بالذكاء الاصطناعي · vibe coding = Vibe coding
+
+PROSE — preferred wording in running text; a preference, not a ban.
+provider = مزوّد الدفع; بوابة الدفع only where English says gateway.
+"payment" in compounds: الدفع for the act and its tools (طرق الدفع، صفحة الدفع), المدفوعات for the field
+(تنسيق المدفوعات، قبول المدفوعات), دفعة for one payment (plural دفعات).
+plan = باقة/باقات
+
+KEYWORDS — meta_title and meta_description keys ONLY.
+Arab merchants search "بوابة دفع إلكتروني", "بوابات الدفع الإلكتروني", "قبول المدفوعات عبر الإنترنت",
+with the platform in Latin: "بوابة دفع WooCommerce". In those two keys: payment gateway = بوابة دفع إلكتروني,
+accept payments online = قبول المدفوعات عبر الإنترنت, multiple payment providers = عدة مزوّدي دفع,
+a platform's payment plugin = بوابة دفع [platform].
+
+RULES
+- Address the reader as one person (أنت، يمكنك، متجرك). Buttons take the imperative (ابدأ، أنشئ، حمّل); "View …" is عرض ….
+- Western digits throughout ("2.9%", "30", "Joomla 4.0+"), % right after the number — never ٠١٢٣ or ٪.
+  A price comes from its placeholder ([premium_price]); keep it as given.
+- Quotation marks: «…».
+- Stable spelling across files: الآن (never الان), أنشئ, حمّل with the shadda, tanween before the alif (مجانًا، شهريًا).
+- A trailing → in a label becomes ← ("Start Chatting →" = ابدأ المحادثة ←).
+- Do not insert bidi marks (LRM U+200E, RLM U+200F) yourself.
+- months = يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
+- date_format = [d] [month] [y]

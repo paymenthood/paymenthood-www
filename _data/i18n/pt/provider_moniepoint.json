@@ -1,0 +1,22 @@
+{
+  "meta_title": "Integração do gateway de pagamento Moniepoint",
+  "meta_description": "Adicione o gateway de pagamento Moniepoint ao WooCommerce, ao WHMCS e a outras plataformas com um único plugin grátis do PaymentHood — Nigéria, sem taxa por transação adicional.",
+  "region": "Nigéria",
+  "summary": "A Moniepoint é um grupo nigeriano de banca empresarial e pagamentos, mais conhecido pela rede de agentes bancários que processa uma grande parte das transações presenciais do país. Para comerciantes online, disponibiliza cobrança por cartão, por transferência e em numerário através de agentes, com o Monnify como gateway orientado para programadores.",
+  "countries.1": "Nigéria",
+  "methods.1.label": "Transferência bancária",
+  "methods.1.detail": "Cobrança por conta virtual, confirmada em tempo real",
+  "methods.2.label": "Cartões",
+  "methods.2.detail": "Verve, Mastercard e Visa",
+  "integration.auth": "Credenciais de API trocadas por um token bearer, e o código de contrato ao abrigo do qual cada pagamento é feito, guardados do lado do servidor no PaymentHood",
+  "integration.webhook": "Recebido num URL do PaymentHood que contém uma chave secreta; a assinatura da notificação não é verificada, pelo que o seu payload só identifica o pagamento e nunca é usado para determinar o seu estado",
+  "integration.verification": "Nova verificação, do lado do servidor, do estado da transação antes do processamento da encomenda",
+  "faqs.1.q": "Qual é a relação entre a Moniepoint e o Monnify?",
+  "faqs.1.a": "O Monnify é o produto de gateway de pagamento da Moniepoint — a API de cobranças orientada para programadores. Se está a integrar pagamentos online, está a trabalhar com o Monnify; a Moniepoint é o negócio mais amplo de banca e de agentes à sua volta.",
+  "faqs.2.q": "O que acrescenta a rede de agentes para um comerciante online?",
+  "faqs.2.a": "Alcance em numerário: os agentes da Moniepoint recebem numerário de clientes sem aplicação bancária. No entanto, a cobrança em numerário através de agentes não é um método do checkout Moniepoint do PaymentHood, que oferece cartão e transferência bancária.",
+  "faqs.3.q": "Porque é que a transferência bancária é tão importante na Nigéria?",
+  "faqs.3.a": "A penetração dos cartões é inferior ao uso de transferências, e as recusas de cartões são frequentes. Um checkout que ofereça um número de conta virtual de uso único — o cliente transfere a partir de qualquer aplicação bancária e o pagamento é confirmado em segundos — converte bastante melhor do que um que ofereça apenas cartões. É o método local mais importante a ativar.",
+  "faqs.4.q": "O PaymentHood cobra algo além das taxas da Moniepoint?",
+  "faqs.4.a": "Não. O PaymentHood não acrescenta nada ao que a Moniepoint cobra: nenhuma percentagem, nenhuma comissão por transação e nenhum limiar de volume a partir do qual isso mude. A Moniepoint fatura-lhe diretamente as suas próprias taxas de processamento, e essa relação continua a ser sua. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que acrescenta a marca white-label ao checkout e nada ao custo das suas transações. Consulte <a href=\"/pricing/\">os preços do PaymentHood</a>."
+}

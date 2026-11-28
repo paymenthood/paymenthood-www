@@ -1,0 +1,23 @@
+{
+  "meta_title": "Intégration de la passerelle de paiement BitPay",
+  "meta_description": "Acceptez les paiements BitPay via une seule intégration PaymentHood — monde entier. Plugins gratuits, sans frais de transaction PaymentHood.",
+  "region": "Monde entier",
+  "summary": "BitPay est l'un des plus anciens processeurs de paiement crypto ; il accepte un large éventail de cryptomonnaies et règle le marchand en monnaie fiduciaire ou en crypto. Ce qui le distingue, c'est la maturité de sa conformité : le règlement direct sur compte bancaire dans de nombreux pays et les rapports dont une équipe financière a réellement besoin.",
+  "coverage": "Accepte des paiements dans le monde entier. Le règlement direct sur compte bancaire est disponible dans une liste précise de pays, et le règlement en crypto beaucoup plus largement. Consultez la liste de BitPay pour votre marché.",
+  "coverage_short": "Monde entier",
+  "methods.1.label": "Cryptomonnaie",
+  "methods.1.detail": "Un large éventail de cryptos et de jetons acceptés sur la page de paiement",
+  "methods.2.label": "Stablecoins",
+  "methods.2.detail": "USDC, USDT, DAI, GUSD et d'autres jetons indexés sur le dollar",
+  "integration.auth": "Un jeton d'API BitPay, conservé côté serveur dans PaymentHood et envoyé avec chaque facture qu'il crée et lit",
+  "integration.webhook": "Rappel IPN utilisé uniquement pour retrouver le paiement ; PaymentHood n'y vérifie aucune signature et relit la facture via l'API BitPay",
+  "integration.verification": "Revérification côté serveur du statut de la facture auprès de l'API BitPay avant l'exécution de la commande",
+  "faqs.1.q": "Puis-je être payé en monnaie classique ?",
+  "faqs.1.a": "Oui. BitPay règle par virement bancaire en USD, EUR et GBP dans de nombreux pays : vous pouvez donc accepter la crypto sans jamais en détenir. Vous pouvez aussi choisir un règlement dans plusieurs cryptomonnaies.",
+  "faqs.2.q": "Combien de cryptomonnaies BitPay accepte-t-il ?",
+  "faqs.2.a": "Un large éventail sur la page de paiement, dont les principaux stablecoins. Notez la distinction : la liste des moyens avec lesquels un acheteur peut payer est bien plus longue que celle des devises dans lesquelles vous pouvez être réglé, et les deux évoluent : c'est donc la documentation de BitPay qui fait foi.",
+  "faqs.3.q": "Suis-je exposé aux variations de cours des cryptos ?",
+  "faqs.3.a": "Uniquement si vous le choisissez. Ces passerelles libellent la facture dans votre devise de tarification et bloquent le taux pendant une courte période, puis vous règlent en monnaie fiduciaire ou en crypto selon votre paramétrage. Un règlement en monnaie fiduciaire supprime l'exposition ; un règlement en crypto la conserve. Décidez-le avant de l'activer.",
+  "faqs.4.q": "PaymentHood facture-t-il un supplément en plus de BitPay ?",
+  "faqs.4.a": "Non. PaymentHood n'ajoute rien à ce que facture BitPay : aucun pourcentage, aucune commission par transaction, et aucun seuil de volume à partir duquel cela change. BitPay vous facture directement ses propres frais de traitement, et vous conservez cette relation. La seule offre payante de PaymentHood est Premium, à [premium_price] par mois, qui ajoute une page de paiement en marque blanche et rien à votre coût de transaction. Consultez les <a href=\"/pricing/\">tarifs de PaymentHood</a>."
+}

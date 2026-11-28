@@ -1,0 +1,22 @@
+{
+  "meta_title": "Integração do pagamento por banco Stitch",
+  "meta_description": "Adicione o gateway de pagamento Stitch ao WooCommerce, ao WHMCS e a outras plataformas com um único plugin grátis do PaymentHood — África do Sul, sem taxa por transação adicional.",
+  "region": "África do Sul",
+  "summary": "A Stitch é uma plataforma de pagamentos sul-africana construída em torno de APIs bancárias diretas. Uma única integração Stitch dá acesso a cartões, EFT manual e direta, às vias bancárias nativas como Capitec Pay, Absa Pay e Nedbank Direct, e ainda às carteiras móveis e às opções de «compre agora, pague depois» que os compradores sul-africanos esperam — sem que o comerciante tenha de negociar uma integração separada com cada banco.",
+  "countries.1": "África do Sul",
+  "methods.1.label": "APIs bancárias",
+  "methods.1.detail": "Pagamento por banco, em que o cliente escolhe o seu banco na página da Stitch e autoriza o pagamento a partir da sua própria conta",
+  "integration.auth": "ID de cliente e segredo de cliente OAuth, trocados por um token de acesso, mais a conta bancária para onde os pagamentos são feitos (nome da conta, banco e número de conta), tudo guardado do lado do servidor no PaymentHood",
+  "integration.webhook": "Recebido num URL do PaymentHood que contém uma chave secreta. O PaymentHood não verifica nenhuma assinatura nele, pelo que o payload só identifica o pagamento e nunca é usado para determinar o seu estado",
+  "integration.verification": "Nova verificação, do lado do servidor, do estado do pagamento junto da Stitch antes do processamento da encomenda",
+  "faqs.1.q": "O que faz a Stitch que um gateway de cartões normal não faz?",
+  "faqs.1.a": "A Stitch liga-se diretamente às APIs dos bancos sul-africanos, para que o cliente possa pagar dentro do fluxo de autenticação do seu próprio banco — Capitec Pay, Absa Pay ou Nedbank Direct EFT — em vez de introduzir os dados do cartão. Na África do Sul, as vias bancárias nativas têm normalmente uma taxa de autorização mais alta do que os cartões, que é o motivo prático para as oferecer.",
+  "faqs.2.q": "Porque é que hei de usar a Stitch através do PaymentHood em vez de a integrar diretamente?",
+  "faqs.2.a": "Por dois motivos. Primeiro, mantém a possibilidade de adicionar ou trocar de fornecedor mais tarde sem reconstruir o seu checkout. Segundo, o PaymentHood trata das partes que qualquer integração direta tem de reconstruir de qualquer forma — a idempotência e a nova verificação do lado do servidor junto da API da Stitch. Se só vai usar a Stitch, uma integração direta é uma escolha razoável.",
+  "faqs.3.q": "A Stitch suporta pagamentos recorrentes?",
+  "faqs.3.a": "A Stitch oferece débitos diretos autenticados DebiCheck para cobranças recorrentes, mas a ligação do PaymentHood à Stitch não os usa. Aceita pagamentos únicos por banco: cada pagamento, incluindo uma fatura de renovação, é pago pelo cliente na página da Stitch.",
+  "faqs.4.q": "Que moedas suporta a Stitch?",
+  "faqs.4.a": "Rand sul-africano (ZAR). Para moedas transfronteiriças, adicione um segundo fornecedor no seu painel do PaymentHood e encaminhe por moeda; a sua integração de checkout não muda.",
+  "faqs.5.q": "O PaymentHood cobra algo além das taxas da Stitch?",
+  "faqs.5.a": "Não. O PaymentHood não acrescenta nada ao que a Stitch cobra: nenhuma percentagem, nenhuma comissão por transação e nenhum limiar de volume a partir do qual isso mude. A Stitch fatura-lhe diretamente as suas próprias taxas de processamento, e essa relação continua a ser sua. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que acrescenta a marca white-label ao checkout e nada ao custo das suas transações. Consulte <a href=\"/pricing/\" class=\"txt-blue-100\">os preços do PaymentHood</a>."
+}
