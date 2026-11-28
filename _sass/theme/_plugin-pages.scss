@@ -155,7 +155,26 @@
   }
 }
 
-.tc-light .wgs-links li a {
+// "Cookie settings" is a button (it opens the banner, it goes nowhere) dressed as the links beside it.
+.wgs-links li .footer-link-btn {
+  font-size: 0.9em;
+  line-height: 20px;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  color: #12183a;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    color: #16a3fe;
+  }
+}
+
+.tc-light .wgs-links li a,
+.tc-light .wgs-links li .footer-link-btn {
   color: #fff !important;
 
   &:hover {

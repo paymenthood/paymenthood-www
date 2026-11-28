@@ -166,47 +166,8 @@ tell its requests from anyone else's without the signature.
 **How do I test a payment integration without real money?**
 Use the provider's sandbox with its test cards. In PaymentHood, sandbox and live are
 separate apps with their own credentials, so nothing in sandbox can touch live data.
+
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Can I trust AI to write my payment integration?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You can trust it to produce a first draft quickly, and you should not trust it to produce a finished one. The mistakes that matter in payment code do not show up in a demo, so a few deliberate tests before launch are what turn a draft into something you can run."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What should I check first in AI-generated payment code?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The amount and the key. A wrong amount costs money immediately, and a secret key in the browser can be used by anyone who finds it. Both take a minute to check."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need to verify webhooks if the payment provider is trustworthy?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The provider is trustworthy but your webhook address is public, so you cannot tell its requests from anyone else's without the signature."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I test a payment integration without real money?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Use the provider's sandbox with its test cards. In PaymentHood, sandbox and live are separate apps with their own credentials, so nothing in sandbox can touch live data."
-      }
-    }
-  ]
-}
-</script>
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or go straight to the
 [AI builders page](/integrations/ai-builders/) and pick your tool.

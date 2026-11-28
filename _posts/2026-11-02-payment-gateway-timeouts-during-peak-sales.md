@@ -117,5 +117,5 @@ available for [WooCommerce](/integrations/woocommerce/) and
 [WHMCS](/integrations/whmcs/) alongside the other major carts and billing systems.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to line up a backup provider before your next
+[provider directory](/providers/) to line up a backup provider before your next
 peak traffic day arrives.

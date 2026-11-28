@@ -5,7 +5,6 @@ nav_active: providers
 # The old site served this hub at /providers/. That directory now holds only the
 # individual provider pages, so the bare directory URL 404s and Search Console has
 # been reporting it since 10 Aug 2026. Keep this redirect permanently.
-redirect_from: /providers/
 ---
 
 {% include header-secondary.html %}
@@ -84,7 +83,7 @@ redirect_from: /providers/
         <p class="lead mb-4">{{ t.all_payment_providers_text }}</p>
         <a href="{{ ph_base }}/integrations/" class="vh-btn btn-lg btn-blue-100">
           <span>{{ t.all_payment_providers_label }}</span>
-          <em class="ti ti-arrow-right ps-2"></em>
+          <em class="ti ti-arrow-right ps-2" aria-hidden="true"></em>
         </a>
       </div>
 

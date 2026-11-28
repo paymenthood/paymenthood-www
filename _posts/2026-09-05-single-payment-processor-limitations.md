@@ -212,5 +212,5 @@ code, having a second one connected costs you nothing until the day it is the
 only thing still working.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see what you could add alongside what
+[provider directory](/providers/) to see what you could add alongside what
 you already run.

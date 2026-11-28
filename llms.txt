@@ -25,8 +25,8 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · API documentation: 
 - [Orchestration vs a single gateway]({{ site.url }}/payment-infrastructure/orchestration-vs-single-gateway/): When one provider stops being enough, and the four honest alternatives.
 - [Accepting global payments]({{ site.url }}/payment-infrastructure/global-payments/): Local methods by market, and the difference between presentment, processing and settlement currency.
 - [Payment integration launch checklist]({{ site.url }}/payment-infrastructure/checklist/): Engineering checks before a payment integration goes to production.
-- [Pricing]({{ site.url }}/pricing.html): Plans. PaymentHood takes no cut of transactions at any volume.
-- [Payment providers]({{ site.url }}/providers.html): Every supported provider, filterable by global, regional and crypto.
+- [Pricing]({{ site.url }}/pricing/): Plans. PaymentHood takes no cut of transactions at any volume.
+- [Payment providers]({{ site.url }}/providers/): Every supported provider, filterable by global, regional and crypto.
 - [Integrations]({{ site.url }}/integrations/): The e-commerce and billing platforms with a ready-made PaymentHood plugin.
 
 ## Platform integrations
@@ -74,7 +74,7 @@ _No articles published yet._
 
 ## Trust & compliance
 
-- [Trust center]({{ site.url }}/trust-center/): Security posture, certifications and sub-processors.
+- [Trust center]({{ site.url }}/trust-center/): Security posture, the CSA STAR Level 1 self-assessment and sub-processors.
 - [Sub-processors]({{ site.url }}/sub-processors/): Third parties involved in service delivery.
 - [Responsible disclosure]({{ site.url }}/disclosure/): How to report a security issue.
 - [Terms of use]({{ site.url }}/terms.html) · [Privacy policy]({{ site.url }}/privacy.html)

@@ -117,4 +117,4 @@ Renewals are one of four payment problems specific to this industry:
 [Create a free PaymentHood account]({{ site.signup_url }}), see the
 [WHMCS integration](/integrations/whmcs/) and its
 [installation guide](/integrations/whmcs/installation/), or browse the full
-[provider directory](/providers.html).
+[provider directory](/providers/).

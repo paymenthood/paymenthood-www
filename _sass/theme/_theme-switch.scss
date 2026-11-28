@@ -71,8 +71,8 @@ html[data-theme-pref] .theme-switch.is-ready {
   height: 20px;
 }
 
-html:not([data-theme-pref]) .ts-icon-system,
-html[data-theme-pref="system"] .ts-icon-system,
+html:not([data-theme-pref]) .ts-icon-default,
+html[data-theme-pref="default"] .ts-icon-default,
 html[data-theme-pref="light"] .ts-icon-light,
 html[data-theme-pref="dark"] .ts-icon-dark {
   display: block;

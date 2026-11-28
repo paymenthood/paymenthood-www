@@ -112,7 +112,8 @@
       color: var(--blue-200) !important;
     }
 
-    .wgs-links li a {
+    .wgs-links li a,
+    .wgs-links li .footer-link-btn {
       color: var(--blue-600);
     }
 

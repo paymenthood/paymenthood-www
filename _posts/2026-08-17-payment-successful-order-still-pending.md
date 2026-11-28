@@ -145,7 +145,7 @@ our own, so your plugin has one thing to trust rather than several.
 The free plugins for [WooCommerce](/integrations/woocommerce/) and
 [WHMCS](/integrations/whmcs/) sit on top of that, which is why the fix does not
 require you to write any of it. You can connect any of our
-[{{ site.provider_floor }} payment providers](/providers.html) without changing
+[{{ site.provider_floor }} payment providers](/providers/) without changing
 how your store handles orders.
 
 Related reading: [why payments fail](/blog/why-payments-fail/), and

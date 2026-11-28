@@ -112,5 +112,5 @@ one spread for another cut. Free plugins are available for
 alongside the other major carts and billing systems.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers settle natively in
+[provider directory](/providers/) to see which providers settle natively in
 the currencies your sales actually come in.

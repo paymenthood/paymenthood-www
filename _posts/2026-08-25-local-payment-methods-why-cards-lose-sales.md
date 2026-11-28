@@ -98,5 +98,5 @@ available for [WooCommerce](/integrations/woocommerce/), [WHMCS](/integrations/w
 VirtueMart, Phoca Cart and J2Commerce.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which local methods are covered in your
+[provider directory](/providers/) to see which local methods are covered in your
 markets.

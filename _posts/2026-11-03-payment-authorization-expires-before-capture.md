@@ -120,6 +120,6 @@ free integration, with routing, failover and webhook verification built in, and
 carts and billing systems.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers fit a longer
+[provider directory](/providers/) to see which providers fit a longer
 fulfilment cycle before the next delayed order is the one that finds out the hard
 way.

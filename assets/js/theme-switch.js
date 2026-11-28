@@ -1,11 +1,14 @@
-/* Colour theme selector: Light, Dark, System.
+/* Colour theme selector, VpnHood.www's three modes: Default, Light, Dark.
  *
- * The first paint is handled by the inline script in header.html, which reads the
- * saved choice (localStorage "ph_theme": light or dark; absent means System) and
- * sets data-theme and data-theme-pref on <html>. This file keeps that in step:
- *   - saves a choice made in the menu (System removes the key);
- *   - while the choice is System, follows the operating system when it changes;
- *   - follows a choice made in another tab;
+ * The first paint is handled by the inline script in header.html, which reads the saved mode
+ * (localStorage "ph_theme": light or dark; absent means Default) or a ?ph_theme= preview, and sets
+ * data-theme-pref (the mode) and data-theme (the theme on screen) on <html>. Default is the page's
+ * own theme, data-ph-default-theme: light on every page. This file keeps them in step:
+ *   - saves a choice made in the menu (Default removes the key);
+ *   - under Default on a page whose default is "system", follows the operating system live;
+ *   - follows a choice made in another tab, and reads it again on a page restored by Back or
+ *     Forward, which runs no script;
+ *   - swaps <meta name="theme-color"> with the theme;
  *   - runs the popover on desktop (the options are inline in the mobile menu).
  *
  * The stylesheet only ever matches html[data-theme="dark"].
@@ -16,55 +19,70 @@
     var KEY = 'ph_theme';
     var root = document.documentElement;
     var query = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    var LABELS = { light: 'Light', dark: 'Dark', system: 'System' };
+    var LABELS = { default: 'Default', light: 'Light', dark: 'Dark' };
 
     function read() {
         try {
             var saved = window.localStorage.getItem(KEY);
             if (saved === 'light' || saved === 'dark') return saved;
-        } catch (e) { /* storage blocked: follow the system */ }
-        return 'system';
+        } catch (e) { /* storage blocked: Default */ }
+        return 'default';
     }
 
-    function save(pref) {
+    function save(mode) {
         try {
-            if (pref === 'system') window.localStorage.removeItem(KEY);
-            else window.localStorage.setItem(KEY, pref);
+            if (mode === 'default') window.localStorage.removeItem(KEY);
+            else window.localStorage.setItem(KEY, mode);
         } catch (e) { /* not persisted; still applies to this page */ }
     }
 
-    function apply(pref) {
-        var dark = pref === 'dark' || (pref === 'system' && !!query && query.matches);
-        root.setAttribute('data-theme-pref', pref);
-        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    function themeOf(mode) {
+        var theme = mode === 'default' ? (root.getAttribute('data-ph-default-theme') || 'light') : mode;
+        if (theme === 'system') theme = query && query.matches ? 'dark' : 'light';
+        return theme;
+    }
+
+    function apply(mode) {
+        var theme = themeOf(mode);
+        root.setAttribute('data-theme-pref', mode);
+        root.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta && meta.getAttribute('data-ph-' + theme)) meta.setAttribute('content', meta.getAttribute('data-ph-' + theme));
     }
 
     var box = document.querySelector('[data-theme-switch]');
     var button = box && box.querySelector('.theme-switch-btn');
     var radios = box ? Array.prototype.slice.call(box.querySelectorAll('.ts-input')) : [];
 
-    function sync(pref) {
-        radios.forEach(function (radio) { radio.checked = radio.value === pref; });
+    function sync(mode) {
+        radios.forEach(function (radio) { radio.checked = radio.value === mode; });
         if (button) {
-            button.setAttribute('aria-label', (box.getAttribute('data-ph-label') || 'Colour theme: [mode]. Change theme').replace('[mode]', box.getAttribute('data-ph-label-' + pref) || LABELS[pref]));
+            button.setAttribute('aria-label', (box.getAttribute('data-ph-label') || 'Colour theme: [mode]. Change theme').replace('[mode]', box.getAttribute('data-ph-label-' + mode) || LABELS[mode]));
         }
     }
 
-    // Follow the operating system while the choice is System.
+    // Under Default, a page whose own theme is "system" follows the operating system.
     function onSystemChange() {
-        if (read() === 'system') apply('system');
+        var mode = root.getAttribute('data-theme-pref') || read();
+        if (mode === 'default' && root.getAttribute('data-ph-default-theme') === 'system') apply(mode);
     }
     if (query) {
         if (query.addEventListener) query.addEventListener('change', onSystemChange);
         else if (query.addListener) query.addListener(onSystemChange);
     }
 
-    // A choice made in another tab.
+    // A choice made in another tab, and a page restored by Back or Forward.
     window.addEventListener('storage', function (event) {
         if (event.key !== KEY) return;
-        var pref = read();
-        apply(pref);
-        sync(pref);
+        var mode = read();
+        apply(mode);
+        sync(mode);
+    });
+    window.addEventListener('pageshow', function (event) {
+        if (!event.persisted) return;
+        var mode = read();
+        apply(mode);
+        sync(mode);
     });
 
     if (!box || !button) return;
@@ -130,6 +148,7 @@
         if (isOpen() && event.relatedTarget && !box.contains(event.relatedTarget)) setOpen(false, false);
     });
 
-    sync(read());
+    // The mode on screen: the stored one, or the previewed one (?ph_theme=), as header.html set it.
+    sync(root.getAttribute('data-theme-pref') || read());
     box.classList.add('is-ready');
 })();

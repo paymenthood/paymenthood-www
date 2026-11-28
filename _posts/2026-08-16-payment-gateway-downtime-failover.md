@@ -110,4 +110,4 @@ you pay only your chosen provider's processing fees. Free plugins are available 
 Phoca Cart and J2Commerce.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the full
-[provider directory](/providers.html) to see what's covered in your market.
+[provider directory](/providers/) to see what's covered in your market.

@@ -111,5 +111,5 @@ for [WooCommerce](/integrations/woocommerce/) and [WHMCS](/integrations/whmcs/)
 alongside the other major carts and billing systems.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers you could connect
+[provider directory](/providers/) to see which providers you could connect
 before the next review notice, not after it.

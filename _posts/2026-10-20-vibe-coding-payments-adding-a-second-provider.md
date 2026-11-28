@@ -129,7 +129,7 @@ reconciliation](/blog/webhook-verification-reconciliation/).
 
 Pick your tool on the [AI builders page](/integrations/ai-builders/), copy its prompt,
 and try it in sandbox. To see which providers you could connect behind that one
-integration, browse the [provider directory](/providers.html).
+integration, browse the [provider directory](/providers/).
 
 ## Frequently asked questions
 
@@ -150,47 +150,8 @@ send the customer to the checkout, verify the webhook, then read the payment bac
 **Do I still need to test the result?**
 Yes. Run it in sandbox with a test card and the four checks above before going live.
 Generated payment code should never go live untested.
+
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Can an AI builder add a second payment provider to my app?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, it can write the code. The risk is not that it cannot, but that each provider has its own rules and the same logic ends up written several times. That is easy to miss when only the first provider has been tested."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need a separate integration for each provider with PaymentHood?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Your app integrates with PaymentHood once. Providers are connected in the Console, so adding another does not change your code."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will the PaymentHood prompt work in my AI tool?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The prompts are written for the tools listed on the AI builders page. Any tool that can run server-side code and keep a secret can follow the same contract: create a payment, send the customer to the checkout, verify the webhook, then read the payment back."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I still need to test AI-generated payment code?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Run it in sandbox with a test card and the four checks before going live. Generated payment code should never go live untested."
-      }
-    }
-  ]
-}
-</script>
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or go straight to the
 [AI builders page](/integrations/ai-builders/) and pick your tool.

@@ -4,27 +4,12 @@ i18n: integrations
 nav_active: integrations
 # Legacy URLs from the previous site. Both 404d and were being crawled; neither has
 # an equivalent page any more, and this hub is the closest surviving content.
-redirect_from: [/plugins/, /plugins.html]
 ---
 
 {% include header-secondary.html %}
 {% assign ph_lang = page.lang | default: 'en' %}
 {% assign t = site.data.i18n[ph_lang][page.i18n] %}
-{% include breadcrumb.html %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "PaymentHood Payment Integrations",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "WHMCS Payment Gateway Module", "url": "{{ site.url }}/integrations/whmcs/" },
-    { "@type": "ListItem", "position": 2, "name": "WooCommerce Payment Gateway Plugin", "url": "{{ site.url }}/integrations/woocommerce/" },
-    { "@type": "ListItem", "position": 3, "name": "Phoca Cart Payment Plugin", "url": "{{ site.url }}/integrations/phoca-cart/" },
-    { "@type": "ListItem", "position": 4, "name": "J2Commerce Payment Plugin", "url": "{{ site.url }}/integrations/j2commerce/" },
-    { "@type": "ListItem", "position": 5, "name": "VirtueMart Payment Plugin", "url": "{{ site.url }}/integrations/virtuemart/" }
-  ]
-}
-</script>
+{% include breadcrumb.html %}
 <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/integrations.css' | relative_url }}">
 
@@ -46,7 +31,7 @@ redirect_from: [/plugins/, /plugins.html]
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".2">
             <span class="badge badge-billing align-self-start mb-3">{{ t.one_integration_every_label }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
-              <img src="{{ '/assets/images/whmcs/whmcs-logo.png' | relative_url }}" alt="">
+              <img src="{{ '/assets/images/whmcs/whmcs-logo.png' | relative_url }}" alt="" width="284" height="177">
             </div>
             <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading }}</h3>
             <p class="mb-4">{{ t.one_integration_every_text | replace: '[provider_floor]', site.provider_floor }}</p>
@@ -58,7 +43,7 @@ redirect_from: [/plugins/, /plugins.html]
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
               <a href="{{ ph_base }}/integrations/whmcs/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_2 }}</span></a>
-              <a href="{{ ph_base }}/integrations/whmcs/installation/" class="link-arrow">{{ t.one_integration_every_link }} <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/whmcs/installation/" class="link-arrow">{{ t.one_integration_every_link }} <em class="ti ti-arrow-right" aria-hidden="true"></em></a>
             </div>
           </div>
         </div>
@@ -68,7 +53,7 @@ redirect_from: [/plugins/, /plugins.html]
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".3">
             <span class="badge badge-wordpress align-self-start mb-3">{{ t.one_integration_every_label_3 }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
-              <img src="{{ '/assets/images/woocommerce/woo-logo.png' | relative_url }}" alt="">
+              <img src="{{ '/assets/images/woocommerce/woo-logo.png' | relative_url }}" alt="" width="446" height="113">
             </div>
             <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading_2 }}</h3>
             <p class="mb-4">{{ t.one_integration_every_text_2 }}</p>
@@ -80,7 +65,7 @@ redirect_from: [/plugins/, /plugins.html]
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
               <a href="{{ ph_base }}/integrations/woocommerce/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_4 }}</span></a>
-              <a href="{{ ph_base }}/integrations/woocommerce/installation/" class="link-arrow">{{ t.one_integration_every_link_2 }} <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/woocommerce/installation/" class="link-arrow">{{ t.one_integration_every_link_2 }} <em class="ti ti-arrow-right" aria-hidden="true"></em></a>
             </div>
           </div>
         </div>
@@ -90,7 +75,7 @@ redirect_from: [/plugins/, /plugins.html]
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".4">
             <span class="badge badge-joomla align-self-start mb-3">{{ t.one_integration_every_label_5 }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
-              <img src="{{ '/assets/images/phocacart/phocacart-logo.png' | relative_url }}" alt="">
+              <img src="{{ '/assets/images/phocacart/phocacart-logo.png' | relative_url }}" alt="" width="259" height="194">
             </div>
             <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading_3 }}</h3>
             <p class="mb-4">{{ t.one_integration_every_text_3 }}</p>
@@ -102,7 +87,7 @@ redirect_from: [/plugins/, /plugins.html]
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
               <a href="{{ ph_base }}/integrations/phoca-cart/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_6 }}</span></a>
-              <a href="{{ ph_base }}/integrations/phoca-cart/installation/" class="link-arrow">{{ t.one_integration_every_link_3 }} <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/phoca-cart/installation/" class="link-arrow">{{ t.one_integration_every_link_3 }} <em class="ti ti-arrow-right" aria-hidden="true"></em></a>
             </div>
           </div>
         </div>
@@ -112,7 +97,7 @@ redirect_from: [/plugins/, /plugins.html]
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".5">
             <span class="badge badge-joomla align-self-start mb-3">{{ t.one_integration_every_label_7 }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
-              <img src="{{ '/assets/images/j2commerce/j2commerce-logo.webp' | relative_url }}" alt="">
+              <img src="{{ '/assets/images/j2commerce/j2commerce-logo.webp' | relative_url }}" alt="" width="669" height="180">
             </div>
             <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading_4 }}</h3>
             <p class="mb-4">{{ t.one_integration_every_text_4 }}</p>
@@ -124,7 +109,7 @@ redirect_from: [/plugins/, /plugins.html]
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
               <a href="{{ ph_base }}/integrations/j2commerce/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_8 }}</span></a>
-              <a href="{{ ph_base }}/integrations/j2commerce/installation/" class="link-arrow">{{ t.one_integration_every_link_4 }} <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/j2commerce/installation/" class="link-arrow">{{ t.one_integration_every_link_4 }} <em class="ti ti-arrow-right" aria-hidden="true"></em></a>
             </div>
           </div>
         </div>
@@ -134,7 +119,7 @@ redirect_from: [/plugins/, /plugins.html]
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".6">
             <span class="badge badge-joomla align-self-start mb-3">{{ t.one_integration_every_label_9 }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
-              <img src="{{ '/assets/images/virtuemart/virtuemart-logo.png' | relative_url }}" alt="">
+              <img src="{{ '/assets/images/virtuemart/virtuemart-logo.png' | relative_url }}" alt="" width="179" height="71">
             </div>
             <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading_5 }}</h3>
             <p class="mb-4">{{ t.one_integration_every_text_5 | replace: '[provider_floor]', site.provider_floor }}</p>
@@ -146,7 +131,7 @@ redirect_from: [/plugins/, /plugins.html]
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
               <a href="{{ ph_base }}/integrations/virtuemart/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_10 }}</span></a>
-              <a href="{{ ph_base }}/integrations/virtuemart/installation/" class="link-arrow">{{ t.one_integration_every_link_5 }} <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/virtuemart/installation/" class="link-arrow">{{ t.one_integration_every_link_5 }} <em class="ti ti-arrow-right" aria-hidden="true"></em></a>
             </div>
           </div>
         </div>
@@ -223,9 +208,9 @@ redirect_from: [/plugins/, /plugins.html]
         <div class="d-flex flex-wrap justify-content-center gap-3">
           <a href="{{ site.signup_url }}" class="vh-btn btn-lg btn-blue-100">
             <span>{{ t.one_integration_every_label_11 }}</span>
-            <em class="ti ti-arrow-right ps-2"></em>
+            <em class="ti ti-arrow-right ps-2" aria-hidden="true"></em>
           </a>
-          <a href="{{ ph_base }}/contact-us.html" class="vh-btn btn-lg btn-green-300 vh-btn-outline">
+          <a href="{{ ph_base }}/contact-us/" class="vh-btn btn-lg btn-green-300 vh-btn-outline">
             <span>{{ t.one_integration_every_label_12 }}</span>
           </a>
         </div>

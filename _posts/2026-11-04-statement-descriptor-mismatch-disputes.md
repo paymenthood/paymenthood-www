@@ -112,6 +112,6 @@ available for [WooCommerce](/integrations/woocommerce/) and
 systems.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers let you set a
+[provider directory](/providers/) to see which providers let you set a
 clean, recognisable descriptor before the next unfamiliar line on a statement
 turns into an avoidable chargeback.

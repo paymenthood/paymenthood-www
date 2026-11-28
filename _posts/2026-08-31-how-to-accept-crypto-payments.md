@@ -130,46 +130,7 @@ available for [WooCommerce](/integrations/woocommerce/), [WHMCS](/integrations/w
 VirtueMart, Phoca Cart and J2Commerce.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which crypto and card providers are
+[provider directory](/providers/) to see which crypto and card providers are
 supported in your market.
+
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Can I accept crypto and cards on the same checkout?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Crypto is best offered alongside cards, not instead of them. Most stores keep cards as the default and add crypto as an extra method for the customers who prefer it."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I have to hold cryptocurrency to accept it?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Depending on the provider you connect, payments can be settled to fiat, so you receive the currency you price in and never hold a crypto balance unless you choose to."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is accepting crypto safe from chargebacks?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A confirmed crypto payment is final, so there is no card-style chargeback. That finality is a major reason high-risk merchants add it, though it also means refunds must be handled deliberately through the provider."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which platforms can I accept crypto payments on?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Through PaymentHood, crypto works on the same platforms as every other method, including WooCommerce, WHMCS, VirtueMart, Phoca Cart and J2Commerce, via one free plugin."
-      }
-    }
-  ]
-}
-</script>

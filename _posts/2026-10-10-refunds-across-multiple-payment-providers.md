@@ -154,48 +154,9 @@ Refund windows vary by provider, commonly in the range of a few months, and some
 are tied to the original authorisation rather than the capture. Past the window the
 API refuses the refund and the fallback is a manual transfer, which is slower and
 leaves no record attached to the original order.
+
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Why do refunds take longer when I use several payment providers?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Usually not because any provider is slow. The time goes on finding which provider took the payment and which transaction to refund, because each one has its own reference and its own dashboard. The refund itself is often the quick part."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I refund a payment from my store instead of the provider's dashboard?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Only if your order record stores which provider processed the payment and that provider's transaction reference. Without those two fields, a refund starts as a search rather than an action, and dashboard-only providers cannot be automated at all."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why is the refunded amount different from what the customer paid?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "If the order was charged in one currency and settled in another, the refund converts at the rate on the refund date rather than the purchase date. The difference is a currency mechanic, not an error, but it is worth explaining to the customer before they ask."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if I miss the refund window?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Refund windows vary by provider, commonly in the range of a few months, and some are tied to the original authorisation rather than the capture. Past the window the API refuses the refund and the fallback is a manual transfer, which is slower and leaves no record attached to the original order."
-      }
-    }
-  ]
-}
-</script>
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers you could bring under
+[provider directory](/providers/) to see which providers you could bring under
 a single refund flow.

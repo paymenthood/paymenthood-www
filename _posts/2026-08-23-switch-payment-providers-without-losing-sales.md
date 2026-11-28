@@ -96,4 +96,4 @@ no per-transaction fee from PaymentHood. Free plugins are available for
 Phoca Cart and J2Commerce.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see what you could switch to.
+[provider directory](/providers/) to see what you could switch to.

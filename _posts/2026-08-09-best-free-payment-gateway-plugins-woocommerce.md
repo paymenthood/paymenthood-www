@@ -68,4 +68,4 @@ per-transaction fee from us (you pay only your chosen provider's processing
 fees). An optional plan adds white-label checkout branding.
 
 See the [WooCommerce integration](/integrations/woocommerce/), the
-[pricing](/pricing.html), or the full [provider directory](/providers.html).
+[pricing](/pricing/), or the full [provider directory](/providers/).

@@ -27,21 +27,21 @@ i18n: about
       <div class="row g-4 justify-content-center">
         <div class="col-md-4 animated" data-animate="fadeInUp" data-delay=".2">
           <div class="card card-s3 card-lift p-4 h-100">
-            <span class="about-feature-icon mb-3"><em class="ti ti-package"></em></span>
+            <span class="about-feature-icon mb-3"><em class="ti ti-package" aria-hidden="true"></em></span>
             <h3 class="txt-blue-600 h5">{{ t.who_we_are_heading }}</h3>
             <p class="txt-blue-400 small mb-0">{{ t.who_we_are_text | replace: '[provider_floor]', site.provider_floor }}</p>
           </div>
         </div>
         <div class="col-md-4 animated" data-animate="fadeInUp" data-delay=".3">
           <div class="card card-s3 card-lift p-4 h-100">
-            <span class="about-feature-icon mb-3"><em class="ti ti-file"></em></span>
+            <span class="about-feature-icon mb-3"><em class="ti ti-file" aria-hidden="true"></em></span>
             <h3 class="txt-blue-600 h5">{{ t.who_we_are_heading_2 }}</h3>
             <p class="txt-blue-400 small mb-0">{% include copy.html s=t.who_we_are_text_2 %}</p>
           </div>
         </div>
         <div class="col-md-4 animated" data-animate="fadeInUp" data-delay=".4">
           <div class="card card-s3 card-lift p-4 h-100">
-            <span class="about-feature-icon mb-3"><em class="ti ti-shield"></em></span>
+            <span class="about-feature-icon mb-3"><em class="ti ti-shield" aria-hidden="true"></em></span>
             <h3 class="txt-blue-600 h5">{{ t.who_we_are_heading_3 }}</h3>
             <p class="txt-blue-400 small mb-0">{{ t.who_we_are_text_3 }}</p>
           </div>
@@ -109,10 +109,10 @@ i18n: about
         <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.responsible_desc }}</p>
       </div>
       <div class="row g-4 animated" data-animate="fadeInUp" data-delay=".4">
-        <div class="col-md-6"><div class="why-card h-100"><div class="why-card-icon">⚙️</div><div><h3 class="h5">{{ t.responsible_heading }}</h3><p>{{ t.responsible_text }}</p></div></div></div>
-        <div class="col-md-6"><div class="why-card h-100"><div class="why-card-icon">🔐</div><div><h3 class="h5">{{ t.responsible_heading_2 }}</h3><p>{% include copy.html s=t.responsible_text_2 %}</p></div></div></div>
-        <div class="col-md-6"><div class="why-card h-100"><div class="why-card-icon">💬</div><div><h3 class="h5">{{ t.responsible_heading_3 }}</h3><p>{{ t.responsible_text_3 }}</p></div></div></div>
-        <div class="col-md-6"><div class="why-card h-100"><div class="why-card-icon">🧾</div><div><h3 class="h5">{{ t.responsible_heading_4 }}</h3><p>{% include copy.html s=t.responsible_text_4 %}</p></div></div></div>
+        <div class="col-md-6"><div class="why-card h-100"><div class="why-card-icon" aria-hidden="true">⚙️</div><div><h3 class="h5">{{ t.responsible_heading }}</h3><p>{{ t.responsible_text }}</p></div></div></div>
+        <div class="col-md-6"><div class="why-card h-100"><div class="why-card-icon" aria-hidden="true">🔐</div><div><h3 class="h5">{{ t.responsible_heading_2 }}</h3><p>{% include copy.html s=t.responsible_text_2 %}</p></div></div></div>
+        <div class="col-md-6"><div class="why-card h-100"><div class="why-card-icon" aria-hidden="true">💬</div><div><h3 class="h5">{{ t.responsible_heading_3 }}</h3><p>{{ t.responsible_text_3 }}</p></div></div></div>
+        <div class="col-md-6"><div class="why-card h-100"><div class="why-card-icon" aria-hidden="true">🧾</div><div><h3 class="h5">{{ t.responsible_heading_4 }}</h3><p>{% include copy.html s=t.responsible_text_4 %}</p></div></div></div>
       </div>
     </div>
   </section>
@@ -142,7 +142,7 @@ i18n: about
         <h2 class="h3 fw-bold mb-2">{{ t.cta_title }}</h2>
         <p class="mb-4">{{ t.cta_desc }}</p>
         <div class="d-flex flex-wrap gap-3 justify-content-center">
-          <a href="{{ ph_base }}/contact-us.html" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ t.cta_link }}</a>
+          <a href="{{ ph_base }}/contact-us/" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ t.cta_link }}</a>
           <a href="/terms.html" class="btn btn-outline-light btn-lg px-4 rounded-pill">{{ t.cta_link_2 }}</a>
         </div>
       </div>

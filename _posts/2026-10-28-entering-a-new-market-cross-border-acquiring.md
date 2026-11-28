@@ -118,5 +118,5 @@ fee** from PaymentHood at any volume. Free plugins are available for
 alongside the other major carts and billing systems.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers have local
+[provider directory](/providers/) to see which providers have local
 acquiring in the market you're about to launch in.

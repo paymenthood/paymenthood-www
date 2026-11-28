@@ -115,5 +115,5 @@ one system to your books, and there is **no per-transaction fee from PaymentHood
 so consolidating your reporting does not cost you a slice of every sale.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers you can bring under a
+[provider directory](/providers/) to see which providers you can bring under a
 single ledger.

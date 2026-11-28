@@ -48,7 +48,7 @@ You agree to provide current, complete, and accurate account information for all
 
 Your submission of personal information through the Service is governed by our Privacy Policy. You should accept our Privacy Policy by reading the following page:
 
-[Privacy Policy](https://www.paymenthood.com/privacy)
+[Privacy Policy](https://www.paymenthood.com/privacy.html)
 
 **ERRORS, INACCURACIES, AND OMISSIONS**
 

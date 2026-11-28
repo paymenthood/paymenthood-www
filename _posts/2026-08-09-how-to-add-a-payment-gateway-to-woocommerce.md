@@ -94,4 +94,4 @@ install it once, then add or switch providers from a dashboard instead of in
 your code.
 
 See the [WooCommerce integration](/integrations/woocommerce/), or browse the full
-[provider directory](/providers.html).
+[provider directory](/providers/).

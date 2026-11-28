@@ -1,7 +1,7 @@
 {
   "site_description": "Enterprise payment orchestration platform with a unified API for 30+ payment providers. Accept payments in minutes without touching your code.",
   "skip_to_content": "Skip to main content",
-  "logo_alt": "logo",
+  "logo_alt": "PaymentHood",
   "cta_start_free": "Start Free",
   "aria_toggle_menu": "Toggle menu",
   "aria_main_menu": "Main menu",
@@ -23,9 +23,9 @@
   "lang_change": "Change language",
   "seo_product_desc_suffix": "Connect [provider_floor] providers including PayPal, Stripe and Adyen. Free [noun], 5-minute setup.",
   "theme_label": "Colour theme",
+  "theme_default": "Default",
   "theme_light": "Light",
   "theme_dark": "Dark",
-  "theme_system": "System",
   "consent_title": "We use cookies",
   "consent_text": "Essential cookies keep the site working. We would also like analytics cookies to understand how the site is used. These start only if you accept. Read our <a href=\"/privacy.html\">Privacy Policy</a>.",
   "consent_reject": "Reject",
@@ -65,5 +65,7 @@
   "providers_strip_eyebrow": "Supported Providers",
   "providers_strip_title": "Supported Payment & Gateways Provider",
   "date_format": "[d] [month] [y]",
-  "months": "January,February,March,April,May,June,July,August,September,October,November,December"
+  "months": "January,February,March,April,May,June,July,August,September,October,November,December",
+  "og_image_alt": "The PaymentHood logo and the words Enterprise Payment Orchestration Platform",
+  "cookie_settings": "Cookie settings"
 }

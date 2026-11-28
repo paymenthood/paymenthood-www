@@ -98,4 +98,4 @@ plugins are available for [WooCommerce](/integrations/woocommerce/),
 [WHMCS](/integrations/whmcs/), VirtueMart, Phoca Cart and J2Commerce.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see what's supported in your market.
+[provider directory](/providers/) to see what's supported in your market.
