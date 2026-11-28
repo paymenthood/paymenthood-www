@@ -184,6 +184,11 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/logos/favicon-16.png' | relative_url }}" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/logos/favicon-32-dark.png' | relative_url }}" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/logos/favicon-16-dark.png' | relative_url }}" media="(prefers-color-scheme: dark)">
+    <!-- The same mark, navy or white by a prefers-color-scheme rule of its own, for a browser that draws an SVG icon
+         but reads no media on an icon link: it would otherwise take one of the PNGs above, whichever the tab bar's colour. -->
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/logos/favicon.svg' | relative_url }}">
+    <!-- The app icons are opaque, the navy mark on white: iOS fills a transparent icon with black, and a launcher may
+         draw one on any colour. -->
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/logos/apple-touch-icon.png' | relative_url }}">
     <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 
