@@ -60,4 +60,13 @@ for (const file of walk(SITE)) {
 }
 
 console.log(`version-assets: ${refs} references stamped in ${changed} of ${files} html files`);
-if (missing.size) console.log(`version-assets: left unstamped (file not in _site): ${[...missing].join(', ')}`);
+// A page linking a file the build does not have, or no stamped link at all, would deploy a site whose
+// long cache no longer works as meant: fail instead.
+if (missing.size) {
+  console.error(`version-assets: no such file in _site, so left unstamped: ${[...missing].join(', ')}`);
+  process.exitCode = 1;
+}
+if (refs === 0) {
+  console.error('version-assets: no CSS or JS link was stamped');
+  process.exitCode = 1;
+}
