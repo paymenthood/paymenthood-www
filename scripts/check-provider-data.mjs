@@ -60,6 +60,11 @@ const BANNED = [
 // helper carries no escape sequences of its own.
 const normalise = (s) => s.split(String.fromCharCode(13)).join('');
 
+function readCopy(file) {
+  const p = path.join(ROOT, '_data', 'i18n', 'en', `provider_${file.replace('.yml', '').replace(/-/g, '_')}.json`);
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {};
+}
+
 function parse(text) {
   // Deliberately not a YAML library: this only needs scalars, the `links:`
   // block and the sources list, and the repo has no JS dependency for YAML.
@@ -124,6 +129,12 @@ for (const file of files) {
   // was measuring the parser, not the data.
   const text = normalise(fs.readFileSync(path.join(DIR, file), 'utf8'));
   const d = parse(text);
+  // The provider's copy is in its string file (_data/i18n/en/provider_<slug>.json, keyed by the
+  // field's path), VpnHood.www's structure: the required copy fields and the banned claims are
+  // checked there. Its meta_* keys came from the page stubs, which this check never read.
+  const copy = readCopy(file);
+  for (const k of ['region', 'summary']) if (copy[k] !== undefined) d[k] = copy[k];
+  const copyText = Object.entries(copy).filter(([k]) => !k.startsWith('meta_')).map(([, v]) => v).join('\n');
   const issues = [];
 
   for (const k of REQUIRED) if (!d[k]) issues.push(`missing required field: ${k}`);
@@ -168,7 +179,7 @@ for (const file of files) {
 
   // Banned claims — check the prose only, not the comment header that explains
   // the rule (it necessarily contains examples of what it forbids).
-  const prose = text.split('\n').filter((l) => !l.trimStart().startsWith('#')).join('\n');
+  const prose = text.split('\n').filter((l) => !l.trimStart().startsWith('#')).join('\n') + '\n' + copyText;
   for (const { re, why } of BANNED) {
     const hit = prose.match(re);
     if (hit) issues.push(`banned claim ${JSON.stringify(hit[0].trim())} — ${why}`);

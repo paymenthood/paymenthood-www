@@ -17,7 +17,7 @@ name: BitPay
 slug: bitpay
 status: live
 category: crypto
-region: Global
+# region: copy in _data/i18n/en/provider_bitpay.json
 logo: /assets/images/home/providers-icon/bitpay.webp
 accent: "#113375"
 accent_rgb: "17,51,117"
@@ -25,28 +25,19 @@ accent_text: "#113375"   # computed: 11.97 on white, 11.36 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  BitPay is one of the oldest crypto payment processors, accepting a wide range of
-  cryptocurrencies and settling to the merchant in either fiat or crypto. Its distinguishing
-  feature is compliance maturity: direct bank settlement in many countries and the reporting a
-  finance team actually needs.
+# summary: copy in _data/i18n/en/provider_bitpay.json
 
 # No `countries` list: coverage is too broad to render as chips, so the
 # template falls back to this sentence. The two fields are exclusive.
-coverage: >-
-  Accepts payments worldwide. Direct bank settlement is available in a defined list of
-  countries and crypto settlement far more widely. Check BitPay's own list for your market.
-coverage_short: "Worldwide"
+# coverage: copy in _data/i18n/en/provider_bitpay.json
+# coverage_short: copy in _data/i18n/en/provider_bitpay.json
 
 currencies: [USD, EUR, GBP]
 
 methods:
-  - label: Cryptocurrency
-    icon: link
-    detail: A wide range of coins and tokens accepted at checkout
-  - label: Stablecoins
-    icon: link
-    detail: USDC, USDT, DAI, GUSD and other dollar-pegged tokens
+  # detail, label: copy in _data/i18n/en/provider_bitpay.json (methods.N.<field>)
+  - icon: link
+  - icon: link
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -58,35 +49,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/BitPay (token, unsigned IPN, USD, EUR and GBP only).
-integration:
-  auth: A BitPay API token, held server-side in PaymentHood and sent with each invoice it creates and reads
-  webhook: IPN callback used only to find the payment; PaymentHood checks no signature on it and reads the invoice back from the BitPay API
-  verification: Server-side invoice status re-check against the BitPay API before fulfilment
+# integration: copy in _data/i18n/en/provider_bitpay.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Can I be paid in ordinary money?
-    a: >-
-      Yes. BitPay settles by bank transfer in USD, EUR and GBP across many countries, so you can
-      accept crypto without ever holding it. You can also elect settlement in several
-      cryptocurrencies instead.
-  - q: How many cryptocurrencies does BitPay accept?
-    a: >-
-      A wide range at checkout, including the major stablecoins. Note the distinction: what a
-      buyer can pay with is a much longer list than what you can be settled in, and both lists
-      change, so BitPay's own documentation is the one to trust.
-  - q: Am I exposed to crypto price swings?
-    a: >-
-      Only if you choose to be. These gateways quote the invoice in your pricing currency and
-      lock the rate for a short window, then settle to you in either fiat or crypto depending on
-      your setting. Settling in fiat removes the exposure; settling in crypto keeps it. Decide
-      that before you switch it on.
-  - q: Does PaymentHood charge extra on top of BitPay?
-    a: >-
-      No. PaymentHood adds nothing to what BitPay charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. BitPay bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_bitpay.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

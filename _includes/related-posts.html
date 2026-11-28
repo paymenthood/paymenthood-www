@@ -61,7 +61,7 @@
     {%- for post in picks %}
     {%- assign tag_label = nil -%}
     {%- if post.tags.first -%}
-      {%- assign tag_label = site.data.breadcrumb_labels[post.tags.first] -%}
+      {%- assign tag_label = site.data.i18n.en.nav_labels[post.tags.first] -%}
       {%- unless tag_label -%}{%- assign tag_label = post.tags.first | replace: '-', ' ' | capitalize -%}{%- endunless -%}
     {%- endif %}
     <div class="col-12 blog-card">

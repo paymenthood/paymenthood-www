@@ -17,7 +17,7 @@ name: OxaPay
 slug: oxapay
 status: live
 category: crypto
-region: Global
+# region: copy in _data/i18n/en/provider_oxapay.json
 logo: /assets/images/home/providers-icon/oxapay.webp
 accent: "#0f9d8f"
 accent_rgb: "15,157,143"
@@ -25,28 +25,19 @@ accent_text: "#068074"   # computed: 4.83 on white, 4.58 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  OxaPay is a crypto payment gateway aimed at small and mid-sized online businesses,
-  supporting the major cryptocurrencies including USDT across the TRON, Ethereum and BNB
-  chains. Its appeal is low friction: no lengthy onboarding, and ready-made plugins for the
-  common e-commerce and hosting platforms.
+# summary: copy in _data/i18n/en/provider_oxapay.json
 
 # No `countries` list: coverage is too broad to render as chips, so the
 # template falls back to this sentence. The two fields are exclusive.
-coverage: >-
-  Available globally. Onboarding is lighter than the incumbent processors, which is much of
-  its appeal to smaller merchants.
-coverage_short: "Global"
+# coverage: copy in _data/i18n/en/provider_oxapay.json
+# coverage_short: copy in _data/i18n/en/provider_oxapay.json
 
 currencies: [USD]
 
 methods:
-  - label: Cryptocurrency
-    icon: link
-    detail: Bitcoin, Ethereum, BNB, TON and others
-  - label: Stablecoins
-    icon: link
-    detail: USDT on TRC-20, ERC-20 and BEP-20, plus USDC and DAI
+  # detail, label: copy in _data/i18n/en/provider_oxapay.json (methods.N.<field>)
+  - icon: link
+  - icon: link
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -58,34 +49,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Oxapay (unsigned callback, USD invoices only).
-integration:
-  auth: Merchant API key, held server-side in PaymentHood
-  webhook: Callback used only to find the payment; PaymentHood checks no signature on it and reads the invoice back from the OxaPay API
-  verification: Server-side invoice status re-check against the OxaPay API before fulfilment
+# integration: copy in _data/i18n/en/provider_oxapay.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Why does the USDT network matter?
-    a: >-
-      USDT exists on several blockchains and they are not interchangeable. TRC-20 transfers cost
-      cents; ERC-20 transfers can cost several dollars at busy times. Offering the network your
-      customers actually use is the difference between a completed and an abandoned payment.
-  - q: Which coins should I switch on?
-    a: >-
-      Fewer than you think. USDT on TRC-20 plus one or two majors covers most real-world crypto
-      payment volume. A long list adds checkout choice paralysis without adding conversions.
-  - q: Am I exposed to crypto price swings?
-    a: >-
-      Only if you choose to be. PaymentHood creates every OxaPay invoice in US dollars, and OxaPay
-      quotes it in the coin the payer picks. You then hold that coin, or USDT where OxaPay's Auto
-      Convert is on: converting removes the exposure, holding the coin keeps it. Decide that
-      before you switch it on.
-  - q: Does PaymentHood charge extra on top of OxaPay?
-    a: >-
-      No. PaymentHood adds nothing to what OxaPay charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. OxaPay bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_oxapay.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

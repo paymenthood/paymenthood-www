@@ -19,11 +19,13 @@
     heading    - section heading (default derived from the platform name)
 {%- endcomment -%}
 {%- assign plat = include.platform -%}
-{%- assign plat_name = site.data.breadcrumb_labels[plat] | default: plat -%}
+{%- assign ph_nl = site.data.i18n[ph_lang].nav_labels | default: site.data.i18n.en.nav_labels -%}
+{%- assign plat_name = ph_nl[plat] | default: plat -%}
 {%- assign shown = '' | split: '' -%}
 {%- assign on_request_list = '' | split: '' -%}
 {%- for entry in site.data.providers -%}
-  {%- assign prov = entry[1] -%}
+  {%- assign ph_pk = 'provider_' | append: entry[1].slug | replace: '-', '_' -%}
+  {%- assign prov = entry[1] | i18n_data: ph_pk -%}
   {%- if prov.platforms contains plat -%}
     {%- if prov.status == 'live' -%}
       {%- assign shown = shown | push: prov -%}
@@ -38,22 +40,22 @@
     <div class="container">
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8 text-center">
-                <div class="section-eyebrow">Providers</div>
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ include.heading | default: 'Set up a provider on ' | append: plat_name }}</h2>
-                <p class="lead mw-narrow">Each guide covers the payment methods, currencies and setup steps for that provider on {{ plat_name }}.{% if on_request_list.size > 0 %} PaymentHood connects the ones marked available on request when you ask for them.{% endif %}</p>
+                <div class="section-eyebrow">{{ tip.grid_eyebrow | default: tip_en.grid_eyebrow }}</div>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{% assign ph_grid_heading = tip.grid_heading | default: tip_en.grid_heading | replace: '[platform]', plat_name %}{{ include.heading | default: ph_grid_heading }}</h2>
+                <p class="lead mw-narrow">{% if on_request_list.size > 0 %}{{ tip.grid_desc_request | default: tip_en.grid_desc_request | replace: '[platform]', plat_name }}{% else %}{{ tip.grid_desc | default: tip_en.grid_desc | replace: '[platform]', plat_name }}{% endif %}</p>
             </div>
         </div>
         <div class="row gy-4">
             {%- for prov in shown %}
             <div class="col-lg-3 col-md-6">
-                <a href="/integrations/{{ plat }}/{{ prov.slug }}/" class="how-step">
+                <a href="{{ ph_base }}/integrations/{{ plat }}/{{ prov.slug }}/" class="how-step">
                     <h3 class="h5">{{ prov.name }}</h3>
-                    <p>{{ prov.region }} · {{ prov.methods | size }} payment method{% if prov.methods.size != 1 %}s{% endif %}</p>
+                    <p>{% assign ph_count = prov.methods | size %}{% if prov.methods.size != 1 %}{{ tip.grid_methods | default: tip_en.grid_methods | replace: '[region]', prov.region | replace: '[count]', ph_count }}{% else %}{{ tip.grid_methods_one | default: tip_en.grid_methods_one | replace: '[region]', prov.region | replace: '[count]', ph_count }}{% endif %}</p>
                     {%- if prov.status == 'on-request' %}
-                    <p><span class="on-request-badge">Available on request</span></p>
-                    <span class="link-arrow">Details
+                    <p><span class="on-request-badge">{{ tip.grid_on_request | default: tip_en.grid_on_request }}</span></p>
+                    <span class="link-arrow">{{ tip.grid_details | default: tip_en.grid_details }}
                     {%- else %}
-                    <span class="link-arrow">Setup guide
+                    <span class="link-arrow">{{ tip.grid_setup_guide | default: tip_en.grid_setup_guide }}
                     {%- endif %}
                         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
                     </span>

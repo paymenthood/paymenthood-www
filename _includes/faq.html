@@ -17,7 +17,7 @@
         <div class="row justify-content-center mb-5">
             <div class="col-lg-7 text-center">
                 <div class="section-eyebrow">{{ include.eyebrow | default: 'FAQ' }}</div>
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">Frequently Asked Questions</h2>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ tc.faq_title }}</h2>
             </div>
         </div>
         <div class="row justify-content-center">
@@ -31,7 +31,7 @@
                         </button>
                     </h3>
                     <div class="faq-answer" id="{{ faq_id }}">
-                        {{ faq.a }}
+                        {% include copy.html s=faq.a %}
                     </div>
                 </div>
 {% endfor %}

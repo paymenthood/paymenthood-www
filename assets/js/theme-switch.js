@@ -46,7 +46,7 @@
     function sync(pref) {
         radios.forEach(function (radio) { radio.checked = radio.value === pref; });
         if (button) {
-            button.setAttribute('aria-label', 'Colour theme: ' + LABELS[pref] + '. Change theme');
+            button.setAttribute('aria-label', (box.getAttribute('data-ph-label') || 'Colour theme: [mode]. Change theme').replace('[mode]', box.getAttribute('data-ph-label-' + pref) || LABELS[pref]));
         }
     }
 

@@ -17,7 +17,7 @@ name: Adyen
 slug: adyen
 status: live
 category: global
-region: Europe / Global
+# region: copy in _data/i18n/en/provider_adyen.json
 logo: /assets/images/home/providers-icon/adyen.webp
 accent: "#0abf53"
 accent_rgb: "10,191,83"
@@ -25,35 +25,21 @@ accent_text: "#008433"   # computed: 4.83 on white, 4.58 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Adyen is an enterprise payment platform that combines gateway, risk and acquiring in one
-  contract, so a merchant deals with a single counterparty instead of stitching together a
-  gateway and a separate acquirer. It is built for large, multi-market volume and prices
-  accordingly.
+# summary: copy in _data/i18n/en/provider_adyen.json
 
 # No `countries` list: coverage is too broad to render as chips, so the
 # template falls back to this sentence. The two fields are exclusive.
-coverage: >-
-  Global, with local acquiring across Europe, North America, Asia-Pacific and Latin America.
-  Adyen sets a minimum volume expectation, so it suits established merchants rather than new
-  stores.
-coverage_short: "Global"
+# coverage: copy in _data/i18n/en/provider_adyen.json
+# coverage_short: copy in _data/i18n/en/provider_adyen.json
 
 currencies: [EUR, GBP, USD]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Global and local card schemes with local acquiring in many markets
-  - label: Digital wallets
-    icon: wallet
-    detail: Apple Pay, Google Pay, PayPal and regional wallets
-  - label: Local methods
-    icon: link
-    detail: iDEAL, Bancontact, SOFORT, Klarna and market-specific rails
-  - label: Bank transfers
-    icon: bank
-    detail: SEPA and local bank payment rails
+  # detail, label: copy in _data/i18n/en/provider_adyen.json (methods.N.<field>)
+  - icon: card
+  - icon: wallet
+  - icon: link
+  - icon: bank
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -65,34 +51,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Adyen (every credential named; Basic auth and HMAC on notices, which set the state; routing by currency).
-integration:
-  auth: API key and merchant account, held server-side in PaymentHood, plus the client key and country code Adyen's payment form uses and, for live payments, your live endpoint prefix
-  webhook: Each notification must carry the Basic authentication user name and password set on your Adyen webhook and an HMAC signature that verifies with that webhook's HMAC key; one that fails is refused, and one that passes is taken as Adyen's word on the payment's state
-  verification: When the shopper returns, PaymentHood reads the session's result from Adyen's Checkout API before fulfilment; a notification that passes the webhook checks sets the payment's state on its own
+# integration: copy in _data/i18n/en/provider_adyen.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Is Adyen a good fit for a small store?
-    a: >-
-      Usually not. Adyen prices and onboards for scale, and expects meaningful monthly volume. If
-      you are starting out, a provider with no volume floor is a better first choice — and
-      PaymentHood makes moving to Adyen later a dashboard change rather than a re-integration.
-  - q: What does Adyen's local acquiring actually buy me?
-    a: >-
-      When Adyen acquires locally rather than routing cross-border, the transaction looks domestic
-      to the issuing bank. That typically means a higher authorisation rate and lower scheme fees
-      in that market — the main reason large multi-market merchants choose it.
-  - q: Can I use Adyen for some markets and another provider elsewhere?
-    a: >-
-      Yes, by currency. Each payment profile in PaymentHood takes one currency, so Adyen can take
-      the currencies you add it for while another provider takes the rest, and that is configured
-      in the dashboard rather than in your checkout.
-  - q: Does PaymentHood charge extra on top of Adyen?
-    a: >-
-      No. PaymentHood adds nothing to what Adyen charges: no percentage, no per-transaction cut,
-      and no volume threshold where that changes. Adyen bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_adyen.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

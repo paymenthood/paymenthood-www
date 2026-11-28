@@ -30,36 +30,4 @@ product:
   install_path: 'Plugins → Add New → Upload Plugin'
   marketplace_url: https://wordpress.org/plugins/paymenthood/
   marketplace_name: WordPress.org
-faqs:
-  - q: Which WooCommerce versions does the plugin support?
-    a: >-
-      PaymentHood for WooCommerce requires WooCommerce 8.0 or higher on WordPress 6.0+,
-      with PHP 8.0+. It is tested up to WooCommerce 10.8.
-  - q: Does PaymentHood support WooCommerce Subscriptions?
-    a: >-
-      Not at this time. The current version supports one-time checkout payments only.
-      Subscription / recurring billing support is planned for a future release.
-  - q: How do I get a PaymentHood API key?
-    a: >-
-      Create a free PaymentHood account, add your chosen payment provider in the dashboard,
-      and generate an API key. Then paste that key into the WooCommerce plugin settings page.
-  - q: Can I test payments before going live?
-    a: >-
-      Yes. The plugin includes a sandbox mode toggle. When enabled, all transactions are routed
-      through your payment provider's sandbox environment so you can verify the full checkout
-      flow without processing real payments.
-  - q: Does the plugin work with the WooCommerce Block Checkout?
-    a: >-
-      Yes. PaymentHood registers as a standard WooCommerce payment gateway and is compatible
-      with both the Classic Checkout and the newer Block-based Checkout experience.
-  - q: Is there a cost to use the plugin?
-    a: >-
-      No. The PaymentHood WooCommerce plugin is free to download and use. You pay only the
-      transaction fees charged by your chosen payment provider. PaymentHood takes no percentage
-      and no per-transaction cut at any volume. An optional
-      <a href="/pricing.html" class="txt-blue-100">Premium plan</a> adds white-label checkout branding.
-  - q: Can I switch payment providers without reinstalling the plugin?
-    a: >-
-      Yes. Provider switching happens in your PaymentHood dashboard; just activate a different
-      provider there. Your WooCommerce plugin continues working without any changes on the
-      WordPress side.
+# faqs: copy in _data/i18n/en/integration_woocommerce.json (faqs.N.a, faqs.N.q)

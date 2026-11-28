@@ -89,15 +89,15 @@
       copyText(source.textContent).then(function (ok) {
         if (ok) {
           button.classList.add('is-copied');
-          if (label) label.textContent = 'Copied';
-          announce(button, 'Prompt copied to the clipboard.');
+          if (label) label.textContent = button.getAttribute('data-ph-label-done') || 'Copied';
+          announce(button, button.getAttribute('data-ph-status-done') || 'Prompt copied to the clipboard.');
           if (window.gtag) window.gtag('event', 'ai_prompt_copied', {
             ai_tool: button.getAttribute('data-copy-name') || ''
           });
         } else {
           selectAll(source);
-          if (label) label.textContent = 'Press Ctrl+C';
-          announce(button, 'Copying was blocked. The prompt is selected: press Ctrl+C to copy it.');
+          if (label) label.textContent = button.getAttribute('data-ph-label-blocked') || 'Press Ctrl+C';
+          announce(button, button.getAttribute('data-ph-status-blocked') || 'Copying was blocked. The prompt is selected: press Ctrl+C to copy it.');
         }
         window.setTimeout(function () {
           button.classList.remove('is-copied');

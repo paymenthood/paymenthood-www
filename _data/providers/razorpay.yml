@@ -17,7 +17,7 @@ name: Razorpay
 slug: razorpay
 status: live
 category: regional
-region: India
+# region: copy in _data/i18n/en/provider_razorpay.json
 logo: /assets/images/home/providers-icon/razor.webp
 accent: "#3395ff"
 accent_rgb: "51,149,255"
@@ -25,13 +25,9 @@ accent_text: "#2774c7"   # computed: 4.76 on white, 4.52 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Razorpay is India's leading payment gateway, and its decisive feature is UPI — the real-time
-  account-to-account rail that now carries the majority of Indian digital payments. A checkout
-  in India without UPI is missing the method most customers reach for first.
+# summary: copy in _data/i18n/en/provider_razorpay.json
 
-countries:
-  - India
+# countries: copy in _data/i18n/en/provider_razorpay.json (countries.N)
 
 currencies: [USD, EUR, GBP]
 
@@ -39,9 +35,8 @@ currencies: [USD, EUR, GBP]
 # Razorpay connection takes no INR (AppDbSeeder.cs offers it foreign currencies only), so
 # they are not listed here (2026-11-27). Put them back if INR is ever seeded for it.
 methods:
-  - label: Cards
-    icon: card
-    detail: Visa, Mastercard, American Express, RuPay and Diners Club
+  # detail, label: copy in _data/i18n/en/provider_razorpay.json (methods.N.<field>)
+  - icon: card
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -53,35 +48,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Razorpay (no webhook used; no INR, so cards only and the UPI answer).
-integration:
-  auth: Key ID and key secret, held server-side in PaymentHood
-  webhook: No webhook is used; PaymentHood reads each payment link and its payment back from the Razorpay API instead
-  verification: Server-side payment status re-check against the Razorpay API before fulfilment
+# integration: copy in _data/i18n/en/provider_razorpay.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Do I have to support UPI?
-    a: >-
-      If you sell to Indian consumers, effectively yes. UPI carries the majority of India's
-      digital payment volume and costs less to accept than cards. A card-only Indian checkout
-      loses a large share of orders. PaymentHood's Razorpay connection does not offer UPI,
-      though: it takes no INR, only foreign currencies such as USD, EUR and GBP, for
-      international card payments.
-  - q: Can I accept international payments?
-    a: >-
-      Yes — Razorpay supports a wide range of currencies for international cards, with
-      settlement to your Indian bank account in INR. International acceptance usually needs
-      separate approval, so confirm it before launch.
-  - q: Do I need an Indian entity?
-    a: >-
-      Generally yes. Razorpay onboards Indian-registered businesses. If you are selling into
-      India without one, a merchant-of-record provider is usually the more practical route.
-  - q: Does PaymentHood charge extra on top of Razorpay?
-    a: >-
-      No. PaymentHood adds nothing to what Razorpay charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. Razorpay bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_razorpay.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

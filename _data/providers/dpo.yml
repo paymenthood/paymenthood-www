@@ -5,45 +5,22 @@ name: DPO Pay
 slug: dpo
 status: live
 category: regional
-region: Pan-Africa
+# region: copy in _data/i18n/en/provider_dpo.json
 logo: /assets/images/home/providers-icon/dpo-light.webp
 accent: "#0b7285"
 accent_rgb: "11,114,133"
 accent_text: "#0b7285"   # WCAG AA on white and .bg-light; see _sass/components/_provider.scss
 
-summary: >-
-  DPO Pay is a pan-African payment gateway operating in more than 20 African countries. It accepts
-  card and mobile money payments in a wide range of local currencies, which makes it the practical
-  option for merchants selling across several African markets from one storefront rather than
-  standing up a separate gateway per country.
+# summary: copy in _data/i18n/en/provider_dpo.json
 
-countries:
-  - Kenya
-  - Tanzania
-  - Uganda
-  - Rwanda
-  - Ethiopia
-  - Zambia
-  - Malawi
-  - Zimbabwe
-  - Botswana
-  - Namibia
-  - Mozambique
-  - Mauritius
-  - South Africa
-  - Nigeria
-  - Ghana
-  - Côte d'Ivoire
+# countries: copy in _data/i18n/en/provider_dpo.json (countries.N)
 
 currencies: [KES, ZAR, NGN, GHS, USD]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Visa and Mastercard credit and debit cards
-  - label: Mobile money
-    icon: mobile
-    detail: The regional wallets in each market DPO covers
+  # detail, label: copy in _data/i18n/en/provider_dpo.json (methods.N.<field>)
+  - icon: card
+  - icon: mobile
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -53,41 +30,9 @@ links:
   pricing: https://dpogroup.com/online-payments/
 
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Dpo (currencies, credentials, webhook, currency answer).
-integration:
-  auth: Company token and service type, held server-side in PaymentHood; a live profile refuses DPO's published test company tokens
-  webhook: Push notification received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so it only identifies the payment and is never trusted for its status
-  verification: Server-side transaction verification against DPO before fulfilment
+# integration: copy in _data/i18n/en/provider_dpo.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: How many African countries does DPO Pay cover?
-    a: >-
-      More than 20, spanning East, West, Southern and North Africa — including Kenya, Tanzania,
-      Uganda, Rwanda, Ethiopia, Zambia, Malawi, Zimbabwe, Botswana, Namibia, Mozambique, Mauritius,
-      South Africa, Nigeria, Ghana and Côte d'Ivoire. Confirm your specific market with DPO before
-      launch, as coverage changes.
-  - q: When should I choose DPO over a country-specific provider?
-    a: >-
-      DPO is the pragmatic choice when you sell into several African markets and want one contract
-      instead of five. A single-country provider such as Paystack in Nigeria or Payfast in South
-      Africa will usually offer deeper local payment-method coverage in its home market. Running
-      both behind PaymentHood lets you use DPO for reach and a local provider where it wins — the
-      routing decision is made in the dashboard, not in your code.
-  - q: Which currencies can DPO settle in?
-    a: >-
-      DPO supports a broad set of African and major international currencies, including KES, TZS,
-      UGX, RWF, ZMW, BWP, ETB, ZAR, NGN, USD, EUR and GBP. Your available set depends on your
-      account and market. PaymentHood takes DPO payments in KES, ZAR, NGN, GHS and USD.
-  - q: Does DPO support mobile money?
-    a: >-
-      Yes. Mobile money is offered alongside cards in the markets where DPO operates, which matters
-      in East Africa where wallet penetration is far higher than card penetration.
-  - q: Does PaymentHood add a fee on top of DPO?
-    a: >-
-      No. PaymentHood adds nothing to what DPO charges: no percentage, no per-transaction cut,
-      and no volume threshold where that changes. DPO bills you directly for its own processing
-      fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a
-      month, which adds white-label checkout branding and nothing to your transaction cost. See
-      <a href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_dpo.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

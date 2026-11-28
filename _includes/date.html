@@ -1,0 +1,13 @@
+{%- comment -%}
+  A date in the page's language: chrome.json's date_format ("[d] [month] [y]" in English, so
+  "7 August 2026") with the month's name from its months list, which a translation reorders and
+  renames as its language writes a date. The blog stays English and keeps Liquid's own %B.
+
+    include date.html date=d.updated
+{%- endcomment -%}
+{%- assign ph_months = tc.months | split: ',' -%}
+{%- assign ph_m = include.date | date: '%-m' | minus: 1 -%}
+{%- assign ph_day = include.date | date: '%-d' -%}
+{%- assign ph_yr = include.date | date: '%Y' -%}
+{%- assign ph_month = ph_months[ph_m] -%}
+{{- tc.date_format | replace: '[d]', ph_day | replace: '[month]', ph_month | replace: '[y]', ph_yr -}}

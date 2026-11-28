@@ -26,7 +26,7 @@ status: on-request      # live | on-request | development; see the STATUS note i
 # `provider_count` in _config.yml, an `integration:` block written from that adapter, and the
 # FAQ on asking for it replaced.
 category: global
-region: US / Global
+# region: copy in _data/i18n/en/provider_square.json
 logo: /assets/images/home/providers-icon/square.webp
 accent: "#3e4348"
 accent_rgb: "62,67,72"
@@ -34,31 +34,20 @@ accent_text: "#3e4348"   # computed: 9.99 on white, 9.48 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Square is a payment platform built around a unified view of online and in-person selling:
-  the same catalogue, inventory and customer records serve a physical till and a web checkout.
-  For merchants who sell in both places that shared ledger is the point, more than the online
-  rates.
+# summary: copy in _data/i18n/en/provider_square.json
 
 # No `countries` list: coverage is too broad to render as chips, so the
 # template falls back to this sentence. The two fields are exclusive.
-coverage: >-
-  Merchant accounts are available in the United States, Canada, Australia, Japan, the United
-  Kingdom, Ireland, France and Spain.
-coverage_short: "NA, EU, AU & JP"
+# coverage: copy in _data/i18n/en/provider_square.json
+# coverage_short: copy in _data/i18n/en/provider_square.json
 
 currencies: [USD, CAD, AUD, JPY, GBP, EUR]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Visa, Mastercard, American Express, Discover and JCB
-  - label: Digital wallets
-    icon: wallet
-    detail: Apple Pay, Google Pay and Cash App Pay
-  - label: Buy now, pay later
-    icon: bnpl
-    detail: Afterpay where Square offers it
+  # detail, label: copy in _data/i18n/en/provider_square.json (methods.N.<field>)
+  - icon: card
+  - icon: wallet
+  - icon: bnpl
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -67,28 +56,7 @@ links:
   docs: https://developer.squareup.com/docs
   pricing: https://squareup.com/us/en/pricing
 
-faqs:
-  - q: Is Square only for physical shops?
-    a: >-
-      No, but that is where it is strongest. If you sell only online, a pure online processor will
-      usually give you more payment methods and better international reach. If you sell in both
-      places, Square's single inventory and customer record is hard to replicate.
-  - q: Which countries can open a Square account?
-    a: >-
-      The United States, Canada, Australia, Japan, the United Kingdom, Ireland, France and Spain.
-      Square does not onboard merchants outside those markets.
-  - q: How do I get Square through PaymentHood?
-    a: >-
-      Ask for it: PaymentHood connects Square on request. <a href="/contact-us.html?provider=square">Request
-      Square</a> on our contact form, which names Square for you, and tell us the platform your
-      store runs on.
-  - q: Does PaymentHood charge extra on top of Square?
-    a: >-
-      No. PaymentHood adds nothing to what Square charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. Square bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_square.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

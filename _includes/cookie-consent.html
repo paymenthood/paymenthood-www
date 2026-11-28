@@ -11,12 +11,12 @@
 <div id="ph-consent" class="ph-consent" role="dialog" aria-modal="false" aria-labelledby="ph-consent-title" aria-describedby="ph-consent-desc" hidden>
   <div class="ph-consent-inner">
     <div class="ph-consent-copy">
-      <p id="ph-consent-title" class="ph-consent-title">We use cookies</p>
-      <p id="ph-consent-desc" class="ph-consent-text">Essential cookies keep the site working. We would also like analytics cookies to understand how the site is used. These start only if you accept. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
+      <p id="ph-consent-title" class="ph-consent-title">{{ tc.consent_title }}</p>
+      <p id="ph-consent-desc" class="ph-consent-text">{% include copy.html s=tc.consent_text %}</p>
     </div>
     <div class="ph-consent-actions">
-      <button type="button" id="ph-consent-reject" class="ph-consent-btn ph-consent-btn--ghost">Reject</button>
-      <button type="button" id="ph-consent-accept" class="ph-consent-btn ph-consent-btn--accept">Accept</button>
+      <button type="button" id="ph-consent-reject" class="ph-consent-btn ph-consent-btn--ghost">{{ tc.consent_reject }}</button>
+      <button type="button" id="ph-consent-accept" class="ph-consent-btn ph-consent-btn--accept">{{ tc.consent_accept }}</button>
     </div>
   </div>
 </div>

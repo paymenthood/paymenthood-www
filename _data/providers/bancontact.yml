@@ -15,7 +15,7 @@ slug: bancontact
 status: live
 
 category: regional
-region: Belgium
+# region: copy in _data/i18n/en/provider_bancontact.json
 
 # Re-sampled from the artwork on 2026-08-16. The provisional value was a dark navy
 # (#1e3791); the real wordmark is a brighter blue, so it was replaced rather than
@@ -27,24 +27,16 @@ accent: "#0066b3"
 accent_rgb: "0,102,179"
 accent_text: "#005498"   # WCAG AA on white and .bg-light; see _sass/components/_provider.scss
 
-summary: >-
-  Bancontact is Belgium's domestic payment scheme and the country's most familiar way to pay
-  online. The customer authorises the payment through their own bank rather than by entering card
-  details, so nothing card-shaped reaches the merchant. PaymentHood reaches Bancontact through
-  PPRO's Global API, as a browser redirect.
+# summary: copy in _data/i18n/en/provider_bancontact.json
 
-countries:
-  - Belgium
+# countries: copy in _data/i18n/en/provider_bancontact.json (countries.N)
 
 currencies: [EUR]
 
 methods:
-  - label: Bank redirect
-    icon: bank
-    detail: Customer authorises the payment through their own Belgian bank
-  - label: Refunds
-    icon: recurring
-    detail: Refundable through the same scheme for up to a year after the payment
+  # detail, label: copy in _data/i18n/en/provider_bancontact.json (methods.N.<field>)
+  - icon: bank
+  - icon: recurring
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -59,39 +51,9 @@ links:
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual provider implementation, not to PPRO's docs.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Ppro (no signature check on notices; each charge's notices name the payment).
-integration:
-  auth: PPRO Global API bearer key plus a Merchant-Id header, held server-side in PaymentHood and never exposed to the storefront — sandbox and live keys are separate, and each is rejected by the other environment
-  webhook: Sent for each charge to the payment profile's own PaymentHood address, which carries a per-profile secret key. PaymentHood checks no PPRO-Signature, even with a signing secret saved in the profile, so a notice only names the payment and is never trusted for its status
-  verification: Status comes from re-reading the charge at PPRO rather than from the callback — a notice only names the payment, so the server-side read of the charge is what authorises fulfilment
+# integration: copy in _data/i18n/en/provider_bancontact.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: How does Bancontact work at checkout?
-    a: >-
-      The customer is redirected from your store, authorises the payment with their own bank, and
-      is returned to you. No card number is entered on your site, so no cardholder data touches
-      your systems.
-  - q: Are the QR code and in-app flows supported?
-    a: >-
-      Not through this integration. PaymentHood supports Bancontact as a browser redirect; the QR
-      and app-intent flows need checkout components this integration does not provide. For a web
-      checkout the redirect is the flow customers see anyway.
-  - q: Can I authorise now and capture later?
-    a: >-
-      No. Bancontact through PPRO is a redirect sale, completed in a single step rather than
-      authorised and captured separately. Refunds are supported, back through the same scheme for
-      up to a year after the payment.
-  - q: How does PaymentHood confirm the payment?
-    a: >-
-      By re-reading the charge at PPRO rather than by trusting an inbound callback. PPRO sends each
-      charge's notices to your payment profile's own PaymentHood address, and a notice only tells
-      PaymentHood which payment to read: its signature is not checked, so the server-side check is
-      what releases the order.
-  - q: Does PaymentHood charge extra on top of Bancontact?
-    a: >-
-      No. PaymentHood adds nothing to your processing cost: no percentage, no per-transaction cut,
-      and no volume threshold where that changes. PaymentHood's only paid plan is Premium at $29 a
-      month, which adds white-label checkout branding and nothing to your transaction cost. See
-      <a href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_bancontact.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-15

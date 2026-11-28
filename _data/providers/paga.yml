@@ -17,7 +17,7 @@ name: Paga
 slug: paga
 status: live
 category: regional
-region: Nigeria
+# region: copy in _data/i18n/en/provider_paga.json
 logo: /assets/images/home/providers-icon/Paga-light.webp
 accent: "#b35900"
 accent_rgb: "179,89,0"
@@ -25,20 +25,15 @@ accent_text: "#b35900"   # computed: 4.83 on white, 4.58 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Paga is one of Nigeria's longest-running mobile money operators, with a wallet and a
-  nationwide agent network. Its merchant collection tools cover wallet payments, bank USSD and
-  payment links, which reach customers who have neither a card nor a smartphone banking app.
+# summary: copy in _data/i18n/en/provider_paga.json
 
-countries:
-  - Nigeria
+# countries: copy in _data/i18n/en/provider_paga.json (countries.N)
 
 currencies: [NGN]
 
 methods:
-  - label: Paga wallet
-    icon: wallet
-    detail: The customer authorises payment from their Paga wallet
+  # detail, label: copy in _data/i18n/en/provider_paga.json (methods.N.<field>)
+  - icon: wallet
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -50,35 +45,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Paga (Paga wallet only; the credentials the config asks for).
-integration:
-  auth: Public ID and password, sent with every request to Paga's Collect API, and the HMAC key that hashes each request and checks Paga's callbacks, held server-side in PaymentHood
-  webhook: Signed payment notification, validated before an order is released
-  verification: Server-side transaction status query against the Paga API before fulfilment
+# integration: copy in _data/i18n/en/provider_paga.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Who does Paga reach that a card gateway does not?
-    a: >-
-      Customers with no card. Paga collects through its wallet, bank USSD and agent network, and
-      PaymentHood's Paga connection takes payment from the customer's Paga wallet, which reaches
-      people a card-only checkout cannot serve.
-  - q: Are payment links useful for an online store?
-    a: >-
-      More than you would expect in Nigeria, where a lot of selling happens over WhatsApp and
-      Instagram rather than on a storefront. A link converts a chat into a paid order without a
-      checkout page.
-  - q: Why does bank transfer matter so much in Nigeria?
-    a: >-
-      Card penetration is lower than transfer usage, and card declines are common. A checkout
-      offering a one-time virtual account number — the customer transfers from any bank app and
-      the payment confirms in seconds — will convert materially better than one offering cards
-      alone. It is the single most important local method to enable.
-  - q: Does PaymentHood charge extra on top of Paga?
-    a: >-
-      No. PaymentHood adds nothing to what Paga charges: no percentage, no per-transaction cut,
-      and no volume threshold where that changes. Paga bills you directly for its own processing
-      fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a
-      month, which adds white-label checkout branding and nothing to your transaction cost. See
-      <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_paga.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

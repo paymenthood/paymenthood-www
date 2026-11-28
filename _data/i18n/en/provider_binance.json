@@ -1,0 +1,23 @@
+{
+  "meta_title": "Binance Pay Payment Gateway Integration",
+  "meta_description": "Add the Binance Pay gateway to WooCommerce, WHMCS and more with one free PaymentHood plugin — no extra transaction fee.",
+  "region": "Global",
+  "summary": "Binance Pay is a merchant payment service that lets Binance users pay from their exchange balance. Because the transfer happens inside Binance rather than on a public blockchain, it settles instantly and carries no network gas fee — the trade-off being that it only reaches people who already hold a Binance account.",
+  "coverage": "Available worldwide wherever Binance operates, though local regulation restricts or bars it in some jurisdictions. Confirm availability for your own market before relying on it.",
+  "coverage_short": "Global",
+  "methods.1.label": "Binance wallet",
+  "methods.1.detail": "The buyer pays from their Binance exchange balance",
+  "methods.2.label": "QR code",
+  "methods.2.detail": "Scan-to-pay from the Binance app",
+  "integration.auth": "API key, secret and merchant ID, with request signing, held server-side in PaymentHood",
+  "integration.webhook": "PaymentHood gives Binance Pay no notification address and checks no notice signature; it reads every order back from the Binance Pay API instead",
+  "integration.verification": "Server-side order status re-check against the Binance Pay API before fulfilment",
+  "faqs.1.q": "Who can actually pay with Binance Pay?",
+  "faqs.1.a": "Only people with a Binance account and a funded balance. That is a large audience in some markets and almost nobody in others, so treat it as an additional method for a specific segment rather than a general-purpose one.",
+  "faqs.2.q": "Why is it cheaper than an on-chain crypto payment?",
+  "faqs.2.a": "The transfer moves between Binance accounts rather than across a blockchain, so there is no network fee and no confirmation wait. The cost is that both sides must be on Binance.",
+  "faqs.3.q": "Am I exposed to crypto price swings?",
+  "faqs.3.a": "Hardly. PaymentHood takes Binance Pay payments in US dollars only and creates each order for the same amount in USDT, one USDT per dollar, so no exchange rate is involved and the money comes to your Binance account in USDT, a dollar stablecoin. Holding or converting it is up to you.",
+  "faqs.4.q": "Does PaymentHood charge extra on top of Binance Pay?",
+  "faqs.4.a": "No. PaymentHood adds nothing to what Binance Pay charges: no percentage, no per- transaction cut, and no volume threshold where that changes. Binance Pay bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing.html\">PaymentHood pricing</a>."
+}

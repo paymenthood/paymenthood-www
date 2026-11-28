@@ -17,7 +17,7 @@ name: Klarna
 slug: klarna
 status: live
 category: global
-region: Europe / US
+# region: copy in _data/i18n/en/provider_klarna.json
 logo: /assets/images/home/providers-icon/klarna.webp
 accent: "#ffb3c7"
 accent_rgb: "255,179,199"
@@ -25,33 +25,17 @@ accent_text: "#936372"   # computed: 4.92 on white, 4.67 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Klarna is a buy-now-pay-later provider: the shopper splits the purchase into instalments or
-  defers it, and the merchant is paid in full up front with Klarna carrying the credit risk.
-  It raises average order value on considered purchases, which is why it sits alongside cards
-  rather than replacing them.
+# summary: copy in _data/i18n/en/provider_klarna.json
 
-countries:
-  - Sweden
-  - Norway
-  - Denmark
-  - Finland
-  - Germany
-  - United Kingdom
-  - United States
+# countries: copy in _data/i18n/en/provider_klarna.json (countries.N)
 
 currencies: [SEK, NOK, DKK, EUR, GBP, USD]
 
 methods:
-  - label: Pay in instalments
-    icon: bnpl
-    detail: The order is split into scheduled payments
-  - label: Pay later
-    icon: bnpl
-    detail: The shopper is invoiced after delivery
-  - label: Pay now
-    icon: card
-    detail: Immediate payment through Klarna's checkout
+  # detail, label: copy in _data/i18n/en/provider_klarna.json (methods.N.<field>)
+  - icon: bnpl
+  - icon: bnpl
+  - icon: card
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -67,33 +51,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Klarna (auth names the market and its currency; Klarna sends no notice).
-integration:
-  auth: API username and password plus the merchant's Klarna market, a country and its currency, held server-side in PaymentHood; the country picks Klarna's regional API, and the profile takes payments in that currency only
-  webhook: None. Klarna is given no notification address and PaymentHood takes no Klarna notice, so no inbound message can mark a payment paid; PaymentHood reads it from Klarna's API when the shopper returns and on its own scheduled checks
-  verification: Server-side order status re-check against the Klarna API before fulfilment
+# integration: copy in _data/i18n/en/provider_klarna.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Do I carry the credit risk with Klarna?
-    a: >-
-      No. Klarna pays you the full order value and takes on the customer's repayment risk, which
-      is the core of the product. In exchange Klarna's per-transaction fee is materially higher
-      than a card fee.
-  - q: Which markets does Klarna cover?
-    a: >-
-      The Nordics, Germany, the United Kingdom and the United States, in SEK, NOK, DKK, EUR, GBP
-      and USD. Availability is defined per market, so confirm your specific one with Klarna.
-  - q: When is buy-now-pay-later worth the higher fee?
-    a: >-
-      On considered purchases with a large enough basket that the instalment option changes the
-      decision — furniture, electronics, travel. On low-value repeat purchases the fee rarely pays
-      for itself.
-  - q: Does PaymentHood charge extra on top of Klarna?
-    a: >-
-      No. PaymentHood adds nothing to what Klarna charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. Klarna bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_klarna.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

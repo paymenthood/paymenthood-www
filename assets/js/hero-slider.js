@@ -86,7 +86,7 @@
         userPaused = value;
         pauses.forEach(function (pause) {
             pause.setAttribute('aria-pressed', value ? 'true' : 'false');
-            pause.setAttribute('aria-label', value ? 'Play slideshow' : 'Pause slideshow');
+            pause.setAttribute('aria-label', value ? (pause.getAttribute('data-ph-label-play') || 'Play slideshow') : (pause.getAttribute('data-ph-label-pause') || 'Pause slideshow'));
         });
         schedule();
     }

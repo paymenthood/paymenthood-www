@@ -5,39 +5,23 @@ name: Pesapal
 slug: pesapal
 status: live
 category: regional
-region: East & Southern Africa
+# region: copy in _data/i18n/en/provider_pesapal.json
 logo: /assets/images/home/providers-icon/Pesapal-light.webp
 accent: "#f7941d"
 accent_rgb: "247,148,29"
 accent_text: "#a5600b"   # WCAG AA on white and .bg-light; see _sass/components/_provider.scss
 
-summary: >-
-  Pesapal is an East African payment service provider that lets businesses accept mobile money,
-  card and bank payments across Kenya, Uganda, Tanzania, Rwanda, Malawi, Zambia and Zimbabwe
-  through one integration. Mobile money — not cards — is the dominant payment method in most of
-  these markets, which is what makes Pesapal a practical default for the region.
+# summary: copy in _data/i18n/en/provider_pesapal.json
 
-countries:
-  - Kenya
-  - Uganda
-  - Tanzania
-  - Rwanda
-  - Malawi
-  - Zambia
-  - Zimbabwe
+# countries: copy in _data/i18n/en/provider_pesapal.json (countries.N)
 
 currencies: [KES, USD]
 
 methods:
-  - label: Mobile money
-    icon: mobile
-    detail: The regional wallets, including M-PESA and Airtel Money
-  - label: Cards
-    icon: card
-    detail: Visa and Mastercard credit and debit cards
-  - label: Bank transfer
-    icon: bank
-    detail: Local bank payment where supported
+  # detail, label: copy in _data/i18n/en/provider_pesapal.json (methods.N.<field>)
+  - icon: mobile
+  - icon: card
+  - icon: bank
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -47,36 +31,9 @@ links:
   pricing: https://www.pesapal.com/business
 
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Pesapal (currencies, webhook, two answers).
-integration:
-  auth: Consumer key and consumer secret exchanged for a bearer token, held server-side in PaymentHood
-  webhook: IPN (Instant Payment Notification) address registered by PaymentHood with each order, a PaymentHood URL that carries a secret key. PaymentHood checks no signature on the IPN, so it only identifies the payment and is never trusted for its status
-  verification: Server-side transaction status re-check against Pesapal before fulfilment
+# integration: copy in _data/i18n/en/provider_pesapal.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Which countries does Pesapal cover?
-    a: >-
-      Kenya, Uganda, Tanzania, Rwanda, Malawi, Zambia and Zimbabwe. Which payment methods and
-      currencies are available to you depends on the country your Pesapal account is registered in.
-  - q: Can I collect M-PESA payments through PaymentHood?
-    a: >-
-      Yes, via Pesapal. Mobile money is offered alongside cards in the same checkout, so a customer
-      who has no card can still complete the order.
-  - q: Which currencies can I charge in?
-    a: >-
-      PaymentHood takes Pesapal payments in KES and USD. Pesapal itself also supports UGX, TZS,
-      RWF, ZMW, EUR and GBP, which PaymentHood does not offer through it.
-  - q: Do I need a separate integration for each East African country?
-    a: >-
-      No. One Pesapal account behind one PaymentHood integration covers the markets your account is
-      approved for, charging in KES or USD. If you later add a second provider for a country Pesapal
-      does not reach, that is a dashboard change rather than a new checkout build.
-  - q: Does PaymentHood take a cut of Pesapal transactions?
-    a: >-
-      No. PaymentHood adds nothing to what Pesapal charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. Pesapal bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_pesapal.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

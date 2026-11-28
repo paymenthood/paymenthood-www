@@ -17,7 +17,7 @@ name: SeerBit
 slug: seerbit
 status: live
 category: regional
-region: Africa
+# region: copy in _data/i18n/en/provider_seerbit.json
 logo: /assets/images/home/providers-icon/seerbit-light.webp
 accent: "#00629b"
 accent_rgb: "0,98,155"
@@ -25,34 +25,17 @@ accent_text: "#00629b"   # computed: 6.52 on white, 6.19 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  SeerBit is a pan-African payment gateway covering West, East and Southern Africa, with local
-  acquiring in several markets. It accepts cards, USSD, bank transfer and direct debit through
-  one integration, which suits merchants selling across more than one African country from a
-  single storefront.
+# summary: copy in _data/i18n/en/provider_seerbit.json
 
-countries:
-  - Nigeria
-  - Ghana
-  - Kenya
-  - Uganda
-  - Benin
-  - Senegal
-  - Côte d'Ivoire
-  - South Africa
+# countries: copy in _data/i18n/en/provider_seerbit.json (countries.N)
 
 currencies: [NGN]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Verve, Visa and Mastercard
-  - label: USSD
-    icon: ussd
-    detail: Bank shortcode payment
-  - label: Bank transfer
-    icon: bank
-    detail: Transfer confirmed against the order
+  # detail, label: copy in _data/i18n/en/provider_seerbit.json (methods.N.<field>)
+  - icon: card
+  - icon: ussd
+  - icon: bank
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -64,34 +47,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/SeerBit (currencies, methods, webhook, recurring answer).
-integration:
-  auth: Public and secret keys exchanged for a bearer token, held server-side in PaymentHood
-  webhook: Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it and refuses an encrypted one that does not decrypt with the secret key; the payload only identifies the payment and is never trusted for its status
-  verification: Server-side transaction query against the SeerBit API before fulfilment
+# integration: copy in _data/i18n/en/provider_seerbit.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Which African markets does SeerBit cover?
-    a: >-
-      Nigeria, Ghana, Kenya, Uganda, Benin, Senegal, Côte d'Ivoire and South Africa. The
-      Francophone West African coverage is less common among Nigerian-origin gateways and is a
-      genuine reason to pick it.
-  - q: SeerBit or a single-country provider?
-    a: >-
-      If you sell into one market, a local specialist usually offers deeper method coverage there.
-      SeerBit earns its place when you sell into several African countries and want one contract
-      instead of five.
-  - q: Does it support recurring billing?
-    a: >-
-      SeerBit offers direct debit for authorised recurring collection, but PaymentHood's SeerBit
-      connection does not use it. It takes one-time payments: every payment, a renewal invoice
-      included, is paid by the customer on SeerBit's page.
-  - q: Does PaymentHood charge extra on top of SeerBit?
-    a: >-
-      No. PaymentHood adds nothing to what SeerBit charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. SeerBit bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_seerbit.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

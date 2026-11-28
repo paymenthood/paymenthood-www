@@ -35,7 +35,7 @@ name: Amazon Payment Services
 slug: amazon-payment-services
 status: live                 # live | on-request | development; see the STATUS note in paystack.yml
 category: regional
-region: MENA
+# region: copy in _data/i18n/en/provider_amazon_payment_services.json
 logo: /assets/images/home/providers-icon/amazon-payment-services.webp
 accent: "#58a733"
 accent_rgb: "88,167,51"
@@ -43,31 +43,18 @@ accent_text: "#448127"   # computed: 4.76 on white, 4.51 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Amazon Payment Services, formerly PAYFORT, is Amazon's online payment service for businesses
-  in the Middle East and North Africa. It accepts payments on the global card networks and the
-  region's local methods, on a payment page it hosts or inside the merchant's own checkout.
+# summary: copy in _data/i18n/en/provider_amazon_payment_services.json
 
 # The countries on Amazon Payment Services' pricing page.
-countries:
-  - Saudi Arabia
-  - United Arab Emirates
-  - Egypt
-  - Qatar
-  - Kuwait
-  - Oman
-  - Jordan
-  - Lebanon
-  - Bahrain
+# countries: copy in _data/i18n/en/provider_amazon_payment_services.json (countries.N)
 
 currencies: [AED, SAR, QAR, USD]
 
 # Cards only: the adapter asks the hosted page for an AUTHORIZATION, and its docs say the local
 # methods take the PURCHASE command.
 methods:
-  - label: Cards
-    icon: card
-    detail: Card details the payer enters on Amazon Payment Services' hosted payment page, on the card networks your account takes, such as Visa, Mastercard and American Express
+  # detail, label: copy in _data/i18n/en/provider_amazon_payment_services.json (methods.N.<field>)
+  - icon: card
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -85,45 +72,9 @@ links:
 # checked (FixedTimeEquals) and the state read back with CHECK_STATUS; no IRefund, so no refund
 # from PaymentHood, and a notice that the whole payment was refunded marks it refunded; a
 # sandbox (sbcheckout.payfort.com); no saved method, so no `renewals`.
-integration:
-  auth: Merchant identifier, access code and SHA request phrase from your Amazon Payment Services account, with an optional SHA response phrase, held server-side in PaymentHood; the request phrase signs every request PaymentHood sends
-  webhook: Each transaction notice's signature is recomputed with your SHA response phrase, or the request phrase when none is set, and compared in constant time; a notice without a valid one is refused, and a valid one only names the payment, whose state PaymentHood reads back from Amazon Payment Services
-  verification: Server-side status check through Amazon Payment Services' Check Status API before fulfilment. The hosted page authorizes the payment, and PaymentHood sends its capture only once that check shows it authorized
+# integration: copy in _data/i18n/en/provider_amazon_payment_services.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: What is Amazon Payment Services?
-    a: >-
-      The payment service PAYFORT became when Amazon renamed it, serving businesses across the
-      Middle East and North Africa. It is a different product from Amazon Pay, the checkout with
-      an Amazon account.
-  - q: Where can I open an Amazon Payment Services account?
-    a: >-
-      In Saudi Arabia, the United Arab Emirates, Egypt, Qatar, Kuwait, Oman, Jordan, Lebanon and
-      Bahrain: the countries Amazon Payment Services lists on its own pricing page.
-  - q: How does the payer pay?
-    a: >-
-      On Amazon Payment Services' hosted payment page. PaymentHood sends the payer there to enter
-      their card, the payment is authorized on that page, and the card details never reach your
-      store or PaymentHood. PaymentHood then checks the payment's status with Amazon Payment
-      Services before it captures it.
-  - q: Which currency can I charge in?
-    a: >-
-      UAE dirhams (AED), Saudi riyals (SAR), Qatari riyals (QAR) and US dollars (USD). The
-      currencies of Amazon Payment Services' other markets, such as the Kuwaiti dinar, are not
-      offered through this connection.
-  - q: Can I refund an Amazon Payment Services payment from PaymentHood?
-    a: >-
-      No. PaymentHood sends Amazon Payment Services no refund: a refund is made in your Amazon
-      Payment Services back office. Its notice of a refund of the whole payment marks the payment
-      refunded in PaymentHood; a refund of part of it changes nothing there.
-  - q: Does PaymentHood charge extra on top of Amazon Payment Services?
-    a: >-
-      No. PaymentHood adds nothing to what Amazon Payment Services charges: no percentage, no
-      per-transaction cut, and no volume threshold where that changes. Amazon Payment Services
-      bills you directly for its own processing fees, and you keep that relationship.
-      PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout
-      branding and nothing to your transaction cost. See <a href="/pricing.html">PaymentHood
-      pricing</a>.
+# faqs: copy in _data/i18n/en/provider_amazon_payment_services.json (faqs.N.a, faqs.N.q)
 
 verification:
   # The date the facts above were gathered, shown on the page as "written against

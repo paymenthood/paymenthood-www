@@ -1,8 +1,7 @@
 ---
 layout: none
+i18n: home
 nav_active: home
-title: All-in-One Payment Orchestration Platform
-description: Enterprise payment orchestration platform with a unified API for 30+ payment providers. Accept payments in minutes without touching your code.
 # /features.html was a page on the previous site. It has no direct replacement - the
 # capability sections it described now live on this page.
 redirect_from: /features.html
@@ -10,6 +9,8 @@ redirect_from: /features.html
 
 
     {% include header.html %}
+{% assign ph_lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[ph_lang][page.i18n] %}
 
     <main id="main-content" class="overflow-hidden">
 
@@ -22,8 +23,8 @@ redirect_from: /features.html
           the page is exactly the original hero.
         {% endcomment -%}
         <!-- Banner -->
-        <div class="header-banner bg-blue-200" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="PaymentHood highlights">
-        <div class="hero-slide is-active" id="heroSlide1" role="group" aria-roledescription="slide" aria-label="1 of 2: Payment integration">
+        <div class="header-banner bg-blue-200" id="heroSlider" role="region" aria-roledescription="{{ t.hero_slider_roledesc }}" aria-label="{{ t.hero_slider_aria }}">
+        <div class="hero-slide is-active" id="heroSlide1" role="group" aria-roledescription="{{ t.hero_slide1_roledesc }}" aria-label="{{ t.hero_slide1_aria }}">
             <div class="banner">
                 <div class="banner-wrap">
                     <div class="container">
@@ -31,29 +32,29 @@ redirect_from: /features.html
                             <div class="col-xl-6 col-lg-7 col-sm-10 col-mb-10 text-center text-lg-start">
                                 <div class="banner-caption cpn tc-light">
                                     <div class="cpn-head">
-                                        <h1 class="title title-lg animated" data-animate="fadeInUp" data-delay="0">All-in-One <br class="d-none d-md-block">Payment Integration</h1>
+                                        <h1 class="title title-lg animated" data-animate="fadeInUp" data-delay="0">{{ t.hero_slide1_title }}</h1>
                                     </div>
                                     <div class="cpn-text cpn-text-s3 mb-0">
-                                        <p class="lead lead-s3 animated" data-animate="fadeInUp" data-delay="0.1">PaymentHood is a <a href="/payment-orchestration/">payment orchestration platform</a>: connect {{ site.provider_floor }} providers through one integration and route every payment automatically. No code changes needed.</p>
+                                        <p class="lead lead-s3 animated" data-animate="fadeInUp" data-delay="0.1">{% capture ph_s %}{{ t.hero_slide1_text | replace: '[provider_floor]', site.provider_floor }}{% endcapture %}{% include copy.html s=ph_s %}</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="row align-items-center justify-content-center justify-content-lg-between">
-                            <p class="text-white fw-bold text-center text-lg-start animated" data-animate="fadeInUp" data-delay="0.2">Integration Modules:</p>
+                            <p class="text-white fw-bold text-center text-lg-start animated" data-animate="fadeInUp" data-delay="0.2">{{ t.hero_slide1_text_2 }}</p>
                             <div class="col-xl-6 col-lg-7 col-sm-10 col-mb-10 text-center text-lg-start">
                                 <div class="cpn-action d-flex flex-wrap gap-3 align-items-center justify-content-center justify-content-lg-start mt-0">
                                     <div class="cpn-btns animated" data-animate="fadeInUp" data-delay="0.3">
-                                        <a href="/integrations/whmcs/" class="vh-btn btn-md btn-brand-equal btn-blue-100 no-change">
+                                        <a href="{{ ph_base }}/integrations/whmcs/" class="vh-btn btn-md btn-brand-equal btn-blue-100 no-change">
                                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="21" height="24" viewBox="0 0 448 512">
                                                 <path fill="#fff" d="M448 161v-21.3l-28.5-8.8l-2.2-10.4l20.1-20.7L427 80.4l-29 7.5l-7.2-7.5l7.5-28.2l-19.1-11.6l-21.3 21l-10.7-3.2l-7-26.4h-22.6l-6.2 26.4l-12.1 3.2l-19.7-21l-19.4 11l8.1 27.7l-8.1 8.4l-28.5-7.5l-11 19.1l20.7 21l-2.9 10.4l-28.5 7.8l-.3 21.7l28.8 7.5l2.4 12.1l-20.1 19.9l10.4 18.5l29.6-7.5l7.2 8.6l-8.1 26.9l19.9 11.6l19.4-20.4l11.6 2.9l6.7 28.5l22.6.3l6.7-28.8l11.6-3.5l20.7 21.6l20.4-12.1l-8.8-28l7.8-8.1l28.8 8.8l10.3-20.1l-20.9-18.8l2.2-12.1zm-119.2 45.2c-31.3 0-56.8-25.4-56.8-56.8s25.4-56.8 56.8-56.8s56.8 25.4 56.8 56.8c0 31.5-25.4 56.8-56.8 56.8m72.3 16.4l46.9 14.5V277l-55.1 13.4l-4.1 22.7l38.9 35.3l-19.2 37.9l-54-16.7l-14.6 15.2l16.7 52.5l-38.3 22.7l-38.9-40.5l-21.7 6.6l-12.6 54l-42.4-.5l-12.6-53.6l-21.7-5.6l-36.4 38.4l-37.4-21.7l15.2-50.5l-13.7-16.1l-55.5 14.1l-19.7-34.8l37.9-37.4l-4.8-22.8l-54-14.1l.5-40.9L54 219.9l5.7-19.7l-38.9-39.4L41.5 125l53.6 14.1l15.2-15.7l-15.2-52l36.4-20.7l36.8 39.4L191 84l11.6-52H245l11.6 45.9L234 72l-6.3-1.7l-3.3 5.7l-11 19.1l-3.3 5.6l4.6 4.6l17.2 17.4l-.3 1l-23.8 6.5l-6.2 1.7l-.1 6.4l-.2 12.9C153.8 161.6 118 204 118 254.7c0 58.3 47.3 105.7 105.7 105.7c50.5 0 92.7-35.4 103.2-82.8l13.2.2l6.9.1l1.6-6.7l5.6-24l1.9-.6l17.1 17.8l4.7 4.9l5.8-3.4l20.4-12.1l5.8-3.5l-2-6.5z"></path>
                                             </svg>
-                                            <span class="fs-5 ms-1">WHMCS</span>
+                                            <span class="fs-5 ms-1">{{ t.hero_slide1_label }}</span>
                                             <em class="ti ti-arrow-right ps-2"></em>
                                         </a>
                                     </div>
                                     <div class="cpn-btns animated" data-animate="fadeInUp" data-delay="0.4">
-                                        <a href="/integrations/woocommerce/" class="vh-btn btn-md btn-brand-equal btn-blue-100 no-change" aria-label="WooCommerce">
+                                        <a href="{{ ph_base }}/integrations/woocommerce/" class="vh-btn btn-md btn-brand-equal btn-blue-100 no-change" aria-label="{{ t.hero_slide1_aria_2 }}">
                                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="padding-top: 2px" width="110" height="24" viewBox="0 0 512 104">
                                                 <g fill-rule="evenodd">
                                                     <path fill="#ffffff" d="M157.267 0H16.097C7.161 0-.07 7.303 0 16.166v53.887C0 78.987 7.233 86.22 16.167 86.22H83.03l30.56 17.017l-6.949-17.017h50.626c8.934 0 16.166-7.232 16.166-16.166V16.166C173.433 7.232 166.2 0 157.267 0M13.119 12.48c-1.986.14-3.475.85-4.467 2.197c-.993 1.276-1.348 2.907-1.135 4.75q6.275 39.885 11.7 53.817c1.417 3.403 3.048 5.034 4.963 4.893c2.978-.213 6.523-4.326 10.706-12.338q3.297-6.806 10.21-20.42c3.83 13.4 9.076 23.47 15.67 30.205c1.844 1.914 3.758 2.765 5.601 2.623c1.632-.141 2.908-.992 3.758-2.552q1.064-2.021.851-4.68c-.425-6.452.213-15.457 1.986-27.014c1.843-11.912 4.112-20.492 6.877-25.597c.568-1.063.78-2.127.71-3.403c-.142-1.631-.851-2.978-2.198-4.042c-1.348-1.063-2.837-1.56-4.468-1.418c-2.056.142-3.616 1.135-4.68 3.12c-4.395 8.012-7.515 20.988-9.358 38.997C57.15 44.811 54.88 36.8 53.109 27.37c-.78-4.183-2.695-6.169-5.815-5.956q-3.191.213-5.317 4.254L26.449 55.234c-2.553-10.28-4.964-22.83-7.162-37.65q-.744-5.53-6.168-5.105m136.632 5.104c5.034 1.064 8.792 3.758 11.345 8.225c2.269 3.83 3.403 8.438 3.403 13.968c0 7.303-1.843 13.969-5.53 20.066c-4.255 7.09-9.785 10.636-16.663 10.636q-1.807 0-3.829-.426c-5.034-1.063-8.792-3.757-11.345-8.224q-3.403-5.85-3.403-14.04q0-10.954 5.53-19.994c4.326-7.09 9.856-10.636 16.663-10.636q1.809 0 3.829.425m-2.978 38.36c2.624-2.34 4.396-5.815 5.389-10.494c.284-1.631.496-3.404.496-5.247c0-2.056-.425-4.254-1.276-6.452c-1.064-2.766-2.482-4.255-4.184-4.61c-2.552-.496-5.034.923-7.373 4.397c-1.915 2.694-3.12 5.53-3.758 8.437c-.355 1.631-.497 3.404-.497 5.177c0 2.056.425 4.254 1.276 6.452c1.064 2.765 2.482 4.254 4.184 4.609c1.772.354 3.687-.426 5.743-2.27M116.64 25.808c-2.553-4.467-6.382-7.161-11.345-8.225q-2.02-.425-3.83-.425c-6.806 0-12.336 3.545-16.661 10.636q-5.531 9.04-5.53 19.995q0 8.19 3.402 14.039c2.553 4.467 6.311 7.161 11.345 8.224q2.02.426 3.83.426c6.877 0 12.407-3.545 16.661-10.636c3.688-6.097 5.53-12.763 5.53-20.066c0-5.53-1.134-10.139-3.402-13.968m-8.935 19.64c-.992 4.68-2.765 8.155-5.388 10.494c-2.056 1.844-3.97 2.624-5.743 2.27c-1.702-.355-3.12-1.844-4.184-4.61c-.85-2.197-1.276-4.395-1.276-6.451c0-1.773.142-3.546.497-5.177c.638-2.907 1.843-5.743 3.757-8.437c2.34-3.474 4.822-4.893 7.374-4.396c1.702.354 3.12 1.843 4.184 4.609c.85 2.198 1.276 4.396 1.276 6.452c0 1.843-.142 3.616-.497 5.247"></path>
@@ -64,9 +65,9 @@ redirect_from: /features.html
                                         </a>
                                     </div>
                                     <div class="cpn-btns hero-attach d-none d-sm-block animated" data-animate="fadeInUp" data-delay="0.5">
-                                        <a href="/integrations/" class="vh-btn btn-md btn-brand-equal btn-blue-100 no-change" aria-label="View All integrations">
+                                        <a href="{{ ph_base }}/integrations/" class="vh-btn btn-md btn-brand-equal btn-blue-100 no-change" aria-label="{{ t.hero_slide1_aria_3 }}">
                                             <em class="ti ti-layout-grid2"></em>
-                                            <span class="ms-1">View All</span>
+                                            <span class="ms-1">{{ t.hero_slide1_label_2 }}</span>
                                             <em class="ti ti-arrow-right ps-2"></em>
                                         </a>
                                     </div>
@@ -82,7 +83,7 @@ redirect_from: /features.html
         <!-- Slide 2: security. CSA STAR Level 1 is a published SELF-assessment, not a
              certification or an audit (see _data/ssrm.yml "limits"). The wording below must
              never say certified, audited or attested. -->
-        <div class="hero-slide hero-slide-security" id="heroSlide2" role="group" aria-roledescription="slide" aria-label="2 of 2: Security">
+        <div class="hero-slide hero-slide-security" id="heroSlide2" role="group" aria-roledescription="{{ t.hero_slide2_roledesc }}" aria-label="{{ t.hero_slide2_aria }}">
             <div class="banner">
                 <div class="banner-wrap">
                     <div class="container">
@@ -96,28 +97,28 @@ redirect_from: /features.html
                                                 <img src="{{ '/assets/images/logos/csa-star-level1.png' | relative_url }}" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" alt="">
                                             </picture>
                                         </span>
-                                        <span>CSA STAR Level 1<br>Self-Assessment</span>
+                                        <span>{{ t.hero_slide2_label }}</span>
                                     </p>
                                     <p class="hero-eyebrow">
                                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                                        Security
+                                        {{ t.hero_slide2_eyebrow }}
                                     </p>
                                     <div class="cpn-head">
-                                        <h2 class="title title-lg">Security You <br class="d-none d-md-block">Can Verify</h2>
+                                        <h2 class="title title-lg">{{ t.hero_slide2_title }}</h2>
                                     </div>
                                     <div class="cpn-text cpn-text-s3 mb-0">
-                                        <p class="lead lead-s3">PaymentHood is listed on the Cloud Security Alliance STAR Registry with a published Level 1 Self-Assessment of our cloud security controls. It is public, so you can read it before you talk to us.</p>
+                                        <p class="lead lead-s3">{{ t.hero_slide2_text }}</p>
                                     </div>
                                     <div class="cpn-action d-flex flex-wrap gap-3 align-items-center justify-content-center justify-content-lg-start">
                                         <div class="cpn-btns">
                                             <a href="https://cloudsecurityalliance.org/star/registry/omegahood-llc/services/paymenthood" class="vh-btn btn-md btn-blue-100 no-change" target="_blank" rel="noopener">
-                                                <span>View the registry listing</span><span class="visually-hidden"> (opens in new tab)</span>
+                                                <span>{{ t.hero_slide2_label_2 }}</span><span class="visually-hidden"> {{ t.hero_slide2_label_3 }}</span>
                                                 <em class="ti ti-arrow-top-right ps-2" aria-hidden="true"></em>
                                             </a>
                                         </div>
                                         <div class="cpn-btns">
-                                            <a href="/trust-center/" class="vh-btn btn-md btn-blue-100 no-change">
-                                                <span>Read the Trust Center</span>
+                                            <a href="{{ ph_base }}/trust-center/" class="vh-btn btn-md btn-blue-100 no-change">
+                                                <span>{{ t.hero_slide2_label_4 }}</span>
                                                 <em class="ti ti-arrow-right ps-2" aria-hidden="true"></em>
                                             </a>
                                         </div>
@@ -135,22 +136,22 @@ redirect_from: /features.html
                                             </picture>
                                         </span>
                                         <div>
-                                            <p class="hero-cert-name">CSA STAR Registry</p>
-                                            <p class="hero-cert-level">Level 1 &middot; Self-Assessment</p>
+                                            <p class="hero-cert-name">{{ t.hero_slide2_text_2 }}</p>
+                                            <p class="hero-cert-level">{{ t.hero_slide2_text_3 }}</p>
                                         </div>
                                     </div>
                                     <ul class="hero-cert-list">
                                         <li>
                                             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg>
-                                            <span>A public listing, open without an account</span>
+                                            <span>{{ t.hero_slide2_label_5 }}</span>
                                         </li>
                                         <li>
                                             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg>
-                                            <span>Controls documented against the Cloud Controls Matrix</span>
+                                            <span>{{ t.hero_slide2_label_6 }}</span>
                                         </li>
                                         <li>
                                             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg>
-                                            <span>Our own assessment, published for you to read</span>
+                                            <span>{{ t.hero_slide2_label_7 }}</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -180,19 +181,19 @@ redirect_from: /features.html
                 <div class="nk-block block-partners partner-box">
                     <div id="screenshotSlider" class="linear-slider-wrapper animated" data-animate="fadeInUp" data-delay=".1">
                         <div class="linear-slider-items d-flex align-items-center">
-                            <img src="assets/images/home/providers-icon/paypal.webp" width="117" height="30" alt="Paypal">
-                            <img src="assets/images/home/providers-icon/stripe.webp" width="72" height="30" alt="Stripe">
-                            <img src="assets/images/home/providers-icon/authorize.webp" width="234" height="27" alt="Authorize.net" style="height: 23px;">
-                            <img src="assets/images/home/providers-icon/adyen.webp" width="93" height="30" alt="Adyen">
-                            <img src="assets/images/home/providers-icon/braintree.webp" width="158" height="22" alt="Braintree">
-                            <img src="assets/images/home/providers-icon/binance.webp" width="148" height="30" alt="Binance">
-                            <img src="assets/images/home/providers-icon/amazon-payment-services.webp" width="600" height="61" alt="Amazon Payment Services" style="height: 23px;">
-                            <img src="assets/images/home/providers-icon/oxapay.webp" width="64" height="30" alt="Oxapay">
-                            <img src="assets/images/home/providers-icon/paytabs.webp" width="103" height="30" alt="PayTabs">
-                            <img src="assets/images/home/providers-icon/tap.webp" width="76" height="30" alt="Tap">
-                            <img src="assets/images/home/providers-icon/bitpay.webp" width="86" height="30" alt="BitPay">
-                            <img src="assets/images/home/providers-icon/revolut.webp" width="136" height="30" alt="Revolut" style="height: 23px;">
-                            <img src="assets/images/home/providers-icon/sslcommerz.webp" width="434" height="84" alt="SSLCommerz" style="height: 30px;">
+                            <img src="/assets/images/home/providers-icon/paypal.webp" width="117" height="30" alt="{{ t.screenshot_slider_alt }}">
+                            <img src="/assets/images/home/providers-icon/stripe.webp" width="72" height="30" alt="{{ t.screenshot_slider_alt_2 }}">
+                            <img src="/assets/images/home/providers-icon/authorize.webp" width="234" height="27" alt="{{ t.screenshot_slider_alt_3 }}" style="height: 23px;">
+                            <img src="/assets/images/home/providers-icon/adyen.webp" width="93" height="30" alt="{{ t.screenshot_slider_alt_4 }}">
+                            <img src="/assets/images/home/providers-icon/braintree.webp" width="158" height="22" alt="{{ t.screenshot_slider_alt_5 }}">
+                            <img src="/assets/images/home/providers-icon/binance.webp" width="148" height="30" alt="{{ t.screenshot_slider_alt_6 }}">
+                            <img src="/assets/images/home/providers-icon/amazon-payment-services.webp" width="600" height="61" alt="{{ t.screenshot_slider_alt_7 }}" style="height: 23px;">
+                            <img src="/assets/images/home/providers-icon/oxapay.webp" width="64" height="30" alt="{{ t.screenshot_slider_alt_8 }}">
+                            <img src="/assets/images/home/providers-icon/paytabs.webp" width="103" height="30" alt="{{ t.screenshot_slider_alt_9 }}">
+                            <img src="/assets/images/home/providers-icon/tap.webp" width="76" height="30" alt="{{ t.screenshot_slider_alt_10 }}">
+                            <img src="/assets/images/home/providers-icon/bitpay.webp" width="86" height="30" alt="{{ t.screenshot_slider_alt_11 }}">
+                            <img src="/assets/images/home/providers-icon/revolut.webp" width="136" height="30" alt="{{ t.screenshot_slider_alt_12 }}" style="height: 23px;">
+                            <img src="/assets/images/home/providers-icon/sslcommerz.webp" width="434" height="84" alt="{{ t.screenshot_slider_alt_13 }}" style="height: 30px;">
                         </div>
                     </div>
                 </div>
@@ -241,8 +242,8 @@ redirect_from: /features.html
                                 <img src="{{ '/assets/images/logos/csa-star-level1.png' | relative_url }}" width="52" height="52" decoding="async" alt="" class="flex-shrink-0">
                             </picture>
                             <div>
-                                <p class="mb-0 fw-semibold txt-blue-600">CSA STAR Level 1</p>
-                                <a href="https://cloudsecurityalliance.org/star/registry/omegahood-llc/services/paymenthood" class="small txt-blue-100 text-decoration-none" target="_blank" rel="noopener">Verify on the public registry<span class="visually-hidden"> (opens in new tab)</span></a>
+                                <p class="mb-0 fw-semibold txt-blue-600">{{ t.section_text }}</p>
+                                <a href="https://cloudsecurityalliance.org/star/registry/omegahood-llc/services/paymenthood" class="small txt-blue-100 text-decoration-none" target="_blank" rel="noopener">{{ t.section_link }}</a>
                             </div>
                         </div>
                     </li>
@@ -252,8 +253,8 @@ redirect_from: /features.html
                                 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                             </span>
                             <div>
-                                <p class="mb-0 fw-semibold txt-blue-600">Card data never reaches your server</p>
-                                <a href="{{ '/blog/do-you-need-pci-compliance-to-accept-payments/' | relative_url }}" class="small txt-blue-100 text-decoration-none">What that means for your PCI scope</a>
+                                <p class="mb-0 fw-semibold txt-blue-600">{{ t.section_text_2 }}</p>
+                                <a href="{{ '/blog/do-you-need-pci-compliance-to-accept-payments/' | relative_url }}" class="small txt-blue-100 text-decoration-none">{{ t.section_link_2 }}</a>
                             </div>
                         </div>
                     </li>
@@ -263,8 +264,8 @@ redirect_from: /features.html
                                 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                             </span>
                             <div>
-                                <p class="mb-0 fw-semibold txt-blue-600">Responsible disclosure programme</p>
-                                <a href="{{ '/disclosure/' | relative_url }}" class="small txt-blue-100 text-decoration-none">How we handle reported issues</a>
+                                <p class="mb-0 fw-semibold txt-blue-600">{{ t.section_text_3 }}</p>
+                                <a href="{{ ph_base }}/disclosure/" class="small txt-blue-100 text-decoration-none">{{ t.section_link_3 }}</a>
                             </div>
                         </div>
                     </li>
@@ -274,7 +275,7 @@ redirect_from: /features.html
 
         <!-- Video: problem story -->
         {%- capture video_heading -%}
-        One Provider Fails. <span class="txt-blue-200">Checkout Stays Available.</span>
+        {{ t.main_content_text }}
         {%- endcapture -%}
         {% include video-embed.html
              id="zav1wqwmjtA"
@@ -295,17 +296,17 @@ redirect_from: /features.html
             <div class="nk-block nk-block-features">
                 <div class="container">
                     <div class="home-mcta d-lg-none" data-mcta>
-                        <a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 no-change"><span>Start Free</span></a>
+                        <a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 no-change"><span>{{ t.payment_hood_providers_label }}</span></a>
                     </div>
                     <div class="section-head wide-sm text-center">
-                        <span class="animated" data-animate="fadeInUp" data-delay=".1">What is</span>
-                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Payment<span class="text-secondary">Hood</span></h2>
-                        <p class="animated" data-animate="fadeInUp" data-delay=".3">Your payment request comes in. PaymentHood picks the best provider, routes it automatically, and returns the result. Your integration code never changes.</p>
-                        <p class="mt-3 mb-0 animated" data-animate="fadeInUp" data-delay=".35"><a href="/blog/what-is-payment-orchestration/" class="txt-blue-200 fw-semibold">What is payment orchestration? &rarr;</a></p>
+                        <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.payment_hood_providers_eyebrow }}</span>
+                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.payment_hood_providers_title }}</h2>
+                        <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.payment_hood_providers_desc }}</p>
+                        <p class="mt-3 mb-0 animated" data-animate="fadeInUp" data-delay=".35"><a href="/blog/what-is-payment-orchestration/" class="txt-blue-200 fw-semibold">{{ t.payment_hood_providers_link }}</a></p>
                     </div>
                     <div class="row align-items-center g-6">
                         <div class="col-xl-6 text-center text-xl-start">
-                            <img src="assets/images/home/paymenthood-chart.webp" alt="" width="635" height="458" loading="lazy" decoding="async" class="animated" data-animate="fadeInLeft" data-duration="2" data-delay=".4"/>
+                            <img src="/assets/images/home/paymenthood-chart.webp" alt="" width="635" height="458" loading="lazy" decoding="async" class="animated" data-animate="fadeInLeft" data-duration="2" data-delay=".4"/>
                         </div>
                         <div class="col-xl-6">
                             <div class="d-flex flex-row gap-4 card card-s3 mb-3 animated" data-animate="fadeInUp" data-delay=".2">
@@ -313,8 +314,8 @@ redirect_from: /features.html
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 16 16"><g fill="#fff"><path d="m10.71 1.29l3 3L14 5v9l-1 1H3l-1-1V9h1v5h10V5l-3-3H8.06v-.264L8 1.676V1h2zM10 12H5v-1h5zM8 6h2v1H8v2H7V7H5.064l1-1H7v-.937l1-1z"/><path fill-rule="evenodd" d="M7.06 2.854L4.915 5l-.707-.707L5.5 3h-3a1.5 1.5 0 0 0 0 3H3v1h-.5a2.5 2.5 0 1 1 0-5h3L4.207.707L4.914 0l2.147 2.146z" clip-rule="evenodd"/></g></svg>
                                 </span>
                                 <div>
-                                    <h3 class="txt-blue-600 title-md h5">Receives Payment Requests</h3>
-                                    <p>Every payment request from your site or app hits PaymentHood first, regardless of which gateway the customer's method requires.</p>
+                                    <h3 class="txt-blue-600 title-md h5">{{ t.payment_hood_providers_heading }}</h3>
+                                    <p>{{ t.payment_hood_providers_text }}</p>
                                 </div>
                             </div>
                             <div class="about-feature-item d-flex flex-row gap-4 p-4 mb-3 animated" data-animate="fadeInUp" data-delay=".3">
@@ -322,8 +323,8 @@ redirect_from: /features.html
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 32 32"><circle cx="29" cy="5" r="2" fill="#fff"/><circle cx="29" cy="27" r="2" fill="#fff"/><path fill="#fff" d="M7 13H1v6h6zm-2 4H3v-2h2z"/><path fill="#fff" d="M17.5 6.677A7.02 7.02 0 0 0 12 4a7.03 7.03 0 0 0-6.063 3.499L4.772 9.518l1.732 1L7.669 8.5C8.56 6.958 10.22 6 12 6s3.439.958 4.331 2.5l.016.023l-1.933 3.348A6.28 6.28 0 0 1 9 15v2a6.28 6.28 0 0 1 5.414 3.129l1.933 3.347l-.016.024C15.439 25.042 13.779 26 12 26s-3.439-.958-4.33-2.5l-1.166-2.018l-1.732 1l1.165 2.02A7.03 7.03 0 0 0 12 28a7.03 7.03 0 0 0 5.5-2.677A7.02 7.02 0 0 0 23 28h2v-2h-2a5.01 5.01 0 0 1-4.261-2.397A5 5 0 0 1 22.393 22H25v-2h-2.607a7 7 0 0 0-4.69 1.824l-1.557-2.696a8.25 8.25 0 0 0-3.246-3.13a8.25 8.25 0 0 0 3.246-3.128l1.557-2.696a7 7 0 0 0 4.69 1.824H25v-2h-2.607a5 5 0 0 1-3.655-1.601A5.01 5.01 0 0 1 23 6h2V4h-2a7.02 7.02 0 0 0-5.5 2.677"/></svg>
                                 </span>
                                 <div>
-                                    <h3 class="txt-blue-600 title-md h5">Routes Them to the Right Provider</h3>
-                                    <p>PaymentHood automatically picks the best available gateway for each transaction by geography, payment method, or your custom rules.</p>
+                                    <h3 class="txt-blue-600 title-md h5">{{ t.payment_hood_providers_heading_2 }}</h3>
+                                    <p>{{ t.payment_hood_providers_text_2 }}</p>
                                 </div>
                             </div>
                             <div class="about-feature-item d-flex flex-row gap-4 p-4 mb-3 animated" data-animate="fadeInUp" data-delay=".4">
@@ -331,8 +332,8 @@ redirect_from: /features.html
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 16 16"><g fill="#fff"><path d="m10.71 1.29l3 3L14 5v9l-1 1H3l-1-1V9h1v5h10V5l-3-3H8.06v-.264L8 1.676V1h2zM10 12H5v-1h5zM8 6h2v1H8v2H7V7H5.064l1-1H7v-.937l1-1z"/><path fill-rule="evenodd" d="M7.06 2.854L4.915 5l-.707-.707L5.5 3h-3a1.5 1.5 0 0 0 0 3H3v1h-.5a2.5 2.5 0 1 1 0-5h3L4.207.707L4.914 0l2.147 2.146z" clip-rule="evenodd"/></g></svg>
                                 </span>
                                 <div>
-                                    <h3 class="txt-blue-600 title-md h5">Integration Automatically Up to Date</h3>
-                                    <p>When Stripe or PayPal updates their API, PaymentHood absorbs the change on our side. Your integration keeps working, with no code changes and no redeploy on your part.</p>
+                                    <h3 class="txt-blue-600 title-md h5">{{ t.payment_hood_providers_heading_3 }}</h3>
+                                    <p>{{ t.payment_hood_providers_text_3 }}</p>
                                 </div>
                             </div>
                             <div class="about-feature-item d-flex flex-row gap-4 p-4 mb-3 animated" data-animate="fadeInUp" data-delay=".45">
@@ -340,15 +341,15 @@ redirect_from: /features.html
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 10.174C9.235 10.174 7 8.32 7 6c0-2.32 2.235-4.174 5-4.174s5 1.854 5 4.174c0 2.32-2.235 4.174-5 4.174"/><path d="M5 19.2c0-2.29 1.867-4.267 4.5-5.067c1.124-.343 2.368-.533 3.5-.533s2.376.19 3.5.533c2.633.8 4.5 2.777 4.5 5.067V22H5z"/></g></svg>
                                 </span>
                                 <div>
-                                    <h3 class="txt-blue-600 title-md h5">Customizable Checkout Page</h3>
-                                    <p>Personalize your checkout with your own branding, slogan, business name, and custom domain for a seamless customer experience.</p>
+                                    <h3 class="txt-blue-600 title-md h5">{{ t.payment_hood_providers_heading_4 }}</h3>
+                                    <p>{{ t.payment_hood_providers_text_4 }}</p>
                                 </div>
                             </div>
                             <div class="bg-gray-200 p-3 d-flex gap-3 align-items-center animated" data-animate="fadeInUp" data-delay=".5">
                                 <span class="text-secondary">
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" d="M12 22s1-1.425 1-2.137c0-.713-.533-.863-1-.863s-1 .15-1 .863C11 20.575 12 22 12 22ZM9.198 6.59c0-2.336 1.563-4.549 2.805-4.59c1.242.041 2.802 2.254 2.802 4.59v1.148c0 2.54 3.346 4.221 4.187 5.328c.378.475.372 1.913.401 2.541a.38.38 0 0 1-.39.393h-3.906l-.684.819a.4.4 0 0 1-.337.181H9.927a.4.4 0 0 1-.337-.181L8.906 16H5a.38.38 0 0 1-.39-.393c.029-.628.023-2.066.4-2.541c.842-1.107 4.188-2.787 4.188-5.328z"/></svg>
                                 </span>
-                                <p>Add a new region or payment method anytime. PaymentHood connects it automatically, no code changes on your side.</p>
+                                <p>{{ t.payment_hood_providers_text_5 }}</p>
                             </div>
                         </div>
                     </div>
@@ -361,48 +362,48 @@ redirect_from: /features.html
                     <div id="providerContentWrapper" class="row align-items-center justify-content-lg-between justify-content-center gy-6">
                         <div class="col-lg-6">
                             <div class="section-head">
-                                <span class="animated" data-animate="fadeInUp" data-delay=".1">Supported</span>
-                                <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Payment <span class="txt-blue-200">Providers</span></h2>
-                                <p class="animated" data-animate="fadeInUp" data-delay=".3">Support one-time purchases, recurring subscriptions, and automatic billing. All through the same single integration. No separate tools needed.</p>
+                                <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.provider_content_wrapper_eyebrow }}</span>
+                                <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.provider_content_wrapper_title }}</h2>
+                                <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.provider_content_wrapper_desc }}</p>
                             </div>
                             <ul id="providersFeatures" class="list-unstyled d-flex flex-column gap-3 p-0">
                                 <li class="animated" data-animate="fadeInUp" data-delay=".2">
                                     <svg aria-hidden="true" class="txt-blue-200" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><mask id="SVGIQLGgV2F"><g fill="none" stroke-linejoin="round" stroke-width="4"><path fill="#fff" stroke="#fff" d="M24 44a19.94 19.94 0 0 0 14.142-5.858A19.94 19.94 0 0 0 44 24a19.94 19.94 0 0 0-5.858-14.142A19.94 19.94 0 0 0 24 4A19.94 19.94 0 0 0 9.858 9.858A19.94 19.94 0 0 0 4 24a19.94 19.94 0 0 0 5.858 14.142A19.94 19.94 0 0 0 24 44Z"/><path stroke="#000" stroke-linecap="round" d="m16 24l6 6l12-12"/></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#SVGIQLGgV2F)"/></svg>
-                                    <h3 class="txt-blue-600 h5">Global Payment</h3>
+                                    <h3 class="txt-blue-600 h5">{{ t.providers_features_heading }}</h3>
                                 </li>
                                 <li class="animated" data-animate="fadeInUp" data-delay=".3">
                                     <svg aria-hidden="true" class="txt-blue-200" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><mask id="SVGIQLGgV2F"><g fill="none" stroke-linejoin="round" stroke-width="4"><path fill="#fff" stroke="#fff" d="M24 44a19.94 19.94 0 0 0 14.142-5.858A19.94 19.94 0 0 0 44 24a19.94 19.94 0 0 0-5.858-14.142A19.94 19.94 0 0 0 24 4A19.94 19.94 0 0 0 9.858 9.858A19.94 19.94 0 0 0 4 24a19.94 19.94 0 0 0 5.858 14.142A19.94 19.94 0 0 0 24 44Z"/><path stroke="#000" stroke-linecap="round" d="m16 24l6 6l12-12"/></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#SVGIQLGgV2F)"/></svg>
-                                    <h3 class="txt-blue-600 h5">Regional / Local</h3>
+                                    <h3 class="txt-blue-600 h5">{{ t.providers_features_heading_2 }}</h3>
                                 </li>
                                 <li class="animated" data-animate="fadeInUp" data-delay=".5">
                                     <svg aria-hidden="true" class="txt-blue-200" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><mask id="SVGIQLGgV2F"><g fill="none" stroke-linejoin="round" stroke-width="4"><path fill="#fff" stroke="#fff" d="M24 44a19.94 19.94 0 0 0 14.142-5.858A19.94 19.94 0 0 0 44 24a19.94 19.94 0 0 0-5.858-14.142A19.94 19.94 0 0 0 24 4A19.94 19.94 0 0 0 9.858 9.858A19.94 19.94 0 0 0 4 24a19.94 19.94 0 0 0 5.858 14.142A19.94 19.94 0 0 0 24 44Z"/><path stroke="#000" stroke-linecap="round" d="m16 24l6 6l12-12"/></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#SVGIQLGgV2F)"/></svg>
-                                    <h3 class="txt-blue-600 h5">Crypto Gateway</h3>
+                                    <h3 class="txt-blue-600 h5">{{ t.providers_features_heading_3 }}</h3>
                                 </li>
                             </ul>
-                            <a href="/providers.html" class="vh-btn btn-blue-300 mt-5 mb-3 animated" data-animate="fadeInUp" data-delay=".6">
-                                <span>All Payment Providers</span>
+                            <a href="{{ ph_base }}/providers.html" class="vh-btn btn-blue-300 mt-5 mb-3 animated" data-animate="fadeInUp" data-delay=".6">
+                                <span>{{ t.provider_content_wrapper_label }}</span>
                                 <em class="ti ti-arrow-right ps-2"></em>
                             </a>
                             {%- comment %} The providers PaymentHood connects on request (`status: on-request`), named from their data files. {% endcomment -%}
                             {%- assign request_names = '' | split: '' -%}
                             {%- for e in site.data.providers -%}{%- if e[1].status == 'on-request' -%}{%- assign request_names = request_names | push: e[1].name -%}{%- endif -%}{%- endfor -%}
                             {%- assign request_last = request_names | last -%}{%- assign request_rest = request_names | pop %}
-                            <p class="animated" data-animate="fadeInUp" data-delay=".7">These are a handful of the providers you can connect. See the full list, by region and payment method{% if request_names.size > 1 %}, with {{ request_rest | join: ", " }} and {{ request_last }}, which PaymentHood connects on request{% elsif request_names.size == 1 %}, with {{ request_last }}, which PaymentHood connects on request{% endif %}.</p>
+                            <p class="animated" data-animate="fadeInUp" data-delay=".7">{% if request_names.size > 1 %}{% assign ph_names = request_rest | join: ", " %}{{ t.providers_note_request_many | replace: '[names]', ph_names | replace: '[last]', request_last }}{% elsif request_names.size == 1 %}{{ t.providers_note_request_one | replace: '[name]', request_last }}{% else %}{{ t.providers_note }}{% endif %}</p>
                         </div>
                         <div class="col-lg-6">
                             <ul class="provider-mosaic list-unstyled mb-0 animated" data-animate="fadeInUp" data-delay=".3">
-                                <li><a href="/providers/paypal/" aria-label="PayPal"><img src="assets/images/home/providers-icon/paypal.webp" alt="PayPal" width="117" height="30" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/stripe/" aria-label="Stripe"><img src="assets/images/home/providers-icon/stripe.webp" alt="Stripe" width="72" height="30" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/adyen/" aria-label="Adyen"><img src="assets/images/home/providers-icon/adyen.webp" alt="Adyen" width="93" height="30" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/authorize-net/" aria-label="Authorize.net"><img src="assets/images/home/providers-icon/authorize.webp" alt="Authorize.net" width="234" height="27" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/braintree/" aria-label="Braintree"><img src="assets/images/home/providers-icon/braintree.webp" alt="Braintree" width="158" height="22" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/paystack/" aria-label="Paystack"><img src="assets/images/home/providers-icon/paystack-light.webp" alt="Paystack" width="481" height="86" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/ozow/" aria-label="Ozow"><img src="assets/images/home/providers-icon/Ozow-light.webp" alt="Ozow" width="281" height="79" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/razorpay/" aria-label="Razorpay"><img src="assets/images/home/providers-icon/razor.webp" alt="Razorpay" width="244" height="51" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/revolut/" aria-label="Revolut"><img src="assets/images/home/providers-icon/revolut.webp" alt="Revolut" width="136" height="30" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/binance/" aria-label="Binance"><img src="assets/images/home/providers-icon/binance.webp" alt="Binance" width="148" height="30" loading="lazy" decoding="async"></a></li>
-                                <li><a href="/providers/bitpay/" aria-label="BitPay"><img src="assets/images/home/providers-icon/bitpay.webp" alt="BitPay" width="86" height="30" loading="lazy" decoding="async"></a></li>
-                                <li class="provider-mosaic-more"><a href="/providers.html">+{{ site.provider_count | minus: 11 }} more</a></li>
+                                <li><a href="{{ ph_base }}/providers/paypal/" aria-label="{{ t.provider_content_wrapper_aria }}"><img src="/assets/images/home/providers-icon/paypal.webp" alt="{{ t.provider_content_wrapper_alt }}" width="117" height="30" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/stripe/" aria-label="{{ t.provider_content_wrapper_aria_2 }}"><img src="/assets/images/home/providers-icon/stripe.webp" alt="{{ t.provider_content_wrapper_alt_2 }}" width="72" height="30" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/adyen/" aria-label="{{ t.provider_content_wrapper_aria_3 }}"><img src="/assets/images/home/providers-icon/adyen.webp" alt="{{ t.provider_content_wrapper_alt_3 }}" width="93" height="30" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/authorize-net/" aria-label="{{ t.provider_content_wrapper_aria_4 }}"><img src="/assets/images/home/providers-icon/authorize.webp" alt="{{ t.provider_content_wrapper_alt_4 }}" width="234" height="27" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/braintree/" aria-label="{{ t.provider_content_wrapper_aria_5 }}"><img src="/assets/images/home/providers-icon/braintree.webp" alt="{{ t.provider_content_wrapper_alt_5 }}" width="158" height="22" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/paystack/" aria-label="{{ t.provider_content_wrapper_aria_6 }}"><img src="/assets/images/home/providers-icon/paystack-light.webp" alt="{{ t.provider_content_wrapper_alt_6 }}" width="481" height="86" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/ozow/" aria-label="{{ t.provider_content_wrapper_aria_7 }}"><img src="/assets/images/home/providers-icon/Ozow-light.webp" alt="{{ t.provider_content_wrapper_alt_7 }}" width="281" height="79" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/razorpay/" aria-label="{{ t.provider_content_wrapper_aria_8 }}"><img src="/assets/images/home/providers-icon/razor.webp" alt="{{ t.provider_content_wrapper_alt_8 }}" width="244" height="51" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/revolut/" aria-label="{{ t.provider_content_wrapper_aria_9 }}"><img src="/assets/images/home/providers-icon/revolut.webp" alt="{{ t.provider_content_wrapper_alt_9 }}" width="136" height="30" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/binance/" aria-label="{{ t.provider_content_wrapper_aria_10 }}"><img src="/assets/images/home/providers-icon/binance.webp" alt="{{ t.provider_content_wrapper_alt_10 }}" width="148" height="30" loading="lazy" decoding="async"></a></li>
+                                <li><a href="{{ ph_base }}/providers/bitpay/" aria-label="{{ t.provider_content_wrapper_aria_11 }}"><img src="/assets/images/home/providers-icon/bitpay.webp" alt="{{ t.provider_content_wrapper_alt_11 }}" width="86" height="30" loading="lazy" decoding="async"></a></li>
+                                <li class="provider-mosaic-more">{% assign ph_more = site.provider_count | minus: 11 %}<a href="{{ ph_base }}/providers.html">{{ t.provider_mosaic_more | replace: '[count]', ph_more }}</a></li>
                             </ul>
                         </div>
                     </div>
@@ -415,18 +416,18 @@ redirect_from: /features.html
                 <div class="container mt-6">
                     <aside id="aiBuildersBanner" class="home-ai-banner animated" data-animate="fadeInUp" data-delay=".2" aria-labelledby="aiBuildersTitle">
                         <div>
-                            <span class="home-ai-eyebrow">Vibe coding</span>
-                            <h3 id="aiBuildersTitle" class="h2">Building with AI? Add payments with one prompt.</h3>
-                            <p>Using Lovable, Bolt.new, v0, Replit, Base44 or a coding agent? Copy one of our ready-made prompts into your project and it writes the PaymentHood checkout and webhook for you, with the payment rules generated code usually gets wrong already spelled out.</p>
-                            <a href="/integrations/ai-builders/" class="vh-btn btn-green-300 no-change">
-                                <span>Get the ready-made prompts</span>
+                            <span class="home-ai-eyebrow">{{ t.ai_builders_banner_eyebrow }}</span>
+                            <h3 id="aiBuildersTitle" class="h2">{{ t.ai_builders_title_heading }}</h3>
+                            <p>{{ t.ai_builders_banner_text }}</p>
+                            <a href="{{ ph_base }}/integrations/ai-builders/" class="vh-btn btn-green-300 no-change">
+                                <span>{{ t.ai_builders_banner_label }}</span>
                                 <em class="ti ti-arrow-right ps-2" aria-hidden="true"></em>
                             </a>
-                            <p class="home-ai-fine">PaymentHood is not affiliated with these tools. Names and logos are used only to show which tool a prompt is written for.</p>
+                            <p class="home-ai-fine">{{ t.ai_builders_banner_text_2 }}</p>
                         </div>
                         <div aria-hidden="true">
                             <div class="home-ai-prompt">
-                                <div class="home-ai-prompt-bar"><i></i><i></i><i></i><span>Prompt &middot; paste into your builder</span></div>
+                                <div class="home-ai-prompt-bar"><i></i><i></i><i></i><span>{{ t.ai_builders_banner_label_2 }}</span></div>
                                 <pre class="home-ai-prompt-body">Add payments to this app with <b>PaymentHood</b>.
 
 <b>1.</b> Create the payment on the server
@@ -451,9 +452,9 @@ redirect_from: /features.html
         <section class="bg-blue-200 tc-light py-6">
             <div class="container py-5">
                 <div class="section-head wide-sm text-center">
-                    <span class="animated txt-blue-100 fs-5" data-animate="fadeInUp" data-delay=".1">Be Secure</span>
-                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Payment Verification</h2>
-                    <p class="animated txt-blue-50" data-animate="fadeInUp" data-delay=".3">Quickly confirm a customer's payment method to reduce fraud and ensure smooth transactions. Enable secure auto payments and subscription billing with verified payment methods.</p>
+                    <span class="animated txt-blue-100 fs-5" data-animate="fadeInUp" data-delay=".1">{{ t.payment_verification_eyebrow }}</span>
+                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.payment_verification_title }}</h2>
+                    <p class="animated txt-blue-50" data-animate="fadeInUp" data-delay=".3">{{ t.payment_verification_desc }}</p>
                 </div>
 
                 <div class="d-flex bg-blue-100 bg-opacity-25 rounded-5 py-4 px-6" style="--bs-bg-opacity: .15;">
@@ -463,9 +464,9 @@ redirect_from: /features.html
                                 <div class="rounded-circle bg-blue-100 bg-opacity-10 d-flex align-items-center justify-content-center flex-shrink-0 txt-blue-100" style="width: 61px; height: 61px;">
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 512 512"><path fill="currentColor" d="M264.4 95.01c-35.6-.06-80.2 11.19-124.2 34.09C96.27 152 61.45 182 41.01 211.3c-20.45 29.2-25.98 56.4-15.92 75.8c10.07 19.3 35.53 30.4 71.22 30.4c35.69.1 80.29-11.2 124.19-34c44-22.9 78.8-53 99.2-82.2c20.5-29.2 25.9-56.4 15.9-75.8c-10.1-19.3-35.5-30.49-71.2-30.49m91.9 70.29c-3.5 15.3-11.1 31-21.8 46.3c-22.6 32.3-59.5 63.8-105.7 87.8c-46.2 24.1-93.1 36.2-132.5 36.2c-18.6 0-35.84-2.8-50.37-8.7l10.59 20.4c10.08 19.4 35.47 30.5 71.18 30.5c35.7 0 80.3-11.2 124.2-34.1c44-22.8 78.8-52.9 99.2-82.2c20.4-29.2 26-56.4 15.9-75.7zm28.8 16.8c11.2 26.7 2.2 59.2-19.2 89.7c-18.9 27.1-47.8 53.4-83.6 75.4c11.1 1.2 22.7 1.8 34.5 1.8c49.5 0 94.3-10.6 125.9-27.1c31.7-16.5 49.1-38.1 49.1-59.9s-17.4-43.4-49.1-59.9c-16.1-8.4-35.7-15.3-57.6-20m106.7 124.8c-10.2 11.9-24.2 22.4-40.7 31c-35 18.2-82.2 29.1-134.3 29.1c-21.2 0-41.6-1.8-60.7-5.2c-23.2 11.7-46.5 20.4-68.9 26.1c1.2.7 2.4 1.3 3.7 2c31.6 16.5 76.4 27.1 125.9 27.1s94.3-10.6 125.9-27.1c31.7-16.5 49.1-38.1 49.1-59.9z"/></svg>
                                 </div>
-                                <h3 class="h4">Micro-deposits</h3>
+                                <h3 class="h4">{{ t.payment_verification_heading }}</h3>
                             </div>
-                            <p class="txt-blue-50">Verify payment with small test deposits. Credit cards are verified instantly, while ACH/bank accounts take 2-3 days for confirmation.</p>
+                            <p class="txt-blue-50">{{ t.payment_verification_text }}</p>
                         </div>
                     </div>
                 </div>
@@ -479,12 +480,12 @@ redirect_from: /features.html
             <div id="multiPaymentType" class="nk-block">
                 <div class="container">
                     <div class="home-mcta d-lg-none" data-mcta>
-                        <a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 no-change"><span>Start Free</span></a>
+                        <a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 no-change"><span>{{ t.multi_payment_type_label }}</span></a>
                     </div>
                     <div class="section-head wide-sm text-center">
-                        <span class="animated fs-5" data-animate="fadeInUp" data-delay=".1">Supported</span>
-                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Multi <span class="txt-blue-200">Payment Type</span></h2>
-                        <p class="animated" data-animate="fadeInUp" data-delay=".3">One-time charges, recurring billing, crypto. Support every payment model your customers expect, without writing separate integrations for each.</p>
+                        <span class="animated fs-5" data-animate="fadeInUp" data-delay=".1">{{ t.multi_payment_type_eyebrow }}</span>
+                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.multi_payment_type_title }}</h2>
+                        <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.multi_payment_type_desc }}</p>
                     </div>
                     <div class="row gy-5">
                         <div class="col-lg-4 col-sm-6 animated" data-animate="fadeInLeft" data-delay=".5">
@@ -492,8 +493,8 @@ redirect_from: /features.html
                                 <div class="icon-wrapper type-1">
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="69" height="69" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M13.5 15H6c-1.886 0-2.828 0-3.414-.586S2 12.886 2 11V7c0-1.886 0-2.828.586-3.414S4.114 3 6 3h12c1.886 0 2.828 0 3.414.586S22 5.114 22 7v5c0 .932 0 1.398-.152 1.765a2 2 0 0 1-1.083 1.083C20.398 15 19.932 15 19 15"/><path d="M14 9a2 2 0 1 1-4 0a2 2 0 0 1 4 0m-1 8a3 3 0 0 1 3-3v-2a3 3 0 0 1 3-3v5.5c0 2.335 0 3.502-.472 4.386a4 4 0 0 1-1.642 1.642C16.002 21 14.835 21 12.5 21H12c-1.864 0-2.796 0-3.53-.305a4 4 0 0 1-2.166-2.164C6 17.796 6 16.864 6 15"/></g></svg>
                                 </div>
-                                <h3 class="txt-blue-600 mb-0 h4">One-Time Payment</h3>
-                                <p>Charge customers once for a product or service. Supports cards, wallets, and local payment methods globally.</p>
+                                <h3 class="txt-blue-600 mb-0 h4">{{ t.multi_payment_type_heading }}</h3>
+                                <p>{{ t.multi_payment_type_text }}</p>
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-6 animated" data-animate="fadeInUp" data-delay=".5">
@@ -501,8 +502,8 @@ redirect_from: /features.html
                                 <div class="icon-wrapper type-2">
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="69" height="69" viewBox="0 0 16 16"><path fill="currentColor" d="M9.5 14h-8C.67 14 0 13.33 0 12.5V2.38C0 1.55.67.88 1.5.88h11c.83 0 1.5.67 1.5 1.5v7.25c0 .28-.22.5-.5.5s-.5-.22-.5-.5V2.38c0-.28-.22-.5-.5-.5h-11c-.28 0-.5.22-.5.5V12.5c0 .28.22.5.5.5h8c.28 0 .5.22.5.5s-.22.5-.5.5"/><path fill="currentColor" d="M4 3.62c-.28 0-.5-.22-.5-.5V.5c0-.28.22-.5.5-.5s.5.22.5.5v2.62c0 .28-.22.5-.5.5m6.12 0c-.28 0-.5-.22-.5-.5V.5c0-.28.22-.5.5-.5s.5.22.5.5v2.62c0 .28-.22.5-.5.5M13.5 6H.5C.22 6 0 5.78 0 5.5S.22 5 .5 5h13c.28 0 .5.22.5.5s-.22.5-.5.5m-1 10C10.57 16 9 14.43 9 12.5S10.57 9 12.5 9s3.5 1.57 3.5 3.5s-1.57 3.5-3.5 3.5m0-6a2.5 2.5 0 0 0 0 5a2.5 2.5 0 0 0 0-5"/><path fill="currentColor" d="M13.5 14a.47.47 0 0 1-.35-.15l-1-1a.5.5 0 0 1-.15-.35V11c0-.28.22-.5.5-.5s.5.22.5.5v1.29l.85.85c.2.2.2.51 0 .71c-.1.1-.23.15-.35.15"/></svg>
                                 </div>
-                                <h3 class="txt-blue-600 mb-0 h4">Subscription</h3>
-                                <p>Flexible billing cycles such as weekly, monthly, or yearly, with renewals and proration handled automatically. Available today on WHMCS, with more platforms on the way.</p>
+                                <h3 class="txt-blue-600 mb-0 h4">{{ t.multi_payment_type_heading_2 }}</h3>
+                                <p>{{ t.multi_payment_type_text_2 }}</p>
                             </div>
                         </div>
                         <div class="col-lg-4 animated" data-animate="fadeInRight" data-delay=".5">
@@ -510,8 +511,8 @@ redirect_from: /features.html
                                 <div class="icon-wrapper type-3">
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="69" height="69" viewBox="0 0 24 24"><path fill="currentColor" d="M12.68 6h-1.36L7 16h2l.73-2h4.54l.73 2h2zm-2.38 6.5L12 8l1.7 4.5zm7.1 7.9L19 22h-5v-5l2 2c2.39-1.39 4-4.05 4-7c0-4.41-3.59-8-8-8s-8 3.59-8 8c0 2.95 1.61 5.53 4 6.92v2.24C4.47 19.61 2 16.1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10c0 3.53-1.83 6.62-4.6 8.4"/></svg>
                                 </div>
-                                <h3 class="txt-blue-600 mb-0 h4">Auto Payment</h3>
-                                <p>Seamless automatic billing for usage-based charges, utilities, or variable monthly amounts.</p>
+                                <h3 class="txt-blue-600 mb-0 h4">{{ t.multi_payment_type_heading_3 }}</h3>
+                                <p>{{ t.multi_payment_type_text_3 }}</p>
                             </div>
                         </div>
                     </div>
@@ -522,13 +523,13 @@ redirect_from: /features.html
             <div id="fraudDetection" class="nk-block">
                 <div class="container">
                     <div class="section-head wide-sm text-center">
-                        <span class="animated fs-5" data-animate="fadeInUp" data-delay=".1">Advanced Detection</span>
-                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Fraud & Risk <span class="txt-blue-200">Management</span></h2>
-                        <p class="animated" data-animate="fadeInUp" data-delay=".3">Screen every transaction against rules you control — amount thresholds, velocity windows, geography and customer history — with manual review where you want a human in the loop. You decide what blocks a payment, so you can tighten fraud controls without adding friction for the customers you trust.</p>
+                        <span class="animated fs-5" data-animate="fadeInUp" data-delay=".1">{{ t.fraud_detection_eyebrow }}</span>
+                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.fraud_detection_title }}</h2>
+                        <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.fraud_detection_desc }}</p>
                     </div>
                     <div class="row align-items-center justify-content-lg-between justify-content-center gy-5">
                         <div class="col-xl-auto col-md-5 col-6 animated" data-duration="2" data-animate="fadeInLeft" data-delay=".3">
-                            <img src="assets/images/home/fraud-detection-icon.webp" width="400" height="450" loading="lazy" decoding="async" alt="">
+                            <img src="/assets/images/home/fraud-detection-icon.webp" width="400" height="450" loading="lazy" decoding="async" alt="">
                         </div>
                         <div class="col-lg-7">
                            <div class="row gy-6">
@@ -537,8 +538,8 @@ redirect_from: /features.html
                                        <div class="itemIcon">
                                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M7.5 4.5a3 3 0 0 0-2.567 4.554a3.001 3.001 0 0 0 0 5.893M7.5 4.5a2.5 2.5 0 0 1 5 0V6m-5-1.5c0 .818.393 1.544 1 2m-3.567 8.447A3 3 0 0 0 7.5 19.5a2.5 2.5 0 0 0 5 0V18m-7.567-3.054A3 3 0 0 1 6.5 13.67M17.5 9h-2c-.943 0-1.414 0-1.707.293S13.5 10.057 13.5 11v2c0 .943 0 1.414.293 1.707S14.557 15 15.5 15h2c.943 0 1.414 0 1.707-.293s.293-.764.293-1.707v-2c0-.943 0-1.414-.293-1.707S18.443 9 17.5 9M15 15v2m3-2v2M15 7v2m3-2v2m-4.5 1.5h-2m2 3h-2m10-3h-2m2 3h-2"/></svg>
                                        </div>
-                                       <h3 class="fraud-title h5">Smart AI Protection</h3>
-                                       <p>Analyzes transaction patterns, user behavior, and device signals in real time to detect and prevent suspicious or fraudulent activity.</p>
+                                       <h3 class="fraud-title h5">{{ t.fraud_detection_heading }}</h3>
+                                       <p>{{ t.fraud_detection_text }}</p>
                                    </div>
                                </div>
                                <div class="col-sm-6">
@@ -546,8 +547,8 @@ redirect_from: /features.html
                                        <div class="itemIcon">
                                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 10a2 2 0 1 0 4 0a2 2 0 0 0-4 0m2-6v4m0 4v8m7.199-5.601A2 2 0 1 0 12 18m0-14v10m0 4v2m4-13a2 2 0 1 0 4 0a2 2 0 0 0-4 0m2-3v1m0 4v2.5m-.999 7.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0m2-3.5V17m0 4v1.5m3.031-5.25l-1.299.75m-3.463 2l-1.3.75m0-3.5l1.3.75m3.463 2l1.3.75"/></svg>
                                        </div>
-                                       <h3 class="fraud-title h5">Intelligent Rule Engine</h3>
-                                       <p>Creates adaptive fraud rules using behavioral logic, geographic filters, and dynamic thresholds to automatically block or flag risky transactions.</p>
+                                       <h3 class="fraud-title h5">{{ t.fraud_detection_heading_2 }}</h3>
+                                       <p>{{ t.fraud_detection_text_2 }}</p>
                                    </div>
                                </div>
                                <div class="col-sm-6">
@@ -555,8 +556,8 @@ redirect_from: /features.html
                                        <div class="itemIcon">
                                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1"><path stroke-linejoin="round" d="m14 16l2.1 2.5l3.9-5"/><path d="M10 14H3m7 4H3M3 6h10.5M20 6h-2.25M20 10H9.5M3 10h2.25"/></g></svg>
                                        </div>
-                                       <h3 class="fraud-title h5">Manual Review Control</h3>
-                                       <p>Flags high-risk transactions for manual review, allowing quick approval or rejection while maintaining control and reducing false positives.</p>
+                                       <h3 class="fraud-title h5">{{ t.fraud_detection_heading_3 }}</h3>
+                                       <p>{{ t.fraud_detection_text_3 }}</p>
                                    </div>
                                </div>
                                <div class="col-sm-6">
@@ -564,8 +565,8 @@ redirect_from: /features.html
                                        <div class="itemIcon">
                                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"><path d="M20 12V5.749a.6.6 0 0 0-.176-.425l-3.148-3.148A.6.6 0 0 0 16.252 2H4.6a.6.6 0 0 0-.6.6v18.8a.6.6 0 0 0 .6.6H13M8 10h8M8 6h4m-4 8h3"/><path d="M16 2v3.4a.6.6 0 0 0 .6.6H20m-.008 9.125l2.556.649c.266.068.453.31.445.584C22.821 22.116 19.5 23 19.5 23s-3.321-.884-3.493-6.642a.59.59 0 0 1 .445-.584l2.556-.649c.323-.082.661-.082.984 0"/></g></svg>
                                        </div>
-                                       <h3 class="fraud-title h5">Personalized Risk Policies</h3>
-                                       <p>Applies tailored fraud rules per customer, region, or profile to deliver adaptive protection that scales with your business</p>
+                                       <h3 class="fraud-title h5">{{ t.fraud_detection_heading_4 }}</h3>
+                                       <p>{{ t.fraud_detection_text_4 }}</p>
                                    </div>
                                </div>
                            </div>
@@ -579,28 +580,28 @@ redirect_from: /features.html
         <section id="securityFeatures" class="bg-blue-30">
             <div class="container">
                 <div class="section-head wide-sm">
-                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Key Features of <span class="txt-blue-200">Security</span></h2>
-                    <p class="animated" data-animate="fadeInUp" data-delay=".3">Protect every payment with a fraud rule engine you configure yourself. You set the thresholds, geographic controls and review policy; PaymentHood adds proprietary risk signals underneath them. Your enforcement rules stay under your control, and the scoring models stay protected.</p>
+                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.security_features_title }}</h2>
+                    <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.security_features_desc }}</p>
                 </div>
                 <div id="securityFeaturesList" class="row gy-4">
                     <div class="col-lg-4 d-flex flex-column align-items-start gap-2 animated" data-animate="fadeInUp" data-delay=".2">
                         <div class="icon"><em class="ikon ikon-paricle-alt"></em></div>
-                        <h3 class="txt-blue-600 mb-0 h5">JWT token and OAuth 2.0 authentication</h3>
-                        <p>Industry-standard authentication protocols ensure secure access control and session management.</p>
+                        <h3 class="txt-blue-600 mb-0 h5">{{ t.security_features_list_heading }}</h3>
+                        <p>{{ t.security_features_list_text }}</p>
                     </div>
                     <div class="col-lg-4 d-flex flex-column align-items-start gap-2 animated" data-animate="fadeInUp" data-delay=".3">
                         <div class="icon"><em class="ikon ikon-donught"></em></div>
-                        <h3 class="txt-blue-600 mb-0 h5">Encrypted in transit and at rest</h3>
-                        <p>TLS 1.2 or higher in transit; provider credentials sealed with AES-256-GCM at rest, decrypted only for the moment a provider call is made.</p>
+                        <h3 class="txt-blue-600 mb-0 h5">{{ t.security_features_list_heading_2 }}</h3>
+                        <p>{{ t.security_features_list_text_2 }}</p>
                     </div>
                     <div class="col-lg-4 d-flex flex-column align-items-start gap-2 animated" data-animate="fadeInUp" data-delay=".4">
                         <div class="icon"><em class="ikon ikon-document"></em></div>
-                        <h3 class="txt-blue-600 mb-0 h5">Comprehensive audit logging</h3>
-                        <p>Every payment records its full lifecycle: each status change, when it happened, who triggered it, and why, alongside every gateway call and webhook delivery.</p>
+                        <h3 class="txt-blue-600 mb-0 h5">{{ t.security_features_list_heading_3 }}</h3>
+                        <p>{{ t.security_features_list_text_3 }}</p>
                     </div>
                 </div>
-                <a href="/trust-center/" class="vh-btn btn-blue-300 mt-5 animated" data-animate="fadeInUp" data-delay=".5">
-                    <span>All Security Features</span>
+                <a href="{{ ph_base }}/trust-center/" class="vh-btn btn-blue-300 mt-5 animated" data-animate="fadeInUp" data-delay=".5">
+                    <span>{{ t.security_features_label }}</span>
                     <em class="ti ti-arrow-right ps-2"></em>
                 </a>
             </div>
@@ -609,20 +610,20 @@ redirect_from: /features.html
         <section id="transactionControl" class="section bg-light-alt">
             <div class="container">
                 <div class="home-mcta d-lg-none" data-mcta>
-                    <a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 no-change"><span>Start Free</span></a>
+                    <a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 no-change"><span>{{ t.transaction_control_label }}</span></a>
                 </div>
                 <div class="section-head wide-sm text-center">
-                    <span class="animated fs-5" data-animate="fadeInUp" data-delay=".1">Supported</span>
-                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Flexible <span class="txt-blue-200">Transaction Control</span></h2>
-                    <p class="animated" data-animate="fadeInUp" data-delay=".3">Control every step of your payment flow, from initial authorization to capture, refund, and chargeback visibility. PaymentHood unifies all transaction types in a single integration, giving you the flexibility to build any payment experience.</p>
+                    <span class="animated fs-5" data-animate="fadeInUp" data-delay=".1">{{ t.transaction_control_eyebrow }}</span>
+                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.transaction_control_title }}</h2>
+                    <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.transaction_control_desc }}</p>
                 </div>
 
                 <div class="row g-4 justify-content-center transaction-grid">
                                 <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".1">
                                     <div class="transaction-card">
                                         <div class="transaction-text">
-                                            <p class="title title-md h5">Sales</p>
-                                            <p>Process instant payments in a single step. Ideal for straightforward checkouts, subscriptions, or digital purchases where immediate capture is preferred.</p>
+                                            <p class="title title-md h5">{{ t.transaction_control_text }}</p>
+                                            <p>{{ t.transaction_control_text_2 }}</p>
                                         </div>
                                         <div class="transaction-icon">
                                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24">
@@ -634,8 +635,8 @@ redirect_from: /features.html
                                 <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".1">
                                     <div class="transaction-card">
                                         <div class="transaction-text">
-                                            <p class="title title-md h5">Authorize &amp; Capture</p>
-                                            <p>Reserve funds first, then capture when goods ship or services complete. Perfect for marketplaces, pre-orders, and on-demand platforms that require timing control.</p>
+                                            <p class="title title-md h5">{{ t.transaction_control_text_3 }}</p>
+                                            <p>{{ t.transaction_control_text_4 }}</p>
                                         </div>
                                         <div class="transaction-icon">
                                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 48 48">
@@ -647,8 +648,8 @@ redirect_from: /features.html
                                 <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".1">
                                     <div class="transaction-card">
                                         <div class="transaction-text">
-                                            <p class="title title-md h5">Void Transactions</p>
-                                            <p>Cancel an authorization before capture with a single API call. Avoid unnecessary charges and improve the customer experience when an order is canceled early.</p>
+                                            <p class="title title-md h5">{{ t.transaction_control_text_5 }}</p>
+                                            <p>{{ t.transaction_control_text_6 }}</p>
                                         </div>
                                         <div class="transaction-icon">
                                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 48 48">
@@ -660,8 +661,8 @@ redirect_from: /features.html
                                 <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".1">
                                     <div class="transaction-card">
                                         <div class="transaction-text">
-                                            <p class="title title-md h5">Refunds</p>
-                                            <p>Issue full refunds from your dashboard or API, each one tracked against the original payment. Where a provider offers no automatic refund, PaymentHood records it and flags the order for manual handling.</p>
+                                            <p class="title title-md h5">{{ t.transaction_control_text_7 }}</p>
+                                            <p>{{ t.transaction_control_text_8 }}</p>
                                         </div>
                                         <div class="transaction-icon">
                                             <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -680,8 +681,8 @@ redirect_from: /features.html
                                 <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".1">
                                     <div class="transaction-card">
                                         <div class="transaction-text">
-                                            <p class="title title-md h5">Chargeback Monitoring</p>
-                                            <p>When a provider reports a chargeback, PaymentHood records it and notifies you, so disputes from every connected provider land in one place instead of separate dashboards. Evidence is submitted in your provider's own console, and coverage follows the dispute events each provider sends.</p>
+                                            <p class="title title-md h5">{{ t.transaction_control_text_9 }}</p>
+                                            <p>{{ t.transaction_control_text_10 }}</p>
                                         </div>
                                         <div class="transaction-icon">
                                             <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -703,15 +704,15 @@ redirect_from: /features.html
             <div class="container py-5">
                 <div class="row align-items-center justify-content-center gy-5 text-center text-md-start pb-5">
                     <div class="col-lg-5 col-md-4 col-sm-3 col-6 animated" data-animate="fadeInDown" data-delay=".2" data-duration="3">
-                        <img src="assets/images/home/update-shape.webp" width="364" height="364" loading="lazy" decoding="async" alt="">
+                        <img src="/assets/images/home/update-shape.webp" width="364" height="364" loading="lazy" decoding="async" alt="">
                     </div>
                     <div class="col-lg-7 col-md-8">
                         <div class="section-head pb-5">
-                            <span class="animated txt-blue-100 fs-5" data-animate="fadeInUp" data-delay=".1">Zero Effort</span>
-                            <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Always Up to Date</h2>
-                            <p class="animated txt-blue-50" data-animate="fadeInUp" data-delay=".3">PaymentHood keeps your payment system always up to date.</p>
+                            <span class="animated txt-blue-100 fs-5" data-animate="fadeInUp" data-delay=".1">{{ t.always_up_date_eyebrow }}</span>
+                            <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.always_up_date_title }}</h2>
+                            <p class="animated txt-blue-50" data-animate="fadeInUp" data-delay=".3">{{ t.always_up_date_desc }}</p>
                         </div>
-                        <p class="text-white animated" data-animate="fadeInUp" data-delay=".4">When providers change their APIs or release new versions, you <strong>don’t need to update</strong> your website or plugins. PaymentHood <strong>absorbs those changes</strong> behind the scenes, so provider upgrades stop being your maintenance tickets.</p>
+                        <p class="text-white animated" data-animate="fadeInUp" data-delay=".4">{{ t.always_up_date_text }}</p>
                     </div>
                 </div>
                 <div class="mt-5 p-4 bg-white bg-opacity-10 rounded-4 d-flex align-items-center gap-3 animated" data-animate="fadeInUp" data-delay=".2" data-duration="2">
@@ -722,7 +723,7 @@ redirect_from: /features.html
                             <path d="m9 12l2 2l4-4"></path>
                         </g>
                     </svg>
-                    <span>Card data never touches PaymentHood — your customer enters it on your provider's certified page, and we only ever see the token that comes back. The smallest possible PCI footprint, by design.</span></div>
+                    <span>{{ t.always_up_date_label }}</span></div>
             </div>
             <div class="nk-ovm shape-x-2"></div>
         </section>
@@ -730,45 +731,45 @@ redirect_from: /features.html
         <section class="py-6 my-6">
             <div class="container">
                 <div class="home-mcta d-lg-none" data-mcta>
-                    <a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 no-change"><span>Start Free</span></a>
+                    <a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 no-change"><span>{{ t.integration_modules_label }}</span></a>
                 </div>
                 <div class="row align-items-center gx-6 gy-4">
                     <div class="col-lg-6">
-                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2"><span class="txt-blue-200">Integration</span> Modules</h2>
-                        <p class="animated" data-animate="fadeInUp" data-delay=".3">PaymentHood connects to the platforms you already run, each with a dedicated module. Same fast experience across all of them: download, upload, activate. Up and running in under 5 minutes.</p>
+                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.integration_modules_title }}</h2>
+                        <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.integration_modules_desc }}</p>
                         <ul id="whmcsFeatures" class="list-unstyled d-flex flex-column gap-3 p-0 mt-4">
                             <li class="animated" data-animate="fadeInUp" data-delay=".4">
                                 <svg aria-hidden="true" class="txt-blue-200" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><mask id="SVGIQLGgV2F"><g fill="none" stroke-linejoin="round" stroke-width="4"><path fill="#fff" stroke="#fff" d="M24 44a19.94 19.94 0 0 0 14.142-5.858A19.94 19.94 0 0 0 44 24a19.94 19.94 0 0 0-5.858-14.142A19.94 19.94 0 0 0 24 4A19.94 19.94 0 0 0 9.858 9.858A19.94 19.94 0 0 0 4 24a19.94 19.94 0 0 0 5.858 14.142A19.94 19.94 0 0 0 24 44Z"/><path stroke="#000" stroke-linecap="round" d="m16 24l6 6l12-12"/></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#SVGIQLGgV2F)"/></svg>
-                                <h3 class="txt-blue-600 h5">One-Time Payment</h3>
+                                <h3 class="txt-blue-600 h5">{{ t.whmcs_features_heading }}</h3>
                             </li>
                             <li class="animated" data-animate="fadeInUp" data-delay=".5">
                                 <svg aria-hidden="true" class="txt-blue-200" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><mask id="SVGIQLGgV2F"><g fill="none" stroke-linejoin="round" stroke-width="4"><path fill="#fff" stroke="#fff" d="M24 44a19.94 19.94 0 0 0 14.142-5.858A19.94 19.94 0 0 0 44 24a19.94 19.94 0 0 0-5.858-14.142A19.94 19.94 0 0 0 24 4A19.94 19.94 0 0 0 9.858 9.858A19.94 19.94 0 0 0 4 24a19.94 19.94 0 0 0 5.858 14.142A19.94 19.94 0 0 0 24 44Z"/><path stroke="#000" stroke-linecap="round" d="m16 24l6 6l12-12"/></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#SVGIQLGgV2F)"/></svg>
-                                <h3 class="txt-blue-600 mb-0 h5">Subscription</h3>
+                                <h3 class="txt-blue-600 mb-0 h5">{{ t.whmcs_features_heading_2 }}</h3>
                             </li>
                         </ul>
                         <div class="row align-items-center gx-sm-6 gy-3 my-5 gx-2">
                             <div class="col-auto d-flex align-items-center gap-sm-2 gap-1 animated" data-animate="fadeInUp" data-delay=".6">
                                 <svg aria-hidden="true" class="txt-blue-200" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="m11 14.5l-5.925-.75q-.625-.075-.813-.675t.263-1.025l10.225-9.8q.125-.125.3-.187T15.525 2q.5 0 .763.425t.012.875L13 9.5l5.925.75q.625.075.813.675t-.263 1.025L9.25 21.75q-.125.125-.3.188T8.475 22q-.5 0-.763-.425T7.7 20.7z"/></svg>
-                                <h3 class="txt-blue-400 h6">5-Min Setup</h3>
+                                <h3 class="txt-blue-400 h6">{{ t.integration_modules_heading }}</h3>
                             </div>
                             <div class="col-auto d-flex align-items-center gap-sm-2 gap-1 animated" data-animate="fadeInUp" data-delay=".7">
                                 <svg aria-hidden="true" class="txt-blue-200" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M11 2v5H8l4 4l4-4h-3V2h7a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm8 14H5v4h14zm-2 1v2h-2v-2z"/></svg>
-                                <h3 class="txt-blue-400 h6">Easy Install</h3>
+                                <h3 class="txt-blue-400 h6">{{ t.integration_modules_heading_2 }}</h3>
                             </div>
                             <div class="col-auto d-flex align-items-center gap-sm-2 gap-1 animated" data-animate="fadeInUp" data-delay=".8">
                                 <svg aria-hidden="true" class="txt-blue-200" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M4.96 3.546L9.615 8.2a4.49 4.49 0 0 1 4.773 0l4.652-4.652a11 11 0 0 0-14.078 0M20.454 4.96L15.8 9.615a4.49 4.49 0 0 1 0 4.772l4.653 4.653a11 11 0 0 0 0-14.078M19.04 20.454L14.387 15.8a4.49 4.49 0 0 1-4.773 0L4.96 20.455a11 11 0 0 0 14.079 0M3.547 19.04L8.2 14.385a4.49 4.49 0 0 1 0-4.772L3.547 4.96a11 11 0 0 0 0 14.078"/></svg>
-                                <h3 class="txt-blue-400 h6">Full Support</h3>
+                                <h3 class="txt-blue-400 h6">{{ t.integration_modules_heading_3 }}</h3>
                             </div>
                         </div>
                         <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 pt-lg-4 pb-lg-0 pb-5">
-                            <a href="/integrations/whmcs/" class="vh-btn btn-brand-equal btn-blue-300 animated" data-animate="fadeInUp" data-delay=".9">
+                            <a href="{{ ph_base }}/integrations/whmcs/" class="vh-btn btn-brand-equal btn-blue-300 animated" data-animate="fadeInUp" data-delay=".9">
                                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="21" height="24" viewBox="0 0 448 512">
                                     <path fill="#fff" d="M448 161v-21.3l-28.5-8.8l-2.2-10.4l20.1-20.7L427 80.4l-29 7.5l-7.2-7.5l7.5-28.2l-19.1-11.6l-21.3 21l-10.7-3.2l-7-26.4h-22.6l-6.2 26.4l-12.1 3.2l-19.7-21l-19.4 11l8.1 27.7l-8.1 8.4l-28.5-7.5l-11 19.1l20.7 21l-2.9 10.4l-28.5 7.8l-.3 21.7l28.8 7.5l2.4 12.1l-20.1 19.9l10.4 18.5l29.6-7.5l7.2 8.6l-8.1 26.9l19.9 11.6l19.4-20.4l11.6 2.9l6.7 28.5l22.6.3l6.7-28.8l11.6-3.5l20.7 21.6l20.4-12.1l-8.8-28l7.8-8.1l28.8 8.8l10.3-20.1l-20.9-18.8l2.2-12.1zm-119.2 45.2c-31.3 0-56.8-25.4-56.8-56.8s25.4-56.8 56.8-56.8s56.8 25.4 56.8 56.8c0 31.5-25.4 56.8-56.8 56.8m72.3 16.4l46.9 14.5V277l-55.1 13.4l-4.1 22.7l38.9 35.3l-19.2 37.9l-54-16.7l-14.6 15.2l16.7 52.5l-38.3 22.7l-38.9-40.5l-21.7 6.6l-12.6 54l-42.4-.5l-12.6-53.6l-21.7-5.6l-36.4 38.4l-37.4-21.7l15.2-50.5l-13.7-16.1l-55.5 14.1l-19.7-34.8l37.9-37.4l-4.8-22.8l-54-14.1l.5-40.9L54 219.9l5.7-19.7l-38.9-39.4L41.5 125l53.6 14.1l15.2-15.7l-15.2-52l36.4-20.7l36.8 39.4L191 84l11.6-52H245l11.6 45.9L234 72l-6.3-1.7l-3.3 5.7l-11 19.1l-3.3 5.6l4.6 4.6l17.2 17.4l-.3 1l-23.8 6.5l-6.2 1.7l-.1 6.4l-.2 12.9C153.8 161.6 118 204 118 254.7c0 58.3 47.3 105.7 105.7 105.7c50.5 0 92.7-35.4 103.2-82.8l13.2.2l6.9.1l1.6-6.7l5.6-24l1.9-.6l17.1 17.8l4.7 4.9l5.8-3.4l20.4-12.1l5.8-3.5l-2-6.5z"></path>
                                 </svg>
-                                <span class="fs-5 ms-1">WHMCS</span>
+                                <span class="fs-5 ms-1">{{ t.integration_modules_label_3 }}</span>
                                 <em class="ti ti-arrow-right ps-2"></em>
                             </a>
-                            <a href="/integrations/woocommerce/" class="vh-btn btn-brand-equal btn-blue-300 animated" data-animate="fadeInUp" data-delay=".9" aria-label="WooCommerce integration">
+                            <a href="{{ ph_base }}/integrations/woocommerce/" class="vh-btn btn-brand-equal btn-blue-300 animated" data-animate="fadeInUp" data-delay=".9" aria-label="{{ t.integration_modules_aria_2 }}">
                                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="padding-top: 2px" width="110" height="24" viewBox="0 0 512 104">
                                     <g fill-rule="evenodd">
                                         <path fill="#ffffff" d="M157.267 0H16.097C7.161 0-.07 7.303 0 16.166v53.887C0 78.987 7.233 86.22 16.167 86.22H83.03l30.56 17.017l-6.949-17.017h50.626c8.934 0 16.166-7.232 16.166-16.166V16.166C173.433 7.232 166.2 0 157.267 0M13.119 12.48c-1.986.14-3.475.85-4.467 2.197c-.993 1.276-1.348 2.907-1.135 4.75q6.275 39.885 11.7 53.817c1.417 3.403 3.048 5.034 4.963 4.893c2.978-.213 6.523-4.326 10.706-12.338q3.297-6.806 10.21-20.42c3.83 13.4 9.076 23.47 15.67 30.205c1.844 1.914 3.758 2.765 5.601 2.623c1.632-.141 2.908-.992 3.758-2.552q1.064-2.021.851-4.68c-.425-6.452.213-15.457 1.986-27.014c1.843-11.912 4.112-20.492 6.877-25.597c.568-1.063.78-2.127.71-3.403c-.142-1.631-.851-2.978-2.198-4.042c-1.348-1.063-2.837-1.56-4.468-1.418c-2.056.142-3.616 1.135-4.68 3.12c-4.395 8.012-7.515 20.988-9.358 38.997C57.15 44.811 54.88 36.8 53.109 27.37c-.78-4.183-2.695-6.169-5.815-5.956q-3.191.213-5.317 4.254L26.449 55.234c-2.553-10.28-4.964-22.83-7.162-37.65q-.744-5.53-6.168-5.105m136.632 5.104c5.034 1.064 8.792 3.758 11.345 8.225c2.269 3.83 3.403 8.438 3.403 13.968c0 7.303-1.843 13.969-5.53 20.066c-4.255 7.09-9.785 10.636-16.663 10.636q-1.807 0-3.829-.426c-5.034-1.063-8.792-3.757-11.345-8.224q-3.403-5.85-3.403-14.04q0-10.954 5.53-19.994c4.326-7.09 9.856-10.636 16.663-10.636q1.809 0 3.829.425m-2.978 38.36c2.624-2.34 4.396-5.815 5.389-10.494c.284-1.631.496-3.404.496-5.247c0-2.056-.425-4.254-1.276-6.452c-1.064-2.766-2.482-4.255-4.184-4.61c-2.552-.496-5.034.923-7.373 4.397c-1.915 2.694-3.12 5.53-3.758 8.437c-.355 1.631-.497 3.404-.497 5.177c0 2.056.425 4.254 1.276 6.452c1.064 2.765 2.482 4.254 4.184 4.609c1.772.354 3.687-.426 5.743-2.27M116.64 25.808c-2.553-4.467-6.382-7.161-11.345-8.225q-2.02-.425-3.83-.425c-6.806 0-12.336 3.545-16.661 10.636q-5.531 9.04-5.53 19.995q0 8.19 3.402 14.039c2.553 4.467 6.311 7.161 11.345 8.224q2.02.426 3.83.426c6.877 0 12.407-3.545 16.661-10.636c3.688-6.097 5.53-12.763 5.53-20.066c0-5.53-1.134-10.139-3.402-13.968m-8.935 19.64c-.992 4.68-2.765 8.155-5.388 10.494c-2.056 1.844-3.97 2.624-5.743 2.27c-1.702-.355-3.12-1.844-4.184-4.61c-.85-2.197-1.276-4.395-1.276-6.451c0-1.773.142-3.546.497-5.177c.638-2.907 1.843-5.743 3.757-8.437c2.34-3.474 4.822-4.893 7.374-4.396c1.702.354 3.12 1.843 4.184 4.609c.85 2.198 1.276 4.396 1.276 6.452c0 1.843-.142 3.616-.497 5.247"></path>
@@ -777,9 +778,9 @@ redirect_from: /features.html
                                 </svg>
                                 <em class="ti ti-arrow-right ps-2"></em>
                             </a>
-                            <a href="/integrations/" class="vh-btn btn-brand-equal btn-blue-300 animated" data-animate="fadeInUp" data-delay="1" aria-label="View All integrations">
+                            <a href="{{ ph_base }}/integrations/" class="vh-btn btn-brand-equal btn-blue-300 animated" data-animate="fadeInUp" data-delay="1" aria-label="{{ t.integration_modules_aria }}">
                                 <em class="ti ti-layout-grid2"></em>
-                                <span class="ms-1">View All</span>
+                                <span class="ms-1">{{ t.integration_modules_label_2 }}</span>
                                 <em class="ti ti-arrow-right ps-2"></em>
                             </a>
                         </div>
@@ -787,24 +788,24 @@ redirect_from: /features.html
                     </div>
                     <div class="col-lg-6">
                         <div class="bg-gray-200 border border-5 border-gray-100 rounded-4 p-5">
-                            <h3 class="txt-green-300 animated h4" data-animate="fadeInUp" data-delay=".2">Need a custom integration?</h3>
-                            <p class="animated" data-animate="fadeInUp" data-delay=".3">Accelerate your platform's capabilities with a custom-built plugin. Whether for a major e-commerce platform or your own proprietary system, we deliver a high-quality solution fast, with full support for total peace of mind.</p>
+                            <h3 class="txt-green-300 animated h4" data-animate="fadeInUp" data-delay=".2">{{ t.integration_modules_heading_4 }}</h3>
+                            <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.integration_modules_text }}</p>
                             <ul id="customIntegrationFeatures" class="list-unstyled d-flex flex-column gap-3 p-0 my-4">
                                 <li class="animated" data-animate="fadeInUp" data-delay=".4">
                                     <svg aria-hidden="true" class="txt-green-300" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><mask id="SVGIQLGgV2F"><g fill="none" stroke-linejoin="round" stroke-width="4"><path fill="#fff" stroke="#fff" d="M24 44a19.94 19.94 0 0 0 14.142-5.858A19.94 19.94 0 0 0 44 24a19.94 19.94 0 0 0-5.858-14.142A19.94 19.94 0 0 0 24 4A19.94 19.94 0 0 0 9.858 9.858A19.94 19.94 0 0 0 4 24a19.94 19.94 0 0 0 5.858 14.142A19.94 19.94 0 0 0 24 44Z"/><path stroke="#000" stroke-linecap="round" d="m16 24l6 6l12-12"/></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#SVGIQLGgV2F)"/></svg>
-                                    <h3 class="txt-blue-600 h5">No extra cost</h3>
+                                    <h3 class="txt-blue-600 h5">{{ t.custom_integration_features_heading }}</h3>
                                 </li>
                                 <li class="animated" data-animate="fadeInUp" data-delay=".5">
                                     <svg aria-hidden="true" class="txt-green-300" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><mask id="SVGIQLGgV2F"><g fill="none" stroke-linejoin="round" stroke-width="4"><path fill="#fff" stroke="#fff" d="M24 44a19.94 19.94 0 0 0 14.142-5.858A19.94 19.94 0 0 0 44 24a19.94 19.94 0 0 0-5.858-14.142A19.94 19.94 0 0 0 24 4A19.94 19.94 0 0 0 9.858 9.858A19.94 19.94 0 0 0 4 24a19.94 19.94 0 0 0 5.858 14.142A19.94 19.94 0 0 0 24 44Z"/><path stroke="#000" stroke-linecap="round" d="m16 24l6 6l12-12"/></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#SVGIQLGgV2F)"/></svg>
-                                    <h3 class="txt-blue-600 h5">Free support</h3>
+                                    <h3 class="txt-blue-600 h5">{{ t.custom_integration_features_heading_2 }}</h3>
                                 </li>
                                 <li class="animated" data-animate="fadeInUp" data-delay=".6">
                                     <svg aria-hidden="true" class="txt-green-300" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><mask id="SVGIQLGgV2F"><g fill="none" stroke-linejoin="round" stroke-width="4"><path fill="#fff" stroke="#fff" d="M24 44a19.94 19.94 0 0 0 14.142-5.858A19.94 19.94 0 0 0 44 24a19.94 19.94 0 0 0-5.858-14.142A19.94 19.94 0 0 0 24 4A19.94 19.94 0 0 0 9.858 9.858A19.94 19.94 0 0 0 4 24a19.94 19.94 0 0 0 5.858 14.142A19.94 19.94 0 0 0 24 44Z"/><path stroke="#000" stroke-linecap="round" d="m16 24l6 6l12-12"/></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#SVGIQLGgV2F)"/></svg>
-                                    <h3 class="txt-blue-600 h5">Full documentation</h3>
+                                    <h3 class="txt-blue-600 h5">{{ t.custom_integration_features_heading_3 }}</h3>
                                 </li>
                             </ul>
-                            <a href="/contact-us.html" class="vh-btn btn-green-300 mb-3 animated" data-animate="fadeInUp" data-delay=".7">
-                                <span>Request Custom Plugin</span>
+                            <a href="{{ ph_base }}/contact-us.html" class="vh-btn btn-green-300 mb-3 animated" data-animate="fadeInUp" data-delay=".7">
+                                <span>{{ t.integration_modules_label_4 }}</span>
                                 <em class="ti ti-arrow-right ps-2"></em>
                             </a>
                         </div>
@@ -828,33 +829,33 @@ redirect_from: /features.html
         <section class="section bg-blue-30">
             <div class="container">
                 <div class="section-head wide text-center">
-                    <span class="animated" data-animate="fadeInUp" data-delay=".1">Trusted By</span>
-                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Some of Our Customers</h2>
-                    <p class="animated" data-animate="fadeInUp" data-delay=".3">Technology companies that run their payments through PaymentHood.</p>
+                    <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.some_customers_eyebrow }}</span>
+                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.some_customers_title }}</h2>
+                    <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.some_customers_desc }}</p>
                 </div>
                 <div class="row g-4 justify-content-center">
                     <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".1">
                         <a href="https://bitplatform.dev" target="_blank" rel="noopener" class="customer-card text-decoration-none">
                             <div class="customer-logo-wrap">
-                                <span class="customer-text-logo"><span class="clt-bit">bit</span> platform</span>
+                                <span class="customer-text-logo">{{ t.some_customers_label_2 }}</span>
                             </div>
-                            <span class="customer-name">bit platform</span>
+                            <span class="customer-name">{{ t.some_customers_label }}</span>
                         </a>
                     </div>
                     <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".2">
                         <a href="https://www.vpnhood.com/" target="_blank" rel="noopener" class="customer-card text-decoration-none">
                             <div class="customer-logo-wrap">
-                                <img src="assets/images/customers/vpnhood.png" alt="VpnHood" width="48" height="48" loading="lazy" decoding="async" class="customer-logo">
+                                <img src="/assets/images/customers/vpnhood.png" alt="{{ t.some_customers_alt }}" width="48" height="48" loading="lazy" decoding="async" class="customer-logo">
                             </div>
-                            <span class="customer-name">VpnHood</span>
+                            <span class="customer-name">{{ t.some_customers_label_3 }}</span>
                         </a>
                     </div>
                     <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".3">
                         <a href="https://onyxgift.com" target="_blank" rel="noopener" class="customer-card text-decoration-none">
                             <div class="customer-logo-wrap">
-                                <img src="assets/images/customers/onyxgift.png" alt="OnyxGift" width="52" height="52" loading="lazy" decoding="async" class="customer-logo">
+                                <img src="/assets/images/customers/onyxgift.png" alt="{{ t.some_customers_alt_2 }}" width="52" height="52" loading="lazy" decoding="async" class="customer-logo">
                             </div>
-                            <span class="customer-name">OnyxGift</span>
+                            <span class="customer-name">{{ t.some_customers_label_4 }}</span>
                         </a>
                     </div>
                 </div>
@@ -865,29 +866,29 @@ redirect_from: /features.html
         <section class="section">
             <div class="container">
                 <div class="section-head wide-sm text-center">
-                    <span class="animated" data-animate="fadeInUp" data-delay=".1">Pricing</span>
-                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">Free Forever. <span class="txt-blue-200">Pay Only to Brand It.</span></h2>
-                    <p class="animated" data-animate="fadeInUp" data-delay=".3">Every payment feature is free, with no transaction fees at any volume. Upgrade only when you want the checkout to carry your own branding.</p>
+                    <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.pricing_eyebrow }}</span>
+                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.pricing_title }}</h2>
+                    <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.pricing_desc }}</p>
                 </div>
                 <div class="row g-4 justify-content-center">
                     <div class="col-lg-5 col-md-8 animated" data-animate="fadeInUp" data-delay=".3">
                         <div class="card card-s3 p-4 h-100 text-center">
-                            <span class="badge bg-blue-30 txt-blue-200 fw-semibold mb-3 px-3 py-2 align-self-center">Free</span>
-                            <h3 class="txt-blue-600 h4 mb-2">$0 forever</h3>
-                            <p class="txt-blue-400 small mb-0">All {{ site.provider_count }} providers, every platform integration, unlimited transactions, analytics, and full API access.</p>
+                            <span class="badge bg-blue-30 txt-blue-200 fw-semibold mb-3 px-3 py-2 align-self-center">{{ t.pricing_label }}</span>
+                            <h3 class="txt-blue-600 h4 mb-2">{{ t.pricing_heading | replace: '[free_price]', site.data.pricing.free_price }}</h3>
+                            <p class="txt-blue-400 small mb-0">{{ t.pricing_text | replace: '[provider_count]', site.provider_count }}</p>
                         </div>
                     </div>
                     <div class="col-lg-5 col-md-8 animated" data-animate="fadeInUp" data-delay=".4">
                         <div class="card card-s3 p-4 h-100 text-center">
-                            <span class="badge bg-blue-30 txt-blue-200 fw-semibold mb-3 px-3 py-2 align-self-center">Premium</span>
-                            <h3 class="txt-blue-600 h4 mb-2">$29 / month</h3>
-                            <p class="txt-blue-400 small mb-0">Everything in Free, plus your own logo, colors, domain, and wording on the checkout page.</p>
+                            <span class="badge bg-blue-30 txt-blue-200 fw-semibold mb-3 px-3 py-2 align-self-center">{{ t.pricing_label_2 }}</span>
+                            <h3 class="txt-blue-600 h4 mb-2">{{ t.pricing_heading_2 | replace: '[premium_price]', site.data.pricing.premium_price }}</h3>
+                            <p class="txt-blue-400 small mb-0">{{ t.pricing_text_2 }}</p>
                         </div>
                     </div>
                 </div>
                 <div class="text-center">
-                    <a href="/pricing.html" class="vh-btn btn-blue-300 mt-5 animated" data-animate="fadeInUp" data-delay=".5">
-                        <span>See Full Pricing</span><em class="ti ti-arrow-right ps-2"></em>
+                    <a href="{{ ph_base }}/pricing.html" class="vh-btn btn-blue-300 mt-5 animated" data-animate="fadeInUp" data-delay=".5">
+                        <span>{{ t.pricing_label_3 }}</span><em class="ti ti-arrow-right ps-2"></em>
                     </a>
                 </div>
             </div>
