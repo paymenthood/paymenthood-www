@@ -30,8 +30,8 @@
       The one security header GitHub Pages lets us set, because <meta> can carry it.
       HSTS, X-Frame-Options and X-Content-Type-Options are response headers only, and
       Pages does not allow custom headers — they need a proxy (Cloudflare) in front of
-      the domain. A meta CSP is deliberately NOT set here: this page loads Google Analytics,
-      Fastbots and YouTube plus inline consent scripts, so any policy strict enough to
+      the domain. A meta CSP is deliberately NOT set here: this page loads Google Analytics
+      and YouTube plus inline consent scripts, so any policy strict enough to
       be worth having would break the site. Add CSP at the proxy, in report-only first.
     {%- endcomment -%}
     <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -65,17 +65,24 @@
         })();
     </script>
 
-    <!-- Google Analytics, consent-gated (Consent Mode v2, advanced) -->
+    <!-- Google Analytics, consent by region, as VpnHood.www -->
     {%- comment -%}
       Google Analytics through Google's own tag (gtag.js), with no tag manager: a container loads whatever is put in
       it, a session recorder among them.
 
-      Consent Mode v2, advanced: the tag loads for every visitor into a denied state, so it stores nothing and
-      sends only cookieless pings until the visitor accepts in the banner (cookie-consent.html, which drives
-      window.phConsent); a returning visitor who accepted starts granted. Accept grants analytics_storage alone:
-      the advertising signals are never granted, as the site runs no Google Ads. It loads on the production site alone,
-      so a local or preview build never reports into the production property, and only after the first
-      interaction or 3 seconds, as loading it at once cost the page's main thread.
+      Consent by region, as VpnHood.www (owner, 2026-11-28: the two sites work the same). Visitors in the EU/EEA,
+      the UK and Switzerland (REGIONS) get the tag only after they accept in the banner (cookie-consent.html, which
+      drives window.phConsent), and only they see the banner and "Cookie settings"; everyone else gets the tag at
+      once, with no banner. A choice, once made, holds wherever the visitor is (localStorage ph_consent), and an
+      unknown country (the lookup failed) loads nothing and shows nothing. The country is Cloudflare's answer from
+      /cdn-cgi/trace on the apex, the site's own zone, which any origin may read, asked once per session
+      (sessionStorage ph_country), as VpnHood.www reads it. Preview with ?ph_geo=DE (banner) or ?ph_geo=US (none),
+      or localStorage ph_geo.
+
+      When the tag loads it may measure (analytics_storage), and the advertising signals stay denied, as the site
+      runs no Google Ads. It loads on the production site alone, so a local or preview build never reports into
+      the production property, and only after the first interaction or 3 seconds, as loading it at once cost the
+      page's main thread; an Accept loads it at once.
 
       The events the container's triggers made: generate_lead on the contact form's thank-you page, go_to_console
       on a link to the console, and plugin_download with its plugin on a plugin's download, with whmcs_download or
@@ -85,23 +92,46 @@
         (function (w, d) {
             var ID = 'G-82EW36ZEBJ';
             var KEY = 'ph_consent';
-            // Accept grants measurement alone. The advertising signals stay denied for every visitor, as the
-            // site runs no Google Ads, and so does personalization_storage, as nothing on it personalizes.
-            var CHOSEN = ['analytics_storage'];
-            var NEVER = ['ad_storage', 'ad_user_data', 'ad_personalization', 'personalization_storage'];
+            // VpnHood.www's consent regions: the EU/EEA, the UK and Switzerland.
+            var REGIONS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV',
+                'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'];
             var EVENTS = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
-            var injected = false;
+            var injected = false, allowed = false;
 
             w.dataLayer = w.dataLayer || [];
             function gtag() { w.dataLayer.push(arguments); }
             w.gtag = gtag;
 
-            function signals(value) {
-                var o = { functionality_storage: 'granted', security_storage: 'granted' };
-                NEVER.forEach(function (k) { o[k] = 'denied'; });
-                CHOSEN.forEach(function (k) { o[k] = value; });
-                return o;
+            function read() { try { return w.localStorage.getItem(KEY); } catch (e) { return null; } }
+            function write(v) { try { w.localStorage.setItem(KEY, v); } catch (e) {} }
+
+            // Google Analytics' cookies, on this host and on the parent domain.
+            function deleteGaCookies() {
+                d.cookie.split(';').forEach(function (c) {
+                    var name = c.split('=')[0].trim();
+                    if (name.indexOf('_ga') !== 0) return;
+                    ['', w.location.hostname, w.location.hostname.replace(/^www\./, '')].forEach(function (domain) {
+                        d.cookie = name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '');
+                    });
+                });
             }
+
+            var country = (function () {
+                var c = null;
+                try {
+                    c = new URLSearchParams(w.location.search).get('ph_geo') || w.localStorage.getItem('ph_geo') ||
+                        w.sessionStorage.getItem('ph_country');
+                } catch (e) {}
+                if (c) return Promise.resolve(String(c).toUpperCase());
+                return fetch('https://paymenthood.com/cdn-cgi/trace', { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.text() : ''; })
+                    .then(function (t) {
+                        var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t || '');
+                        if (m) try { w.sessionStorage.setItem('ph_country', m[1]); } catch (e) {}
+                        return m ? m[1] : null;
+                    })
+                    .catch(function () { return null; });
+            })();
 
             function inject() {
                 if (injected) return;
@@ -113,22 +143,30 @@
                 d.head.appendChild(j);
             }
 
-            function read() { try { return w.localStorage.getItem(KEY); } catch (e) { return null; } }
-            function write(v) { try { w.localStorage.setItem(KEY, v); } catch (e) {} }
-
-            // Deny every non-essential signal before the tag can read it, and upgrade a visitor who accepted before.
-            var def = signals('denied');
-            def.wait_for_update = 500;
-            gtag('consent', 'default', def);
-            if (read() === 'granted') gtag('consent', 'update', signals('granted'));
-            gtag('js', new Date());
-            gtag('config', ID);
-
-            var host = w.location.hostname;
-            if (host === 'www.paymenthood.com' || host === 'paymenthood.com') {
+            // Lets the tag load, on the production site only: after the first interaction or 3 seconds, or at once.
+            function allow(now) {
+                if (allowed) return;
+                allowed = true;
+                var host = w.location.hostname;
+                if (host !== 'www.paymenthood.com' && host !== 'paymenthood.com') return;
+                if (now) return inject();
                 EVENTS.forEach(function (e) { w.addEventListener(e, inject, { passive: true, once: true }); });
                 w.setTimeout(inject, 3000);
             }
+
+            // The tag loads only where it may measure, so it starts granted; the advertising signals never are, and
+            // neither is personalization_storage, as nothing on the site personalizes.
+            gtag('consent', 'default', {
+                analytics_storage: 'granted', functionality_storage: 'granted', security_storage: 'granted',
+                ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', personalization_storage: 'denied'
+            });
+            gtag('js', new Date());
+            gtag('config', ID);
+
+            var choice = read();
+            if (choice === 'granted') allow(false);
+            else if (choice === 'denied') deleteGaCookies();
+            else country.then(function (c) { if (c && REGIONS.indexOf(c) < 0) allow(false); });
 
             if (/\/thank-you\/$/.test(w.location.pathname)) gtag('event', 'generate_lead');
             d.addEventListener('click', function (e) {
@@ -143,23 +181,16 @@
                 if (name === 'woocommerce') gtag('event', 'woocommerce_download');
             }, true);
 
-            // The banner (cookie-consent.html) drives these: each choice is stored and sent as an explicit update,
-            // which ends wait_for_update at once.
+            // The banner (cookie-consent.html) drives these. A Reject after an Accept stops the running tag and
+            // takes back what the Accept left, as VpnHood.www's banner does.
             w.phConsent = {
                 state: read,
-                accept: function () { write('granted'); gtag('consent', 'update', signals('granted')); },
+                inRegion: function () { return country.then(function (c) { return !!c && REGIONS.indexOf(c) >= 0; }); },
+                accept: function () { write('granted'); gtag('consent', 'update', { analytics_storage: 'granted' }); allow(true); },
                 reject: function () {
                     write('denied');
-                    gtag('consent', 'update', signals('denied'));
-                    // A Reject after an Accept takes back what the Accept left, as VpnHood.www's banner
-                    // does: Google Analytics' cookies, on this host and on the parent domain.
-                    d.cookie.split(';').forEach(function (c) {
-                        var name = c.split('=')[0].trim();
-                        if (name.indexOf('_ga') !== 0) return;
-                        ['', w.location.hostname, w.location.hostname.replace(/^www\./, '')].forEach(function (domain) {
-                            d.cookie = name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '');
-                        });
-                    });
+                    gtag('consent', 'update', { analytics_storage: 'denied' });
+                    deleteGaCookies();
                 }
             };
         })(window, document);
@@ -376,12 +407,14 @@
                         {%- comment -%}
                           Mobile-only CTA. The main "Start Free" lives inside
                           .header-navbar, which collapses into the offcanvas
-                          below 992px, so on phones it is hidden behind the
+                          below 1200px, so there it is hidden behind the
                           hamburger. This surfaces it directly in the bar.
-                          d-lg-none matches the offcanvas-lg breakpoint, so
-                          exactly one of the two is ever visible.
+                          d-xl-none matches the offcanvas-xl breakpoint, so
+                          exactly one of the two is ever visible. Below 1200px
+                          the longer languages' menu cannot share a row with
+                          the logo (see _sass/theme/_menu.scss).
                         {%- endcomment -%}
-                        <a href="{{ site.signup_url }}" class="header-cta-mobile vh-btn btn-auto btn-green-300 no-change d-lg-none"><span>{{ tc.cta_start_free }}</span></a>
+                        <a href="{{ site.signup_url }}" class="header-cta-mobile vh-btn btn-auto btn-green-300 no-change d-xl-none"><span>{{ tc.cta_start_free }}</span></a>
                         <!-- Menu Toggle @s -->
                         <div class="header-nav-toggle">
                             <button type="button" class="navbar-toggle" data-bs-toggle="offcanvas" data-bs-target="#headerMenu" aria-controls="headerMenu" aria-label="{{ tc.aria_toggle_menu }}">
@@ -391,8 +424,8 @@
                             </button>
                         </div>
                         <!-- Menu @s -->
-                        <div class="header-navbar offcanvas-lg offcanvas-start" tabindex="-1" id="headerMenu" aria-label="{{ tc.aria_main_menu }}">
-                            <div class="offcanvas-header d-lg-none">
+                        <div class="header-navbar offcanvas-xl offcanvas-start" tabindex="-1" id="headerMenu" aria-label="{{ tc.aria_main_menu }}">
+                            <div class="offcanvas-header d-xl-none">
                                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#headerMenu" aria-label="{{ tc.aria_close_menu }}"></button>
                             </div>
                             <nav class="header-menu offcanvas-body" id="header-menu">

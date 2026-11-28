@@ -7,7 +7,7 @@
 #
 # `updated` drives the "last updated" date shown on the page. Bump it whenever
 # the list below changes - not on unrelated site deploys.
-updated: 2026-11-27
+updated: 2026-11-28
 notice_days: 30
 
 # role: "processor"            - acts on our instructions (Art. 28)
@@ -31,15 +31,15 @@ subprocessors:
     role: processor
     dpa: https://business.safety.google/adsprocessorterms/
 
-  - name: Fastbots
-    service: Fastbots chat widget
-    role: processor
-    dpa: https://fastbots.ai/dpa
-
   - name: GitHub, Inc.
     service: GitHub Pages
     role: processor
     dpa: https://docs.github.com/en/site-policy/privacy-policies/github-data-protection-agreement
+
+  - name: Cloudflare, Inc.
+    service: Cloudflare
+    role: processor
+    dpa: https://www.cloudflare.com/cloudflare-customer-dpa/
 
   - name: InfyniPay B.V.
     service: InfyniPay APIs

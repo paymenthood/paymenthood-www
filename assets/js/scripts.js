@@ -12,7 +12,7 @@
 (function () {
     'use strict';
 
-    var NAV_BREAK = 992; // matches the _menu.scss desktop breakpoint
+    var NAV_BREAK = 1200; // matches the _menu.scss desktop breakpoint (offcanvas-xl)
 
     function ready(fn) {
         if (document.readyState !== 'loading') {

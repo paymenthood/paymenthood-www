@@ -64,7 +64,7 @@ RULES
   A price comes from its placeholder ([premium_price]); keep it as given.
 - Quotation marks: «…».
 - Stable spelling across files: الآن (never الان), أنشئ, حمّل with the shadda, tanween before the alif (مجانًا، شهريًا).
-- A trailing → in a label becomes ← ("Start Chatting →" = ابدأ المحادثة ←).
+- A trailing → in a label becomes ←.
 - Do not insert bidi marks (LRM U+200E, RLM U+200F) yourself.
 - months = يناير,فبراير,مارس,أبريل,مايو,يونيو,يوليو,أغسطس,سبتمبر,أكتوبر,نوفمبر,ديسمبر
 - date_format = [d] [month] [y]

@@ -71,20 +71,12 @@
     // argument is unused on the site, which silently removed this block from the deployed CSS.
     // As a list each selector is kept or pruned on its own.
     .btn-blue-300, .bg-theme-alt, #pageHeader, .skip-link:focus, .skip-link:focus-visible,
-    .video-facade, .video-facade-icon, .ph-consent-inner, #ph-chat-launcher,
+    .video-facade, .video-facade-icon, .ph-consent-inner,
     .footer-social-link:hover, .footer-social-link:focus-visible,
     .product-hero, .how-step-num, .providers-strip,
     .faq-item.open .faq-arrow, .cta-banner, .about-feature-icon, .plan-card--premium,
     .filter-btn:hover, .filter-btn.active, .ssrm-party--merchant .ssrm-party-icon,
     .ssrm-duty-icon, .tc-callout, .tc-step-num, .tc-disclosure-icon {
-      --blue-200: rgb(var(--blue-200-rgb));
-      --blue-400: rgb(var(--blue-400-rgb));
-      --blue-600: rgb(var(--blue-600-rgb));
-    }
-
-    // ---- 3a'. components that stay LIGHT on purpose -----------------------------------
-    // The chat widget keeps its white card; its text reads the re-pointed vars.
-    #ph-email-gate {
       --blue-200: rgb(var(--blue-200-rgb));
       --blue-400: rgb(var(--blue-400-rgb));
       --blue-600: rgb(var(--blue-600-rgb));
@@ -209,9 +201,9 @@
       background: var(--gray-100);
     }
 
-    // Slide-in menu (below 992px): Bootstrap hard-codes the panel white.
+    // Slide-in menu (below 1200px): Bootstrap hard-codes the panel white.
     .offcanvas,
-    .offcanvas-lg {
+    .offcanvas-xl {
       --bs-offcanvas-bg: var(--gray-100);
     }
 
@@ -232,12 +224,6 @@
       background-color: var(--gray-100);
       border-color: var(--bs-border-color);
       color: var(--bs-body-color);
-    }
-
-    // The chat widget keeps its white card, so its field keeps white too.
-    #ph-email-gate input {
-      background-color: #fff;
-      color: #111;
     }
 
     input::-webkit-input-placeholder,
@@ -290,7 +276,7 @@
     }
   }
 
-  @media (min-width: 992px) {
+  @media (min-width: 1200px) {
     :where(html[data-theme="dark"]) .has-fixed:not(.is-dark) .header-menu .vh-btn-outline:not(:hover) {
       color: var(--blue-600);
     }
@@ -303,7 +289,7 @@
     color: #fff;
   }
 
-  @media (max-width: 991px) {
+  @media (max-width: 1199.98px) {
     :where(html[data-theme="dark"]) {
 
       .theme-switch-panel {

@@ -108,9 +108,9 @@
   }
 }
 
-// Inside the slide-in menu (below 992px): a full-width row, the languages listed under it in two
+// Inside the slide-in menu (below 1200px): a full-width row, the languages listed under it in two
 // columns, as the theme switch lays out its three options.
-@media (max-width: 991px) {
+@media (max-width: 1199.98px) {
   .menu-btns > .menu-lang {
     flex: 0 0 100%;
     flex-direction: column;
