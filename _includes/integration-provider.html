@@ -28,11 +28,17 @@
   FAQPage / BreadcrumbList JSON-LD come from the shared faq.html and
   breadcrumb.html includes — never hand-write either here.
 {% endcomment %}
-{%- assign p = site.data.integrations[include.platform].product -%}
-{%- assign d = site.data.providers[include.provider] -%}
+{%- comment -%} Copy: _data/i18n/<lang>/integration_provider.json, falling back to English per key. {%- endcomment -%}
+{%- assign tiv = site.data.i18n[ph_lang].integration_provider -%}
+{%- assign tiv_en = site.data.i18n.en.integration_provider -%}
+{%- assign ph_ik = 'integration_' | append: include.platform | replace: '-', '_' -%}
+{%- assign p = site.data.integrations[include.platform] | i18n_data: ph_ik -%}{%- assign p = p.product -%}
+{%- assign ph_pk = 'provider_' | append: include.provider | replace: '-', '_' -%}
+{%- assign d = site.data.providers[include.provider] | i18n_data: ph_pk -%}
 {%- capture combo_key %}{{ include.platform }}-{{ include.provider }}{% endcapture -%}
 {%- assign combo = site.data.combos[combo_key] -%}
-{%- assign labels = site.data.breadcrumb_labels -%}
+{%- if combo -%}{%- assign ph_ck = ph_ik | append: '_combos' -%}{%- assign ph_cp = include.provider | replace: '-', '_' -%}{%- assign combo = combo | i18n_data: ph_ck, ph_cp -%}{%- endif -%}
+{%- assign labels = site.data.i18n[ph_lang].nav_labels | default: site.data.i18n.en.nav_labels -%}
 {%- comment %} See provider-detail.html: `billed_by` names who bills and onboards the merchant when it is not the provider itself. {% endcomment -%}
 {%- assign biller = d.billed_by | default: d.name -%}
 {%- comment %}
@@ -44,7 +50,7 @@
 {% endcomment -%}
 {%- assign renews = false -%}
 {%- if p.supports_subscriptions and d.renewals -%}{%- assign renews = true -%}{%- endif -%}
-{%- if d.methods.size == 1 %}{% assign methods_label = 'payment method' %}{% else %}{% assign methods_label = 'payment methods' %}{% endif -%}
+{%- if d.methods.size == 1 %}{% assign methods_label = tiv.methods_one | default: tiv_en.methods_one %}{% else %}{% assign methods_label = tiv.methods_many | default: tiv_en.methods_many %}{% endif -%}
 {%- comment %}
   `status: on-request`, as in provider-detail.html: the badge, every call to action at the
   contact form named after the provider, and nothing about how PaymentHood's integration
@@ -53,16 +59,16 @@
 {% endcomment -%}
 {%- assign on_request = false -%}
 {%- if d.status == 'on-request' -%}{%- assign on_request = true -%}{%- endif -%}
-{%- assign request_url = '/contact-us.html?provider=' | append: include.provider -%}
+{%- assign request_url = ph_base | append: '/contact-us.html?provider=' | append: include.provider -%}
 
 {%- comment %} ---- derived tokens, mirroring integration-product.html ---- {% endcomment -%}
-{%- assign noun = p.noun | default: 'plugin' -%}
+{%- assign noun = p.noun | default: tc.integration_noun -%}
 {%- assign noun_cap = noun | capitalize -%}
 {%- assign ecosystem = p.ecosystem | default: p.platform -%}
 {%- assign compat_name = p.compat_name | default: p.platform -%}
-{%- assign install_url = '/integrations/' | append: include.platform | append: '/installation/' -%}
-{%- assign product_url = '/integrations/' | append: include.platform | append: '/' -%}
-{%- assign provider_url = '/providers/' | append: include.provider | append: '/' -%}
+{%- assign install_url = ph_base | append: '/integrations/' | append: include.platform | append: '/installation/' -%}
+{%- assign product_url = ph_base | append: '/integrations/' | append: include.platform | append: '/' -%}
+{%- assign provider_url = ph_base | append: '/providers/' | append: include.provider | append: '/' -%}
 
 {%- comment %} Combo FAQs first (specific beats generic), then the provider's own. {% endcomment -%}
 {%- assign faqs = '' | split: '' -%}
@@ -110,15 +116,15 @@
                     {{ p.platform }} · {{ d.region }}
                 </div>
                 {%- if on_request %}
-                <span class="on-request-badge on-request-badge--plate on-request-badge--hero">Available on request</span>
-                <h2 class="h1 fw-bold text-white mb-4">Accept <span class="txt-blue-50">{{ d.name }}</span><br>on {{ p.platform }}, on request</h2>
+                <span class="on-request-badge on-request-badge--plate on-request-badge--hero">{{ tiv.hero_label | default: tiv_en.hero_label }}</span>
+                <h2 class="h1 fw-bold text-white mb-4">{{ tiv.hero_title | default: tiv_en.hero_title | replace: '[name]', d.name | replace: '[platform]', p.platform }}</h2>
                 <p class="lead mb-4 hero-lead">
-                    {%- if combo.intro %}{{ combo.intro }}{% else %}PaymentHood connects {{ d.name }} on request, through the free PaymentHood {{ noun }} for {{ p.platform }}. Ask for it, and tell us you run {{ p.platform }}.{% endif %}
+                    {%- if combo.intro %}{{ combo.intro }}{% else %}{{ tiv.hero_desc | default: tiv_en.hero_desc | replace: '[name]', d.name | replace: '[noun]', noun | replace: '[platform]', p.platform }}{% endif %}
                 </p>
                 {%- else %}
-                <h2 class="h1 fw-bold text-white mb-4">Accept <span class="txt-blue-50">{{ d.name }}</span><br>payments on {{ p.platform }}</h2>
+                <h2 class="h1 fw-bold text-white mb-4">{{ tiv.hero_title_2 | default: tiv_en.hero_title_2 | replace: '[name]', d.name | replace: '[platform]', p.platform }}</h2>
                 <p class="lead mb-4 hero-lead">
-                    {%- if combo.intro %}{{ combo.intro }}{% else %}Install the free PaymentHood {{ noun }} for {{ p.platform }}, connect your {{ biller }} account, and {{ d.name }} appears as a payment option at checkout. No custom gateway code, and no second integration when you add another provider later.{% endif %}
+                    {%- if combo.intro %}{{ combo.intro }}{% else %}{{ tiv.hero_desc_2 | default: tiv_en.hero_desc_2 | replace: '[noun]', noun | replace: '[platform]', p.platform | replace: '[biller]', biller | replace: '[name]', d.name }}{% endif %}
                 </p>
                 {%- endif %}
                 <ul class="chip-row mb-5">
@@ -131,27 +137,27 @@
                         {%- if on_request %}
                         <a href="{{ request_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill d-inline-flex align-items-center justify-content-center">
                             <svg aria-hidden="true" class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
-                            Request {{ d.name }}
+                            {{ tiv.hero_link | default: tiv_en.hero_link | replace: '[name]', d.name }}
                         </a>
-                        <a href="/providers.html" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2 d-inline-flex align-items-center justify-content-center">
+                        <a href="{{ ph_base }}/providers.html" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2 d-inline-flex align-items-center justify-content-center">
                             <svg aria-hidden="true" class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                            Browse all providers
+                            {{ tiv.hero_link_2 | default: tiv_en.hero_link_2 }}
                         </a>
                         {%- else %}
                         <a href="{{ site.signup_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill d-inline-flex align-items-center justify-content-center">
                             <svg aria-hidden="true" class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-                            Create Free Account
+                            {{ tiv.hero_link_3 | default: tiv_en.hero_link_3 }}
                         </a>
                         <a href="{{ p.download_url }}" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2 d-inline-flex align-items-center justify-content-center" target="_blank" rel="noopener">
                             <svg aria-hidden="true" class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Download the {{ noun }}<span class="visually-hidden"> (opens in new tab)</span>
+                            {{ tiv.hero_link_4 | default: tiv_en.hero_link_4 | replace: '[noun]', noun }}
                         </a>
                         {%- endif %}
                     </div>
                     <div class="d-flex flex-wrap gap-3">
                         <div class="hero-stat-pill"><strong>{{ compat_name }}</strong>&nbsp;{{ p.compat }}</div>
                         <div class="hero-stat-pill"><strong>{{ d.methods | size }}</strong>&nbsp;{{ methods_label }}</div>
-                        <div class="hero-stat-pill"><strong>Free</strong>&nbsp;{{ noun }}</div>
+                        <div class="hero-stat-pill">{{ tiv.hero_text | default: tiv_en.hero_text | replace: '[noun]', noun }}</div>
                     </div>
                 </div>
             </div>
@@ -167,15 +173,15 @@
                         </div>
                     </div>
                     <dl class="spec-list">
-                        <div><dt>Platform</dt><dd>{{ compat_name }} {{ p.compat }}</dd></div>
-                        <div><dt>Provider</dt><dd>{{ d.name }}</dd></div>
-                        <div><dt>Install via</dt><dd>{{ p.install_path }}</dd></div>
+                        <div><dt>{{ tiv.hero_label_2 | default: tiv_en.hero_label_2 }}</dt><dd>{{ compat_name }} {{ p.compat }}</dd></div>
+                        <div><dt>{{ tiv.hero_label_3 | default: tiv_en.hero_label_3 }}</dt><dd>{{ d.name }}</dd></div>
+                        <div><dt>{{ tiv.hero_label_4 | default: tiv_en.hero_label_4 }}</dt><dd>{{ p.install_path }}</dd></div>
                         {%- if on_request %}
-                        <div><dt>Status</dt><dd>Available on request</dd></div>
+                        <div><dt>{{ tiv.hero_label_5 | default: tiv_en.hero_label_5 }}</dt><dd>{{ tiv.hero_value | default: tiv_en.hero_value }}</dd></div>
                         {%- else %}
-                        <div><dt>Billing</dt><dd>{% if renews %}One-time &amp; recurring{% else %}One-time{% endif %}</dd></div>
+                        <div><dt>{{ tiv.hero_label_6 | default: tiv_en.hero_label_6 }}</dt><dd>{% if renews %}{{ tiv.hero_value_recurring | default: tiv_en.hero_value_recurring }}{% else %}{{ tiv.hero_value_one_time | default: tiv_en.hero_value_one_time }}{% endif %}</dd></div>
                         {%- endif %}
-                        <div><dt>PaymentHood fee</dt><dd>None</dd></div>
+                        <div><dt>{{ tiv.hero_label_7 | default: tiv_en.hero_label_7 }}</dt><dd>{{ tiv.hero_value_2 | default: tiv_en.hero_value_2 }}</dd></div>
                     </dl>
                 </div>
             </div>
@@ -183,19 +189,19 @@
     </div>
 </section>
 
-<nav class="page-nav" aria-label="On this page">
+<nav class="page-nav" aria-label="{{ tiv.nav_aria | default: tiv_en.nav_aria }}">
     <div class="container">
         <ul>
-            <li><a href="#compatibility">Compatibility</a></li>
-            <li><a href="#methods">Payment methods</a></li>
-            {%- if combo.notes %}<li><a href="#specifics">Specifics</a></li>{% endif %}
+            <li><a href="#compatibility">{{ tiv.nav_link | default: tiv_en.nav_link }}</a></li>
+            <li><a href="#methods">{{ tiv.nav_link_2 | default: tiv_en.nav_link_2 }}</a></li>
+            {%- if combo.notes %}<li><a href="#specifics">{{ tiv.nav_link_3 | default: tiv_en.nav_link_3 }}</a></li>{% endif %}
             {%- if on_request %}
-            <li><a href="#on-request">On request</a></li>
+            <li><a href="#on-request">{{ tiv.nav_link_4 | default: tiv_en.nav_link_4 }}</a></li>
             {%- else %}
-            <li><a href="#setup">Setup</a></li>
-            <li><a href="#why">Why PaymentHood</a></li>
+            <li><a href="#setup">{{ tiv.nav_link_5 | default: tiv_en.nav_link_5 }}</a></li>
+            <li><a href="#why">{{ tiv.nav_link_6 | default: tiv_en.nav_link_6 }}</a></li>
             {%- endif %}
-            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#faq">{{ tiv.nav_link_7 | default: tiv_en.nav_link_7 }}</a></li>
         </ul>
     </div>
 </nav>
@@ -205,23 +211,23 @@
     <div class="container">
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8 text-center">
-                <div class="section-eyebrow">Compatibility</div>
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ d.name }} on {{ p.platform }} at a glance</h2>
+                <div class="section-eyebrow">{{ tiv.compatibility_eyebrow | default: tiv_en.compatibility_eyebrow }}</div>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ tiv.compatibility_title | default: tiv_en.compatibility_title | replace: '[name]', d.name | replace: '[platform]', p.platform }}</h2>
             </div>
         </div>
         <div class="row justify-content-center">
             <div class="col-lg-9">
                 <dl class="fact-table">
                     <div class="fact-row">
-                        <dt class="fact-label">{{ compat_name }} version</dt>
+                        <dt class="fact-label">{{ tiv.compatibility_label | default: tiv_en.compatibility_label | replace: '[compat_name]', compat_name }}</dt>
                         <dd class="fact-value">{{ compat_name }} {{ p.compat }}</dd>
                     </div>
                     <div class="fact-row">
-                        <dt class="fact-label">Where you install it</dt>
-                        <dd class="fact-value">{{ ecosystem }} admin → <em>{{ p.install_path }}</em></dd>
+                        <dt class="fact-label">{{ tiv.compatibility_label_2 | default: tiv_en.compatibility_label_2 }}</dt>
+                        <dd class="fact-value">{{ tiv.compatibility_value | default: tiv_en.compatibility_value | replace: '[ecosystem]', ecosystem | replace: '[install_path]', p.install_path }}</dd>
                     </div>
                     <div class="fact-row">
-                        <dt class="fact-label">Coverage</dt>
+                        <dt class="fact-label">{{ tiv.compatibility_label_3 | default: tiv_en.compatibility_label_3 }}</dt>
                         <dd class="fact-value">
                             {%- if d.countries %}
                             <ul class="chip-row">
@@ -235,7 +241,7 @@
                         </dd>
                     </div>
                     <div class="fact-row">
-                        <dt class="fact-label">Currencies</dt>
+                        <dt class="fact-label">{{ tiv.compatibility_label_4 | default: tiv_en.compatibility_label_4 }}</dt>
                         <dd class="fact-value">
                             <ul class="chip-row">
                                 {%- for c in d.currencies %}
@@ -246,20 +252,18 @@
                     </div>
                     {%- if on_request %}
                     <div class="fact-row">
-                        <dt class="fact-label">Availability</dt>
-                        <dd class="fact-value">PaymentHood connects {{ d.name }} on request: <a href="{{ request_url }}">request {{ d.name }}</a>.</dd>
+                        <dt class="fact-label">{{ tiv.compatibility_label_5 | default: tiv_en.compatibility_label_5 }}</dt>
+                        <dd class="fact-value">{{ tiv.compatibility_value_2 | default: tiv_en.compatibility_value_2 | replace: '[name]', d.name | replace: '[request_url]', request_url }}</dd>
                     </div>
                     {%- else %}
                     <div class="fact-row">
-                        <dt class="fact-label">Billing models</dt>
-                        <dd class="fact-value">{% if renews %}One-time checkout and recurring renewals — {{ p.platform }} generates both, and the {{ noun }} handles both.{% elsif p.supports_subscriptions %}One-time checkout payments. PaymentHood keeps no {{ d.name }} payment method to charge on its own, so the client pays each {{ p.platform }} renewal invoice at checkout, as they paid the first.{% else %}One-time checkout payments. Recurring billing is not supported by the {{ p.platform }} {{ noun }}.{% endif %}</dd>
+                        <dt class="fact-label">{{ tiv.compatibility_label_6 | default: tiv_en.compatibility_label_6 }}</dt>
+                        <dd class="fact-value">{% if renews %}{{ tiv.compat_billing_renews | default: tiv_en.compat_billing_renews | replace: '[platform]', p.platform | replace: '[noun]', noun }}{% elsif p.supports_subscriptions %}{{ tiv.compat_billing_invoice | default: tiv_en.compat_billing_invoice | replace: '[name]', d.name | replace: '[platform]', p.platform }}{% else %}{{ tiv.compat_billing_one_time | default: tiv_en.compat_billing_one_time | replace: '[platform]', p.platform | replace: '[noun]', noun }}{% endif %}</dd>
                     </div>
                     {%- endif %}
                     <div class="fact-row">
-                        <dt class="fact-label">Cost</dt>
-                        <dd class="fact-value">The {{ noun }} is free and open source. You pay {{ biller }}'s own fees, published on
-                            <a href="{{ d.links.pricing }}" target="_blank" rel="noopener">their pricing page<span class="visually-hidden"> (opens in new tab)</span></a>.
-                            PaymentHood adds nothing on top.</dd>
+                        <dt class="fact-label">{{ tiv.compatibility_label_7 | default: tiv_en.compatibility_label_7 }}</dt>
+                        <dd class="fact-value">{{ tiv.compatibility_value_3 | default: tiv_en.compatibility_value_3 | replace: '[noun]', noun | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}</dd>
                     </div>
                 </dl>
 
@@ -287,18 +291,9 @@
                 "documentation" would be a small lie repeated on many pages.
                 {%- endcomment -%}
                 <p class="source-note">
-                    {%- if on_request %}
-                    Coverage, currencies and payment methods as published by {{ biller }}, who set and
-                    update them. For the current list see
-                    {%- else %}
-                    Coverage, currencies and payment methods as published by {{ biller }}, narrowed
-                    to the currencies and methods PaymentHood offers through it. For the current list see
-                    {%- endif %}
-                    {%- if d.links.docs and d.links.docs != d.links.website %}
-                    <a href="{{ d.links.docs }}" target="_blank" rel="noopener">{{ biller }}'s own documentation<span class="visually-hidden"> (opens in new tab)</span></a>.
-                    {%- else %}
-                    <a href="{{ d.links.website }}" target="_blank" rel="noopener">{{ biller }}'s own site<span class="visually-hidden"> (opens in new tab)</span></a>.
-                    {%- endif %}
+                    {%- if on_request %}{% assign ph_note = tiv.source_note_request | default: tiv_en.source_note_request %}{% else %}{% assign ph_note = tiv.source_note | default: tiv_en.source_note %}{% endif %}
+                    {%- if d.links.docs and d.links.docs != d.links.website %}{% assign ph_link = tiv.source_note_docs | default: tiv_en.source_note_docs | replace: '[docs]', d.links.docs %}{% else %}{% assign ph_link = tiv.source_note_site | default: tiv_en.source_note_site | replace: '[website]', d.links.website %}{% endif %}
+                    {{ ph_note | replace: '[link]', ph_link | replace: '[biller]', biller }}
                 </p>
             </div>
         </div>
@@ -310,13 +305,13 @@
     <div class="container">
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8 text-center">
-                <div class="section-eyebrow">Payment methods</div>
+                <div class="section-eyebrow">{{ tiv.methods_eyebrow | default: tiv_en.methods_eyebrow }}</div>
                 {%- if on_request %}
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">What {{ d.name }} offers</h2>
-                <p class="lead mw-narrow">The methods {{ d.name }} offers, as {{ biller }} publishes them. PaymentHood connects {{ d.name }} on request.</p>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ tiv.methods_title | default: tiv_en.methods_title | replace: '[name]', d.name }}</h2>
+                <p class="lead mw-narrow">{{ tiv.methods_desc | default: tiv_en.methods_desc | replace: '[name]', d.name | replace: '[biller]', biller }}</p>
                 {%- else %}
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">What {{ p.platform }} customers can pay with</h2>
-                <p class="lead mw-narrow">Each method below reaches your {{ p.platform }} checkout through PaymentHood's {{ d.name }} connection. Enabling one is a dashboard setting — nothing changes on the {{ ecosystem }} side.</p>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ tiv.methods_title_2 | default: tiv_en.methods_title_2 | replace: '[platform]', p.platform }}</h2>
+                <p class="lead mw-narrow">{{ tiv.methods_desc_2 | default: tiv_en.methods_desc_2 | replace: '[platform]', p.platform | replace: '[name]', d.name | replace: '[ecosystem]', ecosystem }}</p>
                 {%- endif %}
             </div>
         </div>
@@ -340,8 +335,8 @@
     <div class="container">
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8 text-center">
-                <div class="section-eyebrow">Specifics</div>
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">Running {{ d.name }} on {{ p.platform }}</h2>
+                <div class="section-eyebrow">{{ tiv.specifics_eyebrow | default: tiv_en.specifics_eyebrow }}</div>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ tiv.specifics_title | default: tiv_en.specifics_title | replace: '[name]', d.name | replace: '[platform]', p.platform }}</h2>
             </div>
         </div>
         <div class="row justify-content-center">
@@ -366,10 +361,10 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8 text-center">
-                <div class="section-eyebrow">On request</div>
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">Get {{ d.name }} on {{ p.platform }}</h2>
-                <p class="lead mw-narrow mb-4">PaymentHood connects {{ d.name }} on request. Ask for it on our contact form, which names {{ d.name }} for you, and tell us you run {{ p.platform }}. The {{ noun }} itself is in the <a href="{{ install_url }}">{{ p.platform }} installation guide</a>.</p>
-                <a href="{{ request_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">Request {{ d.name }}</a>
+                <div class="section-eyebrow">{{ tiv.request_eyebrow | default: tiv_en.request_eyebrow }}</div>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ tiv.request_title | default: tiv_en.request_title | replace: '[name]', d.name | replace: '[platform]', p.platform }}</h2>
+                <p class="lead mw-narrow mb-4">{{ tiv.request_desc | default: tiv_en.request_desc | replace: '[name]', d.name | replace: '[platform]', p.platform | replace: '[noun]', noun | replace: '[install_url]', install_url }}</p>
+                <a href="{{ request_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ tiv.request_link | default: tiv_en.request_link | replace: '[name]', d.name }}</a>
             </div>
         </div>
     </div>
@@ -380,9 +375,9 @@
     <div class="container">
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8 text-center">
-                <div class="section-eyebrow">Setup</div>
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">Connect {{ d.name }} to {{ p.platform }}</h2>
-                <p class="lead mw-narrow">Four steps, no code. The full walkthrough with screenshots is in the <a href="{{ install_url }}">{{ p.platform }} installation guide</a>.</p>
+                <div class="section-eyebrow">{{ tiv.setup_eyebrow | default: tiv_en.setup_eyebrow }}</div>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ tiv.setup_title | default: tiv_en.setup_title | replace: '[name]', d.name | replace: '[platform]', p.platform }}</h2>
+                <p class="lead mw-narrow">{{ tiv.setup_desc | default: tiv_en.setup_desc | replace: '[install_url]', install_url | replace: '[platform]', p.platform }}</p>
             </div>
         </div>
         <div class="row gy-4 justify-content-center">
@@ -390,39 +385,39 @@
                 <div class="how-step">
                     <div class="how-step-num">1</div>
                     {%- if d.billed_by %}
-                    <h3 class="h5">Use your {{ biller }} account</h3>
-                    <p>{{ d.name }} runs on your own {{ biller }} account. Register with {{ biller }} if you have no account yet, and turn {{ d.name }} on in your {{ biller }} Dashboard. Funds settle from {{ biller }} to your own bank account.</p>
+                    <h3 class="h5">{{ tiv.setup_heading | default: tiv_en.setup_heading | replace: '[biller]', biller }}</h3>
+                    <p>{{ tiv.setup_text | default: tiv_en.setup_text | replace: '[name]', d.name | replace: '[biller]', biller }}</p>
                     {%- else %}
-                    <h3 class="h5">Open a {{ d.name }} account</h3>
-                    <p>Register with {{ d.name }} and finish their onboarding. Funds settle from {{ d.name }} to your own bank account.</p>
+                    <h3 class="h5">{{ tiv.setup_heading_2 | default: tiv_en.setup_heading_2 | replace: '[name]', d.name }}</h3>
+                    <p>{{ tiv.setup_text_2 | default: tiv_en.setup_text_2 | replace: '[name]', d.name }}</p>
                     {%- endif %}
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
                 <div class="how-step">
                     <div class="how-step-num">2</div>
-                    <h3 class="h5">Add it in PaymentHood</h3>
-                    <p>Paste your {{ biller }} credentials into the PaymentHood dashboard. They stay server-side and never reach your storefront.</p>
+                    <h3 class="h5">{{ tiv.setup_heading_3 | default: tiv_en.setup_heading_3 }}</h3>
+                    <p>{{ tiv.setup_text_3 | default: tiv_en.setup_text_3 | replace: '[biller]', biller }}</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
                 <div class="how-step">
                     <div class="how-step-num">3</div>
-                    <h3 class="h5">Install the {{ noun }}</h3>
-                    <p>Download the {{ p.platform }} {{ noun }} and install it from <em>{{ p.install_path }}</em> in your {{ ecosystem }} admin.</p>
+                    <h3 class="h5">{{ tiv.setup_heading_4 | default: tiv_en.setup_heading_4 | replace: '[noun]', noun }}</h3>
+                    <p>{{ tiv.setup_text_4 | default: tiv_en.setup_text_4 | replace: '[platform]', p.platform | replace: '[noun]', noun | replace: '[install_path]', p.install_path | replace: '[ecosystem]', ecosystem }}</p>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
                 <div class="how-step">
                     <div class="how-step-num">4</div>
-                    <h3 class="h5">Enable and test</h3>
-                    <p>Paste your PaymentHood API key into the {{ noun }} settings, {% if d.sandbox == false %}then run a small live order end to end: PaymentHood offers no {{ d.name }} sandbox.{% else %}run a sandbox order end to end, then switch to live.{% endif %}</p>
+                    <h3 class="h5">{{ tiv.setup_heading_5 | default: tiv_en.setup_heading_5 }}</h3>
+                    <p>{% if d.sandbox == false %}{{ tiv.setup_text_key_no_sandbox | default: tiv_en.setup_text_key_no_sandbox | replace: '[noun]', noun | replace: '[name]', d.name }}{% else %}{{ tiv.setup_text_key | default: tiv_en.setup_text_key | replace: '[noun]', noun }}{% endif %}</p>
                 </div>
             </div>
         </div>
         <div class="row justify-content-center mt-5">
             <div class="col-auto">
-                <a href="{{ install_url }}" class="btn btn-blue-300 btn-lg px-4 rounded-pill">Full {{ p.platform }} installation guide</a>
+                <a href="{{ install_url }}" class="btn btn-blue-300 btn-lg px-4 rounded-pill">{{ tiv.setup_link | default: tiv_en.setup_link | replace: '[platform]', p.platform }}</a>
             </div>
         </div>
     </div>
@@ -433,32 +428,32 @@
     <div class="container">
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8 text-center">
-                <div class="section-eyebrow">Why PaymentHood</div>
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">Rather than a direct {{ d.name }} {{ noun }}</h2>
-                <p class="lead mw-narrow">A single-provider {{ noun }} works until you need a second provider. These are the parts you would otherwise build and maintain yourself.</p>
+                <div class="section-eyebrow">{{ tiv.why_eyebrow | default: tiv_en.why_eyebrow }}</div>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ tiv.why_title | default: tiv_en.why_title | replace: '[name]', d.name | replace: '[noun]', noun }}</h2>
+                <p class="lead mw-narrow">{{ tiv.why_desc | default: tiv_en.why_desc | replace: '[noun]', noun }}</p>
             </div>
         </div>
         <div class="row justify-content-center">
             <div class="col-lg-9">
                 <dl class="fact-table mb-5">
                     <div class="fact-row">
-                        <dt class="fact-label">Webhook security</dt>
+                        <dt class="fact-label">{{ tiv.why_label | default: tiv_en.why_label }}</dt>
                         <dd class="fact-value">{{ d.integration.webhook }}</dd>
                     </div>
                     <div class="fact-row">
-                        <dt class="fact-label">Payment verification</dt>
+                        <dt class="fact-label">{{ tiv.why_label_2 | default: tiv_en.why_label_2 }}</dt>
                         <dd class="fact-value">{{ d.integration.verification }}</dd>
                     </div>
                     <div class="fact-row">
-                        <dt class="fact-label">Credentials</dt>
+                        <dt class="fact-label">{{ tiv.why_label_3 | default: tiv_en.why_label_3 }}</dt>
                         <dd class="fact-value">{{ d.integration.auth }}</dd>
                     </div>
                 </dl>
                 <ul class="check-list list-unstyled p-0">
-                    <li>Add a second provider without touching your {{ p.platform }} checkout</li>
-                    <li>Idempotent charge creation, so a double-submitted order is not a double charge</li>
-                    <li>One reconciliation view across every provider you run</li>
-                    <li>Free and open source — <a href="https://github.com/paymenthood/{{ p.repo }}" target="_blank" rel="noopener">read the {{ noun }} on GitHub<span class="visually-hidden"> (opens in new tab)</span></a></li>
+                    <li>{{ tiv.why_item | default: tiv_en.why_item | replace: '[platform]', p.platform }}</li>
+                    <li>{{ tiv.why_item_2 | default: tiv_en.why_item_2 }}</li>
+                    <li>{{ tiv.why_item_3 | default: tiv_en.why_item_3 }}</li>
+                    <li>{{ tiv.why_item_4 | default: tiv_en.why_item_4 | replace: '[repo]', p.repo | replace: '[noun]', noun }}</li>
                 </ul>
             </div>
         </div>
@@ -467,7 +462,7 @@
 {%- endif %}
 
 <div class="anchor-offset" id="faq">
-{% include faq.html items=faqs eyebrow="FAQ" bg=faq_bg first_open=true %}
+{% assign ph_fe = tiv.faq_eyebrow | default: tiv_en.faq_eyebrow %}{% include faq.html items=faqs eyebrow=ph_fe bg=faq_bg first_open=true %}
 </div>
 
 <!-- Related -->
@@ -475,8 +470,8 @@
     <div class="container">
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8 text-center">
-                <div class="section-eyebrow">Related</div>
-                <h2 class="h2 fw-bold txt-blue-600 mb-3">Keep reading</h2>
+                <div class="section-eyebrow">{{ tiv.related_eyebrow | default: tiv_en.related_eyebrow }}</div>
+                <h2 class="h2 fw-bold txt-blue-600 mb-3">{{ tiv.related_title | default: tiv_en.related_title }}</h2>
             </div>
         </div>
         {%- comment %}
@@ -500,10 +495,10 @@
         {%- if siblings.size > 0 %}
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8">
-                <p class="fw-semibold txt-blue-600 mb-3">{{ d.name }} on other platforms</p>
+                <p class="fw-semibold txt-blue-600 mb-3">{{ tiv.related_text | default: tiv_en.related_text | replace: '[name]', d.name }}</p>
                 <ul class="chip-row">
                     {%- for s in siblings %}
-                    <li><a class="chip" href="/integrations/{{ s.platform }}/{{ include.provider }}/">{{ d.name }} for {{ site.data.integrations[s.platform].product.platform }}</a></li>
+                    <li><a class="chip" href="{{ ph_base }}/integrations/{{ s.platform }}/{{ include.provider }}/">{% assign ph_plat = site.data.integrations[s.platform].product.platform %}{{ tiv.sibling_chip | default: tiv_en.sibling_chip | replace: '[name]', d.name | replace: '[platform]', ph_plat }}</a></li>
                     {%- endfor %}
                 </ul>
             </div>
@@ -512,27 +507,27 @@
         <div class="row gy-4 justify-content-center">
             <div class="col-lg-4 col-md-6">
                 <a href="{{ provider_url }}" class="how-step">
-                    <h3 class="h5">{{ d.name }} overview</h3>
+                    <h3 class="h5">{{ tiv.related_heading | default: tiv_en.related_heading | replace: '[name]', d.name }}</h3>
                     {%- if on_request %}
-                    <p>Coverage, currencies, payment methods and how to ask PaymentHood for {{ d.name }}.</p>
+                    <p>{{ tiv.related_text_2 | default: tiv_en.related_text_2 | replace: '[name]', d.name }}</p>
                     {%- else %}
-                    <p>Coverage, currencies, payment methods and how PaymentHood secures the {{ d.name }} integration.</p>
+                    <p>{{ tiv.related_text_3 | default: tiv_en.related_text_3 | replace: '[name]', d.name }}</p>
                     {%- endif %}
-                    <span class="link-arrow">Read more</span>
+                    <span class="link-arrow">{{ tiv.related_label | default: tiv_en.related_label }}</span>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6">
                 <a href="{{ product_url }}" class="how-step">
-                    <h3 class="h5">PaymentHood for {{ p.platform }}</h3>
-                    <p>The {{ noun }} itself: features, billing models and every provider it can reach.</p>
-                    <span class="link-arrow">Read more</span>
+                    <h3 class="h5">{{ tiv.related_heading_2 | default: tiv_en.related_heading_2 | replace: '[platform]', p.platform }}</h3>
+                    <p>{{ tiv.related_text_4 | default: tiv_en.related_text_4 | replace: '[noun]', noun }}</p>
+                    <span class="link-arrow">{{ tiv.related_label_2 | default: tiv_en.related_label_2 }}</span>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6">
-                <a href="/providers.html" class="how-step">
-                    <h3 class="h5">All payment providers</h3>
-                    <p>Every provider PaymentHood connects to, filterable by global, regional and crypto.</p>
-                    <span class="link-arrow">Browse providers</span>
+                <a href="{{ ph_base }}/providers.html" class="how-step">
+                    <h3 class="h5">{{ tiv.related_heading_3 | default: tiv_en.related_heading_3 }}</h3>
+                    <p>{{ tiv.related_text_5 | default: tiv_en.related_text_5 }}</p>
+                    <span class="link-arrow">{{ tiv.related_label_3 | default: tiv_en.related_label_3 }}</span>
                 </a>
             </div>
         </div>
@@ -544,18 +539,18 @@
     <div class="container">
         <div class="cta-banner text-center">
             {%- if on_request %}
-            <h2 class="h2 fw-bold mb-3">Ask for {{ d.name }} on {{ p.platform }}</h2>
-            <p class="lead mb-4 mw-narrow">PaymentHood connects {{ d.name }} on request. The {{ noun }} is free, with no PaymentHood transaction fee.</p>
+            <h2 class="h2 fw-bold mb-3">{{ tiv.cta_title | default: tiv_en.cta_title | replace: '[name]', d.name | replace: '[platform]', p.platform }}</h2>
+            <p class="lead mb-4 mw-narrow">{{ tiv.cta_desc | default: tiv_en.cta_desc | replace: '[name]', d.name | replace: '[noun]', noun }}</p>
             <div class="cta-buttons d-flex flex-wrap gap-3 justify-content-center">
-                <a href="{{ request_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">Request {{ d.name }}</a>
-                <a href="{{ install_url }}" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">Installation guide</a>
+                <a href="{{ request_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ tiv.cta_link | default: tiv_en.cta_link | replace: '[name]', d.name }}</a>
+                <a href="{{ install_url }}" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">{{ tiv.cta_link_2 | default: tiv_en.cta_link_2 }}</a>
             </div>
             {%- else %}
-            <h2 class="h2 fw-bold mb-3">Accept {{ d.name }} on {{ p.platform }} today</h2>
-            <p class="lead mb-4 mw-narrow">Free {{ noun }}, no PaymentHood transaction fee, and room to add another provider whenever you need one.</p>
+            <h2 class="h2 fw-bold mb-3">{{ tiv.cta_title_2 | default: tiv_en.cta_title_2 | replace: '[name]', d.name | replace: '[platform]', p.platform }}</h2>
+            <p class="lead mb-4 mw-narrow">{{ tiv.cta_desc_2 | default: tiv_en.cta_desc_2 | replace: '[noun]', noun }}</p>
             <div class="cta-buttons d-flex flex-wrap gap-3 justify-content-center">
-                <a href="{{ site.signup_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">Create Free Account</a>
-                <a href="{{ install_url }}" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">Installation guide</a>
+                <a href="{{ site.signup_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ tiv.cta_link_3 | default: tiv_en.cta_link_3 }}</a>
+                <a href="{{ install_url }}" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">{{ tiv.cta_link_4 | default: tiv_en.cta_link_4 }}</a>
             </div>
             {%- endif %}
         </div>

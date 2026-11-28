@@ -17,7 +17,7 @@ name: Fincra
 slug: fincra
 status: live
 category: regional
-region: Africa / Europe
+# region: copy in _data/i18n/en/provider_fincra.json
 logo: /assets/images/home/providers-icon/Fincra-light.webp
 accent: "#2b4eff"
 accent_rgb: "43,78,255"
@@ -25,31 +25,16 @@ accent_text: "#2b4eff"   # computed: 5.77 on white, 5.48 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Fincra is a cross-border payments provider connecting African markets with the UK, EU and
-  US. It issues virtual named accounts in GBP, EUR and NGN, so an African business can be paid
-  as though it held a local account in its customer's country — which is the hard part of
-  cross-border collection.
+# summary: copy in _data/i18n/en/provider_fincra.json
 
-countries:
-  - Nigeria
-  - Ghana
-  - Kenya
-  - Uganda
-  - South Africa
-  - Zambia
-  - United Kingdom
-  - United States
+# countries: copy in _data/i18n/en/provider_fincra.json (countries.N)
 
 currencies: [NGN]
 
 methods:
-  - label: Bank transfer
-    icon: bank
-    detail: Local bank rails in each supported market
-  - label: Cards
-    icon: card
-    detail: Card collection where enabled
+  # detail, label: copy in _data/i18n/en/provider_fincra.json (methods.N.<field>)
+  - icon: bank
+  - icon: card
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -61,35 +46,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Fincra (currencies, methods, credentials, webhook, two answers).
-integration:
-  auth: Secret API key, public key and business ID, held server-side in PaymentHood
-  webhook: Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so the payload only identifies the payment and is never trusted for its status
-  verification: Server-side transaction status re-check against the Fincra API before fulfilment
+# integration: copy in _data/i18n/en/provider_fincra.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: What problem do virtual named accounts solve?
-    a: >-
-      Your UK or EU customer pays a local account in their own country and currency — no
-      international wire, no correspondent fees, no three-day wait — while you collect in an
-      African market. That is the whole point of the product. PaymentHood's Fincra connection does
-      not issue these accounts: it takes NGN payments on Fincra's checkout page.
-  - q: Which currencies can I collect in?
-    a: >-
-      PaymentHood takes Fincra payments in NGN, on Fincra's checkout page. Fincra itself also
-      collects in GHS, KES, UGX, ZAR and ZMW across Africa, plus GBP, EUR and USD, and issues
-      virtual named accounts in GBP, EUR and NGN; PaymentHood offers neither those currencies nor
-      the accounts through Fincra.
-  - q: Is Fincra a checkout gateway or a treasury tool?
-    a: >-
-      Mostly the latter. It is strongest at cross-border collection and payouts. For everyday
-      domestic checkout you will usually still want a local gateway alongside it.
-  - q: Does PaymentHood charge extra on top of Fincra?
-    a: >-
-      No. PaymentHood adds nothing to what Fincra charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. Fincra bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_fincra.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

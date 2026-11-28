@@ -17,7 +17,7 @@ name: Moniepoint
 slug: moniepoint
 status: live
 category: regional
-region: Nigeria
+# region: copy in _data/i18n/en/provider_moniepoint.json
 logo: /assets/images/home/providers-icon/Moniepoint-light.webp
 accent: "#0357ee"
 accent_rgb: "3,87,238"
@@ -25,24 +25,16 @@ accent_text: "#0357ee"   # computed: 5.83 on white, 5.53 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Moniepoint is a Nigerian business banking and payments group best known for the
-  agent-banking network that processes a large share of the country's in-person transactions.
-  For online merchants it provides card, transfer and agent-cash collection, with Monnify as
-  its developer-facing gateway.
+# summary: copy in _data/i18n/en/provider_moniepoint.json
 
-countries:
-  - Nigeria
+# countries: copy in _data/i18n/en/provider_moniepoint.json (countries.N)
 
 currencies: [NGN]
 
 methods:
-  - label: Bank transfer
-    icon: bank
-    detail: Virtual account collection confirmed in real time
-  - label: Cards
-    icon: card
-    detail: Verve, Mastercard and Visa
+  # detail, label: copy in _data/i18n/en/provider_moniepoint.json (methods.N.<field>)
+  - icon: bank
+  - icon: card
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -54,35 +46,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Moniepoint (card and transfer only; contract code named; no signature check).
-integration:
-  auth: API credentials exchanged for a bearer token, and the contract code each payment is made under, held server-side in PaymentHood
-  webhook: Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status
-  verification: Server-side transaction status re-check before fulfilment
+# integration: copy in _data/i18n/en/provider_moniepoint.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: How does Moniepoint relate to Monnify?
-    a: >-
-      Monnify is Moniepoint's payment gateway product — the developer-facing collection API. If
-      you are integrating online payments you are working with Monnify; Moniepoint is the wider
-      banking and agent business around it.
-  - q: What does the agent network add for an online merchant?
-    a: >-
-      Cash reach: Moniepoint's agents take cash from customers without a bank app. Agent cash
-      collection is not a method of PaymentHood's Moniepoint checkout, though, which offers card
-      and bank transfer.
-  - q: Why does bank transfer matter so much in Nigeria?
-    a: >-
-      Card penetration is lower than transfer usage, and card declines are common. A checkout
-      offering a one-time virtual account number — the customer transfers from any bank app and
-      the payment confirms in seconds — will convert materially better than one offering cards
-      alone. It is the single most important local method to enable.
-  - q: Does PaymentHood charge extra on top of Moniepoint?
-    a: >-
-      No. PaymentHood adds nothing to what Moniepoint charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. Moniepoint bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_moniepoint.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

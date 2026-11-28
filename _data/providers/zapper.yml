@@ -11,27 +11,21 @@ name: Zapper
 slug: zapper
 status: live
 category: regional
-region: South Africa
+# region: copy in _data/i18n/en/provider_zapper.json
 logo: /assets/images/home/providers-icon/Zapper-light.webp
 accent: "#4c6ef5"
 accent_rgb: "76,110,245"
 accent_text: "#4665e6"   # WCAG AA on white and .bg-light; see _sass/components/_provider.scss
 
-summary: >-
-  Zapper is a South African QR-code payment app. The customer scans a code at checkout — on screen,
-  on an invoice or at a point of sale — and confirms the payment inside the Zapper app, so no card
-  details are entered on the merchant's site. It competes directly with SnapScan and has a
-  substantial installed base in South African retail and hospitality.
+# summary: copy in _data/i18n/en/provider_zapper.json
 
-countries:
-  - South Africa
+# countries: copy in _data/i18n/en/provider_zapper.json (countries.N)
 
 currencies: [ZAR]
 
 methods:
-  - label: QR code
-    icon: qr
-    detail: Customer scans at checkout and confirms in the Zapper app
+  # detail, label: copy in _data/i18n/en/provider_zapper.json (methods.N.<field>)
+  - icon: qr
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -41,39 +35,9 @@ links:
   pricing: https://www.zapper.com/
 
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Zapper (methods, webhook).
-integration:
-  auth: Merchant API credentials, held server-side in PaymentHood
-  webhook: Received on a PaymentHood URL that carries a secret key. A hosted-page notification's signature is checked with the site's API key and refused if it does not hold; any notification only identifies the payment and is never trusted for its status
-  verification: Server-side payment status re-check before fulfilment
+# integration: copy in _data/i18n/en/provider_zapper.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: How is Zapper different from SnapScan?
-    a: >-
-      Both are South African QR wallets and both work the same way from the customer's side — scan,
-      confirm in the app, done. They differ mainly in installed base and in the merchant networks
-      that have adopted them. Since neither reaches every customer, most merchants who offer QR
-      payment offer both, which behind PaymentHood is a dashboard toggle rather than a second
-      integration.
-  - q: Do I need a Zapper merchant account?
-    a: >-
-      Yes. You register with Zapper directly and connect the merchant credentials to PaymentHood.
-      Funds settle from Zapper to your bank account; PaymentHood never holds merchant money.
-  - q: Where does QR payment actually help conversion?
-    a: >-
-      On mobile-heavy traffic and on invoice or social selling, where sending a scannable code is
-      faster than asking a customer to type card details on a phone. On a desktop-heavy B2B
-      checkout, cards and pay-by-bank will usually carry more volume.
-  - q: Can I run Zapper alongside cards and Instant EFT?
-    a: >-
-      Yes, and you should. Each method reaches customers the others miss. PaymentHood presents all
-      configured methods through one checkout and one integration.
-  - q: Does PaymentHood take a cut of Zapper transactions?
-    a: >-
-      No. PaymentHood adds nothing to what Zapper charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. Zapper bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_zapper.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

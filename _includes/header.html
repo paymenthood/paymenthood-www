@@ -1,5 +1,19 @@
+{%- comment -%} Language, as VpnHood.www's header.html: ph_lang is the page's language (clones get
+     `lang:` from _plugins/i18n-pages.rb), ph_dir its direction from _data/languages.yml. ph_base is the
+     prefix of every internal link ('' on English, '/fa' on Persian, ...), ph_base_url the page's
+     language-neutral URL, and ph_href_lang the rewrite _includes/copy.html applies to links inside
+     copy. tc holds the chrome strings (_data/i18n/<lang>/chrome.json), English until a language's
+     file exists. Includes share scope, so the page body and footer.html see all of them.
+     The legal pages and the blog exist in English only and are never prefixed. {%- endcomment -%}
+{%- assign ph_lang = page.lang | default: 'en' -%}
+{%- assign ph_dir = site.data.languages[ph_lang].dir | default: 'ltr' -%}
+{%- assign ph_base_url = page.url -%}
+{%- assign ph_base = '' -%}
+{%- if page.lang and page.lang != 'en' -%}{%- capture ph_base %}/{{ page.lang }}{% endcapture -%}{%- assign ph_base_url = page.url | remove_first: ph_base -%}{%- endif -%}
+{%- capture ph_href_lang %}href="{{ ph_base }}/{% endcapture -%}
+{%- assign tc = site.data.i18n[ph_lang].chrome | default: site.data.i18n.en.chrome -%}
 <!DOCTYPE html>
-<html lang="en" class="js">
+<html lang="{{ page.lang | default: site.lang }}" dir="{{ ph_dir }}" class="js">
 
 <head>
     {%- comment -%}
@@ -145,14 +159,39 @@
     descriptions off the end of the search result.
     {%- endcomment -%}
     {%- capture ph_seo %}{% seo %}{% endcapture -%}
-    {%- assign ph_product = site.data.integrations[page.slug].product -%}
+    {%- assign ph_int = site.data.integrations[page.slug] -%}
+    {%- if ph_int -%}{%- assign ph_ik = 'integration_' | append: page.slug | replace: '-', '_' -%}{%- assign ph_int = ph_int | i18n_data: ph_ik -%}{%- endif -%}
+    {%- assign ph_product = ph_int.product -%}
     {%- if ph_product -%}
-    {%- assign ph_noun = ph_product.noun | default: 'plugin' -%}
+    {%- assign ph_noun = ph_product.noun | default: tc.integration_noun -%}
     {%- capture ph_title_full %}{{ page.title }}{% endcapture -%}
-    {%- capture ph_desc_full %}{{ page.description }} Connect {{ site.provider_floor }} providers including PayPal, Stripe and Adyen. Free {{ ph_noun }}, 5-minute setup.{% endcapture -%}
+    {%- capture ph_desc_full %}{{ page.description }} {{ tc.seo_product_desc_suffix | replace: '[provider_floor]', site.provider_floor | replace: '[noun]', ph_noun }}{% endcapture -%}
     {%- assign ph_seo = ph_seo | replace: page.title, ph_title_full | replace: page.description, ph_desc_full -%}
     {%- endif -%}
     {{ ph_seo }}
+
+    {%- comment -%} hreflang, as VpnHood.www's header.html: the alternates are derived from the generated
+      language pages themselves (their `lang`), with no language registry. Emitted only when this page
+      has translations, then always the full reciprocal set (self included) plus x-default, English.
+      Canonicals stay per language: a translation never canonicalizes to English. With _data/i18n/
+      holding only en/, the scan is skipped. og:locale:alternate is the Open Graph counterpart, from
+      the same scan and the og_locale of _data/languages.yml; og:locale itself is seo-tag's. {%- endcomment -%}
+    {%- if site.data.i18n.size > 1 -%}
+    {%- assign ph_locales = '' -%}
+    {%- capture ph_alternates %}{% for ph_p in site.pages %}{% if ph_p.lang %}{% capture ph_p_prefix %}/{{ ph_p.lang }}{% endcapture %}{% assign ph_p_base = ph_p.url | remove_first: ph_p_prefix %}{% if ph_p_base == ph_base_url %}{% assign ph_locales = ph_locales | append: ph_p.lang | append: ',' %}
+    <link rel="alternate" hreflang="{{ ph_p.lang }}" href="{{ ph_p.url | absolute_url }}">{% endif %}{% endif %}{% endfor %}{% endcapture -%}
+    {%- if ph_alternates != "" %}
+    <link rel="alternate" hreflang="en" href="{{ ph_base_url | absolute_url }}">{{ ph_alternates }}
+    <link rel="alternate" hreflang="x-default" href="{{ ph_base_url | absolute_url }}">
+    {%- assign ph_site_locale = site.locale | default: site.lang | replace: '-', '_' -%}
+    {%- assign ph_this_locale = page.locale | default: ph_site_locale -%}
+    {%- assign ph_lang_codes = ph_locales | split: ',' -%}
+    {%- capture ph_og_alts -%}{%- for ph_code in ph_lang_codes -%}{{ site.data.languages[ph_code].og_locale | default: ph_code }},{%- endfor -%}{{ ph_site_locale }}{%- endcapture -%}
+    {%- assign ph_locale_list = ph_og_alts | replace: '-', '_' | split: ',' -%}
+    {%- for ph_loc in ph_locale_list -%}{%- unless ph_loc == ph_this_locale %}
+    <meta property="og:locale:alternate" content="{{ ph_loc }}">{% endunless %}{%- endfor %}
+    {%- endif -%}
+    {%- endif %}
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -162,7 +201,7 @@
       "name": "PaymentHood",
       "url": "{{ site.url }}",
       "logo": "{{ site.url }}/assets/images/logos/logo.png",
-      "description": "{{ site.description }}",
+      "description": "{{ tc.site_description }}",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "Customer Support",
@@ -254,6 +293,11 @@
     <!-- Render-blocking CSS so the page paints fully styled on first frame (prevents FOUC) -->
     <link rel="stylesheet" href="{{ '/assets/css/vendor.bundle.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    {%- comment -%} Language preference (assets/js/lang.js, VpnHood.www's): only once a translation exists,
+      as it acts only through the hreflang links above. {%- endcomment -%}
+    {%- if site.data.i18n.size > 1 %}
+    <script defer src="/assets/js/lang.js"></script>
+    {%- endif %}
 
 </head>
 
@@ -265,7 +309,7 @@
   .visually-hidden-focusable keeps it out of the way until it takes focus.
   Its target is #main-content, which every page's <main> carries.
 {%- endcomment -%}
-<a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
+<a href="#main-content" class="skip-link visually-hidden-focusable">{{ tc.skip_to_content }}</a>
 {% include cookie-consent.html %}
 {%- comment -%}
   No <noscript> fallback for Analytics: it would count a visitor with no JavaScript
@@ -279,9 +323,9 @@
                     <div class="header-wrap">
                         <!-- Logo @s -->
                         <div class="header-logo logo animated" data-animate="fadeInDown" data-delay=".6">
-                            <a href="{{ '/' | relative_url }}" class="logo-link">
-                                <img class="logo-dark" src="{{ '/assets/images/logos/logo.webp' | relative_url }}" srcset="{{ '/assets/images/logos/logo2x.webp' | relative_url }} 2x" width="171" height="57" alt="logo">
-                                <img class="logo-light" src="{{ '/assets/images/logos/logo-full-white.webp' | relative_url }}" srcset="{{ '/assets/images/logos/logo-full-white2x.webp' | relative_url }} 2x" width="171" height="57" alt="logo">
+                            <a href="{{ ph_base }}/" class="logo-link">
+                                <img class="logo-dark" src="{{ '/assets/images/logos/logo.webp' | relative_url }}" srcset="{{ '/assets/images/logos/logo2x.webp' | relative_url }} 2x" width="171" height="57" alt="{{ tc.logo_alt }}">
+                                <img class="logo-light" src="{{ '/assets/images/logos/logo-full-white.webp' | relative_url }}" srcset="{{ '/assets/images/logos/logo-full-white2x.webp' | relative_url }} 2x" width="171" height="57" alt="{{ tc.logo_alt }}">
                             </a>
                         </div>
                         {%- comment -%}
@@ -292,19 +336,19 @@
                           d-lg-none matches the offcanvas-lg breakpoint, so
                           exactly one of the two is ever visible.
                         {%- endcomment -%}
-                        <a href="{{ site.signup_url }}" class="header-cta-mobile vh-btn btn-auto btn-green-300 no-change d-lg-none"><span>Start Free</span></a>
+                        <a href="{{ site.signup_url }}" class="header-cta-mobile vh-btn btn-auto btn-green-300 no-change d-lg-none"><span>{{ tc.cta_start_free }}</span></a>
                         <!-- Menu Toggle @s -->
                         <div class="header-nav-toggle">
-                            <button type="button" class="navbar-toggle" data-bs-toggle="offcanvas" data-bs-target="#headerMenu" aria-controls="headerMenu" aria-label="Toggle menu">
+                            <button type="button" class="navbar-toggle" data-bs-toggle="offcanvas" data-bs-target="#headerMenu" aria-controls="headerMenu" aria-label="{{ tc.aria_toggle_menu }}">
                                 <div class="toggle-line">
                                     <span></span>
                                 </div>
                             </button>
                         </div>
                         <!-- Menu @s -->
-                        <div class="header-navbar offcanvas-lg offcanvas-start" tabindex="-1" id="headerMenu" aria-label="Main menu">
+                        <div class="header-navbar offcanvas-lg offcanvas-start" tabindex="-1" id="headerMenu" aria-label="{{ tc.aria_main_menu }}">
                             <div class="offcanvas-header d-lg-none">
-                                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#headerMenu" aria-label="Close menu"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#headerMenu" aria-label="{{ tc.aria_close_menu }}"></button>
                             </div>
                             <nav class="header-menu offcanvas-body" id="header-menu">
                                 <ul class="menu">
@@ -313,49 +357,49 @@
                                       The theme styles `.menu-item > a.active`; aria-current tells
                                       screen readers which item is the current page.
                                     {%- endcomment -%}
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'home' %} active{% endif %}"{% if page.nav_active == 'home' %} aria-current="page"{% endif %} href="{{ '/' | relative_url }}">Home</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'home' %} active{% endif %}"{% if page.nav_active == 'home' %} aria-current="page"{% endif %} href="{{ ph_base }}/">{{ tc.nav_home }}</a></li>
                                     <li class="menu-item has-sub has-mega">
-                                        <a class="menu-link nav-link menu-toggle{% if page.nav_active == 'integrations' %} active{% endif %}" href="#">Integrations</a>
+                                        <a class="menu-link nav-link menu-toggle{% if page.nav_active == 'integrations' %} active{% endif %}" href="#">{{ tc.nav_integrations }}</a>
                                         <div class="menu-sub menu-drop menu-mega integrations-menu">
-                                            <div class="integrations-menu-head">Payment plugins by platform</div>
+                                            <div class="integrations-menu-head">{{ tc.nav_integrations_head }}</div>
                                             <ul class="integrations-menu-grid">
                                                 <li class="menu-item">
-                                                    <a class="menu-link integration-link" href="/integrations/whmcs/">
+                                                    <a class="menu-link integration-link" href="{{ ph_base }}/integrations/whmcs/">
                                                         <span class="integration-logo"><img src="{{ '/assets/images/whmcs/whmcs-logo.png' | relative_url }}" width="284" height="177" alt="WHMCS"></span>
-                                                        <span class="integration-desc">Payment gateway module for WHMCS billing</span>
+                                                        <span class="integration-desc">{{ tc.nav_whmcs_desc }}</span>
                                                         <em class="integration-arrow ti ti-arrow-right"></em>
                                                     </a>
                                                 </li>
                                                 <li class="menu-item">
-                                                    <a class="menu-link integration-link" href="/integrations/woocommerce/">
+                                                    <a class="menu-link integration-link" href="{{ ph_base }}/integrations/woocommerce/">
                                                         <span class="integration-logo"><img src="{{ '/assets/images/woocommerce/woo-logo.png' | relative_url }}" width="446" height="113" alt="WooCommerce"></span>
-                                                        <span class="integration-desc">Payment gateway plugin for WordPress stores</span>
+                                                        <span class="integration-desc">{{ tc.nav_woocommerce_desc }}</span>
                                                         <em class="integration-arrow ti ti-arrow-right"></em>
                                                     </a>
                                                 </li>
                                                 <li class="menu-item">
-                                                    <a class="menu-link integration-link" href="/integrations/phoca-cart/">
+                                                    <a class="menu-link integration-link" href="{{ ph_base }}/integrations/phoca-cart/">
                                                         <span class="integration-logo"><img src="{{ '/assets/images/phocacart/phocacart-logo.png' | relative_url }}" width="259" height="194" alt="Phoca Cart"></span>
-                                                        <span class="integration-desc">Payment plugin for Phoca Cart on Joomla</span>
+                                                        <span class="integration-desc">{{ tc.nav_phoca_cart_desc }}</span>
                                                         <em class="integration-arrow ti ti-arrow-right"></em>
                                                     </a>
                                                 </li>
                                                 <li class="menu-item">
-                                                    <a class="menu-link integration-link" href="/integrations/j2commerce/">
+                                                    <a class="menu-link integration-link" href="{{ ph_base }}/integrations/j2commerce/">
                                                         <span class="integration-logo"><img src="{{ '/assets/images/j2commerce/j2commerce-logo.webp' | relative_url }}" width="669" height="180" alt="J2Commerce"></span>
-                                                        <span class="integration-desc">Payment plugin for J2Commerce on Joomla</span>
+                                                        <span class="integration-desc">{{ tc.nav_j2commerce_desc }}</span>
                                                         <em class="integration-arrow ti ti-arrow-right"></em>
                                                     </a>
                                                 </li>
                                                 <li class="menu-item">
-                                                    <a class="menu-link integration-link" href="/integrations/virtuemart/">
+                                                    <a class="menu-link integration-link" href="{{ ph_base }}/integrations/virtuemart/">
                                                         <span class="integration-logo"><img src="{{ '/assets/images/virtuemart/virtuemart-logo.png' | relative_url }}" width="179" height="71" alt="VirtueMart"></span>
-                                                        <span class="integration-desc">Payment plugin for VirtueMart on Joomla</span>
+                                                        <span class="integration-desc">{{ tc.nav_virtuemart_desc }}</span>
                                                         <em class="integration-arrow ti ti-arrow-right"></em>
                                                     </a>
                                                 </li>
                                                 <li class="integrations-menu-foot">
-                                                    <a href="/integrations/">View all payment plugins <em class="ti ti-arrow-right"></em></a>
+                                                    <a href="{{ ph_base }}/integrations/">{{ tc.nav_integrations_all }} <em class="ti ti-arrow-right"></em></a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -368,17 +412,19 @@
                                       at all. It is also the hub for 37 provider pages, which were getting
                                       their internal links from that single home-page button.
                                     {%- endcomment -%}
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'providers' %} active{% endif %}"{% if page.nav_active == 'providers' %} aria-current="page"{% endif %} href="/providers.html">Providers</a></li>
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'security' %} active{% endif %}"{% if page.nav_active == 'security' %} aria-current="page"{% endif %} href="/trust-center/">Security</a></li>
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'pricing' %} active{% endif %}"{% if page.nav_active == 'pricing' %} aria-current="page"{% endif %} href="/pricing.html">Pricing</a></li>
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'blog' %} active{% endif %}"{% if page.nav_active == 'blog' %} aria-current="page"{% endif %} href="/blog/">Blog</a></li>
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'contact' %} active{% endif %}"{% if page.nav_active == 'contact' %} aria-current="page"{% endif %} href="/contact-us.html">Contact Us</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'providers' %} active{% endif %}"{% if page.nav_active == 'providers' %} aria-current="page"{% endif %} href="{{ ph_base }}/providers.html">{{ tc.nav_providers }}</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'security' %} active{% endif %}"{% if page.nav_active == 'security' %} aria-current="page"{% endif %} href="{{ ph_base }}/trust-center/">{{ tc.nav_security }}</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'pricing' %} active{% endif %}"{% if page.nav_active == 'pricing' %} aria-current="page"{% endif %} href="{{ ph_base }}/pricing.html">{{ tc.nav_pricing }}</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'blog' %} active{% endif %}"{% if page.nav_active == 'blog' %} aria-current="page"{% endif %} href="/blog/">{{ tc.nav_blog }}</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'contact' %} active{% endif %}"{% if page.nav_active == 'contact' %} aria-current="page"{% endif %} href="{{ ph_base }}/contact-us.html">{{ tc.nav_contact }}</a></li>
                                 </ul>
                                 <ul class="menu-btns">
+                                    {%- comment -%} Renders nothing until a second language exists. {%- endcomment %}
+                                    {% include lang-selector.html %}
                                     <li class="menu-theme">
                                         {%- include theme-switch.html %}
                                     </li>
-                                    <li><a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 vh-btn-outline no-change"><span>Start Free</span></a></li>
+                                    <li><a href="{{ site.signup_url }}" class="vh-btn btn-md btn-auto btn-green-300 vh-btn-outline no-change"><span>{{ tc.cta_start_free }}</span></a></li>
                                 </ul>
                             </nav>
                         </div><!-- .header-navbar @e -->

@@ -4,6 +4,9 @@ description: Enterprise payment orchestration platform with a unified API for 30
 url: "https://www.paymenthood.com"
 baseurl: ""
 lang: en
+# The territory-qualified Open Graph locale of the English pages (jekyll-seo-tag's og:locale).
+# Translated pages get their own from _data/languages.yml, stamped by _plugins/i18n-pages.rb.
+locale: en_US
 author: PaymentHood
 
 # Two numbers on purpose, and they are not interchangeable.
@@ -103,7 +106,10 @@ exclude:
   - scripts/       # build scripts (PurgeCSS, asset hashing, data checks, the deploy check); they were being published
   - package.json
   - package-lock.json
+  - vh_translator/   # the translator's config, prompts and watches (VpnHood.Tools.ResourceTranslator)
 
-# GitHub Pages specific
-safe: true
+# No `safe: true`: the site builds in our own Actions workflow, not GitHub's legacy Pages builder,
+# so the project plugins in _plugins/ load in CI and locally. i18n-pages.rb clones every page with
+# `i18n:` front matter into each /<lang>/ tree found under _data/i18n/, and i18n-meta.rb gives
+# each page its title and description from that data.
 incremental: false

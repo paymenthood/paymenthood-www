@@ -12,59 +12,11 @@
 # Leave `verified_by` empty until a human has actually run this combination end
 # to end. The page stays out of the index until then.
 
-intro: >-
-  The PaymentHood plugin registers Paystack as a standard WooCommerce payment gateway, so it appears
-  in the normal checkout alongside your other methods and works with both the classic and block-based
-  checkout. Paystack's card, bank transfer, USSD and mobile money channels all arrive through that one
-  gateway entry — you do not install a plugin per payment method.
+# intro: copy in _data/i18n/en/integration_woocommerce_combos.json
 
-notes:
-  - title: Your store currency has to be one Paystack accepts
-    body: >-
-      WooCommerce charges in a single store currency, set under WooCommerce → Settings → General.
-      Paystack settles in NGN, GHS, ZAR, KES and USD, and which of those your account can actually
-      charge in depends on the country you registered it in. If your store currency is outside that
-      set, the gateway will not appear at checkout — that is the first thing to check when Paystack
-      is configured but not showing.
+# notes: copy in _data/i18n/en/integration_woocommerce_combos.json (paystack.notes.N.body, paystack.notes.N.title)
 
-  - title: Block checkout and classic checkout both work
-    body: >-
-      The plugin registers through the standard WooCommerce gateway API, so it renders in the older
-      shortcode checkout and in the newer Cart/Checkout blocks without a separate setting. If you
-      have migrated to blocks and the method is missing, the cause is almost always the currency
-      mismatch above rather than block incompatibility.
-
-  - title: Webhooks need a publicly reachable store
-    body: >-
-      Paystack confirms payment by calling back to your server, and PaymentHood verifies that
-      callback's HMAC SHA512 signature before it marks an order paid. A local or firewalled staging
-      site never receives the callback, so orders sit in pending even though the payment succeeded.
-      Use sandbox mode on a publicly reachable URL when testing, not localhost.
-
-  - title: One-time orders only
-    body: >-
-      The WooCommerce plugin covers standard one-off checkout and does not drive WooCommerce
-      Subscriptions renewals, so a subscription product takes its first payment but does not
-      rebill. PaymentHood's Paystack connection keeps no payment method to charge later either:
-      with Paystack, every payment, a renewal included, is paid by the customer at checkout.
-
-faqs:
-  - q: Why is Paystack not appearing at my WooCommerce checkout?
-    a: >-
-      In order of likelihood: your WooCommerce store currency is not one your Paystack account can
-      charge in; the PaymentHood API key is missing or belongs to a different environment than the
-      one you enabled (sandbox key on a live store, or the reverse); or Paystack is added in the
-      PaymentHood dashboard but not enabled. Check the currency first — it is the most common cause.
-  - q: Does the plugin work with WooCommerce Subscriptions?
-    a: >-
-      No. The WooCommerce plugin handles one-time checkout payments. WHMCS is the PaymentHood
-      integration that bills renewals, and with Paystack the client pays each renewal invoice at
-      checkout, as PaymentHood keeps no Paystack payment method to charge on its own.
-  - q: Can I offer Paystack and another provider in the same WooCommerce checkout?
-    a: >-
-      Yes, and it needs no plugin change. Enable both in your PaymentHood dashboard and they appear
-      as options at checkout. You can also route by currency or fail over automatically when one
-      provider is unreachable.
+# faqs: copy in _data/i18n/en/integration_woocommerce_combos.json (paystack.faqs.N.a, paystack.faqs.N.q)
 
 verified_by:          # ← the name of whoever ran this combination end to end
 verified_on:

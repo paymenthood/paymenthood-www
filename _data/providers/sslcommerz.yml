@@ -17,7 +17,7 @@ name: SSLCommerz
 slug: sslcommerz
 status: live
 category: regional
-region: Bangladesh
+# region: copy in _data/i18n/en/provider_sslcommerz.json
 logo: /assets/images/home/providers-icon/sslcommerz.webp
 accent: "#00539b"
 accent_rgb: "0,83,155"
@@ -25,26 +25,17 @@ accent_text: "#00539b"   # computed: 7.75 on white, 7.35 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  SSLCommerz is Bangladesh's largest payment gateway, used by well over ten thousand
-  businesses. Its importance is the mobile financial services it aggregates — bKash, Nagad,
-  Rocket — which carry far more Bangladeshi consumer volume than cards do.
+# summary: copy in _data/i18n/en/provider_sslcommerz.json
 
-countries:
-  - Bangladesh
+# countries: copy in _data/i18n/en/provider_sslcommerz.json (countries.N)
 
 currencies: [BDT, USD, EUR, GBP, SGD, INR, MYR]
 
 methods:
-  - label: Mobile financial services
-    icon: mobile
-    detail: bKash, Nagad, Rocket and other Bangladeshi wallets
-  - label: Cards
-    icon: card
-    detail: Visa, Mastercard, American Express and local debit cards
-  - label: Internet banking
-    icon: bank
-    detail: Direct bank payment across Bangladeshi banks
+  # detail, label: copy in _data/i18n/en/provider_sslcommerz.json (methods.N.<field>)
+  - icon: mobile
+  - icon: card
+  - icon: bank
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -55,32 +46,9 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-integration:
-  auth: Store ID and store password, held server-side in PaymentHood
-  webhook: Instant Payment Notification with signature validation before an order is released
-  verification: Server-side transaction validation against the SSLCommerz API before fulfilment
+# integration: copy in _data/i18n/en/provider_sslcommerz.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Why do mobile wallets matter more than cards in Bangladesh?
-    a: >-
-      Mobile financial services like bKash and Nagad reach far more consumers than credit cards
-      do. A Bangladeshi checkout built around cards will convert poorly; one built around MFS will
-      not.
-  - q: Which currencies can I charge in?
-    a: >-
-      BDT plus USD, EUR, GBP, SGD, INR and MYR, with conversion to BDT at the prevailing rate.
-      Confirm the conversion terms with SSLCommerz — they affect what you actually receive.
-  - q: What integration options are there?
-    a: >-
-      Hosted payment pages, an embedded checkout, or the full REST API. Behind PaymentHood you get
-      the hosted flow without integrating any of them yourself.
-  - q: Does PaymentHood charge extra on top of SSLCommerz?
-    a: >-
-      No. PaymentHood adds nothing to what SSLCommerz charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. SSLCommerz bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_sslcommerz.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

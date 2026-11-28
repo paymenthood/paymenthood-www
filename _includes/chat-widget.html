@@ -5,29 +5,29 @@
   Was duplicated byte-for-byte across index.html and pricing.html.
   Include it just before the footer include on any page that should offer chat.
 {%- endcomment -%}
-<button id="ph-chat-launcher" aria-label="Open chat">
+<button id="ph-chat-launcher" aria-label="{{ tc.chat_aria }}">
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-2 10H6V10h12v2zm0-3H6V7h12v2z"/></svg>
 </button>
 
-<div id="ph-email-gate" role="dialog" aria-modal="true" aria-label="Start chat">
+<div id="ph-email-gate" role="dialog" aria-modal="true" aria-label="{{ tc.chat_aria_2 }}">
   <div class="pheg-header">
     <div class="pheg-avatar">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
     </div>
     <div>
-      <div class="pheg-title">PaymentHood Support</div>
-      <div class="pheg-sub">Typically replies instantly</div>
+      <div class="pheg-title">{{ tc.chat_text }}</div>
+      <div class="pheg-sub">{{ tc.chat_text_2 }}</div>
     </div>
   </div>
-  <p class="pheg-msg">Hi there 👋 Before we start, what's your email so we can follow up if needed?</p>
+  <p class="pheg-msg">{{ tc.chat_text_3 }}</p>
   <form id="ph-email-form" novalidate>
-    <input id="ph-email-input" class="pheg-input" type="email" placeholder="your@email.com" required autocomplete="email">
-    <button type="submit" class="pheg-submit">Start Chatting →</button>
+    <input id="ph-email-input" class="pheg-input" type="email" placeholder="{{ tc.chat_placeholder }}" required autocomplete="email">
+    <button type="submit" class="pheg-submit">{{ tc.chat_button }}</button>
   </form>
-  <p class="pheg-privacy">We'll never share your email with anyone.</p>
+  <p class="pheg-privacy">{{ tc.chat_text_4 }}</p>
   <div id="ph-chat-error" class="pheg-error" hidden>
-    <p class="pheg-error-msg">Live chat couldn't load. This usually means a browser extension (ad blocker or privacy tool) is blocking it. Please reach us another way:</p>
-    <a href="/contact-us.html" class="pheg-submit d-block text-center text-decoration-none">Contact Us</a>
+    <p class="pheg-error-msg">{{ tc.chat_text_5 }}</p>
+    <a href="{{ ph_base }}/contact-us.html" class="pheg-submit d-block text-center text-decoration-none">{{ tc.chat_link }}</a>
   </div>
 </div>
 

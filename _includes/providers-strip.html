@@ -11,8 +11,8 @@
 <section class="providers-strip">
     <div class="container">
         <div class="section-head text-center mb-5">
-            <p class="section-eyebrow">{{ include.eyebrow | default: "Supported Providers" }}</p>
-            <h2>{{ include.title | default: "Supported Payment & Gateways Provider" }}</h2>
+            <p class="section-eyebrow">{{ include.eyebrow | default: tc.providers_strip_eyebrow }}</p>
+            <h2>{{ include.title | default: tc.providers_strip_title }}</h2>
             {% if include.description %}<p class="txt-white-soft mw-narrow">{{ include.description }}</p>{% endif %}
         </div>
         <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 justify-content-center">
@@ -26,7 +26,7 @@
                 </div>
             {% endfor %}
             <div class="col">
-                <a href="{{ '/providers.html' | relative_url }}" class="provider-logo-pill provider-logo-pill--more">+ More Providers</a>
+                <a href="{{ ph_base }}/providers.html" class="provider-logo-pill provider-logo-pill--more">{{ tc.providers_strip_link }}</a>
             </div>
         </div>
     </div>

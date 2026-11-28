@@ -1,8 +1,7 @@
 ---
 layout: none
+i18n: pricing
 nav_active: pricing
-title: Pricing
-description: Simple, transparent pricing. Start free, no credit card required.
 image:
   path: /assets/images/og/pricing.jpg
   width: 1200
@@ -10,6 +9,8 @@ image:
 ---
 
 {% include header-secondary.html %}
+{% assign ph_lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[ph_lang][page.i18n] %}
 <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/pricing.css' | relative_url }}">
 
@@ -21,23 +22,23 @@ image:
       <div class="row justify-content-center text-center">
         <div class="col-lg-8">
           <h2 class="h1 mb-3 animated" data-animate="fadeInUp" data-delay=".1">
-            Free to start. Pay only to customize.
+            {{ t.hero_title }}
           </h2>
           <p class="pricing-hero-lead mb-4 animated" data-animate="fadeInUp" data-delay=".2">
-            Full payment orchestration is free forever. Upgrade only when you want your own branding on checkout.
+            {{ t.hero_desc }}
           </p>
           <div class="d-flex justify-content-center gap-3 flex-wrap animated" data-animate="fadeInUp" data-delay=".3">
             <div class="trust-badge">
               <em class="fas fa-clock" aria-hidden="true"></em>
-              <span class="small">Start Free</span>
+              <span class="small">{{ t.hero_label }}</span>
             </div>
             <div class="trust-badge">
               <em class="fas fa-credit-card" aria-hidden="true"></em>
-              <span class="small">No Card Required</span>
+              <span class="small">{{ t.hero_label_2 }}</span>
             </div>
             <div class="trust-badge">
               <em class="fas fa-percent" aria-hidden="true"></em>
-              <span class="small">No Transaction Fees</span>
+              <span class="small">{{ t.hero_label_3 }}</span>
             </div>
           </div>
         </div>
@@ -54,51 +55,51 @@ image:
         <div class="col-lg-5 col-md-10 animated" data-animate="fadeInUp" data-delay=".3">
           <div class="plan-card plan-card--free p-4 p-lg-5">
             <div class="mb-4">
-              <span class="badge plan-badge fw-semibold mb-3 px-3 py-2">Free</span>
+              <span class="badge plan-badge fw-semibold mb-3 px-3 py-2">{{ t.plans_label_2 }}</span>
               <div class="d-flex align-items-start">
                 <span class="plan-currency txt-blue-600">$</span>
                 <span class="plan-price txt-blue-600">0</span>
               </div>
-              <p class="plan-note mb-0">No credit card. No time limit.</p>
+              <p class="plan-note mb-0">{{ t.plans_text }}</p>
             </div>
 
             <p class="plan-summary">
-              Every payment feature, free forever. Nothing here is limited or time-boxed.
+              {{ t.plans_text_2 }}
             </p>
 
             <dl class="plan-features">
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-plug"></em></span>All payment gateways</dt>
-                <dd>Connect any provider, anytime</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-plug"></em></span>{{ t.plans_label_3 }}</dt>
+                <dd>{{ t.plans_value }}</dd>
               </div>
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-puzzle-piece"></em></span>All platform integrations</dt>
-                <dd>WHMCS, WooCommerce, J2Commerce, VirtueMart, Phoca Cart and more</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-puzzle-piece"></em></span>{{ t.plans_label_4 }}</dt>
+                <dd>{{ t.plans_value_2 }}</dd>
               </div>
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-infinity"></em></span>Unlimited transactions</dt>
-                <dd>No transaction pricing and no commercial volume cap. Standard API rate limits and fair-use controls apply.</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-infinity"></em></span>{{ t.plans_label_5 }}</dt>
+                <dd>{{ t.plans_value_3 }}</dd>
               </div>
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-chart-line"></em></span>Real-time analytics</dt>
-                <dd>Track performance and insights</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-chart-line"></em></span>{{ t.plans_label_6 }}</dt>
+                <dd>{{ t.plans_value_4 }}</dd>
               </div>
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-shield-alt"></em></span>Fraud protection</dt>
-                <dd>Configurable fraud rules included</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-shield-alt"></em></span>{{ t.plans_label_7 }}</dt>
+                <dd>{{ t.plans_value_5 }}</dd>
               </div>
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-code"></em></span>Full API access</dt>
-                <dd>Complete developer documentation</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-code"></em></span>{{ t.plans_label_8 }}</dt>
+                <dd>{{ t.plans_value_6 }}</dd>
               </div>
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-tag"></em></span>PaymentHood checkout page</dt>
-                <dd>Standard checkout with PaymentHood branding</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-tag"></em></span>{{ t.plans_label_9 }}</dt>
+                <dd>{{ t.plans_value_7 }}</dd>
               </div>
             </dl>
 
             <a href="{{ site.signup_url }}" class="vh-btn btn-blue-100 vh-btn-outline w-100 justify-content-center">
-              <span>Start Free</span><em class="ti ti-arrow-right ps-2"></em>
+              <span>{{ t.plans_label }}</span><em class="ti ti-arrow-right ps-2"></em>
             </a>
           </div>
         </div>
@@ -107,41 +108,41 @@ image:
         <div class="col-lg-5 col-md-10 animated" data-animate="fadeInUp" data-delay=".4">
           <div class="plan-card plan-card--premium p-4 p-lg-5">
             <div class="mb-4">
-              <span class="badge plan-badge mb-3 px-3 py-2 fw-semibold">Premium</span>
+              <span class="badge plan-badge mb-3 px-3 py-2 fw-semibold">{{ t.plans_label_11 }}</span>
               <div class="d-flex align-items-start">
                 <span class="plan-currency">$</span>
                 <span class="plan-price">29</span>
               </div>
-              <p class="plan-note mb-0">per month</p>
+              <p class="plan-note mb-0">{{ t.plans_text_3 }}</p>
             </div>
 
             <p class="plan-summary">
-              <strong class="text-white">Everything in Free</strong>, plus one thing: the checkout becomes entirely yours.
+              {{ t.plans_text_4 }}
             </p>
 
             <dl class="plan-features">
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-paint-brush"></em></span>Custom checkout branding</dt>
-                <dd>Your logo, colors, and business name</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-paint-brush"></em></span>{{ t.plans_label_12 }}</dt>
+                <dd>{{ t.plans_value_8 }}</dd>
               </div>
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-globe"></em></span>Custom domain</dt>
-                <dd>Customers stay on your domain through payment</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-globe"></em></span>{{ t.plans_label_13 }}</dt>
+                <dd>{{ t.plans_value_9 }}</dd>
               </div>
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-eye-slash"></em></span>Remove PaymentHood badge</dt>
-                <dd>Fully white-labeled checkout experience</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-eye-slash"></em></span>{{ t.plans_label_14 }}</dt>
+                <dd>{{ t.plans_value_10 }}</dd>
               </div>
               <div class="plan-feature">
-                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-comment-alt"></em></span>Custom slogan and copy</dt>
-                <dd>Your own messaging on the checkout page</dd>
+                <dt><span class="plan-feature-icon" aria-hidden="true"><em class="fas fa-comment-alt"></em></span>{{ t.plans_label_15 }}</dt>
+                <dd>{{ t.plans_value_11 }}</dd>
               </div>
             </dl>
 
-            <p class="plan-terms">Flat $29/month. No transaction fees, no volume limits, no contracts.</p>
+            <p class="plan-terms">{{ t.plans_text_5 | replace: '[premium_price]', site.data.pricing.premium_price }}</p>
 
             <a href="{{ site.signup_url }}" class="vh-btn btn-blue-100 w-100 justify-content-center">
-              <span>Get Started</span><em class="ti ti-arrow-right ps-2"></em>
+              <span>{{ t.plans_label_10 }}</span><em class="ti ti-arrow-right ps-2"></em>
             </a>
           </div>
         </div>
@@ -150,25 +151,25 @@ image:
     </div>
   </section>
 
-  {% include faq.html items=site.data.pricing.faqs eyebrow="Pricing FAQ" bg="bg-light" %}
+  {% assign ph_faq = site.data.pricing | i18n_data: 'pricing' %}{% include faq.html items=ph_faq.faqs eyebrow=t.faq_eyebrow bg="bg-light" %}
 
   <!-- Still deciding -->
   <section class="section bg-blue-30">
     <div class="container">
       <div class="section-head text-center">
-        <span class="animated" data-animate="fadeInUp" data-delay=".1">Still deciding?</span>
-        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">We're here to help</h2>
-        <p class="animated" data-animate="fadeInUp" data-delay=".3">Not ready to start yet? Reach out and we'll help you figure out if PaymentHood is the right fit.</p>
+        <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.still_deciding_eyebrow }}</span>
+        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.still_deciding_title }}</h2>
+        <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.still_deciding_desc }}</p>
       </div>
       <div class="row g-4 justify-content-center">
 
         <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".2">
           <div class="card card-s3 p-4 h-100 text-center d-flex flex-column">
             <span class="about-feature-icon mx-auto mb-3"><em class="ti ti-comments" aria-hidden="true"></em></span>
-            <h3 class="txt-blue-600 h5">Chat with us</h3>
-            <p class="txt-blue-400 small flex-grow-1">Ask anything. Our AI assistant answers payment questions instantly, 24/7.</p>
+            <h3 class="txt-blue-600 h5">{{ t.still_deciding_heading }}</h3>
+            <p class="txt-blue-400 small flex-grow-1">{{ t.still_deciding_text }}</p>
             <button type="button" class="vh-btn btn-blue-300 w-100 mt-3 justify-content-center" onclick="document.getElementById('ph-chat-launcher').click()">
-              <span>Open Chat</span><em class="ti ti-comment ps-2"></em>
+              <span>{{ t.still_deciding_label }}</span><em class="ti ti-comment ps-2"></em>
             </button>
           </div>
         </div>
@@ -176,10 +177,10 @@ image:
         <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".3">
           <div class="card card-s3 p-4 h-100 text-center d-flex flex-column">
             <span class="about-feature-icon mx-auto mb-3"><em class="ti ti-email" aria-hidden="true"></em></span>
-            <h3 class="txt-blue-600 h5">Send us an email</h3>
-            <p class="txt-blue-400 small flex-grow-1">Prefer email? Write to us and we'll get back to you within one business day.</p>
-            <a href="/contact-us.html" class="vh-btn btn-blue-300 w-100 mt-3 justify-content-center">
-              <span>Contact Us</span><em class="ti ti-arrow-right ps-2"></em>
+            <h3 class="txt-blue-600 h5">{{ t.still_deciding_heading_2 }}</h3>
+            <p class="txt-blue-400 small flex-grow-1">{{ t.still_deciding_text_2 }}</p>
+            <a href="{{ ph_base }}/contact-us.html" class="vh-btn btn-blue-300 w-100 mt-3 justify-content-center">
+              <span>{{ t.still_deciding_label_2 }}</span><em class="ti ti-arrow-right ps-2"></em>
             </a>
           </div>
         </div>
@@ -187,10 +188,10 @@ image:
         <div class="col-lg-4 col-md-6 animated" data-animate="fadeInUp" data-delay=".4">
           <div class="card card-s3 p-4 h-100 text-center d-flex flex-column">
             <span class="about-feature-icon mx-auto mb-3"><em class="ti ti-book" aria-hidden="true"></em></span>
-            <h3 class="txt-blue-600 h5">Read the docs</h3>
-            <p class="txt-blue-400 small flex-grow-1">Prefer to dig in yourself? The API reference and integration guides are open to everyone.</p>
+            <h3 class="txt-blue-600 h5">{{ t.still_deciding_heading_3 }}</h3>
+            <p class="txt-blue-400 small flex-grow-1">{{ t.still_deciding_text_3 }}</p>
             <a href="https://docs.paymenthood.com/" target="_blank" rel="noopener" class="vh-btn btn-blue-300 w-100 mt-3 justify-content-center">
-              <span>Documentation</span><span class="visually-hidden"> (opens in new tab)</span><em class="ti ti-arrow-top-right ps-2"></em>
+              <span>{{ t.still_deciding_label_3 }}</span><span class="visually-hidden"> {{ t.still_deciding_label_4 }}</span><em class="ti ti-arrow-top-right ps-2"></em>
             </a>
           </div>
         </div>

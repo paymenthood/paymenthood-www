@@ -17,7 +17,7 @@ name: PalmPay
 slug: palmpay
 status: live
 category: regional
-region: Nigeria
+# region: copy in _data/i18n/en/provider_palmpay.json
 logo: /assets/images/home/providers-icon/palmpay-light.webp
 accent: "#6c2bd9"
 accent_rgb: "108,43,217"
@@ -25,26 +25,17 @@ accent_text: "#6c2bd9"   # computed: 7.03 on white, 6.67 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  PalmPay is a Nigerian mobile money and wallet provider with a large consumer base built on
-  free transfers and agent distribution. For merchants it is a wallet acceptance channel:
-  customers pay from a PalmPay balance they already hold rather than reaching for a card.
+# summary: copy in _data/i18n/en/provider_palmpay.json
 
-countries:
-  - Nigeria
+# countries: copy in _data/i18n/en/provider_palmpay.json (countries.N)
 
 currencies: [NGN]
 
 methods:
-  - label: PalmPay wallet
-    icon: wallet
-    detail: Payment from the customer's PalmPay balance
-  - label: Bank transfer
-    icon: bank
-    detail: Transfer confirmed against the order
-  - label: Cards
-    icon: card
-    detail: Card payment where enabled on the account
+  # detail, label: copy in _data/i18n/en/provider_palmpay.json (methods.N.<field>)
+  - icon: wallet
+  - icon: bank
+  - icon: card
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -56,35 +47,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/PalmPay (no signature check on notices).
-integration:
-  auth: Merchant credentials with request signing, held server-side in PaymentHood
-  webhook: Received on a PaymentHood URL that carries a secret key; PaymentHood holds no PalmPay key to check its signature, so the payload only identifies the payment and is never trusted for its status
-  verification: Server-side transaction status re-check before fulfilment
+# integration: copy in _data/i18n/en/provider_palmpay.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: PalmPay or OPay?
-    a: >-
-      They are direct competitors with overlapping but not identical user bases, and neither
-      reaches everyone. Merchants selling to Nigerian consumers at scale typically offer both,
-      which behind PaymentHood costs nothing extra — it is a dashboard toggle against the same
-      integration.
-  - q: Is PalmPay useful for B2B?
-    a: >-
-      Less so. Its strength is consumer wallets and agent distribution. For business customers,
-      bank transfer and card remain the expected methods.
-  - q: Why does bank transfer matter so much in Nigeria?
-    a: >-
-      Card penetration is lower than transfer usage, and card declines are common. A checkout
-      offering a one-time virtual account number — the customer transfers from any bank app and
-      the payment confirms in seconds — will convert materially better than one offering cards
-      alone. It is the single most important local method to enable.
-  - q: Does PaymentHood charge extra on top of PalmPay?
-    a: >-
-      No. PaymentHood adds nothing to what PalmPay charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. PalmPay bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_palmpay.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

@@ -17,7 +17,7 @@ name: OPay
 slug: opay
 status: live
 category: regional
-region: Nigeria
+# region: copy in _data/i18n/en/provider_opay.json
 logo: /assets/images/home/providers-icon/opay-light.webp
 accent: "#00873d"
 accent_rgb: "0,135,61"
@@ -25,33 +25,19 @@ accent_text: "#00843b"   # computed: 4.81 on white, 4.57 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  OPay is a Nigerian fintech with one of the country's largest consumer wallet bases, and its
-  Cashier API lets merchants accept payment from that wallet as well as by card, bank
-  transfer, USSD and agent reference code. The wallet reach is the reason to add it — those
-  customers are already funded.
+# summary: copy in _data/i18n/en/provider_opay.json
 
-countries:
-  - Nigeria
+# countries: copy in _data/i18n/en/provider_opay.json (countries.N)
 
 currencies: [NGN]
 
 methods:
-  - label: OPay wallet
-    icon: wallet
-    detail: Payment from the customer's OPay balance, including QR
-  - label: Cards
-    icon: card
-    detail: 3-D Secure card payments
-  - label: Bank transfer
-    icon: bank
-    detail: Transfer confirmed against the order
-  - label: USSD
-    icon: ussd
-    detail: Bank shortcode payment
-  - label: Agent reference
-    icon: mobile
-    detail: A reference code paid at an agent location
+  # detail, label: copy in _data/i18n/en/provider_opay.json (methods.N.<field>)
+  - icon: wallet
+  - icon: card
+  - icon: bank
+  - icon: ussd
+  - icon: mobile
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -62,35 +48,9 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-integration:
-  auth: Merchant ID with public and private keys and request signing, held server-side in PaymentHood
-  webhook: Signed callback, validated before an order is released
-  verification: Server-side order query against the OPay API before fulfilment
+# integration: copy in _data/i18n/en/provider_opay.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Why add OPay if I already take cards and transfers?
-    a: >-
-      Wallet reach. OPay has one of Nigeria's largest funded consumer wallet bases, and paying
-      from a wallet balance is one tap with no card decline risk. It converts a segment that a
-      card-only checkout loses.
-  - q: Does OPay offer hosted checkout?
-    a: >-
-      Yes — Express Checkout is a hosted flow, and there are server-to-server APIs if you want to
-      control the experience yourself. Behind PaymentHood you get the hosted flow without
-      integrating it directly.
-  - q: Why does bank transfer matter so much in Nigeria?
-    a: >-
-      Card penetration is lower than transfer usage, and card declines are common. A checkout
-      offering a one-time virtual account number — the customer transfers from any bank app and
-      the payment confirms in seconds — will convert materially better than one offering cards
-      alone. It is the single most important local method to enable.
-  - q: Does PaymentHood charge extra on top of OPay?
-    a: >-
-      No. PaymentHood adds nothing to what OPay charges: no percentage, no per-transaction cut,
-      and no volume threshold where that changes. OPay bills you directly for its own processing
-      fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a
-      month, which adds white-label checkout branding and nothing to your transaction cost. See
-      <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_opay.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

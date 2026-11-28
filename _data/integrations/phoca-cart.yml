@@ -15,45 +15,10 @@ product:
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.PhocaCart/releases/latest/download/paymenthood-phocacart.zip
   repo: PaymentHood.Plugins.PhocaCart
   logo: { src: /assets/images/phocacart/phocacart-logo.png }
-  hero_title_html: 'The Payment Gateway<br>Built for <span class="txt-blue-50">Joomla Stores</span>'
+  # hero_title_html: copy in _data/i18n/en/integration_phoca_cart.json
   checkout_image: /assets/images/phocacart/phocacart-checkout.png
   ecosystem: Joomla                        # named in the default install steps
   install_path: 'Extensions → Manage → Install'
 
-faqs:
-  - q: Which Joomla and Phoca Cart versions does the plugin support?
-    a: >-
-      PaymentHood for Phoca Cart requires Joomla 4.0 or higher and a recent stable release of
-      Phoca Cart. It is tested against Joomla 4 and Joomla 5 with the corresponding PHP 8.x
-      requirements.
-  - q: Does PaymentHood support recurring or subscription payments?
-    a: >-
-      Not at this time. The current version supports one-time checkout payments only.
-      Recurring billing and subscription support is planned for a future release.
-  - q: How do I get a PaymentHood API key?
-    a: >-
-      Create a free PaymentHood account, connect your chosen payment provider in the dashboard,
-      and generate an API key. Paste that key into the PaymentHood plugin settings inside your
-      Joomla admin.
-  - q: Can I test payments before going live?
-    a: >-
-      Yes. The plugin includes a sandbox mode toggle. When enabled, all transactions route
-      through your payment provider's test environment so you can verify the full checkout
-      flow without processing real payments.
-  - q: Will the plugin affect Phoca Cart's order and invoice system?
-    a: >-
-      No. The plugin acts purely as a payment bridge. All standard Phoca Cart functionality
-      (order status updates, PDF invoices, email notifications, and stock management)
-      continues to work exactly as configured.
-  - q: Is there a cost to use the plugin?
-    a: >-
-      No. The PaymentHood Phoca Cart plugin is free to download and use. You pay only the
-      transaction fees charged by your chosen payment provider. PaymentHood takes no percentage
-      and no per-transaction cut at any volume. An optional
-      <a href="/pricing.html" class="txt-blue-100">Premium plan</a> adds white-label checkout branding.
-  - q: Can I switch payment providers without reinstalling the plugin?
-    a: >-
-      Yes. Provider switching happens entirely in your PaymentHood dashboard. Just activate a
-      different provider there; the Joomla plugin and Phoca Cart configuration remain
-      unchanged.
+# faqs: copy in _data/i18n/en/integration_phoca_cart.json (faqs.N.a, faqs.N.q)
 

@@ -38,7 +38,7 @@ name: Nexi XPay
 slug: nexi-xpay
 status: live                 # live | on-request | development — the review gate below, not this field, is what keeps the page unpublished
 category: regional
-region: Italy
+# region: copy in _data/i18n/en/provider_nexi_xpay.json
 # XPay reaches the merchant through their bank, which is also who contracts,
 # prices and settles them. The templates use this instead of "Nexi bills you directly".
 billed_by: Nexi, through your bank
@@ -49,19 +49,13 @@ accent_text: "#2d32aa"   # 9.78:1 on white, 9.27:1 on #f8f9fa — clears AA unai
 # NOTE: accent and accent_text are the same here only because Nexi's blue is already dark
 # enough. Most brand colours are not; see _sass/components/_provider.scss.
 
-summary: >-
-  Nexi XPay is the e-commerce payment gateway of Nexi Payments S.p.A. Merchants reach it through
-  their bank rather than directly, and the customer pays on a payment page hosted by Nexi, so card
-  details never touch the merchant's website or PaymentHood.
+# summary: copy in _data/i18n/en/provider_nexi_xpay.json
 
 # No `countries` list: XPay is an Italian product reached through an Italian banking
 # relationship, so the useful statement is which banks distribute it, in words.
 # `countries` and `coverage` are mutually exclusive.
-coverage: >-
-  Merchants whose bank distributes Nexi XPay. Intesa Sanpaolo (as XPay Web), Banca MPS, BPER,
-  Banca Mediolanum and Mediobanca Premier are among the banks that do. Your own terms come from
-  the bank, not from Nexi.
-coverage_short: "Italy"
+# coverage: copy in _data/i18n/en/provider_nexi_xpay.json
+# coverage_short: copy in _data/i18n/en/provider_nexi_xpay.json
 
 # CHANGED (1 of 3): the task draft left the reason implicit. Only EUR is seeded for this
 # provider in payment-service, and the research note records that which currencies a given
@@ -70,12 +64,9 @@ coverage_short: "Italy"
 currencies: [EUR]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Visa, Mastercard, American Express and Diners, as enabled on your Nexi contract
-  - label: Wallets and local methods
-    icon: wallet
-    detail: Nexi lists Apple Pay, Google Pay, PayPal, Bancomat Pay and MyBank among its circuits; what appears on the page depends on your contract
+  # detail, label: copy in _data/i18n/en/provider_nexi_xpay.json (methods.N.<field>)
+  - icon: card
+  - icon: wallet
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 # NOTE: open question 3 for the owner. The backend provider is a hosted redirect and the
@@ -92,52 +83,9 @@ links:
 # CHANGED (2 of 3): the draft described only the API key. The merchant also sets an optional
 # hosted-page language (ISO 639-2, Nexi's default is Italian), which is visible to their buyers.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/NexiXPay (currency and subscription answers stated as present facts).
-integration:
-  auth: The merchant's XPay API key from their Nexi back office, held server-side in PaymentHood and sent only from PaymentHood's servers to Nexi. The hosted page language is a per-merchant setting and defaults to Italian
-  webhook: Received on a PaymentHood URL that carries a per-profile secret key. Nexi does not sign its notification, so it is only read for which payment it concerns and is never trusted for the status
-  verification: Server-side read-back of the order from Nexi before an order is marked paid, so the payment's real state always comes from Nexi rather than from the notification
+# integration: copy in _data/i18n/en/provider_nexi_xpay.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Do I need a Nexi XPay contract?
-    a: >-
-      Yes, and it normally comes from your bank rather than from Nexi directly. PaymentHood needs
-      the XPay API key from your Nexi back office; it does not open Nexi accounts and is not party
-      to your contract.
-  - q: Which banks sell XPay?
-    a: >-
-      Intesa Sanpaolo (as XPay Web), Banca MPS, BPER, Banca Mediolanum and Mediobanca Premier are
-      among the banks that distribute it. If you are not sure what sits behind your bank's
-      e-commerce product, the acquirer is named in the merchant information sheet your bank gives
-      you, the <em>foglio informativo esercenti</em>.
-  - q: Which currencies can I charge in?
-    a: >-
-      Euro (EUR). Other currencies depend on your own Nexi contract, and PaymentHood takes XPay
-      payments in euro only.
-  - q: Where do customers enter their card details?
-    a: >-
-      On a payment page hosted by Nexi. The buyer leaves your checkout, pays on Nexi's page and
-      returns, which keeps card data off your server and off PaymentHood's. The page is shown in
-      Italian unless you set another language.
-  - q: Can I refund an XPay payment?
-    a: >-
-      Yes. A refund started in PaymentHood returns what is still refundable on the capture, and it
-      settles asynchronously, so the final status arrives a little later. A partial refund is made
-      in your Nexi back office rather than from PaymentHood, and it leaves the payment captured.
-  - q: Can I use XPay for subscriptions or saved cards?
-    a: >-
-      No. PaymentHood takes XPay as a one-off payment and saves no card, so each invoice, a renewal
-      included, is paid by the customer on Nexi's page as it comes due.
-  - q: Can I test before going live?
-    a: >-
-      Yes. Nexi provides a test environment with test cards after you create a free developer
-      account, and PaymentHood has a sandbox mode for XPay alongside it.
-  - q: Does PaymentHood charge extra on top of Nexi for XPay?
-    a: >-
-      No. PaymentHood adds nothing to what your bank and Nexi charge: no percentage, no
-      per-transaction cut, and no volume threshold where that changes. Your bank bills you directly
-      and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a month, which
-      adds white-label checkout branding and nothing to your transaction cost. See <a
-      href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_nexi_xpay.json (faqs.N.a, faqs.N.q)
 
 # CHANGED (3 of 3): the draft proposed a disputes/chargebacks FAQ slot. Nothing opened supports a
 # statement about XPay disputes, so there is none, per the task's own instruction.

@@ -17,7 +17,7 @@ name: Monnify
 slug: monnify
 status: live
 category: regional
-region: Nigeria
+# region: copy in _data/i18n/en/provider_monnify.json
 logo: /assets/images/home/providers-icon/monnify.webp
 accent: "#0e7c3a"
 accent_rgb: "14,124,58"
@@ -25,24 +25,16 @@ accent_text: "#0e7c3a"   # computed: 5.30 on white, 5.03 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Monnify is Moniepoint's payment gateway for Nigerian merchants, built around reserved
-  virtual accounts: each transaction gets its own account number, the customer transfers to it
-  from any bank app, and the payment confirms instantly. Cards, USSD and cash at agent
-  locations sit alongside it.
+# summary: copy in _data/i18n/en/provider_monnify.json
 
-countries:
-  - Nigeria
+# countries: copy in _data/i18n/en/provider_monnify.json (countries.N)
 
 currencies: [NGN]
 
 methods:
-  - label: Bank transfer
-    icon: bank
-    detail: A one-time virtual account number generated per transaction
-  - label: Cards
-    icon: card
-    detail: Verve, Mastercard and Visa with 3-D Secure
+  # detail, label: copy in _data/i18n/en/provider_monnify.json (methods.N.<field>)
+  - icon: bank
+  - icon: card
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -54,35 +46,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Monnify (card and transfer only; contract code named; no signature check; late-payment answer).
-integration:
-  auth: API key and secret key exchanged for a bearer token, plus the contract code each payment is made under, held server-side in PaymentHood
-  webhook: Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status
-  verification: Server-side transaction status re-check against the Monnify API before fulfilment
+# integration: copy in _data/i18n/en/provider_monnify.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: How does the virtual account flow work?
-    a: >-
-      Monnify generates a dedicated account number for that specific transaction. The customer
-      transfers the exact amount from any Nigerian bank app or USSD code, and the payment is
-      matched and confirmed automatically. The account is short-lived — around 40 minutes — so an
-      abandoned checkout does not leave a payable account lying around.
-  - q: What happens if the customer pays after the account expires?
-    a: >-
-      PaymentHood takes the outcome from Monnify's API. If Monnify reports a payment paid after
-      PaymentHood closed it as expired, the payment is kept and held for your review until a
-      person on your team releases it. A transfer short of the amount is held the same way, and
-      one above it counts as paid.
-  - q: Can customers pay in cash?
-    a: >-
-      PaymentHood's Monnify checkout offers card and bank transfer; Monnify's cash payment at
-      Moniepoint agent locations is not one of its methods.
-  - q: Does PaymentHood charge extra on top of Monnify?
-    a: >-
-      No. PaymentHood adds nothing to what Monnify charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. Monnify bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_monnify.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

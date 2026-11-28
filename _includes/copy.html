@@ -1,0 +1,26 @@
+{%- comment -%}
+  Renders one string of copy, as VpnHood.www's copy.html does: every [name] from _data/code.yml
+  becomes its code, and every internal link (href="/...") gets the page's language prefix
+  (ph_href_lang, from header.html), except a link to a page that exists in English only, the legal
+  pages and the blog, which keeps its English address.
+
+    include copy.html s=t.key
+
+  A string with other [placeholders] is filled first, into a capture, and that is passed in. The
+  translator sees only a code's name, never the code, so a host or a folder cannot come back
+  localised. On an English page every prefix is empty.
+{%- endcomment -%}
+{%- assign ph_copy = include.s | replace: 'href="/', ph_href_lang -%}
+{%- if ph_base != '' -%}
+  {%- capture ph_copy_privacy %}href="{{ ph_base }}/privacy.html{% endcapture -%}
+  {%- capture ph_copy_terms %}href="{{ ph_base }}/terms.html{% endcapture -%}
+  {%- capture ph_copy_blog %}href="{{ ph_base }}/blog/{% endcapture -%}
+  {%- assign ph_copy = ph_copy | replace: ph_copy_privacy, 'href="/privacy.html' | replace: ph_copy_terms, 'href="/terms.html' | replace: ph_copy_blog, 'href="/blog/' -%}
+{%- endif -%}
+{%- if ph_copy contains '[' -%}
+  {%- for ph_code in site.data.code -%}
+    {%- assign ph_copy_token = '[' | append: ph_code[0] | append: ']' -%}
+    {%- assign ph_copy = ph_copy | replace: ph_copy_token, ph_code[1] -%}
+  {%- endfor -%}
+{%- endif -%}
+{{ ph_copy -}}

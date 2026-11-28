@@ -5,42 +5,26 @@ name: Payfast
 slug: payfast
 status: live
 category: regional
-region: South Africa
+# region: copy in _data/i18n/en/provider_payfast.json
 logo: /assets/images/home/providers-icon/PayFast-light.webp
 accent: "#e63946"
 accent_rgb: "230,57,70"
 accent_text: "#d2313e"   # WCAG AA on white and .bg-light; see _sass/components/_provider.scss
 
-summary: >-
-  Payfast is a South African payment gateway that lets local businesses accept card payments,
-  Instant EFT, QR-code wallets and buy-now-pay-later through a single hosted checkout. It settles
-  in South African Rand and is one of the most widely supported gateways across South African
-  e-commerce platforms.
+# summary: copy in _data/i18n/en/provider_payfast.json
 
-countries:
-  - South Africa
+# countries: copy in _data/i18n/en/provider_payfast.json (countries.N)
 
 currencies: [ZAR]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Visa and Mastercard credit and debit cards
-  - label: Instant EFT
-    icon: bank
-    detail: Direct bank payment, confirmed in real time
-  - label: QR wallets
-    icon: qr
-    detail: Scan-to-pay via mobile wallet apps
-  - label: Mobicred
-    icon: credit
-    detail: Revolving credit facility, checked out like a card
-  - label: Store cards
-    icon: credit
-    detail: Retailer-issued credit accounts
-  - label: MTN MoMo
-    icon: mobile
-    detail: Mobile money wallet
+  # detail, label: copy in _data/i18n/en/provider_payfast.json (methods.N.<field>)
+  - icon: card
+  - icon: bank
+  - icon: qr
+  - icon: credit
+  - icon: credit
+  - icon: mobile
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -50,42 +34,9 @@ links:
   pricing: https://payfast.io/fees/
 
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/PayFast (credentials, webhook, verification, two answers).
-integration:
-  auth: Merchant ID, merchant key and passphrase, held server-side in PaymentHood; the passphrase signs the checkout form and every API call
-  webhook: ITN (Instant Transaction Notification) received on a PaymentHood URL that carries a secret key. PaymentHood checks neither its signature nor its source IP, so the ITN only identifies the payment and is never trusted for its status
-  verification: Server-side lookup of the payment in Payfast's transaction history, through Payfast's signed API, before an order is marked paid; an ITN alone never marks it paid
+# integration: copy in _data/i18n/en/provider_payfast.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: What is Payfast ITN and why does it matter?
-    a: >-
-      ITN stands for Instant Transaction Notification — the server-to-server callback Payfast sends
-      when a payment completes. It matters because the browser redirect can be tampered with or
-      simply never happen. PaymentHood does not take the ITN's word for the payment either: it uses
-      the ITN only to find the payment, then reads that payment from Payfast's own transaction
-      history through Payfast's signed API, and releases the order only once Payfast lists the
-      money as received.
-  - q: Which currencies does Payfast support?
-    a: >-
-      Payfast settles in South African Rand (ZAR). If you need to charge in other currencies,
-      route those transactions to a different provider in your PaymentHood dashboard — the same
-      checkout integration covers both.
-  - q: Do I need a Payfast account of my own?
-    a: >-
-      Yes. You register directly with Payfast and connect your merchant credentials to PaymentHood.
-      Funds settle from Payfast into your own bank account; PaymentHood never holds merchant money.
-  - q: Can I use Payfast and another South African provider at the same time?
-    a: >-
-      Yes — that is the main reason to run Payfast behind PaymentHood. You can offer Payfast beside
-      a different provider, such as Ozow for Instant EFT, without touching your store's checkout:
-      each is its own option at checkout, and the customer picks one. PaymentHood sends the
-      customer to Payfast's page with the methods your Payfast account offers.
-  - q: Does PaymentHood add a fee on top of Payfast?
-    a: >-
-      No. PaymentHood adds nothing to what Payfast charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. Payfast bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_payfast.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

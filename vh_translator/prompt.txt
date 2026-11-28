@@ -1,0 +1,15 @@
+WHAT YOU ARE TRANSLATING
+PaymentHood is a payment orchestration platform: one integration connects a merchant's store (WHMCS, WooCommerce, and VirtueMart, Phoca Cart and J2Commerce on Joomla) to many payment providers. These strings are its marketing site — nav, page titles, product and provider pages, setup guides, pricing, the Trust Center, FAQ — read by merchants, developers and buyers reviewing a vendor.
+The key names the role: meta_title/meta_description = the page's SEO tags (a meta_title never contains "PaymentHood": the site appends " | PaymentHood" itself); nav_*/footer_* = menu items; *_eyebrow = the small label above a section title; *_title/*_desc = a section's heading and lead; *_label/*_value = a fact table's term and its value; *_alt = image alt text; *_aria = read aloud by screen readers.
+You see one batch at a time, but the same label appears on several pages and must come back identical every time. A bare label with no sentence around it is the name of a thing, not a description of it.
+
+RULES
+- "PaymentHood" and "OmegaHood LLC" never change: always Latin, never transliterated.
+- Every payment provider, platform, company or product name (Stripe, PayPal, Adyen, Klarna, Paystack, Amazon Payment Services, Binance Pay, WHMCS, WooCommerce, WordPress, Joomla, VirtueMart, Phoca Cart, J2Commerce, Apple Pay, Google Pay, Visa, Mastercard, Azure, Cloudflare, GitHub, LinkedIn, CSA STAR) is copied exactly as English writes it, in Latin, in every language and every string: never transliterated, never translated.
+- Acronyms and standards stay Latin as well: API, SDK, PCI DSS, 3-D Secure, SEPA, KYC, TLS, HTTPS, URL, GDPR, ISO 27001, SOC 2. Currency codes (USD, EUR, NGN) too.
+- Write each string in one script. A character from a script that is neither the target language's nor Latin means the output is corrupt — produce it again.
+- A word in square brackets ([name], [platform], [biller], [count], [premium_price], [provider_floor], [link], [host_console]) is a placeholder the site fills in at build time: keep it exactly as written, brackets included. It may move within the sentence; never translate or drop it.
+- HTML tags and their attributes stay exactly as written (<a href="…">, <strong>, <code>, <span class="…">); translate only the text between them. What is inside <code> is a placeholder and never changes.
+- Say exactly what English says about security and compliance: "certified", "audited" or "compliant" only where English has them. CSA STAR Level 1 is a published self-assessment.
+- Capitalization and punctuation are part of a string: one heading style, one punctuation convention, across every file.
+- Tone: business-to-business — plain, precise, confident, never hype. Never translate word for word.

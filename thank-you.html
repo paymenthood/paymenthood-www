@@ -1,12 +1,13 @@
 ---
 layout: none
-title: Thank You!
-description: We've received your message and will get back to you shortly.
+i18n: thank_you
 noindex: true
 sitemap: false
 ---
 
 {% include header-secondary.html %}
+{% assign ph_lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[ph_lang][page.i18n] %}
 
 <main id="main-content">
   <div class="container">
@@ -23,9 +24,9 @@ sitemap: false
 
           <!-- Thank You Message -->
           <div class="section-head section-head-sm wide-auto-sm animated" data-animate="fadeInUp" data-delay=".2">
-            <h2 class="title-thin txt-blue-600">Message Sent Successfully!</h2>
+            <h2 class="title-thin txt-blue-600">{{ t.main_content_title }}</h2>
             <p class="txt-blue-400 fs-5 mb-4">
-              Thank you for reaching out to us. We've received your message and our team will get back to you shortly.
+              {{ t.main_content_desc }}
             </p>
           </div>
 
@@ -34,50 +35,50 @@ sitemap: false
             <div class="col-md-6">
               <div class="bg-blue-30 p-4 rounded h-100">
                 <em class="fas fa-clock txt-blue-200 mb-3" style="font-size: 32px;"></em>
-                <h3 class="txt-blue-600 mb-2 h5">Quick Response</h3>
-                <p class="txt-blue-400 mb-0">We typically respond within 24 hours during business days.</p>
+                <h3 class="txt-blue-600 mb-2 h5">{{ t.main_content_heading }}</h3>
+                <p class="txt-blue-400 mb-0">{{ t.main_content_text }}</p>
               </div>
             </div>
             <div class="col-md-6">
               <div class="bg-blue-30 p-4 rounded h-100">
                 <em class="fas fa-headset txt-blue-200 mb-3" style="font-size: 32px;"></em>
-                <h3 class="txt-blue-600 mb-2 h5">Expert Support</h3>
-                <p class="txt-blue-400 mb-0">Our team is ready to help with any questions you may have.</p>
+                <h3 class="txt-blue-600 mb-2 h5">{{ t.main_content_heading_2 }}</h3>
+                <p class="txt-blue-400 mb-0">{{ t.main_content_text_2 }}</p>
               </div>
             </div>
           </div>
 
           <!-- Contact Info -->
           <div class="bg-gray-200 p-4 rounded animated" data-animate="fadeInUp" data-delay=".4">
-            <h3 class="txt-blue-600 mb-3 h6">Need immediate assistance?</h3>
+            <h3 class="txt-blue-600 mb-3 h6">{{ t.main_content_heading_3 }}</h3>
             <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
               <div class="d-flex align-items-center gap-2">
                 <em class="fas fa-envelope txt-blue-200"></em>
-                <span class="txt-blue-400">sales@paymenthood.com</span>
+                <span class="txt-blue-400">{{ t.main_content_label }}</span>
               </div>
               <div class="d-none d-sm-block txt-blue-400">|</div>
               <div class="d-flex align-items-center gap-2">
                 <em class="fas fa-envelope txt-blue-200"></em>
-                <span class="txt-blue-400">support@paymenthood.com</span>
+                <span class="txt-blue-400">{{ t.main_content_label_2 }}</span>
               </div>
             </div>
           </div>
 
           <!-- Action Buttons -->
           <div class="mt-5 animated" data-animate="fadeInUp" data-delay=".5">
-            <p class="txt-blue-400 mb-4">While you wait for our reply, here is where most people go next.</p>
+            <p class="txt-blue-400 mb-4">{{ t.main_content_text_3 }}</p>
             <div class="d-flex flex-wrap justify-content-center gap-3">
-              <a href="/integrations/" class="vh-btn btn-blue-300">
-                <span>Browse Integrations</span><em class="ti ti-arrow-right ps-2"></em>
+              <a href="{{ ph_base }}/integrations/" class="vh-btn btn-blue-300">
+                <span>{{ t.main_content_label_3 }}</span><em class="ti ti-arrow-right ps-2"></em>
               </a>
               <a href="https://docs.paymenthood.com/" target="_blank" rel="noopener" class="vh-btn btn-blue-100">
-                <span>Read the Docs</span><span class="visually-hidden"> (opens in new tab)</span><em class="ti ti-arrow-top-right ps-2"></em>
+                <span>{{ t.main_content_label_4 }}</span><span class="visually-hidden"> {{ t.main_content_label_5 }}</span><em class="ti ti-arrow-top-right ps-2"></em>
               </a>
-              <a href="/trust-center/" class="vh-btn btn-blue-100">
-                <span>Trust Center</span><em class="ti ti-arrow-right ps-2"></em>
+              <a href="{{ ph_base }}/trust-center/" class="vh-btn btn-blue-100">
+                <span>{{ t.main_content_label_6 }}</span><em class="ti ti-arrow-right ps-2"></em>
               </a>
-              <a href="/" class="vh-btn btn-blue-100">
-                <span>Back to Home</span><em class="ti ti-arrow-right ps-2"></em>
+              <a href="{{ ph_base }}/" class="vh-btn btn-blue-100">
+                <span>{{ t.main_content_label_7 }}</span><em class="ti ti-arrow-right ps-2"></em>
               </a>
             </div>
           </div>

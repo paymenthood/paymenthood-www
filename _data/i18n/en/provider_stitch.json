@@ -1,0 +1,22 @@
+{
+  "meta_title": "Stitch Pay by Bank Integration",
+  "meta_description": "Add the Stitch payment gateway to WooCommerce, WHMCS and more with one free PaymentHood plugin — South Africa, no extra transaction fee.",
+  "region": "South Africa",
+  "summary": "Stitch is a South African payments platform built around direct bank APIs. A single Stitch integration reaches cards, manual and direct EFT, the bank-native rails such as Capitec Pay, Absa Pay and Nedbank Direct, plus the mobile wallets and buy-now-pay-later options South African shoppers expect — without the merchant negotiating a separate integration with each bank.",
+  "countries.1": "South Africa",
+  "methods.1.label": "Bank APIs",
+  "methods.1.detail": "Pay by bank, where the customer picks their bank on Stitch's page and authorises the payment from their own account",
+  "integration.auth": "OAuth client ID and client secret, exchanged for an access token, plus the bank account payments are paid into (account name, bank and account number), all held server-side in PaymentHood",
+  "integration.webhook": "Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so the payload only identifies the payment and is never trusted for its status",
+  "integration.verification": "Server-side payment status re-check against Stitch before fulfilment",
+  "faqs.1.q": "What does Stitch do that a normal card gateway does not?",
+  "faqs.1.a": "Stitch connects directly to South African bank APIs, so a customer can pay from inside their own bank's authentication flow — Capitec Pay, Absa Pay or Nedbank Direct EFT — rather than entering card details. Bank-native rails typically authorise at a higher rate than cards in South Africa, which is the practical reason to offer them.",
+  "faqs.2.q": "Why route Stitch through PaymentHood rather than integrating it directly?",
+  "faqs.2.a": "Two reasons. First, you keep the option of adding or swapping providers later without rebuilding your checkout. Second, PaymentHood handles the parts every direct integration has to rebuild anyway — idempotency and server-side re-verification against Stitch's API. If you will only ever use Stitch, a direct integration is a reasonable choice.",
+  "faqs.3.q": "Does Stitch support recurring payments?",
+  "faqs.3.a": "Stitch offers DebiCheck authenticated debit orders for recurring collection, but PaymentHood's Stitch connection does not use them. It takes one-time pay-by-bank payments: every payment, a renewal invoice included, is paid by the customer on Stitch's page.",
+  "faqs.4.q": "Which currencies does Stitch support?",
+  "faqs.4.a": "South African Rand (ZAR). For cross-border currencies, add a second provider in your PaymentHood dashboard and route by currency; your checkout integration does not change.",
+  "faqs.5.q": "Does PaymentHood charge on top of Stitch's fees?",
+  "faqs.5.a": "No. PaymentHood adds nothing to what Stitch charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Stitch bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing.html\" class=\"txt-blue-100\">PaymentHood pricing</a>."
+}

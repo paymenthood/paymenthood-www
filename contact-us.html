@@ -1,7 +1,6 @@
 ---
 layout: none
-title: Contact Us
-description: Any question? Reach out to us and we'll get back to you shortly.
+i18n: contact_us
 nav_active: contact
 # Outage switch for the contact form. true = show a "temporarily unavailable" notice with the
 # email addresses and disable every control. Flip it whenever the form provider is down.
@@ -9,6 +8,8 @@ contact_form_down: false
 ---
 
 {% include header-secondary.html %}
+{% assign ph_lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[ph_lang][page.i18n] %}
 
 <style>
   .bg-green-300 {
@@ -26,9 +27,9 @@ contact_form_down: false
           data-animate="fadeInLeft"
           data-delay=".1"
         >
-          <h2 class="title-thin txt-blue-600">Get In Touch</h2>
+          <h2 class="title-thin txt-blue-600">{{ t.main_content_title }}</h2>
           <p class="txt-blue-300">
-            Any question? Reach out to us and we'll get back to you shortly
+            {{ t.main_content_desc }}
           </p>
         </div>
         
@@ -41,9 +42,9 @@ contact_form_down: false
                 <em class="fas fa-envelope text-white" style="font-size: 20px;"></em>
               </div>
               <div>
-                <h3 class="txt-blue-600 mb-1 fw-semibold h6">Sales Inquiries</h3>
+                <h3 class="txt-blue-600 mb-1 fw-semibold h6">{{ t.main_content_heading }}</h3>
                 <a href="mailto:sales@paymenthood.com" class="txt-blue-400 text-decoration-none">
-                  sales@paymenthood.com
+                  {{ t.main_content_link }}
                 </a>
               </div>
             </div>
@@ -56,9 +57,9 @@ contact_form_down: false
                 <em class="fas fa-headset text-white" style="font-size: 20px;"></em>
               </div>
               <div>
-                <h3 class="txt-blue-600 mb-1 fw-semibold h6">Customer Support</h3>
+                <h3 class="txt-blue-600 mb-1 fw-semibold h6">{{ t.main_content_heading_2 }}</h3>
                 <a href="mailto:support@paymenthood.com" class="txt-blue-400 text-decoration-none">
-                  support@paymenthood.com
+                  {{ t.main_content_link_2 }}
                 </a>
               </div>
             </div>
@@ -70,10 +71,9 @@ contact_form_down: false
           <div class="d-flex align-items-start gap-3">
             <em class="fas fa-info-circle txt-blue-200 mt-1" style="font-size: 24px;"></em>
             <div>
-              <h3 class="txt-blue-600 mb-2 h6">Response Time</h3>
+              <h3 class="txt-blue-600 mb-2 h6">{{ t.main_content_heading_3 }}</h3>
               <p class="txt-blue-400 mb-0 small">
-                We typically respond within 24 hours during business days. 
-                For urgent matters, please specify in your message.
+                {{ t.main_content_text }}
               </p>
             </div>
           </div>
@@ -110,10 +110,7 @@ contact_form_down: false
           {%- if page.contact_form_down %}
           <div class="warning-box mt-0 mb-4" role="status">
             <em class="fas fa-exclamation-triangle me-2" aria-hidden="true"></em>
-            <strong>Our contact form is temporarily unavailable.</strong>
-            Please email <a href="mailto:support@paymenthood.com" class="txt-blue-200 fw-semibold">support@paymenthood.com</a>
-            for support or <a href="mailto:sales@paymenthood.com" class="txt-blue-200 fw-semibold">sales@paymenthood.com</a> for sales,
-            and we'll get back to you as usual.
+            {{ t.main_content_text_2 }}
           </div>
           {%- endif %}
           {%- comment -%}
@@ -126,19 +123,19 @@ contact_form_down: false
             {%- for e in site.data.providers -%}{%- if e[1].status == 'on-request' -%}{{ e[1].slug | jsonify }}:{{ e[1].name | jsonify }},{%- endif -%}{%- endfor -%}
           {%- endcapture -%}
           {%- assign request_providers = request_providers | prepend: '{' | append: '}' | replace: ',}', '}' %}
-          <form id="contact-form" action="https://formspree.io/f/xrpbjjrk" method="POST" data-request-providers="{{ request_providers | escape }}">
+          <form id="contact-form" action="https://formspree.io/f/xrpbjjrk" method="POST" data-request-providers="{{ request_providers | escape }}" data-ph-success="{{ ph_base }}/thank-you.html" data-ph-request-message="{{ t.form_request_message }}" data-ph-sending="{{ t.form_sending }}" data-ph-field-name="{{ t.form_field_name }}" data-ph-field-email="{{ t.form_field_email }}" data-ph-field-message="{{ t.form_field_message }}" data-ph-and="{{ t.form_fields_and }}" data-ph-check="{{ t.form_check }}" data-ph-kept="{{ t.form_kept }}" data-ph-retry="{{ t.form_retry }}" data-ph-failed="{{ t.form_failed }}" data-ph-unreachable="{{ t.form_unreachable }}">
             <fieldset{% if page.contact_form_down %} disabled{% endif %}>
             <!-- Name Field -->
             <div class="mb-4 animated" data-animate="fadeInUp" data-delay=".3">
               <label for="name" class="form-label txt-blue-600 fw-semibold mb-2">
-                <em class="fas fa-user me-2 txt-blue-200"></em>Full Name
+                <em class="fas fa-user me-2 txt-blue-200"></em>{{ t.contact_form_label }}
               </label>
               <input 
                 type="text" 
                 id="name"
                 name="name" 
                 class="form-control form-control-lg" 
-                placeholder="Enter your full name" 
+                placeholder="{{ t.name_placeholder }}" 
                 required 
               />
             </div>
@@ -146,14 +143,14 @@ contact_form_down: false
             <!-- Email Field -->
             <div class="mb-4 animated" data-animate="fadeInUp" data-delay=".4">
               <label for="email" class="form-label txt-blue-600 fw-semibold mb-2">
-                <em class="fas fa-envelope me-2 txt-blue-200"></em>Email Address
+                <em class="fas fa-envelope me-2 txt-blue-200"></em>{{ t.contact_form_label_2 }}
               </label>
               <input 
                 type="email" 
                 id="email"
                 name="email" 
                 class="form-control form-control-lg" 
-                placeholder="your.email@example.com" 
+                placeholder="{{ t.email_placeholder }}" 
                 required 
               />
             </div>
@@ -161,7 +158,7 @@ contact_form_down: false
             <!-- Message Field -->
             <div class="mb-4 animated" data-animate="fadeInUp" data-delay=".6">
               <label for="message" class="form-label txt-blue-600 fw-semibold mb-2">
-                <em class="fas fa-comment-dots me-2 txt-blue-200"></em>Message
+                <em class="fas fa-comment-dots me-2 txt-blue-200"></em>{{ t.contact_form_label_3 }}
               </label>
               <textarea 
                 id="message"
@@ -176,7 +173,7 @@ contact_form_down: false
             <!-- Honeypot. Hidden from people, filled in by bots; Formspree silently drops any
                  submission that carries a value here. Not type="hidden": bots skip those. -->
             <div class="visually-hidden" aria-hidden="true">
-              <label for="_gotcha">Website</label>
+              <label for="_gotcha">{{ t.contact_form_label_4 }}</label>
               <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
             </div>
 
@@ -186,15 +183,15 @@ contact_form_down: false
             <!-- Send failure. Shown by contact-form.js; the fields above keep their text. -->
             <div id="contact-error" class="warning-box mt-0 mb-4 d-none" role="alert" tabindex="-1">
               <p class="fw-semibold mb-1">
-                <em class="fas fa-exclamation-triangle me-2" aria-hidden="true"></em>Your message wasn't sent.
+                <em class="fas fa-exclamation-triangle me-2" aria-hidden="true"></em>{{ t.contact_error_text }}
               </p>
               <p id="contact-error-detail" class="small mb-2"></p>
               <div class="d-flex flex-wrap gap-3 small">
                 <a id="contact-error-mail" href="mailto:support@paymenthood.com" class="txt-blue-200 fw-semibold">
-                  <em class="fas fa-envelope me-1" aria-hidden="true"></em>Email it to support@paymenthood.com
+                  <em class="fas fa-envelope me-1" aria-hidden="true"></em>{{ t.contact_error_mail_link }}
                 </a>
                 <button type="button" id="contact-copy" class="bg-transparent border-0 p-0 txt-blue-200 fw-semibold">
-                  <em class="fas fa-copy me-1" aria-hidden="true"></em><span>Copy my message</span>
+                  <em class="fas fa-copy me-1" aria-hidden="true"></em><span>{{ t.contact_copy_label }}</span>
                 </button>
               </div>
             </div>
@@ -202,7 +199,7 @@ contact_form_down: false
             <!-- Submit Button -->
             <div class="text-end animated" data-animate="fadeInUp" data-delay=".7">
               <button type="submit" id="contact-submit" class="vh-btn btn-blue-300 border-0 btn-lg px-5 py-3">
-                <em class="fas fa-paper-plane me-2"></em>Send Message
+                <em class="fas fa-paper-plane me-2"></em>{{ t.contact_submit_button }}
               </button>
             </div>
             </fieldset>

@@ -17,7 +17,7 @@ name: PayTabs
 slug: paytabs
 status: live
 category: regional
-region: MENA
+# region: copy in _data/i18n/en/provider_paytabs.json
 logo: /assets/images/home/providers-icon/paytabs.webp
 accent: "#d81e34"
 accent_rgb: "216,30,52"
@@ -25,36 +25,18 @@ accent_text: "#d81e34"   # computed: 5.05 on white, 4.79 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  PayTabs is a MENA payment gateway covering the Gulf plus Egypt, Jordan and Iraq. It combines
-  international cards with the region's local schemes and wallets — mada, KNET, STC Pay — and
-  the instalment products such as valu and Tabby that carry real weight in Egyptian and Gulf
-  checkouts.
+# summary: copy in _data/i18n/en/provider_paytabs.json
 
-countries:
-  - Saudi Arabia
-  - United Arab Emirates
-  - Egypt
-  - Kuwait
-  - Oman
-  - Jordan
-  - Iraq
+# countries: copy in _data/i18n/en/provider_paytabs.json (countries.N)
 
 currencies: [AED, USD, EUR, GBP]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Visa, Mastercard, American Express, mada, UnionPay and Maestro
-  - label: Digital wallets
-    icon: wallet
-    detail: Apple Pay, Samsung Pay and STC Pay
-  - label: Local methods
-    icon: link
-    detail: KNET, valu, aman and Meeza QR
-  - label: Buy now, pay later
-    icon: bnpl
-    detail: Tabby and regional instalment options
+  # detail, label: copy in _data/i18n/en/provider_paytabs.json (methods.N.<field>)
+  - icon: card
+  - icon: wallet
+  - icon: link
+  - icon: bnpl
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -66,32 +48,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/PayTabs (region, no callback, AED, USD, EUR and GBP).
-integration:
-  auth: Profile ID and server key, plus your profile's PayTabs region (UAE when left empty), held server-side in PaymentHood
-  webhook: No callback is used; PaymentHood asks PayTabs for none and reads each payment's transactions from the PayTabs API instead
-  verification: Server-side transaction query against the PayTabs API before fulfilment
+# integration: copy in _data/i18n/en/provider_paytabs.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: PayTabs or Tap — which for the Gulf?
-    a: >-
-      They overlap heavily. PayTabs reaches further into Egypt, Jordan and Iraq; Tap is strongest
-      in Kuwait and Saudi Arabia. The honest answer is to compare the quoted rates for your own
-      market and volume — and behind PaymentHood you can run both and route between them.
-  - q: Which countries does PayTabs cover?
-    a: >-
-      Saudi Arabia, the UAE, Egypt, Kuwait, Oman, Jordan and Iraq, each in its local currency plus
-      USD. Through PaymentHood, a PayTabs payment is in AED, USD, EUR or GBP.
-  - q: Does it support instalments?
-    a: >-
-      Yes — valu and aman in Egypt and Tabby in the Gulf. These matter more in the region than
-      they do in Europe, and a checkout without them will underperform on higher-value baskets.
-  - q: Does PaymentHood charge extra on top of PayTabs?
-    a: >-
-      No. PaymentHood adds nothing to what PayTabs charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. PayTabs bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_paytabs.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

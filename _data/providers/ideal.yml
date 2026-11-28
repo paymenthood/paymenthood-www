@@ -20,7 +20,7 @@ status: live            # live | on-request | development; see the STATUS note i
 # integrations/*/ideal/index.html pages. Bizum and Bancontact stay `development`
 # — their artwork is still outstanding.
 category: regional
-region: Netherlands
+# region: copy in _data/i18n/en/provider_ideal.json
 
 # Confirmed against the delivered artwork: sampling the opaque pixels of ideal.png
 # gives #cd0069/#cd0065, so the published brand value below is right to within a
@@ -32,24 +32,16 @@ accent: "#cc0066"
 accent_rgb: "204,0,102"
 accent_text: "#b8005c"   # WCAG AA on white and .bg-light; see _sass/components/_provider.scss
 
-summary: >-
-  iDEAL is the Dutch bank-transfer scheme and the way most online payments in the Netherlands are
-  made. The customer picks their bank at checkout and authorises the payment inside their own
-  banking session, so no card is involved and there is nothing card-shaped for the merchant to
-  store. PaymentHood reaches iDEAL through PPRO's Global API, as a browser redirect.
+# summary: copy in _data/i18n/en/provider_ideal.json
 
-countries:
-  - Netherlands
+# countries: copy in _data/i18n/en/provider_ideal.json (countries.N)
 
 currencies: [EUR]
 
 methods:
-  - label: Bank redirect
-    icon: bank
-    detail: Customer authorises the payment inside their own Dutch bank's session
-  - label: Refunds
-    icon: recurring
-    detail: Refundable through the same scheme for up to a year after the payment
+  # detail, label: copy in _data/i18n/en/provider_ideal.json (methods.N.<field>)
+  - icon: bank
+  - icon: recurring
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -64,38 +56,9 @@ links:
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual provider implementation, not to PPRO's docs.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Ppro (no signature check on notices; each charge's notices name the payment).
-integration:
-  auth: PPRO Global API bearer key plus a Merchant-Id header, held server-side in PaymentHood and never exposed to the storefront — sandbox and live keys are separate, and each is rejected by the other environment
-  webhook: Sent for each charge to the payment profile's own PaymentHood address, which carries a per-profile secret key. PaymentHood checks no PPRO-Signature, even with a signing secret saved in the profile, so a notice only names the payment and is never trusted for its status
-  verification: Status comes from re-reading the charge at PPRO rather than from the callback — a notice only names the payment, so the server-side read of the charge is what authorises fulfilment
+# integration: copy in _data/i18n/en/provider_ideal.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: Why is iDEAL worth offering to Dutch customers?
-    a: >-
-      Because it is what Dutch shoppers expect to see. Paying by bank is the default habit in the
-      Netherlands, and a checkout that offers only cards asks people to change how they normally
-      pay — which is where carts get abandoned.
-  - q: Is there a maximum iDEAL payment amount?
-    a: >-
-      Not one the scheme publishes. The ceiling on an iDEAL payment is set by the consumer's own
-      bank, so it varies from customer to customer rather than by merchant, and cannot be known in
-      advance at checkout.
-  - q: Can I authorise now and capture later?
-    a: >-
-      No. iDEAL has no separate capture step at all — the payment completes in a single redirect.
-      Refunds are supported, back through the same scheme for up to a year after the payment.
-  - q: How does PaymentHood confirm the payment?
-    a: >-
-      By re-reading the charge at PPRO rather than by trusting an inbound callback. PPRO sends each
-      charge's notices to your payment profile's own PaymentHood address, and a notice only tells
-      PaymentHood which payment to read: its signature is not checked, so the server-side check is
-      what releases the order.
-  - q: Does PaymentHood charge extra on top of iDEAL?
-    a: >-
-      No. PaymentHood adds nothing to your processing cost: no percentage, no per-transaction cut,
-      and no volume threshold where that changes. PaymentHood's only paid plan is Premium at $29 a
-      month, which adds white-label checkout branding and nothing to your transaction cost. See
-      <a href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_ideal.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-15

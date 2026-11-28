@@ -1,12 +1,13 @@
 ---
 layout: none
+i18n: integrations_whmcs_installation
 redirect_from: /whmcs/installation/
 nav_active: integrations
-title: "WHMCS Payment Gateway: Installation Guide"
-description: "Install the PaymentHood payment gateway module in WHMCS in under five minutes. Download, upload, activate — then start taking payments."
 ---
 
 {% include header-secondary.html %}
+{% assign ph_lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[ph_lang][page.i18n] %}
 <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
 {% include breadcrumb.html %}
 
@@ -18,34 +19,34 @@ description: "Install the PaymentHood payment gateway module in WHMCS in under f
                 <div class="col-lg-6">
                     <div class="mb-3">
                         <span class="plugin-hero-badge animated" data-animate="fadeInUp" data-delay=".1">
-                            <i class="fas fa-plug"></i> WHMCS Integration
+                            <i class="fas fa-plug"></i> {{ t.hero_section_label }}
                         </span>
                     </div>
                     <h2 class="display-4 fw-bold mb-4 animated" data-animate="fadeInUp" data-delay=".2">
-                        PaymentHood for WHMCS
+                        {{ t.hero_section_title }}
                     </h2>
                     <p class="lead mb-4 animated" data-animate="fadeInUp" data-delay=".3">
-                        Accept payments through {{ site.provider_floor }} payment providers with a single integration. Install in under 5 minutes and start processing payments instantly.
+                        {{ t.hero_section_desc | replace: '[provider_floor]', site.provider_floor }}
                     </p>
                     <div class="d-flex flex-wrap gap-3 align-items-center animated" data-animate="fadeInUp" data-delay=".4">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/latest/download/paymenthood-whmcs.zip"
                            class="vh-btn btn-xl btn-green-300 no-change">
                             <i class="fas fa-download me-2"></i>
-                            Download Module
+                            {{ t.hero_section_link }}
                         </a>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WHMCS" 
                            target="_blank" rel="noopener"
                            class="vh-btn btn-xl btn-green-300 vh-btn-outline no-change">
                             <i class="fab fa-github me-2"></i>
-                            View on GitHub<span class="visually-hidden"> (opens in new tab)</span>
+                            {{ t.hero_section_link_2 }}
                         </a>
                     </div>
                     <div class="mt-4 d-flex align-items-center gap-3 animated" data-animate="fadeInUp" data-delay=".5">
                         <span class="badge bg-white text-dark px-3 py-2">
-                            <strong>Version:</strong> 1.2.0
+                            {{ t.hero_section_label_2 }}
                         </span>
                         <span class="badge bg-white text-dark px-3 py-2">
-                            <i class="fas fa-star text-warning"></i> Free & Open Source
+                            <i class="fas fa-star text-warning"></i> {{ t.hero_section_label_3 }}
                         </span>
                     </div>
                 </div>
@@ -62,96 +63,82 @@ description: "Install the PaymentHood payment gateway module in WHMCS in under f
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <div class="section-head text-center mb-5">
-                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">Installation Guide</h2>
-                        <p class="txt-blue-400 animated" data-animate="fadeInUp" data-delay=".2">Follow these simple steps to install PaymentHood in your WHMCS</p>
+                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">{{ t.installation_guide_title }}</h2>
+                        <p class="txt-blue-400 animated" data-animate="fadeInUp" data-delay=".2">{{ t.installation_guide_desc }}</p>
                     </div>
 
                     <!-- Step 1 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".2">
                         <span class="step-number">1</span>
-                        <h3 class="txt-blue-600 mb-3 h4">Download the Module</h3>
-                        <p class="txt-blue-400 mb-3">Download the latest PaymentHood WHMCS module from GitHub releases.</p>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading }}</h3>
+                        <p class="txt-blue-400 mb-3">{{ t.installation_guide_text }}</p>
                         <div class="info-box mt-3">
                             <i class="fas fa-info-circle me-2"></i>
-                            <strong>Tip:</strong> Always download the latest version for the newest features and security updates.
+                            {{ t.installation_guide_text_2 }}
                         </div>
                     </div>
 
                     <!-- Step 2 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".3">
                         <span class="step-number">2</span>
-                        <h3 class="txt-blue-600 mb-3 h4">Extract & Upload Files</h3>
-                        <p class="txt-blue-400 mb-3">Extract the downloaded ZIP file and upload its <code>modules/</code> and <code>includes/</code> folders to your WHMCS root directory. The module consists of a payment gateway module, an addon module, automation hooks, and a transactions report.</p>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_2 }}</h3>
+                        <p class="txt-blue-400 mb-3">{% include copy.html s=t.installation_guide_text_3 %}</p>
                         <div class="code-block">
-# Upload structure:<br>
-/your-whmcs-root/<br>
-├── includes/<br>
-│   └── hooks/<br>
-│       └── paymenthood-*.php<br>
-├── modules/<br>
-│   ├── addons/<br>
-│   │   └── paymenthood/<br>
-│   ├── gateways/<br>
-│   │   ├── callback/paymenthood.php<br>
-│   │   ├── paymenthood/<br>
-│   │   └── paymenthood.php<br>
-│   └── reports/<br>
-│       └── paymenthood_transactions.php<br>
-└── ...
+{{ t.installation_guide_text_4 }}
                         </div>
                         <div class="warning-box">
                             <i class="fas fa-exclamation-triangle me-2"></i>
-                            <strong>Important:</strong> Upload <em>all</em> folders to the WHMCS root directory, not a subdirectory. The gateway module reports an installation error if the addon or hook files are missing.
+                            {{ t.installation_guide_text_5 }}
                         </div>
                     </div>
 
                     <!-- Step 3 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".4">
                         <span class="step-number">3</span>
-                        <h3 class="txt-blue-600 mb-3 h4">Activate Payment Gateway</h3>
-                        <p class="txt-blue-400 mb-3">Navigate to <strong>System Settings → Payment Gateways</strong> in your WHMCS admin panel.</p>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_3 }}</h3>
+                        <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_6 }}</p>
                         <ol class="txt-blue-400">
-                            <li>Visit <strong>Apps & Integration</strong></li>
-                            <li>In the search box, search for <strong>PaymentHood</strong></li>
-                            <li>Select PaymentHood from the results</li>
+                            <li>{{ t.installation_guide_item }}</li>
+                            <li>{{ t.installation_guide_item_2 }}</li>
+                            <li>{{ t.installation_guide_item_3 }}</li>
                         </ol>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/whmcs/select-paymenthood-gateway.png' | relative_url }}" alt="Select PaymentHood Gateway" loading="lazy">
+                            <img src="{{ '/assets/images/whmcs/select-paymenthood-gateway.png' | relative_url }}" alt="{{ t.installation_guide_alt }}" loading="lazy">
                         </div>
                     </div>
 
                     <!-- Step 4 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".5">
                         <span class="step-number">4</span>
-                        <h3 class="txt-blue-600 mb-3 h4">Activate PaymentHood Gateway</h3>
-                        <p class="txt-blue-400 mb-3">Click the "Activate" button to enable PaymentHood in your WHMCS.</p>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_4 }}</h3>
+                        <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_7 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway.png' | relative_url }}" alt="Activate PaymentHood Gateway" loading="lazy">
+                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway.png' | relative_url }}" alt="{{ t.installation_guide_alt_2 }}" loading="lazy">
                         </div>
                     </div>
 
                     <!-- Step 5 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".6">
                         <span class="step-number">5</span>
-                        <h3 class="txt-blue-600 mb-3 h4">Sign Up with Gmail</h3>
-                        <p class="txt-blue-400 mb-3">After activation, you'll be redirected to PaymentHood for easy sign-up using your Gmail account. Once completed, you'll automatically return to WHMCS.</p>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_5 }}</h3>
+                        <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_8 }}</p>
                         <div class="info-box">
                             <i class="fas fa-info-circle me-2"></i>
-                            <strong>Quick Setup:</strong> Sign up with just one click using your Gmail account. No complex forms or long registration process.
+                            {{ t.installation_guide_text_9 }}
                         </div>
                     </div>
 
                     <!-- Step 6 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".7">
                         <span class="step-number">6</span>
-                        <h3 class="txt-blue-600 mb-3 h4">Gateway Ready to Use</h3>
-                        <p class="txt-blue-400 mb-3">Your PaymentHood gateway is now activated and configured. Both sandbox and live apps have been automatically created and are ready to use.</p>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_6 }}</h3>
+                        <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_10 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway-by-console.png' | relative_url }}" alt="PaymentHood Gateway Activated" loading="lazy">
+                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway-by-console.png' | relative_url }}" alt="{{ t.installation_guide_alt_3 }}" loading="lazy">
                         </div>
                         <div class="success-box">
                             <i class="fas fa-check-circle me-2"></i>
-                            <strong>All Set!</strong> Your sandbox and live apps have been created automatically. Simply define your gateway settings and start accepting payments.
+                            {{ t.installation_guide_text_11 }}
                         </div>
                     </div>
                 </div>
@@ -164,21 +151,21 @@ description: "Install the PaymentHood payment gateway module in WHMCS in under f
         <div class="container text-center">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <h2 class="mb-4 animated" data-animate="fadeInUp" data-delay=".1">Ready to Get Started?</h2>
+                    <h2 class="mb-4 animated" data-animate="fadeInUp" data-delay=".1">{{ t.cta_section_title }}</h2>
                     <p class="lead mb-4 animated" data-animate="fadeInUp" data-delay=".2">
-                        Download the PaymentHood WHMCS module and start accepting payments in minutes.
+                        {{ t.cta_section_desc }}
                     </p>
                     <div class="d-flex flex-wrap gap-3 justify-content-center animated" data-animate="fadeInUp" data-delay=".3">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/latest/download/paymenthood-whmcs.zip" 
                            class="vh-btn btn-xl btn-green-300 no-change">
                             <i class="fas fa-download me-2"></i>
-                            Download Module
+                            {{ t.cta_section_link }}
                         </a>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WHMCS" 
                            target="_blank" rel="noopener"
                            class="vh-btn btn-xl btn-outline-light no-change">
                             <i class="fab fa-github me-2"></i>
-                            GitHub<span class="visually-hidden"> (opens in new tab)</span>
+                            {{ t.cta_section_link_2 }}
                         </a>
                     </div>
                 </div>

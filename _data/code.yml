@@ -1,0 +1,16 @@
+# Code in a sentence (a host, a file type, a folder, an extension's type or element, a keyword), as
+# VpnHood.www's _data/code.yml: the copy in _data/i18n/ holds <code>[name]</code>, and
+# _includes/copy.html puts the code in, so the translator never sees it and cannot localise a word
+# of it. Never write code into _data/i18n/.
+host_www: www.paymenthood.com
+host_console: console.paymenthood.com
+host_docs: docs.paymenthood.com
+zip: .zip
+j2commerce_type: j2commerce
+j2commerce_element: payment_paymenthood
+vmpayment_type: vmpayment
+vmpayment_element: paymenthood
+vmpayment_method: plg_vmpayment_paymenthood
+whmcs_modules: modules/
+whmcs_includes: includes/
+if_keyword: if

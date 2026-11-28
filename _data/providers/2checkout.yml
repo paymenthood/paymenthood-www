@@ -25,7 +25,7 @@ status: on-request      # live | on-request | development; see the STATUS note i
 # rebuilt from 2Checkout's docs: `status: live`, one more `provider_count` in _config.yml, an
 # `integration:` block written from that adapter, and the FAQ on asking for it replaced.
 category: global
-region: Global
+# region: copy in _data/i18n/en/provider_2checkout.json
 logo: /assets/images/home/providers-icon/2checkout.webp
 accent: "#0072ce"
 accent_rgb: "0,114,206"
@@ -33,35 +33,21 @@ accent_text: "#0072ce"   # computed: 4.89 on white, 4.63 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  2Checkout, now part of Verifone, sells as a merchant of record: it becomes the seller on the
-  buyer's statement and takes on tax calculation, remittance and compliance in each market.
-  For software and digital-goods businesses selling worldwide, that removes the VAT and
-  sales-tax burden entirely.
+# summary: copy in _data/i18n/en/provider_2checkout.json
 
 # No `countries` list: coverage is too broad to render as chips, so the
 # template falls back to this sentence. The two fields are exclusive.
-coverage: >-
-  Sells into most countries and territories worldwide, with a broad set of payment methods and
-  billing currencies. The available set narrows by region, and 2Checkout's own documentation is
-  authoritative on what your account can actually use.
-coverage_short: "Worldwide"
+# coverage: copy in _data/i18n/en/provider_2checkout.json
+# coverage_short: copy in _data/i18n/en/provider_2checkout.json
 
 currencies: [USD, EUR, GBP]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Global and regional card schemes
-  - label: Digital wallets
-    icon: wallet
-    detail: PayPal and regional wallets
-  - label: Local methods
-    icon: link
-    detail: Market-specific rails, which vary by buyer country
-  - label: Bank transfer
-    icon: bank
-    detail: Where offered in the buyer's market
+  # detail, label: copy in _data/i18n/en/provider_2checkout.json (methods.N.<field>)
+  - icon: card
+  - icon: wallet
+  - icon: link
+  - icon: bank
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -70,34 +56,7 @@ links:
   docs: https://verifone.cloud/docs/2checkout
   pricing: https://www.2checkout.com/pricing/
 
-faqs:
-  - q: What does merchant of record mean for me?
-    a: >-
-      2Checkout is the legal seller for the transaction, so it calculates, collects and remits
-      sales tax and VAT in each market and appears on the buyer's statement. You avoid registering
-      for tax in every country you sell into — the reason it is popular with SaaS and digital
-      goods.
-  - q: What is the trade-off?
-    a: >-
-      Cost and ownership. Merchant-of-record pricing is well above a plain gateway's, and the
-      customer relationship, refunds and chargebacks sit partly with 2Checkout rather than with
-      you.
-  - q: Is it a good fit for physical goods?
-    a: >-
-      Rarely. The model is built for digital goods and subscriptions, where tax treatment is the
-      hard part. For physical goods a conventional gateway is usually both cheaper and simpler.
-  - q: How do I get 2Checkout through PaymentHood?
-    a: >-
-      Ask for it: PaymentHood connects 2Checkout on request. <a href="/contact-us.html?provider=2checkout">Request
-      2Checkout</a> on our contact form, which names 2Checkout for you, and tell us the platform your
-      store runs on.
-  - q: Does PaymentHood charge extra on top of 2Checkout?
-    a: >-
-      No. PaymentHood adds nothing to what 2Checkout charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. 2Checkout bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_2checkout.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

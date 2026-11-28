@@ -44,7 +44,7 @@ nav_active: blog
               must never touch a mapped label — it would turn WooCommerce into
               Woocommerce. Unmapped tags get it as a fallback.
             {%- endcomment -%}
-            {%- assign tag_label = site.data.breadcrumb_labels[post.tags.first] -%}
+            {%- assign tag_label = site.data.i18n.en.nav_labels[post.tags.first] -%}
             {%- unless tag_label -%}{%- assign tag_label = post.tags.first | replace: '-', ' ' | capitalize -%}{%- endunless -%}
             <span class="badge badge-tag">{{ tag_label }}</span>
             {%- endif %}

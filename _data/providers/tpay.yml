@@ -28,7 +28,7 @@ name: Tpay
 slug: tpay
 status: live                 # live | on-request | development; see the STATUS note in paystack.yml
 category: regional
-region: Poland
+# region: copy in _data/i18n/en/provider_tpay.json
 logo: /assets/images/home/providers-icon/tpay-light.webp
 accent: "#052554"
 accent_rgb: "5,37,84"
@@ -36,14 +36,9 @@ accent_text: "#052554"   # computed: 15.01 on white, 14.24 on bg-light
 
 # Lead paragraph, written to be lifted verbatim as a featured snippet or an
 # LLM citation: definition first, no marketing wind-up.
-summary: >-
-  Tpay is a Polish online payment operator, run by Krajowy Integrator Płatności S.A. in Poznań.
-  Online shops send their payers to Tpay's own payment page, which offers BLIK, online bank
-  transfers, cards, Apple Pay and Google Pay, and instalment and deferred payments through
-  partner lenders.
+# summary: copy in _data/i18n/en/provider_tpay.json
 
-countries:
-  - Poland
+# countries: copy in _data/i18n/en/provider_tpay.json (countries.N)
 
 # PLN only: the one currency of a transaction in Tpay's OpenAPI file, and the only one the
 # adapter sends (it refuses any other before Tpay is called).
@@ -53,21 +48,12 @@ currencies: [PLN]
 # method when it creates the transaction, so the payer picks one on Tpay's page from those the
 # merchant's Tpay account offers.
 methods:
-  - label: BLIK
-    icon: mobile
-    detail: A code the payer generates in their banking app, which Tpay calls Poles' favourite way to pay
-  - label: Online bank transfers
-    icon: bank
-    detail: Pay-by-link from the payer's own bank
-  - label: Cards
-    icon: card
-    detail: Visa and Mastercard
-  - label: Apple Pay and Google Pay
-    icon: wallet
-    detail: The cards in the payer's phone wallet
-  - label: Instalments and deferred payments
-    icon: bnpl
-    detail: Through Tpay's partner lenders, among them PayPo, Twisto and PragmaPay
+  # detail, label: copy in _data/i18n/en/provider_tpay.json (methods.N.<field>)
+  - icon: mobile
+  - icon: bank
+  - icon: card
+  - icon: wallet
+  - icon: bnpl
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -86,44 +72,9 @@ links:
 # steps), correct (paid), refund, canceled; a refund of the whole payment or of what is left,
 # and the refunds made in Tpay's panel read back; a sandbox (openapi.sandbox.tpay.com, the
 # lookup's SupportSandbox); no saved method, so no `renewals`.
-integration:
-  auth: Client ID and client secret from your Tpay merchant panel, held server-side in PaymentHood and exchanged for an access token for each call to Tpay's API
-  webhook: None. Tpay is given no notification address and PaymentHood takes no Tpay notice, so no inbound message can mark a payment paid; PaymentHood reads it from Tpay's API when the payer returns and on its own scheduled checks
-  verification: Server-side read of the transaction from Tpay's API before an order is marked paid. Only a transaction Tpay reports accepted marks it paid; on an account that accepts each payment in two steps, one Tpay reports paid but not yet accepted is held until you accept it in your Tpay panel
+# integration: copy in _data/i18n/en/provider_tpay.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: What is BLIK?
-    a: >-
-      A Polish way to pay online with a code the payer generates in their banking app, which Tpay
-      calls Poles' favourite payment method. On Tpay's payment page it sits beside online
-      transfers from the payer's own bank, cards and the other methods your Tpay account offers.
-  - q: How does the payer choose a method?
-    a: >-
-      On Tpay's own payment page. PaymentHood sends the payer there with the order's amount, the
-      page shows the methods your Tpay account offers, and the payer is sent back once they have
-      paid. Which methods appear is set on your Tpay account, not in PaymentHood.
-  - q: Which currency can I charge in?
-    a: >-
-      Polish złoty (PLN). PaymentHood's Tpay connection takes payments in PLN only, and refuses a
-      payment in any other currency before anything is sent to Tpay.
-  - q: How does PaymentHood know a Tpay payment is paid?
-    a: >-
-      By asking Tpay. PaymentHood gives Tpay no notification address and takes no Tpay notice: it
-      reads the transaction from Tpay's API when the payer comes back, and on its own scheduled
-      checks after that, so a payer who closes the page before coming back is still found. The
-      order is marked paid once Tpay reports the payment accepted.
-  - q: Can I refund a Tpay payment from PaymentHood?
-    a: >-
-      Yes. A refund started in PaymentHood returns what is left of the payment, all of it unless
-      part was already refunded in your Tpay panel, and PaymentHood follows it until Tpay reports
-      it done. A refund made in Tpay's panel, in full or in part, is read back too.
-  - q: Does PaymentHood charge extra on top of Tpay?
-    a: >-
-      No. PaymentHood adds nothing to what Tpay charges: no percentage, no per-transaction cut,
-      and no volume threshold where that changes. Tpay bills you directly for its own processing
-      fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a
-      month, which adds white-label checkout branding and nothing to your transaction cost. See
-      <a href="/pricing.html">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_tpay.json (faqs.N.a, faqs.N.q)
 
 verification:
   # The date the facts above were gathered, shown on the page as "written against

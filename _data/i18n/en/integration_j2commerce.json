@@ -1,0 +1,18 @@
+{
+  "meta_title": "J2Commerce Payment Gateway Plugin",
+  "meta_description": "Accept one-time payments on your Joomla store through J2Commerce.",
+  "faqs.1.q": "Which Joomla and J2Commerce versions does the plugin support?",
+  "faqs.1.a": "PaymentHood for J2Commerce runs on Joomla 4.0 or higher with a supported J2Commerce release. It is tested against the latest stable Joomla and J2Commerce versions.",
+  "faqs.2.q": "Does PaymentHood support subscriptions or recurring billing?",
+  "faqs.2.a": "Not at this time. The current version supports one-time checkout payments only. Subscription / recurring billing support is planned for a future release.",
+  "faqs.3.q": "How do I get a PaymentHood API key?",
+  "faqs.3.a": "Create a free PaymentHood account, add your chosen payment provider in the dashboard, and generate an API key. Then paste that key into the J2Commerce plugin settings page.",
+  "faqs.4.q": "Can I test payments before going live?",
+  "faqs.4.a": "Yes. The plugin includes a sandbox mode toggle. When enabled, all transactions are routed through your payment provider's sandbox environment so you can verify the full checkout flow without processing real payments.",
+  "faqs.5.q": "How is the plugin installed on Joomla?",
+  "faqs.5.a": "It installs like any Joomla extension. Download the package, go to <em>Extensions → Manage → Install</em>, upload the file, then enable the PaymentHood payment plugin. It then appears as a payment method inside J2Commerce.",
+  "faqs.6.q": "Is there a cost to use the plugin?",
+  "faqs.6.a": "No. The PaymentHood J2Commerce plugin is free to download and use. You pay only the transaction fees charged by your chosen payment provider. PaymentHood takes no percentage and no per-transaction cut at any volume. An optional <a href=\"/pricing.html\" class=\"txt-blue-100\">Premium plan</a> adds white-label checkout branding.",
+  "faqs.7.q": "Can I switch payment providers without reinstalling the plugin?",
+  "faqs.7.a": "Yes. Provider switching happens in your PaymentHood dashboard; just activate a different provider there. Your J2Commerce plugin continues working without any changes on the Joomla side."
+}

@@ -1,0 +1,23 @@
+{
+  "meta_title": "OxaPay Payment Gateway Integration",
+  "meta_description": "Accept OxaPay payments through one PaymentHood integration — Global. Free plugins, no PaymentHood transaction fee.",
+  "region": "Global",
+  "summary": "OxaPay is a crypto payment gateway aimed at small and mid-sized online businesses, supporting the major cryptocurrencies including USDT across the TRON, Ethereum and BNB chains. Its appeal is low friction: no lengthy onboarding, and ready-made plugins for the common e-commerce and hosting platforms.",
+  "coverage": "Available globally. Onboarding is lighter than the incumbent processors, which is much of its appeal to smaller merchants.",
+  "coverage_short": "Global",
+  "methods.1.label": "Cryptocurrency",
+  "methods.1.detail": "Bitcoin, Ethereum, BNB, TON and others",
+  "methods.2.label": "Stablecoins",
+  "methods.2.detail": "USDT on TRC-20, ERC-20 and BEP-20, plus USDC and DAI",
+  "integration.auth": "Merchant API key, held server-side in PaymentHood",
+  "integration.webhook": "Callback used only to find the payment; PaymentHood checks no signature on it and reads the invoice back from the OxaPay API",
+  "integration.verification": "Server-side invoice status re-check against the OxaPay API before fulfilment",
+  "faqs.1.q": "Why does the USDT network matter?",
+  "faqs.1.a": "USDT exists on several blockchains and they are not interchangeable. TRC-20 transfers cost cents; ERC-20 transfers can cost several dollars at busy times. Offering the network your customers actually use is the difference between a completed and an abandoned payment.",
+  "faqs.2.q": "Which coins should I switch on?",
+  "faqs.2.a": "Fewer than you think. USDT on TRC-20 plus one or two majors covers most real-world crypto payment volume. A long list adds checkout choice paralysis without adding conversions.",
+  "faqs.3.q": "Am I exposed to crypto price swings?",
+  "faqs.3.a": "Only if you choose to be. PaymentHood creates every OxaPay invoice in US dollars, and OxaPay quotes it in the coin the payer picks. You then hold that coin, or USDT where OxaPay's Auto Convert is on: converting removes the exposure, holding the coin keeps it. Decide that before you switch it on.",
+  "faqs.4.q": "Does PaymentHood charge extra on top of OxaPay?",
+  "faqs.4.a": "No. PaymentHood adds nothing to what OxaPay charges: no percentage, no per-transaction cut, and no volume threshold where that changes. OxaPay bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing.html\">PaymentHood pricing</a>."
+}

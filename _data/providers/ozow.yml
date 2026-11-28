@@ -5,30 +5,22 @@ name: Ozow
 slug: ozow
 status: live
 category: regional
-region: South Africa
+# region: copy in _data/i18n/en/provider_ozow.json
 logo: /assets/images/home/providers-icon/Ozow-light.webp
 accent: "#0aa2c0"
 accent_rgb: "10,162,192"
 accent_text: "#007e94"   # WCAG AA on white and .bg-light; see _sass/components/_provider.scss
 
-summary: >-
-  Ozow is a South African pay-by-bank provider. Instead of entering card details, the customer
-  picks their bank at checkout, authorises the payment inside their own online banking session,
-  and the merchant is notified in real time. Because no card is involved there is nothing to
-  charge back and no card data touches the merchant's site.
+# summary: copy in _data/i18n/en/provider_ozow.json
 
-countries:
-  - South Africa
+# countries: copy in _data/i18n/en/provider_ozow.json (countries.N)
 
 currencies: [ZAR]
 
 methods:
-  - label: Instant EFT
-    icon: bank
-    detail: Customer authorises a real-time bank transfer during checkout
-  - label: Bank API payments
-    icon: bank
-    detail: Direct bank-API rails where the customer's bank supports them
+  # detail, label: copy in _data/i18n/en/provider_ozow.json (methods.N.<field>)
+  - icon: bank
+  - icon: bank
 
 banks:
   - FNB
@@ -50,42 +42,9 @@ links:
   pricing: https://ozow.com/
 
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Ozow (credentials, failover answer).
-integration:
-  auth: API key, site code and private key; the private key signs each payment and refund request, and credentials stay server-side in PaymentHood
-  webhook: Signed notification, validated before the order is released
-  verification: Server-side status re-check against Ozow before fulfilment
+# integration: copy in _data/i18n/en/provider_ozow.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: What is pay-by-bank and how is it different from a card payment?
-    a: >-
-      With pay-by-bank the customer authorises a transfer straight from their bank account inside
-      their own banking session — no card number is entered anywhere. For the merchant that means
-      no card data to protect and no card chargeback route. The trade-off is that refunds are
-      handled as outbound transfers rather than card reversals.
-  - q: Which South African banks work with Ozow?
-    a: >-
-      Ozow covers the major South African retail banks, including FNB, Absa, Standard Bank, Nedbank,
-      RMB, Capitec, TymeBank, Investec, Discovery Bank and African Bank. Check
-      <a href="https://ozow.com/" target="_blank" rel="noopener">ozow.com<span class="visually-hidden"> (opens in new tab)</span></a>
-      for the current list before you rely on a specific bank.
-  - q: Should I offer Ozow instead of cards, or as well?
-    a: >-
-      As well. Pay-by-bank and cards suit different customers, and offering both measurably reduces
-      abandoned checkouts. Running both behind PaymentHood means one integration rather than two,
-      and you can add or remove either without a code change.
-  - q: What happens if Ozow is unavailable?
-    a: >-
-      PaymentHood does not move a payment to another provider on its own. Each provider you run is
-      its own option at checkout, so if you also run another South African provider, the customer
-      can choose it instead. Adding or removing a provider is a dashboard change — your storefront
-      code is unchanged.
-  - q: Does PaymentHood charge extra on top of Ozow?
-    a: >-
-      No. PaymentHood adds nothing to what Ozow charges: no percentage, no per-transaction cut,
-      and no volume threshold where that changes. Ozow bills you directly for its own processing
-      fees, and you keep that relationship. PaymentHood's only paid plan is Premium at $29 a
-      month, which adds white-label checkout branding and nothing to your transaction cost. See
-      <a href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a>.
+# faqs: copy in _data/i18n/en/provider_ozow.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-07

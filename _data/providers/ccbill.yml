@@ -35,7 +35,7 @@ status: on-request           # live | on-request | development; see the STATUS n
 # `provider_count` in _config.yml, the sandbox-only words dropped from
 # `integration.verification`, JPY dropped again, and the FAQ re-checked against the adapter.
 category: global
-region: Global
+# region: copy in _data/i18n/en/provider_ccbill.json
 
 # Artwork replaced 2026-08-15. The previous asset was a 978x652 progressive JPEG
 # (named .png) showing a white mark on a solid blue block, which read as a
@@ -62,35 +62,20 @@ accent_text: "#006292"   # WCAG AA on white and .bg-light; see _sass/components/
 
 # Lead paragraph. Written to be lifted verbatim as a featured snippet or an LLM
 # citation: direct definition first, no marketing wind-up.
-summary: >-
-  CCBill is a payment facilitator for subscription and high-risk businesses. Merchants are
-  onboarded as sub-merchants under CCBill's own acquiring relationships rather than opening a
-  direct merchant account, which is how it accepts verticals that mainstream processors
-  commonly decline — dating, streaming media, content-creator platforms and adult among them.
-  Its billing engine is built around recurring charges rather than one-off payments.
+# summary: copy in _data/i18n/en/provider_ccbill.json
 
 # No `countries` list: card acceptance is worldwide, so chips would misrepresent
 # it. The template falls back to this sentence — the two fields are exclusive.
-coverage: >-
-  Card payments are accepted worldwide, but in a fixed set of currencies rather than a broad
-  list, so the currency you can charge in matters more here than the country you sell into.
-  ACH is the exception and is limited to the United States and some Canadian customers.
-  Which businesses can onboard is decided by CCBill's own underwriting, which is where the
-  high-risk vertical support actually lives.
-coverage_short: "Global"
+# coverage: copy in _data/i18n/en/provider_ccbill.json
+# coverage_short: copy in _data/i18n/en/provider_ccbill.json
 
 currencies: [USD, EUR, GBP, CAD, AUD, JPY]
 
 methods:
-  - label: Cards
-    icon: card
-    detail: Credit and debit cards, accepted worldwide — CCBill's most widely used method
-  - label: CCBill Pay
-    icon: wallet
-    detail: CCBill's stored-payment checkout; supported only on English-language FlexForms
-  - label: ACH
-    icon: bank
-    detail: US customers and a small portion of Canadian customers, in USD only
+  # detail, label: copy in _data/i18n/en/provider_ccbill.json (methods.N.<field>)
+  - icon: card
+  - icon: wallet
+  - icon: bank
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
@@ -110,45 +95,9 @@ links:
 # all. Re-read CCBillProvider.cs and CCBillHelpers.cs before editing these again.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/CCBill (sandbox only, one-time only, which notices count, JPY dropped).
 # Not rendered while `status: on-request`; kept for the day CCBill is offered again.
-integration:
-  auth: CCBill FlexForms with your account and sub-account numbers, FlexForm ID and a shared salt, the sub-account's encryption key; the salt is held server-side in PaymentHood and never exposed to the storefront — each redirect carries a form digest over the price, period and currency
-  webhook: CCBill signs its sale post with a digest over the subscription id and approval flag; PaymentHood recomputes it from the salt, rejects a post that fails a constant-time comparison, and takes nothing from a notice that carries no digest it can check
-  verification: CCBill FlexForms has no fetch-by-reference API, so the digest-verified webhook is the authorisation, with no polling fallback; as the digest signs neither the payment the post names nor the price, PaymentHood starts no live CCBill payment and takes CCBill payments in sandbox mode only
+# integration: copy in _data/i18n/en/provider_ccbill.json (integration.auth, integration.verification, integration.webhook)
 
-faqs:
-  - q: What kind of businesses is CCBill for?
-    a: >-
-      CCBill is a payment facilitator built around subscription billing and the high-risk
-      verticals that mainstream processors often decline — its own published list includes
-      dating, streaming media, content-creator platforms, CBD and adult. You are onboarded
-      as a sub-merchant under CCBill's acquiring relationships rather than opening a direct
-      merchant account, so approval is decided by CCBill's underwriting.
-  - q: Which currencies does CCBill support?
-    a: >-
-      US Dollar (USD), Euro (EUR), British Pound (GBP), Canadian Dollar (CAD), Australian
-      Dollar (AUD) and Japanese Yen (JPY). Cards are accepted worldwide within those currencies;
-      ACH is the exception, limited to US customers and a small portion of Canadian customers, in
-      USD only.
-  - q: Does CCBill handle subscriptions and recurring payments?
-    a: >-
-      Yes — recurring billing is what the platform is built around rather than an add-on.
-      CCBill raises separate events for successful and failed renewals, cancellations, expiries
-      and billing-date changes, so a subscription's whole lifecycle is visible rather than just
-      the first sale.
-  - q: How do I get CCBill through PaymentHood?
-    a: >-
-      Ask for it: PaymentHood connects CCBill on request. <a href="/contact-us.html?provider=ccbill">Request
-      CCBill</a> on our contact form, which names CCBill for you, and tell us the platform your
-      store runs on.
-  - q: Does PaymentHood charge extra on top of CCBill's fees?
-    a: >-
-      No. PaymentHood adds nothing to what CCBill charges: no percentage, no per-transaction
-      cut, and no volume threshold where that changes. CCBill bills you directly for its own
-      processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium
-      at $29 a month, which adds white-label checkout branding and nothing to your transaction
-      cost. See <a href="/pricing.html" class="txt-blue-100">PaymentHood pricing</a> and <a
-      href="https://ccbill.com/pricing" target="_blank" rel="noopener">CCBill's pricing
-      page<span class="visually-hidden"> (opens in new tab)</span></a>.
+# faqs: copy in _data/i18n/en/provider_ccbill.json (faqs.N.a, faqs.N.q)
 
 verification:
   verified_on: 2026-08-15

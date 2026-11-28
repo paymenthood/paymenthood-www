@@ -36,7 +36,7 @@
 
     var message = form.elements.message;
     if (message && !message.value.trim())
-        message.value = 'I would like to use ' + name + ' through PaymentHood. My store runs on: ';
+        message.value = (form.getAttribute('data-ph-request-message') || 'I would like to use [name] through PaymentHood. My store runs on:').replace('[name]', name) + ' ';
 
     var subject = form.elements._subject;
     if (subject) subject.value = 'Provider request: ' + name + ' – paymenthood.com';
@@ -48,9 +48,11 @@
     var form = document.getElementById('contact-form');
     if (!form || !window.fetch || !window.FormData) return;
 
-    var SUCCESS_URL = '/thank-you.html';
+    var SUCCESS_URL = form.getAttribute('data-ph-success') || '/thank-you.html';
     var TIMEOUT_MS = 15000;
-    var LABELS = { name: 'your name', email: 'your email address', message: 'your message' };
+    // The page's copy, from the form's data-ph-* attributes (_data/i18n/<lang>/contact_us.json).
+    function S(key, english) { return form.getAttribute('data-ph-' + key) || english; }
+    var LABELS = { name: S('field-name', 'your name'), email: S('field-email', 'your email address'), message: S('field-message', 'your message') };
 
     var button = document.getElementById('contact-submit');
     var buttonHtml = button.innerHTML;
@@ -76,7 +78,7 @@
         button.disabled = on;
         button.setAttribute('aria-busy', on ? 'true' : 'false');
         button.innerHTML = on
-            ? '<em class="fas fa-spinner fa-spin me-2" aria-hidden="true"></em>Sending…'
+            ? '<em class="fas fa-spinner fa-spin me-2" aria-hidden="true"></em>' + S('sending', 'Sending…')
             : buttonHtml;
     }
 
@@ -96,8 +98,8 @@
         error.focus();
     }
 
-    var KEPT = ' Nothing you typed has been lost.';
-    var RETRY = KEPT + ' Try again in a minute, or send it to us by email.';
+    var KEPT = ' ' + S('kept', 'Nothing you typed has been lost.');
+    var RETRY = KEPT + ' ' + S('retry', 'Try again in a minute, or send it to us by email.');
 
     function reasonFor(status, data) {
         var errors = data && data.errors;
@@ -107,9 +109,9 @@
                 var label = LABELS[e.field];
                 if (label && fields.indexOf(label) < 0) fields.push(label);
             });
-            if (fields.length) return 'Please check ' + fields.join(' and ') + ', then press Send Message again.' + KEPT;
+            if (fields.length) return S('check', 'Please check [fields], then press Send Message again.').replace('[fields]', fields.join(' ' + S('and', 'and') + ' ')) + KEPT;
         }
-        return 'Our mail service had a problem.' + RETRY;
+        return S('failed', 'Our mail service had a problem.') + RETRY;
     }
 
     form.addEventListener('submit', function (event) {
@@ -151,7 +153,7 @@
         }).catch(function () {
             clearTimeout(timer);
             setBusy(false);
-            showError('We couldn’t reach our mail service.' + RETRY);
+            showError(S('unreachable', 'We couldn’t reach our mail service.') + RETRY);
         });
     });
 

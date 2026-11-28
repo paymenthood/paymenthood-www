@@ -1,14 +1,15 @@
 ---
 layout: none
+i18n: integrations
 nav_active: integrations
 # Legacy URLs from the previous site. Both 404d and were being crawled; neither has
 # an equivalent page any more, and this hub is the closest surviving content.
 redirect_from: [/plugins/, /plugins.html]
-title: "Payment Plugins for WHMCS, WooCommerce, Joomla"
-description: "One integration, 30+ payment providers. Free payment modules for WHMCS, WooCommerce and Joomla — installed in about five minutes, no code."
 ---
 
 {% include header-secondary.html %}
+{% assign ph_lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[ph_lang][page.i18n] %}
 {% include breadcrumb.html %}
 <script type="application/ld+json">
 {
@@ -33,8 +34,8 @@ description: "One integration, 30+ payment providers. Free payment modules for W
 
       <!-- Intro -->
       <div class="section-head wide text-center">
-        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">One Integration. Every Provider. Any Platform.</h2>
-        <p class="lead animated" data-animate="fadeInUp" data-delay=".3">PaymentHood adds a single payment integration to the tools you already run, and instantly unlocks {{ site.provider_floor }} providers like PayPal, Stripe, Authorize.net and more. No code. One integration instead of one per provider, with every provider account still contracted in your own name. Live in under 5 minutes.</p>
+        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.one_integration_every_title }}</h2>
+        <p class="lead animated" data-animate="fadeInUp" data-delay=".3">{{ t.one_integration_every_desc | replace: '[provider_floor]', site.provider_floor }}</p>
       </div>
 
       <!-- Integration cards -->
@@ -43,21 +44,21 @@ description: "One integration, 30+ payment providers. Free payment modules for W
         <!-- WHMCS -->
         <div class="col-md-6 col-xl-4">
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".2">
-            <span class="badge badge-billing align-self-start mb-3">Hosting &amp; Billing</span>
+            <span class="badge badge-billing align-self-start mb-3">{{ t.one_integration_every_label }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
               <img src="{{ '/assets/images/whmcs/whmcs-logo.png' | relative_url }}" alt="">
             </div>
-            <h3 class="txt-blue-600 fs-4 mb-3">WHMCS Payment Gateway</h3>
-            <p class="mb-4">Collect one-time and recurring payments on every WHMCS invoice through {{ site.provider_floor }} providers, and let invoices reconcile themselves.</p>
+            <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading }}</h3>
+            <p class="mb-4">{{ t.one_integration_every_text | replace: '[provider_floor]', site.provider_floor }}</p>
             <ul class="check-list list-unstyled p-0 mb-4">
-              <li>One-time &amp; subscription billing</li>
-              <li>Automatic invoice reconciliation</li>
-              <li>{{ site.provider_floor }} providers from one module</li>
-              <li>WHMCS 8.0+, installs in minutes</li>
+              <li>{{ t.one_integration_every_item }}</li>
+              <li>{{ t.one_integration_every_item_2 }}</li>
+              <li>{{ t.one_integration_every_item_3 | replace: '[provider_floor]', site.provider_floor }}</li>
+              <li>{{ t.one_integration_every_item_4 }}</li>
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
-              <a href="/integrations/whmcs/" class="vh-btn btn-md btn-blue-100"><span>View Module</span></a>
-              <a href="/integrations/whmcs/installation/" class="link-arrow">Install guide <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/whmcs/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_2 }}</span></a>
+              <a href="{{ ph_base }}/integrations/whmcs/installation/" class="link-arrow">{{ t.one_integration_every_link }} <em class="ti ti-arrow-right"></em></a>
             </div>
           </div>
         </div>
@@ -65,21 +66,21 @@ description: "One integration, 30+ payment providers. Free payment modules for W
         <!-- WooCommerce -->
         <div class="col-md-6 col-xl-4">
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".3">
-            <span class="badge badge-wordpress align-self-start mb-3">WordPress</span>
+            <span class="badge badge-wordpress align-self-start mb-3">{{ t.one_integration_every_label_3 }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
               <img src="{{ '/assets/images/woocommerce/woo-logo.png' | relative_url }}" alt="">
             </div>
-            <h3 class="txt-blue-600 fs-4 mb-3">WooCommerce Payment Gateway</h3>
-            <p class="mb-4">Give your WordPress store a checkout customers trust. Activate the providers your shoppers prefer without touching a line of code.</p>
+            <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading_2 }}</h3>
+            <p class="mb-4">{{ t.one_integration_every_text_2 }}</p>
             <ul class="check-list list-unstyled p-0 mb-4">
-              <li>Seamless WooCommerce checkout</li>
-              <li>Refunds &amp; order sync handled for you</li>
-              <li>{{ site.provider_floor }} global &amp; regional providers</li>
-              <li>Upload, activate, sell in 5 minutes</li>
+              <li>{{ t.one_integration_every_item_5 }}</li>
+              <li>{{ t.one_integration_every_item_6 }}</li>
+              <li>{{ t.one_integration_every_item_7 | replace: '[provider_floor]', site.provider_floor }}</li>
+              <li>{{ t.one_integration_every_item_8 }}</li>
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
-              <a href="/integrations/woocommerce/" class="vh-btn btn-md btn-blue-100"><span>View Plugin</span></a>
-              <a href="/integrations/woocommerce/installation/" class="link-arrow">Install guide <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/woocommerce/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_4 }}</span></a>
+              <a href="{{ ph_base }}/integrations/woocommerce/installation/" class="link-arrow">{{ t.one_integration_every_link_2 }} <em class="ti ti-arrow-right"></em></a>
             </div>
           </div>
         </div>
@@ -87,21 +88,21 @@ description: "One integration, 30+ payment providers. Free payment modules for W
         <!-- Phoca Cart -->
         <div class="col-md-6 col-xl-4">
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".4">
-            <span class="badge badge-joomla align-self-start mb-3">Joomla</span>
+            <span class="badge badge-joomla align-self-start mb-3">{{ t.one_integration_every_label_5 }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
               <img src="{{ '/assets/images/phocacart/phocacart-logo.png' | relative_url }}" alt="">
             </div>
-            <h3 class="txt-blue-600 fs-4 mb-3">Phoca Cart Payment Gateway</h3>
-            <p class="mb-4">Turn your Joomla shopping cart into a global checkout. PaymentHood plugs straight into Phoca Cart so you can accept payments worldwide.</p>
+            <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading_3 }}</h3>
+            <p class="mb-4">{{ t.one_integration_every_text_3 }}</p>
             <ul class="check-list list-unstyled p-0 mb-4">
-              <li>Native Phoca Cart integration</li>
-              <li>Accept cards, wallets &amp; crypto</li>
-              <li>{{ site.provider_floor }} providers, one configuration</li>
-              <li>No developer required</li>
+              <li>{{ t.one_integration_every_item_9 }}</li>
+              <li>{{ t.one_integration_every_item_10 }}</li>
+              <li>{{ t.one_integration_every_item_11 | replace: '[provider_floor]', site.provider_floor }}</li>
+              <li>{{ t.one_integration_every_item_12 }}</li>
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
-              <a href="/integrations/phoca-cart/" class="vh-btn btn-md btn-blue-100"><span>View Plugin</span></a>
-              <a href="/integrations/phoca-cart/installation/" class="link-arrow">Install guide <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/phoca-cart/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_6 }}</span></a>
+              <a href="{{ ph_base }}/integrations/phoca-cart/installation/" class="link-arrow">{{ t.one_integration_every_link_3 }} <em class="ti ti-arrow-right"></em></a>
             </div>
           </div>
         </div>
@@ -109,21 +110,21 @@ description: "One integration, 30+ payment providers. Free payment modules for W
         <!-- J2Commerce -->
         <div class="col-md-6 col-xl-4">
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".5">
-            <span class="badge badge-joomla align-self-start mb-3">Joomla</span>
+            <span class="badge badge-joomla align-self-start mb-3">{{ t.one_integration_every_label_7 }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
               <img src="{{ '/assets/images/j2commerce/j2commerce-logo.webp' | relative_url }}" alt="">
             </div>
-            <h3 class="txt-blue-600 fs-4 mb-3">J2Commerce Payment Gateway</h3>
-            <p class="mb-4">Power your J2Commerce store with the providers your customers already know. One PaymentHood plugin replaces a drawer full of gateway extensions.</p>
+            <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading_4 }}</h3>
+            <p class="mb-4">{{ t.one_integration_every_text_4 }}</p>
             <ul class="check-list list-unstyled p-0 mb-4">
-              <li>Built for J2Commerce on Joomla</li>
-              <li>One-time payments out of the box</li>
-              <li>{{ site.provider_floor }} providers without extra plugins</li>
-              <li>Fast, guided setup</li>
+              <li>{{ t.one_integration_every_item_13 }}</li>
+              <li>{{ t.one_integration_every_item_14 }}</li>
+              <li>{{ t.one_integration_every_item_15 | replace: '[provider_floor]', site.provider_floor }}</li>
+              <li>{{ t.one_integration_every_item_16 }}</li>
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
-              <a href="/integrations/j2commerce/" class="vh-btn btn-md btn-blue-100"><span>View Plugin</span></a>
-              <a href="/integrations/j2commerce/installation/" class="link-arrow">Install guide <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/j2commerce/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_8 }}</span></a>
+              <a href="{{ ph_base }}/integrations/j2commerce/installation/" class="link-arrow">{{ t.one_integration_every_link_4 }} <em class="ti ti-arrow-right"></em></a>
             </div>
           </div>
         </div>
@@ -131,21 +132,21 @@ description: "One integration, 30+ payment providers. Free payment modules for W
         <!-- VirtueMart -->
         <div class="col-md-6 col-xl-4">
           <div class="card card-lift h-100 animated" data-animate="fadeInUp" data-delay=".6">
-            <span class="badge badge-joomla align-self-start mb-3">Joomla</span>
+            <span class="badge badge-joomla align-self-start mb-3">{{ t.one_integration_every_label_9 }}</span>
             <div class="integration-card-logo d-flex align-items-center overflow-hidden mb-4">
               <img src="{{ '/assets/images/virtuemart/virtuemart-logo.png' | relative_url }}" alt="">
             </div>
-            <h3 class="txt-blue-600 fs-4 mb-3">VirtueMart Payment Gateway</h3>
-            <p class="mb-4">Bring {{ site.provider_floor }} providers to your VirtueMart store on Joomla. One PaymentHood plugin replaces a separate extension for every gateway.</p>
+            <h3 class="txt-blue-600 fs-4 mb-3">{{ t.one_integration_every_heading_5 }}</h3>
+            <p class="mb-4">{{ t.one_integration_every_text_5 | replace: '[provider_floor]', site.provider_floor }}</p>
             <ul class="check-list list-unstyled p-0 mb-4">
-              <li>Native VirtueMart payment method</li>
-              <li>One-time payments out of the box</li>
-              <li>{{ site.provider_floor }} providers without extra plugins</li>
-              <li>Fast, guided setup</li>
+              <li>{{ t.one_integration_every_item_17 }}</li>
+              <li>{{ t.one_integration_every_item_18 }}</li>
+              <li>{{ t.one_integration_every_item_19 | replace: '[provider_floor]', site.provider_floor }}</li>
+              <li>{{ t.one_integration_every_item_20 }}</li>
             </ul>
             <div class="mt-auto d-flex flex-wrap align-items-center gap-3">
-              <a href="/integrations/virtuemart/" class="vh-btn btn-md btn-blue-100"><span>View Plugin</span></a>
-              <a href="/integrations/virtuemart/installation/" class="link-arrow">Install guide <em class="ti ti-arrow-right"></em></a>
+              <a href="{{ ph_base }}/integrations/virtuemart/" class="vh-btn btn-md btn-blue-100"><span>{{ t.one_integration_every_label_10 }}</span></a>
+              <a href="{{ ph_base }}/integrations/virtuemart/installation/" class="link-arrow">{{ t.one_integration_every_link_5 }} <em class="ti ti-arrow-right"></em></a>
             </div>
           </div>
         </div>
@@ -156,76 +157,76 @@ description: "One integration, 30+ payment providers. Free payment modules for W
            "joomla payment plugin" is searched far more than any individual cart name -
            this is the internal link that lets that hub page get discovered. -->
       <p class="text-center mt-4 mb-0 animated" data-animate="fadeInUp" data-delay=".2">
-        Running Joomla? <a href="/integrations/joomla/">Compare the three Joomla payment plugins</a> and find out which cart your site uses.
+        {% include copy.html s=t.one_integration_every_text_6 %}
       </p>
       <!-- Hosting segment page. WHMCS combo pages are the site's strongest proven traffic, and the
            outbound sales motion targets hosting companies - this is the internal link that lets the
            industry page get discovered from the platform hub. -->
       <p class="text-center mt-2 mb-0 animated" data-animate="fadeInUp" data-delay=".3">
-        Running a hosting, VPN or domain business? See <a href="/integrations/hosting/">what changes about payments in this industry</a>.
+        {% include copy.html s=t.one_integration_every_text_7 %}
       </p>
 
       <!-- Value strip -->
       <div class="bg-blue-200 tc-light rounded-4 p-4 p-md-5 mt-5 animated" data-animate="fadeInUp" data-delay=".2">
         <div class="wide text-center">
-          <h2 class="mb-3">Why merchants pick PaymentHood</h2>
-          <p class="lead mb-0 txt-blue-50">Stop juggling a separate extension, contract, and dashboard for every gateway. PaymentHood gives you one integration to install, one place to manage, and every provider you'll ever need.</p>
+          <h2 class="mb-3">{{ t.one_integration_every_title_2 }}</h2>
+          <p class="lead mb-0 txt-blue-50">{{ t.one_integration_every_desc_2 }}</p>
         </div>
         <div class="row g-4 mt-3 text-center">
           <div class="col-6 col-md-3">
             <div class="fs-1 fw-bold text-white lh-1">{{ site.provider_floor }}</div>
-            <div class="small mt-2 txt-blue-50">Payment providers, one integration</div>
+            <div class="small mt-2 txt-blue-50">{{ t.one_integration_every_text_8 }}</div>
           </div>
           <div class="col-6 col-md-3">
-            <div class="fs-1 fw-bold text-white lh-1">5 min</div>
-            <div class="small mt-2 txt-blue-50">Average install time</div>
+            <div class="fs-1 fw-bold text-white lh-1">{{ t.one_integration_every_text_9 }}</div>
+            <div class="small mt-2 txt-blue-50">{{ t.one_integration_every_text_10 }}</div>
           </div>
           <div class="col-6 col-md-3">
             <div class="fs-1 fw-bold text-white lh-1">$0</div>
-            <div class="small mt-2 txt-blue-50">To download &amp; get started</div>
+            <div class="small mt-2 txt-blue-50">{{ t.one_integration_every_text_11 }}</div>
           </div>
           <div class="col-6 col-md-3">
             <div class="fs-1 fw-bold text-white lh-1">1</div>
-            <div class="small mt-2 txt-blue-50">Dashboard for every gateway</div>
+            <div class="small mt-2 txt-blue-50">{{ t.one_integration_every_text_12 }}</div>
           </div>
         </div>
       </div>
 
       <!-- How it works -->
       <div class="text-center mt-5 pt-5">
-        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">Live in three steps</h2>
-        <p class="lead animated" data-animate="fadeInUp" data-delay=".2">The same fast experience on every platform.</p>
+        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">{{ t.one_integration_every_title_3 }}</h2>
+        <p class="lead animated" data-animate="fadeInUp" data-delay=".2">{{ t.one_integration_every_desc_3 }}</p>
       </div>
       <div class="row g-4 mt-4 text-center">
         <div class="col-md-4 animated" data-animate="fadeInUp" data-delay=".2">
           <div class="icon-circle step-num mx-auto mb-3">1</div>
-          <h3 class="txt-blue-600 fs-5 mb-2 h4">Download</h3>
-          <p class="small mb-0">Grab the free PaymentHood plugin or module for your platform. No purchase, no waiting on approvals.</p>
+          <h3 class="txt-blue-600 fs-5 mb-2 h4">{{ t.one_integration_every_heading_6 }}</h3>
+          <p class="small mb-0">{{ t.one_integration_every_text_13 }}</p>
         </div>
         <div class="col-md-4 animated" data-animate="fadeInUp" data-delay=".3">
           <div class="icon-circle step-num mx-auto mb-3">2</div>
-          <h3 class="txt-blue-600 fs-5 mb-2 h4">Upload &amp; activate</h3>
-          <p class="small mb-0">Install it the standard way for your platform and connect it to your PaymentHood account in a couple of clicks.</p>
+          <h3 class="txt-blue-600 fs-5 mb-2 h4">{{ t.one_integration_every_heading_7 }}</h3>
+          <p class="small mb-0">{{ t.one_integration_every_text_14 }}</p>
         </div>
         <div class="col-md-4 animated" data-animate="fadeInUp" data-delay=".4">
           <div class="icon-circle step-num mx-auto mb-3">3</div>
-          <h3 class="txt-blue-600 fs-5 mb-2 h4">Start accepting payments</h3>
-          <p class="small mb-0">Toggle on the providers you want and start collecting from customers worldwide, instantly.</p>
+          <h3 class="txt-blue-600 fs-5 mb-2 h4">{{ t.one_integration_every_heading_8 }}</h3>
+          <p class="small mb-0">{{ t.one_integration_every_text_15 }}</p>
         </div>
       </div>
 
       <!-- Custom integration / CTA -->
       <div class="text-center mt-5 pt-5 animated" data-animate="fadeInUp" data-delay=".2">
-        <h3 class="txt-blue-600 mb-3">Don't see your platform?</h3>
-        <p class="lead mb-4">We build custom integrations for any e-commerce or proprietary system, with full support and no extra cost.</p>
-        <p class="mb-4">Building with Lovable, Bolt, v0, Replit or a coding agent? <a href="/integrations/ai-builders/">Start from a ready-made prompt</a>.</p>
+        <h3 class="txt-blue-600 mb-3">{{ t.one_integration_every_heading_9 }}</h3>
+        <p class="lead mb-4">{{ t.one_integration_every_text_16 }}</p>
+        <p class="mb-4">{% include copy.html s=t.one_integration_every_text_17 %}</p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
           <a href="{{ site.signup_url }}" class="vh-btn btn-lg btn-blue-100">
-            <span>Start Free</span>
+            <span>{{ t.one_integration_every_label_11 }}</span>
             <em class="ti ti-arrow-right ps-2"></em>
           </a>
-          <a href="/contact-us.html" class="vh-btn btn-lg btn-green-300 vh-btn-outline">
-            <span>Request an Integration</span>
+          <a href="{{ ph_base }}/contact-us.html" class="vh-btn btn-lg btn-green-300 vh-btn-outline">
+            <span>{{ t.one_integration_every_label_12 }}</span>
           </a>
         </div>
       </div>
