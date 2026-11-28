@@ -63,7 +63,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Interswitch (NGN only; merchant code and pay item ID named; no signature check).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Interswitch (NGN only; merchant code and pay item ID named; no signature check).
 integration:
   auth: Merchant code and pay item ID, which go to Interswitch's hosted page in the payment form, and a client ID and secret, held server-side in PaymentHood and exchanged for an access token only to refund a sandbox payment
   webhook: Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status

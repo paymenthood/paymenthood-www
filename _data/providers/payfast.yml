@@ -49,7 +49,7 @@ links:
   docs: https://developers.payfast.co.za/
   pricing: https://payfast.io/fees/
 
-# 2026-11-27: checked against PaymentHood.Provider/Providers/PayFast (credentials, webhook, verification, two answers).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/PayFast (credentials, webhook, verification, two answers).
 integration:
   auth: Merchant ID, merchant key and passphrase, held server-side in PaymentHood; the passphrase signs the checkout form and every API call
   webhook: ITN (Instant Transaction Notification) received on a PaymentHood URL that carries a secret key. PaymentHood checks neither its signature nor its source IP, so the ITN only identifies the payment and is never trusted for its status

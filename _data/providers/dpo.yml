@@ -52,7 +52,7 @@ links:
   docs: https://docs.dpopay.com/dpo-pay-by-network/docs/overview
   pricing: https://dpogroup.com/online-payments/
 
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Dpo (currencies, credentials, webhook, currency answer).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Dpo (currencies, credentials, webhook, currency answer).
 integration:
   auth: Company token and service type, held server-side in PaymentHood; a live profile refuses DPO's published test company tokens
   webhook: Push notification received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so it only identifies the payment and is never trusted for its status

@@ -62,7 +62,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Stripe (cards only: Link, bank, local and pay-later methods dropped; both keys named; PaymentHood registers the webhook endpoint).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Stripe (cards only: Link, bank, local and pay-later methods dropped; both keys named; PaymentHood registers the webhook endpoint).
 integration:
   auth: Secret key, standard or restricted, held server-side in PaymentHood and never exposed to the storefront, plus the publishable key Stripe's card form needs
   webhook: PaymentHood registers its own webhook endpoint on your Stripe account and checks each notice's Stripe-Signature header with that endpoint's signing secret; a notice without a valid signature is refused, and a valid one only names the payment, whose status PaymentHood reads back from Stripe

@@ -53,7 +53,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Monnify (card and transfer only; contract code named; no signature check; late-payment answer).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Monnify (card and transfer only; contract code named; no signature check; late-payment answer).
 integration:
   auth: API key and secret key exchanged for a bearer token, plus the contract code each payment is made under, held server-side in PaymentHood
   webhook: Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status

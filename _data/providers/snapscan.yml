@@ -38,7 +38,7 @@ links:
   docs: https://developer.snapscan.co.za/
   pricing: https://www.snapscan.co.za/
 
-# 2026-11-27: checked against PaymentHood.Provider/Providers/SnapScan (methods, credentials, webhook).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/SnapScan (methods, credentials, webhook).
 integration:
   auth: Merchant API key and SnapCode, held server-side in PaymentHood
   webhook: Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so the payload only identifies the payment and is never trusted for its status

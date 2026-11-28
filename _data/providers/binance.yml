@@ -61,7 +61,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Binance (merchant ID, no notices, USD priced as USDT).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Binance (merchant ID, no notices, USD priced as USDT).
 integration:
   auth: API key, secret and merchant ID, with request signing, held server-side in PaymentHood
   webhook: PaymentHood gives Binance Pay no notification address and checks no notice signature; it reads every order back from the Binance Pay API instead

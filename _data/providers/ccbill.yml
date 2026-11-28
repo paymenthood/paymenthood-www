@@ -108,7 +108,7 @@ links:
 # server-side API re-verification. None of those matched the implementation — it
 # is FlexForms with a shared salt, a digest-signed webhook, and no polling API at
 # all. Re-read CCBillProvider.cs and CCBillHelpers.cs before editing these again.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/CCBill (sandbox only, one-time only, which notices count, JPY dropped).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/CCBill (sandbox only, one-time only, which notices count, JPY dropped).
 # Not rendered while `status: on-request`; kept for the day CCBill is offered again.
 integration:
   auth: CCBill FlexForms with your account and sub-account numbers, FlexForm ID and a shared salt, the sub-account's encryption key; the salt is held server-side in PaymentHood and never exposed to the storefront — each redirect carries a form digest over the price, period and currency

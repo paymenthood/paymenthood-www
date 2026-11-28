@@ -16,7 +16,7 @@
 #
 # REWRITTEN 2026-11-27 (decision 25 of PaymentHood's plan: every provider PaymentHood has
 # built is offered). This file was amazon-pay.yml and described Amazon Pay, the checkout with
-# an Amazon account, while PaymentHood's Amazon adapter (PaymentHood.Provider/Providers/Amazon)
+# an Amazon account, while PaymentHood's Amazon adapter (PaymentHood.Providers/Adapters/Amazon)
 # connects Amazon Payment Services, the former PAYFORT, an acquirer for the Middle East and
 # North Africa whose hosted page takes cards. Its slug moved from amazon-pay with it: each of
 # its six stubs carries `redirect_from:` the old address, as those were indexed.
@@ -78,7 +78,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Amazon (AmazonProvider.cs,
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Amazon (AmazonProvider.cs,
 # AmazonHelper.cs): the merchant identifier, access code and SHA request phrase, with an
 # optional SHA response phrase; an AUTHORIZATION posted to checkout.payfort.com's payment page,
 # captured with CAPTURE only after CHECK_STATUS shows it authorized; each notice's signature
@@ -135,7 +135,7 @@ verification:
       - PaymentHood's OWN claims — that the module is free, what it costs, how
         it authenticates, how it learns of a payment and what it does on the
         merchant's behalf — are checked against the adapter as built,
-        PaymentHood.Provider/Providers/Amazon.
+        PaymentHood.Providers/Adapters/Amazon.
       - The provider's coverage, currencies, payment methods and onboarding
         terms are reproduced from that provider's own published documentation,
         listed under `sources` below. They remain the provider's statements to

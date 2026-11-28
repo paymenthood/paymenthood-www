@@ -61,7 +61,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/AuthorizeNet (signature key, cards only, renewals, CAD dropped).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/AuthorizeNet (signature key, cards only, renewals, CAD dropped).
 integration:
   auth: API login ID, transaction key and signature key, held server-side in PaymentHood, which registers its notice address in your Authorize.net account and checks each notice with the signature key before using it
   webhook: Signed webhook notification, verified before an order is released

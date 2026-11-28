@@ -64,7 +64,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Adyen (every credential named; Basic auth and HMAC on notices, which set the state; routing by currency).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Adyen (every credential named; Basic auth and HMAC on notices, which set the state; routing by currency).
 integration:
   auth: API key and merchant account, held server-side in PaymentHood, plus the client key and country code Adyen's payment form uses and, for live payments, your live endpoint prefix
   webhook: Each notification must carry the Basic authentication user name and password set on your Adyen webhook and an HMAC signature that verifies with that webhook's HMAC key; one that fails is refused, and one that passes is taken as Adyen's word on the payment's state

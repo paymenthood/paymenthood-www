@@ -18,7 +18,7 @@ slug: square
 status: on-request      # live | on-request | development; see the STATUS note in paystack.yml
 # Available on request since 2026-11-27 (decision 25 of PaymentHood's plan), after a few hours
 # taken off the site: PaymentHood has no Square adapter (nothing in
-# PaymentHood.Provider/Providers, nor anywhere else in its code), so it does not offer Square
+# PaymentHood.Providers/Adapters, nor anywhere else in its code), so it does not offer Square
 # as built and connects it on request. Its page and its five integrations/*/square/ pages are
 # built with the "Available on request" badge and a request link, and say nothing of how
 # PaymentHood's integration behaves; the `integration:` block is gone, as it described

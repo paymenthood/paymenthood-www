@@ -64,7 +64,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Revolut (no webhook taken; payment links, in-person cards and JPY, HKD and ZAR dropped).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Revolut (no webhook taken; payment links, in-person cards and JPY, HKD and ZAR dropped).
 integration:
   auth: Merchant API secret key, held server-side in PaymentHood
   webhook: None. Revolut is given no notification address and PaymentHood takes no Revolut notice, so no inbound message can mark a payment paid; PaymentHood reads each order from the Revolut Merchant API when the shopper returns and on its own scheduled checks

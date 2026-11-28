@@ -49,7 +49,7 @@ links:
   docs: https://ozow.com/
   pricing: https://ozow.com/
 
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Ozow (credentials, failover answer).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Ozow (credentials, failover answer).
 integration:
   auth: API key, site code and private key; the private key signs each payment and refund request, and credentials stay server-side in PaymentHood
   webhook: Signed notification, validated before the order is released

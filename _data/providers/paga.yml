@@ -49,7 +49,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Paga (Paga wallet only; the credentials the config asks for).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Paga (Paga wallet only; the credentials the config asks for).
 integration:
   auth: Public ID and password, sent with every request to Paga's Collect API, and the HMAC key that hashes each request and checks Paga's callbacks, held server-side in PaymentHood
   webhook: Signed payment notification, validated before an order is released

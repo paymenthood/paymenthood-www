@@ -57,7 +57,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Oxapay (unsigned callback, USD invoices only).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Oxapay (unsigned callback, USD invoices only).
 integration:
   auth: Merchant API key, held server-side in PaymentHood
   webhook: Callback used only to find the payment; PaymentHood checks no signature on it and reads the invoice back from the OxaPay API

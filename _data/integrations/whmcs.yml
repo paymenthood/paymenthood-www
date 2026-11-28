@@ -46,9 +46,9 @@ faqs:
   - q: Do I need a PaymentHood account?
     a: >-
       Yes, a free PaymentHood account is required to use the module. When you activate the
-      gateway in WHMCS, you are redirected to PaymentHood to sign up with your Google account.
-      The process takes under 30 seconds, and your sandbox and live apps are created
-      automatically.
+      gateway in WHMCS, you are redirected to PaymentHood to sign up with your email address or
+      your Google or Apple account. The process takes under 30 seconds, and your sandbox and
+      live apps are created automatically.
   - q: Can I switch payment providers without reinstalling the module?
     a: >-
       Absolutely. The module stays the same regardless of which provider you use. You change

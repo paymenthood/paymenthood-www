@@ -46,7 +46,7 @@ links:
   docs: https://www.pesapal.com/business/online/api-plugins
   pricing: https://www.pesapal.com/business
 
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Pesapal (currencies, webhook, two answers).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Pesapal (currencies, webhook, two answers).
 integration:
   auth: Consumer key and consumer secret exchanged for a bearer token, held server-side in PaymentHood
   webhook: IPN (Instant Payment Notification) address registered by PaymentHood with each order, a PaymentHood URL that carries a secret key. PaymentHood checks no signature on the IPN, so it only identifies the payment and is never trusted for its status
