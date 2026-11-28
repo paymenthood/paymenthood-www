@@ -72,7 +72,8 @@
 
       Consent Mode v2, advanced: the tag loads for every visitor into a denied state, so it stores nothing and
       sends only cookieless pings until the visitor accepts in the banner (cookie-consent.html, which drives
-      window.phConsent); a returning visitor who accepted starts granted. It loads on the production site alone,
+      window.phConsent); a returning visitor who accepted starts granted. Accept grants analytics_storage alone:
+      the advertising signals are never granted, as the site runs no Google Ads. It loads on the production site alone,
       so a local or preview build never reports into the production property, and only after the first
       interaction or 3 seconds, as loading it at once cost the page's main thread.
 
@@ -84,7 +85,10 @@
         (function (w, d) {
             var ID = 'G-82EW36ZEBJ';
             var KEY = 'ph_consent';
-            var NON_ESSENTIAL = ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage', 'personalization_storage'];
+            // Accept grants measurement alone. The advertising signals stay denied for every visitor, as the
+            // site runs no Google Ads, and so does personalization_storage, as nothing on it personalizes.
+            var CHOSEN = ['analytics_storage'];
+            var NEVER = ['ad_storage', 'ad_user_data', 'ad_personalization', 'personalization_storage'];
             var EVENTS = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
             var injected = false;
 
@@ -94,7 +98,8 @@
 
             function signals(value) {
                 var o = { functionality_storage: 'granted', security_storage: 'granted' };
-                NON_ESSENTIAL.forEach(function (k) { o[k] = value; });
+                NEVER.forEach(function (k) { o[k] = 'denied'; });
+                CHOSEN.forEach(function (k) { o[k] = value; });
                 return o;
             }
 
@@ -225,7 +230,7 @@
       "legalName": "OmegaHood LLC",
       "url": "{{ site.url }}/",
       "logo": {{ "/assets/images/logos/logo.png" | absolute_url | jsonify }},
-      "description": {{ tc.site_description | jsonify }},
+      "description": {{ tc.site_description | replace: '[provider_floor]', site.provider_floor | jsonify }},
       "email": "support@paymenthood.com",
       "contactPoint": {
         "@type": "ContactPoint",

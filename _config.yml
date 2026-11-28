@@ -1,6 +1,6 @@
 # Jekyll Configuration for GitHub Pages
 title: PaymentHood
-description: Enterprise payment orchestration platform with a unified API for 30+ payment providers. Accept payments in minutes without touching your code.
+description: Enterprise payment orchestration platform with a unified API for 40+ payment providers. Accept payments in minutes without touching your code.
 url: "https://www.paymenthood.com"
 baseurl: ""
 lang: en
@@ -20,9 +20,13 @@ author: PaymentHood
 # It is a floor, not a count, so it stays true as providers are added and never
 # needs editing. Google Ads matches ad copy against the landing page, so an exact
 # number that drifts out of sync between pages reads as misrepresentation on review.
-# Only bump this when the real count crosses the next ten.
+# Only bump this when the real count crosses the next ten: it counts the offered providers,
+# and the ones connected on request come on top. The copy and the meta descriptions read it
+# as [provider_floor]; a bump also changes `description:` above (no Liquid here) and the
+# share images that print it (assets/images/og-image.jpg, and assets/images/og/: the
+# platforms' and pricing's).
 provider_count: 40
-provider_floor: "30+"
+provider_floor: "40+"
 
 # Console sign-up destination. The integration plugins are useless without an
 # account, so this is the primary CTA on every product page.

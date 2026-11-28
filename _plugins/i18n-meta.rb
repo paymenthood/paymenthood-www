@@ -36,6 +36,11 @@ module PhI18nMeta
       title = title.gsub("[#{name}]", value.to_s) if title
       description = description.gsub("[#{name}]", value.to_s) if description
     end
+    # The provider claim is one value for the whole site (_config.yml's provider_floor), so a meta
+    # line states it as [provider_floor], as the copy does.
+    floor = site.config["provider_floor"].to_s
+    title = title.gsub("[provider_floor]", floor) if title
+    description = description.gsub("[provider_floor]", floor) if description
     page.data["title"] = title unless title.to_s.empty?
     page.data["description"] = description unless description.to_s.empty?
   end
