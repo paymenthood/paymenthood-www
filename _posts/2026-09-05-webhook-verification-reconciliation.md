@@ -5,7 +5,6 @@ date: 2026-09-05
 image: /assets/images/og/blog/webhook-verification-reconciliation.jpg
 hero: /assets/images/blog/webhook-verification-reconciliation.jpg
 tags: [webhooks, architecture]
-redirect_from: /blog/webhooks-for-payment-events/
 ---
 
 The browser redirect after checkout tells you a browser was redirected. That is

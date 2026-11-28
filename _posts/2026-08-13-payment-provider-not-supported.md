@@ -98,7 +98,7 @@ and they all cost real money.
 [PaymentHood](/) puts {{ site.provider_floor }} providers behind one API and one
 plugin, so switching a provider on is a dashboard change rather than an
 integration project. If the one you need is not in the
-[provider directory](/providers.html) yet, that is a request rather than a dead
+[provider directory](/providers/) yet, that is a request rather than a dead
 end.
 
 The [free plugins](/integrations/) cover WooCommerce, WHMCS, VirtueMart, Phoca

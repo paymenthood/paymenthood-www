@@ -71,4 +71,4 @@ a maintained plugin per gateway, you install one and manage providers from a
 dashboard.
 
 See the [VirtueMart integration](/integrations/virtuemart/) or the full
-[provider directory](/providers.html).
+[provider directory](/providers/).

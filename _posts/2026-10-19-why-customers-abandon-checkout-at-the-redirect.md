@@ -126,5 +126,5 @@ though this may change your PCI obligations. Where a redirect is unavoidable, ma
 expected, fast and recoverable rather than trying to remove it.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers you could offer at
+[provider directory](/providers/) to see which providers you could offer at
 checkout without adding a second integration.

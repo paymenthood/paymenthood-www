@@ -1,7 +1,6 @@
 ---
 layout: none
 i18n: integrations_woocommerce_installation
-redirect_from: /woocommerce/installation/
 nav_active: integrations
 ---
 
@@ -20,7 +19,7 @@ nav_active: integrations
                 <div class="col-lg-7">
                     <div class="mb-3">
                         <span class="plugin-hero-badge animated" data-animate="fadeInUp" data-delay=".1">
-                            <i class="fab fa-wordpress me-1"></i> {{ t.hero_section_label }}
+                            <i class="fab fa-wordpress me-1" aria-hidden="true"></i> {{ t.hero_section_label }}
                         </span>
                     </div>
                     <h2 class="display-4 fw-bold mb-4 animated" data-animate="fadeInUp" data-delay=".2">
@@ -32,19 +31,19 @@ nav_active: integrations
                     <div class="d-flex flex-wrap gap-3 align-items-center animated" data-animate="fadeInUp" data-delay=".4">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WooCommerce/releases/latest/download/paymenthood-woocommerce.zip"
                            class="vh-btn btn-xl btn-green-300 no-change">
-                            <i class="fas fa-download me-2"></i>
+                            <i class="fas fa-download me-2" aria-hidden="true"></i>
                             {{ t.hero_section_link }}
                         </a>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WooCommerce"
                            target="_blank" rel="noopener"
                            class="vh-btn btn-xl btn-green-300 vh-btn-outline no-change">
-                            <i class="fab fa-github me-2"></i>
+                            <i class="fab fa-github me-2" aria-hidden="true"></i>
                             {{ t.hero_section_link_2 }}
                         </a>
                     </div>
                     <div class="mt-4 d-flex align-items-center gap-3 animated" data-animate="fadeInUp" data-delay=".5">
                         <span class="badge bg-white text-dark px-3 py-2">
-                            <i class="fas fa-star text-warning"></i> {{ t.hero_section_label_2 }}
+                            <i class="fas fa-star text-warning" aria-hidden="true"></i> {{ t.hero_section_label_2 }}
                         </span>
                         <span class="badge bg-white text-dark px-3 py-2">
                             <strong>{{ t.hero_section_strong }}</strong>
@@ -52,7 +51,7 @@ nav_active: integrations
                     </div>
                 </div>
                 <div class="col-lg-5 mt-5 mt-lg-0 text-center animated" data-animate="fadeInRight" data-delay=".3">
-                    <img src="{{ '/assets/images/woocommerce/woo-logo.png' | relative_url }}" class="img-fluid install-hero-logo" alt="">
+                    <img src="{{ '/assets/images/woocommerce/woo-logo.png' | relative_url }}" class="img-fluid install-hero-logo" alt="" width="446" height="113">
                 </div>
             </div>
         </div>
@@ -75,11 +74,11 @@ nav_active: integrations
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text }}</p>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WooCommerce/releases/latest/download/paymenthood-woocommerce.zip"
                            class="vh-btn btn-green-300 no-change">
-                            <i class="fas fa-download me-2"></i>
+                            <i class="fas fa-download me-2" aria-hidden="true"></i>
                             {{ t.installation_steps_1_link }}
                         </a>
                         <div class="info-box mt-3">
-                            <i class="fas fa-info-circle me-2"></i>
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
                             {{ t.installation_steps_1_text_2 }}
                         </div>
                     </div>
@@ -90,7 +89,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_2 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_3 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/woocommerce/1-add plugin.png' | relative_url }}" alt="{{ t.installation_steps_1_alt }}" loading="lazy">
+                            <img src="{{ '/assets/images/woocommerce/1-add plugin.png' | relative_url }}" alt="{{ t.installation_steps_1_alt }}" loading="lazy" width="1720" height="796">
                         </div>
                     </div>
 
@@ -100,7 +99,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_3 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_4 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/woocommerce/2-upload plugin.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_2 }}" loading="lazy">
+                            <img src="{{ '/assets/images/woocommerce/2-upload plugin.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_2 }}" loading="lazy" width="1700" height="693">
                         </div>
                     </div>
 
@@ -110,7 +109,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_4 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_5 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/woocommerce/3-activating plugin.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_3 }}" loading="lazy">
+                            <img src="{{ '/assets/images/woocommerce/3-activating plugin.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_3 }}" loading="lazy" width="1719" height="688">
                         </div>
                     </div>
 
@@ -120,11 +119,11 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_5 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_6 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/woocommerce/4-paymenthood-view in list.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_4 }}" loading="lazy">
+                            <img src="{{ '/assets/images/woocommerce/4-paymenthood-view in list.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_4 }}" loading="lazy" width="1720" height="853">
                         </div>
                         <p class="txt-blue-400 mt-3 mb-0">{{ t.installation_steps_1_text_7 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/woocommerce/5-paymenthood-Complete setup.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_5 }}" loading="lazy">
+                            <img src="{{ '/assets/images/woocommerce/5-paymenthood-Complete setup.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_5 }}" loading="lazy" width="1717" height="1025">
                         </div>
                     </div>
 
@@ -133,7 +132,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_6 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_8 }}</p>
                         <div class="info-box">
-                            <i class="fas fa-info-circle me-2"></i>
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
                             {{ t.installation_steps_1_text_9 }}
                         </div>
                     </div>
@@ -144,11 +143,11 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_7 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_10 }}</p>
                         <div class="warning-box">
-                            <i class="fas fa-shield-alt me-2"></i>
+                            <i class="fas fa-shield-alt me-2" aria-hidden="true"></i>
                             {{ t.installation_steps_1_text_11 }}
                         </div>
                         <div class="screenshot-container mt-3">
-                            <img src="{{ '/assets/images/woocommerce/6-paymenthood-Complete setup - return to woo.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_6 }}" loading="lazy">
+                            <img src="{{ '/assets/images/woocommerce/6-paymenthood-Complete setup - return to woo.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_6 }}" loading="lazy" width="1719" height="1155">
                         </div>
                     </div>
 
@@ -158,10 +157,10 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_8 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_12 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/woocommerce/7-paymenthood-sandbox is activated.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_7 }}" loading="lazy">
+                            <img src="{{ '/assets/images/woocommerce/7-paymenthood-sandbox is activated.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_7 }}" loading="lazy" width="1720" height="1167">
                         </div>
                         <div class="success-box">
-                            <i class="fas fa-check-circle me-2"></i>
+                            <i class="fas fa-check-circle me-2" aria-hidden="true"></i>
                             {{ t.installation_steps_1_text_13 }}
                         </div>
                     </div>
@@ -183,13 +182,13 @@ nav_active: integrations
                     <div class="d-flex flex-wrap gap-3 justify-content-center animated" data-animate="fadeInUp" data-delay=".3">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WooCommerce/releases/latest/download/paymenthood-woocommerce.zip"
                            class="vh-btn btn-xl btn-green-300 no-change">
-                            <i class="fas fa-download me-2"></i>
+                            <i class="fas fa-download me-2" aria-hidden="true"></i>
                             {{ t.cta_section_link }}
                         </a>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WooCommerce"
                            target="_blank" rel="noopener"
                            class="vh-btn btn-xl btn-outline-light no-change">
-                            <i class="fab fa-github me-2"></i>
+                            <i class="fab fa-github me-2" aria-hidden="true"></i>
                             {{ t.cta_section_link_2 }}
                         </a>
                     </div>

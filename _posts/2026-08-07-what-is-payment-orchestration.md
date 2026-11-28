@@ -203,53 +203,6 @@ a development project, and provider changes happen in a dashboard rather than in
 your checkout code.
 
 If you want to see which providers are covered in your market, the
-[provider directory](/providers.html) lists all of them.
+[provider directory](/providers/) lists all of them.
+
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is payment orchestration in simple terms?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It is a layer between your checkout and your payment providers that picks a provider for each payment, retries through another if one fails, and shows all of them behind a single API and one report, so you can run several providers without building a separate integration for each."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between payment orchestration and a payment gateway?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A payment gateway is a single connection to one processor. Payment orchestration sits above your gateways: it routes each transaction to a provider, fails over when one is down, and reconciles them all in one place. You use orchestration to manage several gateways, not instead of them."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need payment orchestration?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "If you sell in one country, in one currency, through one provider you are happy with, probably not. It earns its place once you add a second provider, need a fallback for outages, or sell across markets and currencies."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is payment orchestration expensive?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It varies. Some platforms charge a per-transaction fee on top of your provider's fees; others do not. PaymentHood, for example, adds no per-transaction fee, so you pay only your chosen provider's processing fees."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I keep my existing payment provider?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Orchestration connects to the providers you already use and lets you add or switch others without changing your checkout code."
-      }
-    }
-  ]
-}
-</script>

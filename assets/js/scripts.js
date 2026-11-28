@@ -47,8 +47,10 @@
     // data-animate keyframe name. We add the keyframe class + reveal as each
     // element enters the viewport. Without IntersectionObserver (or JS), we
     // reveal everything immediately so nothing stays hidden.
+    var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function reveal(el) {
-        var typ = el.getAttribute('data-animate');
+        var typ = REDUCE ? null : el.getAttribute('data-animate'); // reduced motion: shown, never animated
         var dur = el.getAttribute('data-duration');
         var dly = el.getAttribute('data-delay');
         if (typ) el.classList.add(typ);
@@ -102,12 +104,7 @@
     function initMenu() {
         document.querySelectorAll('.menu .has-sub > .menu-toggle').forEach(function (toggle) {
             toggle.addEventListener('click', function (e) {
-                if (window.innerWidth >= NAV_BREAK) {
-                    if (toggle.parentElement.classList.contains('has-mega')) {
-                        window.location.href = '/integrations/';
-                    }
-                    return; // hover CSS handles the dropdown on desktop
-                }
+                if (window.innerWidth >= NAV_BREAK) return; // the label is the hub's link; hover or focus opens the panel
                 e.preventDefault();
                 var li = toggle.parentElement;
                 var willOpen = !li.classList.contains('open-nav');
@@ -115,6 +112,30 @@
                     sib.classList.remove('open-nav');
                 });
                 li.classList.toggle('open-nav', willOpen);
+                toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+        });
+        // Desktop, by keyboard, as VpnHood.www's mega-menu: the panel opens while anything in it
+        // has keyboard focus, and Escape closes it, with the focus back on its label.
+        document.querySelectorAll('.menu .has-mega').forEach(function (item) {
+            var label = item.querySelector('.menu-toggle');
+            function set(open) {
+                item.classList.toggle('is-open', open);
+                if (label) label.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            item.addEventListener('focusin', function (e) {
+                if (window.innerWidth < NAV_BREAK) return;
+                if (item.escaped) { item.escaped = false; return; }
+                if (e.target.matches && e.target.matches(':focus-visible')) set(true);
+            });
+            item.addEventListener('focusout', function (e) {
+                if (!item.contains(e.relatedTarget)) set(false);
+            });
+            item.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape' || !item.classList.contains('is-open')) return;
+                set(false);
+                item.escaped = true;
+                if (label) label.focus();
             });
         });
     }
@@ -147,12 +168,22 @@
                 e.preventDefault();
                 var offset = header ? header.offsetHeight : 0;
                 var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                window.scrollTo({ top: top, behavior: 'smooth' });
+                window.scrollTo({ top: top, behavior: REDUCE ? 'auto' : 'smooth' });
             });
         });
     }
 
+    // ---- Code boxes --------------------------------------------------------
+    // A box that scrolls sideways can be scrolled by keyboard only if it can take the focus, as
+    // VpnHood.www's code boxes do; one that fits takes none.
+    function initCodeBoxes() {
+        document.querySelectorAll('pre').forEach(function (box) {
+            if (!box.hasAttribute('tabindex') && box.scrollWidth > box.clientWidth) box.setAttribute('tabindex', '0');
+        });
+    }
+
     ready(function () {
+        initCodeBoxes();
         initStickyHeader();
         initScrollReveal();
         initOverlays();

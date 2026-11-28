@@ -1,0 +1,4 @@
+# header.html leaves <html>, <body> and .nk-wrap open and footer.html closes them: a formatter
+# that balances each file on its own breaks the page (VpnHood.www's rule).
+_includes/header.html
+_includes/footer.html

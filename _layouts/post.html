@@ -63,7 +63,7 @@ layout: none
         <p class="lead mb-4 mw-narrow mx-auto">PaymentHood gives you routing, failover, idempotency and webhook verification across {{ site.provider_floor }} providers — without rebuilding any of it per provider.</p>
         <div class="cta-buttons d-flex flex-wrap gap-3 justify-content-center">
           <a href="{{ site.signup_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">Create Free Account</a>
-          <a href="/providers.html" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">Browse providers</a>
+          <a href="/providers/" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">Browse providers</a>
         </div>
       </div>
     </div>
@@ -73,24 +73,6 @@ layout: none
 {%- comment %}
   Article JSON-LD. Hand-written here rather than in an include because this is
   the only layout that needs it and it is generated once for every post.
-{% endcomment %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": {{ page.title | jsonify }},
-  "description": {{ page.description | jsonify }},
-  "image": "{{ page.image.path | default: page.image | absolute_url }}",
-  "datePublished": "{{ page.date | date_to_xmlschema }}",
-  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ page.url | absolute_url }}" },
-  "author": { "@type": "Organization", "name": {{ page.author | default: site.author | jsonify }} },
-  "publisher": {
-    "@type": "Organization",
-    "name": {{ site.title | jsonify }},
-    "logo": { "@type": "ImageObject", "url": "{{ site.logo | absolute_url }}" }
-  }
-}
-</script>
+{% endcomment %}
 
 {% include footer.html %}

@@ -13,7 +13,7 @@
   "faqs.4.q": "Can I switch payment providers without reinstalling the module?",
   "faqs.4.a": "Absolutely. The module stays the same regardless of which provider you use. You change the active provider in the PaymentHood dashboard, and WHMCS automatically routes payments through the new provider without any reconfiguration.",
   "faqs.5.q": "Is the module free? Are there any transaction fees?",
-  "faqs.5.a": "The WHMCS module is free and open-source (MIT license), and so is every payment feature. PaymentHood charges no percentage and no per-transaction fee at any volume. You pay only the processing fees set by your chosen payment provider. An optional <a href=\"/pricing.html\" class=\"txt-blue-100\">Premium plan</a> adds white-label checkout branding.",
+  "faqs.5.a": "The WHMCS module is free and open-source (MIT license), and so is every payment feature. PaymentHood charges no percentage and no per-transaction fee at any volume. You pay only the processing fees set by your chosen payment provider. An optional <a href=\"/pricing/\" class=\"txt-blue-100\">Premium plan</a> adds white-label checkout branding.",
   "faqs.6.q": "What happens if a subscription payment fails?",
   "faqs.6.a": "PaymentHood reports the failed payment back to WHMCS via the standard callback. WHMCS then follows its own retry and suspension rules, exactly as it would with any other gateway. You can configure those rules in WHMCS Automation Settings.",
   "faqs.7.q": "Where can I find the installation guide?",

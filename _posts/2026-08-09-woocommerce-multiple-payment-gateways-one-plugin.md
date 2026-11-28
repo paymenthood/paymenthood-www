@@ -72,4 +72,4 @@ methods as you like at checkout while maintaining a single integration, and you
 add or switch providers from a dashboard rather than in code.
 
 See the [WooCommerce integration](/integrations/woocommerce/) or the full
-[provider directory](/providers.html).
+[provider directory](/providers/).

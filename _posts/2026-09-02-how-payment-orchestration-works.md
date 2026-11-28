@@ -186,45 +186,6 @@ single-provider setup silently loses money. PaymentHood runs all of them for you
 behaviour without building it.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers you could route across.
+[provider directory](/providers/) to see which providers you could route across.
+
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How does payment orchestration decide which provider to use?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It applies routing rules to each payment, usually based on currency, country, payment method, amount and each provider's current health, then sends the payment to the provider that best matches. The rules live in configuration, so you change them without touching checkout code."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does payment orchestration cause double charges?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The opposite. Done properly it prevents them. An idempotency key ties each payment attempt to one identity across providers, so a timeout or a failover retry returns the original result instead of charging the card a second time."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I see one report across all my payment providers?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Payment orchestration normalises every provider's transactions into a single reconciliation ledger, so you reconcile once instead of merging separate settlement reports by hand."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I have to code the routing rules myself?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "With PaymentHood, no. Routing, failover and retries are configured in a dashboard, and your checkout keeps talking to one API regardless of which providers sit behind it."
-      }
-    }
-  ]
-}
-</script>

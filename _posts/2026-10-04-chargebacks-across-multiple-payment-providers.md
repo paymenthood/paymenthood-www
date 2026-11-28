@@ -150,48 +150,9 @@ delivery, not by how many providers you run.
 Capture dispute events as a first-class state per provider, attach the evidence to the
 order when the order is placed rather than when the dispute arrives, and normalise
 everything into one record so a dispute updates the payment it belongs to.
+
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is a chargeback?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A chargeback is the customer's bank reversing a card payment after the fact, at the customer's request, through the card network. It is not a refund: you did not choose it, it arrives from outside your system, and it usually carries a fee on top of the reversed amount."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why do chargebacks get missed?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Because the notice arrives at the provider rather than in your store. Unless you are listening for dispute events specifically, a chargeback can run its whole course with no signal in your own admin, and the evidence window closes by default."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does running several providers make chargebacks worse?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It makes them easier to miss. Each provider has its own event names, its own evidence format and its own deadline, so someone has to check every provider separately to be sure nothing was missed. The dispute rate itself is driven by your customers and your delivery, not by how many providers you run."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I stop missing chargebacks?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Capture dispute events as a first-class state per provider, attach the evidence to the order when the order is placed rather than when the dispute arrives, and normalise everything into one record so a dispute updates the payment it belongs to."
-      }
-    }
-  ]
-}
-</script>
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers you could bring under
+[provider directory](/providers/) to see which providers you could bring under
 one ledger.

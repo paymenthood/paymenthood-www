@@ -109,5 +109,5 @@ provider already charges. [Free plugins](/integrations/) connect this to
 and billing systems.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers support the stored
+[provider directory](/providers/) to see which providers support the stored
 agreements that recurring billing actually needs.

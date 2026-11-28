@@ -59,7 +59,7 @@
 {% endcomment -%}
 {%- assign on_request = false -%}
 {%- if d.status == 'on-request' -%}{%- assign on_request = true -%}{%- endif -%}
-{%- assign request_url = ph_base | append: '/contact-us.html?provider=' | append: include.provider -%}
+{%- assign request_url = ph_base | append: '/contact-us/?provider=' | append: include.provider -%}
 
 {%- comment %} ---- derived tokens, mirroring integration-product.html ---- {% endcomment -%}
 {%- assign noun = p.noun | default: tc.integration_noun -%}
@@ -139,7 +139,7 @@
                             <svg aria-hidden="true" class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
                             {{ tiv.hero_link | default: tiv_en.hero_link | replace: '[name]', d.name }}
                         </a>
-                        <a href="{{ ph_base }}/providers.html" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2 d-inline-flex align-items-center justify-content-center">
+                        <a href="{{ ph_base }}/providers/" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2 d-inline-flex align-items-center justify-content-center">
                             <svg aria-hidden="true" class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                             {{ tiv.hero_link_2 | default: tiv_en.hero_link_2 }}
                         </a>
@@ -263,7 +263,7 @@
                     {%- endif %}
                     <div class="fact-row">
                         <dt class="fact-label">{{ tiv.compatibility_label_7 | default: tiv_en.compatibility_label_7 }}</dt>
-                        <dd class="fact-value">{{ tiv.compatibility_value_3 | default: tiv_en.compatibility_value_3 | replace: '[noun]', noun | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}</dd>
+                        <dd class="fact-value">{% if d.links.pricing and d.links.pricing != d.links.website %}{{ tiv.compatibility_value_3 | default: tiv_en.compatibility_value_3 | replace: '[noun]', noun | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}{% else %}{{ tiv.compatibility_value_3_site | default: tiv_en.compatibility_value_3_site | replace: '[noun]', noun | replace: '[biller]', biller | replace: '[website]', d.links.website }}{% endif %}</dd>
                     </div>
                 </dl>
 
@@ -524,7 +524,7 @@
                 </a>
             </div>
             <div class="col-lg-4 col-md-6">
-                <a href="{{ ph_base }}/providers.html" class="how-step">
+                <a href="{{ ph_base }}/providers/" class="how-step">
                     <h3 class="h5">{{ tiv.related_heading_3 | default: tiv_en.related_heading_3 }}</h3>
                     <p>{{ tiv.related_text_5 | default: tiv_en.related_text_5 }}</p>
                     <span class="link-arrow">{{ tiv.related_label_3 | default: tiv_en.related_label_3 }}</span>

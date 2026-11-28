@@ -1,6 +1,6 @@
 /* Contact form (contact-us.html): send to Formspree in the background.
  *
- * Success -> /thank-you.html. Keep that exact path: GTM fires the GA4
+ * Success -> /thank-you/. Keep that exact path: GTM fires the GA4
  * generate_lead conversion on a page view of it.
  * Failure -> #contact-error, with everything the visitor typed left in the
  * form, a pre-filled email link and a copy button, so no message is lost.
@@ -48,7 +48,7 @@
     var form = document.getElementById('contact-form');
     if (!form || !window.fetch || !window.FormData) return;
 
-    var SUCCESS_URL = form.getAttribute('data-ph-success') || '/thank-you.html';
+    var SUCCESS_URL = form.getAttribute('data-ph-success') || '/thank-you/';
     var TIMEOUT_MS = 15000;
     // The page's copy, from the form's data-ph-* attributes (_data/i18n/<lang>/contact_us.json).
     function S(key, english) { return form.getAttribute('data-ph-' + key) || english; }
@@ -142,7 +142,7 @@
                     // refuses background submissions then. Formspree answered, so it is up:
                     // hand over to a normal post, which shows Formspree's captcha page and
                     // then its own confirmation page. form.submit() does not fire this
-                    // handler again. (Redirecting from there back to /thank-you.html needs
+                    // handler again. (Redirecting from there back to /thank-you/ needs
                     // a paid Formspree plan, so the GTM conversion is not counted on this path.)
                     form.submit();
                     return;

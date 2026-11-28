@@ -13,7 +13,7 @@
 {%- capture ph_href_lang %}href="{{ ph_base }}/{% endcapture -%}
 {%- assign tc = site.data.i18n[ph_lang].chrome | default: site.data.i18n.en.chrome -%}
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang }}" dir="{{ ph_dir }}" class="js">
+<html lang="{{ page.lang | default: site.lang }}" dir="{{ ph_dir }}" class="js" data-theme="light" data-ph-default-theme="light">
 
 <head>
     {%- comment -%}
@@ -37,21 +37,31 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     {%- comment -%}
-      Colour theme, resolved BEFORE the first paint so a visitor who chose dark (or whose
-      system is dark) never sees a white flash. The choice lives in localStorage under
-      ph_theme as light, dark or system (the default). The stylesheet only ever looks at
-      html[data-theme="dark"]: "system" is resolved to light or dark here and again in
-      assets/js/theme-switch.js when the system setting changes. If storage is blocked the
-      page simply follows the system. Keep this tiny and inline; it is render-critical.
+      Colour theme, resolved BEFORE the first paint, as VpnHood.www's: the visitor's mode is Default,
+      Light or Dark (localStorage ph_theme: light or dark; nothing stored is Default), and the theme
+      on screen is html[data-theme]. Default is the page's own theme, data-ph-default-theme: light on
+      every page, so no page follows the system setting and none flashes dark (VpnHood's rule, owner
+      2026-11-07: a site's pages never mix the two; owner 2026-11-27: "the default is white"). A page
+      whose default were "system" would follow it, live, through assets/js/theme-switch.js. Preview
+      a mode without storing it with ?ph_theme=default|light|dark. The markup ships light, so a page
+      without JavaScript is light. Keep this tiny and inline; it is render-critical.
     {%- endcomment -%}
+    {%- comment -%} The browser's own bar takes the page's colour: white, or the dark theme's
+      #0b1129 (its --bs-body-bg in _sass/theme/_dark.scss). {%- endcomment %}
+    <meta name="theme-color" content="#ffffff" data-ph-light="#ffffff" data-ph-dark="#0b1129">
     <script>
         (function () {
-            var pref = 'system';
-            try { var saved = localStorage.getItem('ph_theme'); if (saved === 'light' || saved === 'dark') pref = saved; } catch (e) {}
-            var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
             var root = document.documentElement;
-            root.setAttribute('data-theme-pref', pref);
-            root.setAttribute('data-theme', dark ? 'dark' : 'light');
+            var mode = 'default';
+            try { var saved = localStorage.getItem('ph_theme'); if (saved === 'light' || saved === 'dark') mode = saved; } catch (e) {}
+            var preview = /[?&]ph_theme=(default|light|dark)/.exec(window.location.search);
+            if (preview) mode = preview[1];
+            var theme = mode === 'default' ? (root.getAttribute('data-ph-default-theme') || 'light') : mode;
+            if (theme === 'system') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            root.setAttribute('data-theme-pref', mode);
+            root.setAttribute('data-theme', theme);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', meta.getAttribute('data-ph-' + theme) || meta.getAttribute('content'));
         })();
     </script>
 
@@ -115,7 +125,7 @@
                 w.setTimeout(inject, 3000);
             }
 
-            if (w.location.pathname === '/thank-you.html') gtag('event', 'generate_lead');
+            if (/\/thank-you\/$/.test(w.location.pathname)) gtag('event', 'generate_lead');
             d.addEventListener('click', function (e) {
                 var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
                 if (!a) return;
@@ -133,7 +143,19 @@
             w.phConsent = {
                 state: read,
                 accept: function () { write('granted'); gtag('consent', 'update', signals('granted')); },
-                reject: function () { write('denied'); gtag('consent', 'update', signals('denied')); }
+                reject: function () {
+                    write('denied');
+                    gtag('consent', 'update', signals('denied'));
+                    // A Reject after an Accept takes back what the Accept left, as VpnHood.www's banner
+                    // does: Google Analytics' cookies, on this host and on the parent domain.
+                    d.cookie.split(';').forEach(function (c) {
+                        var name = c.split('=')[0].trim();
+                        if (name.indexOf('_ga') !== 0) return;
+                        ['', w.location.hostname, w.location.hostname.replace(/^www\./, '')].forEach(function (domain) {
+                            d.cookie = name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '');
+                        });
+                    });
+                }
             };
         })(window, document);
     </script>
@@ -193,28 +215,44 @@
     {%- endif -%}
     {%- endif %}
 
-    <!-- Structured Data -->
+    <!-- Organization structured data (seo-tag already emits the WebSite entity) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "{{ site.url }}/#organization",
       "name": "PaymentHood",
-      "url": "{{ site.url }}",
-      "logo": "{{ site.url }}/assets/images/logos/logo.png",
-      "description": "{{ tc.site_description }}",
+      "legalName": "OmegaHood LLC",
+      "url": "{{ site.url }}/",
+      "logo": {{ "/assets/images/logos/logo.png" | absolute_url | jsonify }},
+      "description": {{ tc.site_description | jsonify }},
+      "email": "support@paymenthood.com",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "Customer Support",
         "email": "support@paymenthood.com",
-        "url": "{{ site.url }}/contact-us.html"
+        "url": {{ "/contact-us/" | absolute_url | jsonify }}
       },
       "sameAs": [
         "https://www.linkedin.com/company/paymenthood/",
-        "https://github.com/paymenthood",
-        "https://docs.paymenthood.com"
+        "https://github.com/paymenthood"
       ]
     }
     </script>
+
+    <!-- Share-image metadata that jekyll-seo-tag does not emit, as VpnHood.www's. og:image:width
+         and height let a link preview render on the first share, instead of blank until the
+         crawler has fetched and measured the file; the *:alt strings are what LinkedIn reads
+         out, and X ignores og:image:alt, so twitter:image:alt is emitted too. Only for the site's
+         default image: a page with its own `image:` has other dimensions and gives its own tags.
+         Keep the numbers in step with assets/images/og-image.jpg. -->
+    {% if page.image == '/assets/images/og-image.jpg' %}
+    {%- assign ph_og_alt = tc.og_image_alt | default: site.data.i18n.en.chrome.og_image_alt %}
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ ph_og_alt }}">
+    <meta name="twitter:image:alt" content="{{ ph_og_alt }}">
+    {% endif %}
 
     <!-- Fav Icon  -->
     <link rel="icon" href="{{ '/assets/images/logos/favicon.png' | relative_url }}" type="image/png">
@@ -309,7 +347,7 @@
   .visually-hidden-focusable keeps it out of the way until it takes focus.
   Its target is #main-content, which every page's <main> carries.
 {%- endcomment -%}
-<a href="#main-content" class="skip-link visually-hidden-focusable">{{ tc.skip_to_content }}</a>
+<a href="#content-start" class="skip-link visually-hidden-focusable">{{ tc.skip_to_content }}</a>
 {% include cookie-consent.html %}
 {%- comment -%}
   No <noscript> fallback for Analytics: it would count a visitor with no JavaScript
@@ -359,7 +397,7 @@
                                     {%- endcomment -%}
                                     <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'home' %} active{% endif %}"{% if page.nav_active == 'home' %} aria-current="page"{% endif %} href="{{ ph_base }}/">{{ tc.nav_home }}</a></li>
                                     <li class="menu-item has-sub has-mega">
-                                        <a class="menu-link nav-link menu-toggle{% if page.nav_active == 'integrations' %} active{% endif %}" href="#">{{ tc.nav_integrations }}</a>
+                                        <a class="menu-link nav-link menu-toggle{% if page.nav_active == 'integrations' %} active{% endif %}" href="{{ ph_base }}/integrations/" aria-expanded="false">{{ tc.nav_integrations }}</a>
                                         <div class="menu-sub menu-drop menu-mega integrations-menu">
                                             <div class="integrations-menu-head">{{ tc.nav_integrations_head }}</div>
                                             <ul class="integrations-menu-grid">
@@ -399,7 +437,7 @@
                                                     </a>
                                                 </li>
                                                 <li class="integrations-menu-foot">
-                                                    <a href="{{ ph_base }}/integrations/">{{ tc.nav_integrations_all }} <em class="ti ti-arrow-right"></em></a>
+                                                    <a href="{{ ph_base }}/integrations/">{{ tc.nav_integrations_all }} <em class="ti ti-arrow-right" aria-hidden="true"></em></a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -412,11 +450,11 @@
                                       at all. It is also the hub for 37 provider pages, which were getting
                                       their internal links from that single home-page button.
                                     {%- endcomment -%}
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'providers' %} active{% endif %}"{% if page.nav_active == 'providers' %} aria-current="page"{% endif %} href="{{ ph_base }}/providers.html">{{ tc.nav_providers }}</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'providers' %} active{% endif %}"{% if page.nav_active == 'providers' %} aria-current="page"{% endif %} href="{{ ph_base }}/providers/">{{ tc.nav_providers }}</a></li>
                                     <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'security' %} active{% endif %}"{% if page.nav_active == 'security' %} aria-current="page"{% endif %} href="{{ ph_base }}/trust-center/">{{ tc.nav_security }}</a></li>
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'pricing' %} active{% endif %}"{% if page.nav_active == 'pricing' %} aria-current="page"{% endif %} href="{{ ph_base }}/pricing.html">{{ tc.nav_pricing }}</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'pricing' %} active{% endif %}"{% if page.nav_active == 'pricing' %} aria-current="page"{% endif %} href="{{ ph_base }}/pricing/">{{ tc.nav_pricing }}</a></li>
                                     <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'blog' %} active{% endif %}"{% if page.nav_active == 'blog' %} aria-current="page"{% endif %} href="/blog/">{{ tc.nav_blog }}</a></li>
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'contact' %} active{% endif %}"{% if page.nav_active == 'contact' %} aria-current="page"{% endif %} href="{{ ph_base }}/contact-us.html">{{ tc.nav_contact }}</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'contact' %} active{% endif %}"{% if page.nav_active == 'contact' %} aria-current="page"{% endif %} href="{{ ph_base }}/contact-us/">{{ tc.nav_contact }}</a></li>
                                 </ul>
                                 <ul class="menu-btns">
                                     {%- comment -%} Renders nothing until a second language exists. {%- endcomment %}
@@ -432,3 +470,4 @@
                 </div>
             </div><!-- .header-main @e -->
         </header>
+        <span id="content-start" tabindex="-1"></span>

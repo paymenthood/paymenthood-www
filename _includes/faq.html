@@ -65,7 +65,10 @@
       }
     });
   })();
-</script>
+</script>
+{%- comment -%} FAQPage only with schema=true, VpnHood.www's rule: only a page that is the FAQ
+  carries it, and PaymentHood has none. {%- endcomment -%}
+{%- if include.schema == true %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,3 +83,4 @@
   ]
 }
 </script>
+{%- endif %}

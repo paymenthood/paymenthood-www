@@ -125,5 +125,5 @@ PaymentHood at any volume. Free plugins are available for
 the other major carts and billing systems.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see which providers you could test against
+[provider directory](/providers/) to see which providers you could test against
 each other in the markets where authentication is costing you the most.

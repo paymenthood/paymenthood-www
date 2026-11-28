@@ -3,7 +3,7 @@
 free_price: "$0"
 premium_price: "$29"
 
-# FAQ entries for /pricing.html.
+# FAQ entries for /pricing/.
 # Rendered by _includes/faq.html, which emits both the accordion and the
 # FAQPage JSON-LD from this one source. Inline HTML is allowed in answers
 # (Google permits a/em/strong/br/ul/ol/li).

@@ -1,5 +1,6 @@
 ﻿{% include header.html %}
 <section id="pageHeader" class="d-flex flex-column align-items-center justify-content-center text-center">
-    <h1 class="text-white fs-2 mb-4">{{page.title}}</h1>
+    {%- assign ph_pt = site.data.i18n[ph_lang][page.i18n].page_title | default: site.data.i18n.en[page.i18n].page_title -%}
+    <h1 class="text-white fs-2 mb-4">{{ ph_pt | default: page.title }}</h1>
     <p class="txt-blue-50">{{page.description}}</p>
 </section>

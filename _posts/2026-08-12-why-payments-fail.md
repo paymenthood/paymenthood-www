@@ -212,5 +212,5 @@ of in your checkout code.
 
 If the broader idea is new to you, [What Is Payment
 Orchestration?](/blog/what-is-payment-orchestration/) covers the layer this sits
-in, and the [provider directory](/providers.html) lists what is available in your
+in, and the [provider directory](/providers/) lists what is available in your
 market.

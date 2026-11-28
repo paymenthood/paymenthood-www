@@ -1,7 +1,6 @@
 ---
 layout: none
 i18n: integrations_j2commerce_installation
-redirect_from: /j2commerce/installation/
 nav_active: integrations
 ---
 
@@ -20,7 +19,7 @@ nav_active: integrations
                 <div class="col-lg-7">
                     <div class="mb-3">
                         <span class="plugin-hero-badge animated" data-animate="fadeInUp" data-delay=".1">
-                            <i class="fab fa-joomla me-1"></i> {{ t.hero_section_label }}
+                            <i class="fab fa-joomla me-1" aria-hidden="true"></i> {{ t.hero_section_label }}
                         </span>
                     </div>
                     <h2 class="display-4 fw-bold mb-4 animated" data-animate="fadeInUp" data-delay=".2">
@@ -32,31 +31,31 @@ nav_active: integrations
                     <div class="d-flex flex-wrap gap-3 align-items-center animated" data-animate="fadeInUp" data-delay=".4">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.J2Commerce/releases/latest/download/paymenthood-j2commerece.zip"
                            class="vh-btn btn-xl btn-green-300 no-change">
-                            <i class="fas fa-download me-2"></i>
+                            <i class="fas fa-download me-2" aria-hidden="true"></i>
                             {{ t.hero_section_link }}
                         </a>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.J2Commerce"
                            target="_blank" rel="noopener"
                            class="vh-btn btn-xl btn-green-300 vh-btn-outline no-change">
-                            <i class="fab fa-github me-2"></i>
+                            <i class="fab fa-github me-2" aria-hidden="true"></i>
                             {{ t.hero_section_link_2 }}
                         </a>
                     </div>
                     <div class="mt-4 d-flex align-items-center gap-3 flex-wrap animated" data-animate="fadeInUp" data-delay=".5">
                         <span class="badge bg-white text-dark px-3 py-2">
-                            <i class="fas fa-star text-warning"></i> {{ t.hero_section_label_2 }}
+                            <i class="fas fa-star text-warning" aria-hidden="true"></i> {{ t.hero_section_label_2 }}
                         </span>
                         <span class="badge bg-white text-dark px-3 py-2">
                             <strong>{{ t.hero_section_strong }}</strong>
                         </span>
                         <span class="badge bg-white text-dark px-3 py-2">
-                            <i class="fas fa-bolt text-primary"></i> {{ t.hero_section_label_3 }}
+                            <i class="fas fa-bolt text-primary" aria-hidden="true"></i> {{ t.hero_section_label_3 }}
                         </span>
                     </div>
                 </div>
                 <div class="col-lg-5 mt-5 mt-lg-0 text-center animated" data-animate="fadeInRight" data-delay=".3">
                     <span class="logo-wrap">
-                        <img src="{{ '/assets/images/j2commerce/j2commerce-logo.webp' | relative_url }}" class="img-fluid install-hero-logo" alt="">
+                        <img src="{{ '/assets/images/j2commerce/j2commerce-logo.webp' | relative_url }}" class="img-fluid install-hero-logo" alt="" width="669" height="180">
                     </span>
                 </div>
             </div>
@@ -80,11 +79,11 @@ nav_active: integrations
                         <p class="txt-blue-400 mb-3">{% include copy.html s=t.installation_guide_text %}</p>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.J2Commerce/releases/latest/download/paymenthood-j2commerece.zip"
                            class="vh-btn btn-green-300 no-change">
-                            <i class="fas fa-download me-2"></i>
+                            <i class="fas fa-download me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_link }}
                         </a>
                         <div class="info-box mt-3">
-                            <i class="fas fa-info-circle me-2"></i>
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_text_2 }}
                         </div>
                     </div>
@@ -95,7 +94,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_2 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_3 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/j2commerce/1.png' | relative_url }}" alt="{{ t.installation_guide_alt }}" loading="lazy">
+                            <img src="{{ '/assets/images/j2commerce/1.png' | relative_url }}" alt="{{ t.installation_guide_alt }}" loading="lazy" width="1906" height="785">
                         </div>
                     </div>
 
@@ -105,7 +104,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_3 }}</h3>
                         <p class="txt-blue-400 mb-3">{% include copy.html s=t.installation_guide_text_4 %}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/j2commerce/2.png' | relative_url }}" alt="{{ t.installation_guide_alt_2 }}" loading="lazy">
+                            <img src="{{ '/assets/images/j2commerce/2.png' | relative_url }}" alt="{{ t.installation_guide_alt_2 }}" loading="lazy" width="1909" height="478">
                         </div>
                     </div>
 
@@ -115,7 +114,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_4 }}</h3>
                         <p class="txt-blue-400 mb-3">{% include copy.html s=t.installation_guide_text_5 %}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/j2commerce/3.png' | relative_url }}" alt="{{ t.installation_guide_alt_3 }}" loading="lazy">
+                            <img src="{{ '/assets/images/j2commerce/3.png' | relative_url }}" alt="{{ t.installation_guide_alt_3 }}" loading="lazy" width="1907" height="384">
                         </div>
                     </div>
 
@@ -125,18 +124,18 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_5 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_6 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/j2commerce/4.png' | relative_url }}" alt="{{ t.installation_guide_alt_4 }}" loading="lazy">
+                            <img src="{{ '/assets/images/j2commerce/4.png' | relative_url }}" alt="{{ t.installation_guide_alt_4 }}" loading="lazy" width="1898" height="831">
                         </div>
                         <div class="warning-box mt-3">
-                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <i class="fas fa-exclamation-triangle me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_text_7 }}
                         </div>
                         <div class="info-box mt-3">
-                            <i class="fas fa-info-circle me-2"></i>
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_text_8 }}
                         </div>
                         <div class="screenshot-container mt-3">
-                            <img src="{{ '/assets/images/j2commerce/5.png' | relative_url }}" alt="{{ t.installation_guide_alt_5 }}" loading="lazy">
+                            <img src="{{ '/assets/images/j2commerce/5.png' | relative_url }}" alt="{{ t.installation_guide_alt_5 }}" loading="lazy" width="1885" height="775">
                         </div>
                     </div>
 
@@ -146,11 +145,11 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_6 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_9 }}</p>
                         <div class="warning-box">
-                            <i class="fas fa-shield-alt me-2"></i>
+                            <i class="fas fa-shield-alt me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_text_10 }}
                         </div>
                         <div class="screenshot-container mt-3">
-                            <img src="{{ '/assets/images/j2commerce/6.png' | relative_url }}" alt="{{ t.installation_guide_alt_6 }}" loading="lazy">
+                            <img src="{{ '/assets/images/j2commerce/6.png' | relative_url }}" alt="{{ t.installation_guide_alt_6 }}" loading="lazy" width="1882" height="833">
                         </div>
                     </div>
 
@@ -160,10 +159,10 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_7 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_11 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/j2commerce/7.png' | relative_url }}" alt="{{ t.installation_guide_alt_7 }}" loading="lazy">
+                            <img src="{{ '/assets/images/j2commerce/7.png' | relative_url }}" alt="{{ t.installation_guide_alt_7 }}" loading="lazy" width="1894" height="827">
                         </div>
                         <div class="success-box mt-3">
-                            <i class="fas fa-check-circle me-2"></i>
+                            <i class="fas fa-check-circle me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_text_12 }}
                         </div>
                     </div>
@@ -174,7 +173,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_8 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_13 }}</p>
                         <div class="screenshot-container screenshot-container--bare">
-                            <img src="{{ '/assets/images/j2commerce/checkout.png' | relative_url }}" alt="{{ t.installation_guide_alt_8 }}" loading="lazy">
+                            <img src="{{ '/assets/images/j2commerce/checkout.png' | relative_url }}" alt="{{ t.installation_guide_alt_8 }}" loading="lazy" width="454" height="588">
                         </div>
                     </div>
 
@@ -195,13 +194,13 @@ nav_active: integrations
                     <div class="d-flex flex-wrap gap-3 justify-content-center animated" data-animate="fadeInUp" data-delay=".3">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.J2Commerce/releases/latest/download/paymenthood-j2commerece.zip"
                            class="vh-btn btn-xl btn-green-300 no-change">
-                            <i class="fas fa-download me-2"></i>
+                            <i class="fas fa-download me-2" aria-hidden="true"></i>
                             {{ t.cta_section_link }}
                         </a>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.J2Commerce"
                            target="_blank" rel="noopener"
                            class="vh-btn btn-xl btn-outline-light no-change">
-                            <i class="fab fa-github me-2"></i>
+                            <i class="fab fa-github me-2" aria-hidden="true"></i>
                             {{ t.cta_section_link_2 }}
                         </a>
                     </div>

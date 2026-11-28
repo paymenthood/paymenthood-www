@@ -97,4 +97,4 @@ WHMCS as expected, and you switch providers from a dashboard rather than in code
 
 See the [WHMCS integration](/integrations/whmcs/) and its
 [installation guide](/integrations/whmcs/installation/), or browse the full
-[provider directory](/providers.html).
+[provider directory](/providers/).

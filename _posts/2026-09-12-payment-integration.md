@@ -183,45 +183,6 @@ Every provider account stays contracted in your own name, and there is no
 per-transaction fee from PaymentHood.
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or browse the
-[provider directory](/providers.html) to see what you would be able to connect.
+[provider directory](/providers/) to see what you would be able to connect.
+
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is a payment integration?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It is the connection between your checkout and a payment provider: the code and configuration that creates a charge, reads the result, receives the provider's notifications and keeps your records matching the money. It usually also covers refunds, retries and the states a payment can sit in before it is final."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between a payment gateway and a payment integration?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A payment gateway is the service that moves the transaction to a processor. The integration is your connection to it. One gateway can be integrated in several different ways, and the way you choose changes your compliance scope and your build time more than the choice of gateway does."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long does a payment integration take?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A platform plugin takes under an hour. A hosted payment page is usually a few days. Embedded fields run to a few weeks once styling, error states and callback handling are done properly. A direct API integration is longer, and carries a compliance programme that does not end at launch."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need PCI compliance for a payment integration?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Everyone accepting cards has an obligation, but its size depends on where card details are entered. If card data never reaches your server, the obligation is normally a short questionnaire. If your server handles card numbers, it is a substantially larger exercise."
-      }
-    }
-  ]
-}
-</script>

@@ -314,6 +314,7 @@
     box-shadow: 0 3px 12px 0 rgba(18, 24, 58, 0.08);
     transform: translateX(-50%) translateY(-8px);
   }
+  .menu-item.has-mega.is-open > .menu-mega,
   .menu-item:hover > .menu-mega {
     opacity: 1;
     visibility: visible;

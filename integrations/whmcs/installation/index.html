@@ -1,7 +1,6 @@
 ---
 layout: none
 i18n: integrations_whmcs_installation
-redirect_from: /whmcs/installation/
 nav_active: integrations
 ---
 
@@ -19,7 +18,7 @@ nav_active: integrations
                 <div class="col-lg-6">
                     <div class="mb-3">
                         <span class="plugin-hero-badge animated" data-animate="fadeInUp" data-delay=".1">
-                            <i class="fas fa-plug"></i> {{ t.hero_section_label }}
+                            <i class="fas fa-plug" aria-hidden="true"></i> {{ t.hero_section_label }}
                         </span>
                     </div>
                     <h2 class="display-4 fw-bold mb-4 animated" data-animate="fadeInUp" data-delay=".2">
@@ -31,13 +30,13 @@ nav_active: integrations
                     <div class="d-flex flex-wrap gap-3 align-items-center animated" data-animate="fadeInUp" data-delay=".4">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/latest/download/paymenthood-whmcs.zip"
                            class="vh-btn btn-xl btn-green-300 no-change">
-                            <i class="fas fa-download me-2"></i>
+                            <i class="fas fa-download me-2" aria-hidden="true"></i>
                             {{ t.hero_section_link }}
                         </a>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WHMCS" 
                            target="_blank" rel="noopener"
                            class="vh-btn btn-xl btn-green-300 vh-btn-outline no-change">
-                            <i class="fab fa-github me-2"></i>
+                            <i class="fab fa-github me-2" aria-hidden="true"></i>
                             {{ t.hero_section_link_2 }}
                         </a>
                     </div>
@@ -46,12 +45,12 @@ nav_active: integrations
                             {{ t.hero_section_label_2 }}
                         </span>
                         <span class="badge bg-white text-dark px-3 py-2">
-                            <i class="fas fa-star text-warning"></i> {{ t.hero_section_label_3 }}
+                            <i class="fas fa-star text-warning" aria-hidden="true"></i> {{ t.hero_section_label_3 }}
                         </span>
                     </div>
                 </div>
                 <div class="col-lg-6 mt-5 mt-lg-0 text-center animated" data-animate="fadeInRight" data-delay=".3">
-                    <img src="{{ '/assets/images/whmcs/whmcs-logo.png' | relative_url }}" class="img-fluid install-hero-logo" alt="">
+                    <img src="{{ '/assets/images/whmcs/whmcs-logo.png' | relative_url }}" class="img-fluid install-hero-logo" alt="" width="284" height="177">
                 </div>
             </div>
         </div>
@@ -73,7 +72,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text }}</p>
                         <div class="info-box mt-3">
-                            <i class="fas fa-info-circle me-2"></i>
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_text_2 }}
                         </div>
                     </div>
@@ -87,7 +86,7 @@ nav_active: integrations
 {{ t.installation_guide_text_4 }}
                         </div>
                         <div class="warning-box">
-                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <i class="fas fa-exclamation-triangle me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_text_5 }}
                         </div>
                     </div>
@@ -103,7 +102,7 @@ nav_active: integrations
                             <li>{{ t.installation_guide_item_3 }}</li>
                         </ol>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/whmcs/select-paymenthood-gateway.png' | relative_url }}" alt="{{ t.installation_guide_alt }}" loading="lazy">
+                            <img src="{{ '/assets/images/whmcs/select-paymenthood-gateway.png' | relative_url }}" alt="{{ t.installation_guide_alt }}" loading="lazy" width="900" height="1001">
                         </div>
                     </div>
 
@@ -113,7 +112,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_4 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_7 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway.png' | relative_url }}" alt="{{ t.installation_guide_alt_2 }}" loading="lazy">
+                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway.png' | relative_url }}" alt="{{ t.installation_guide_alt_2 }}" loading="lazy" width="1661" height="635">
                         </div>
                     </div>
 
@@ -123,7 +122,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_5 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_8 }}</p>
                         <div class="info-box">
-                            <i class="fas fa-info-circle me-2"></i>
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_text_9 }}
                         </div>
                     </div>
@@ -134,10 +133,10 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_6 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_10 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway-by-console.png' | relative_url }}" alt="{{ t.installation_guide_alt_3 }}" loading="lazy">
+                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway-by-console.png' | relative_url }}" alt="{{ t.installation_guide_alt_3 }}" loading="lazy" width="1641" height="727">
                         </div>
                         <div class="success-box">
-                            <i class="fas fa-check-circle me-2"></i>
+                            <i class="fas fa-check-circle me-2" aria-hidden="true"></i>
                             {{ t.installation_guide_text_11 }}
                         </div>
                     </div>
@@ -158,13 +157,13 @@ nav_active: integrations
                     <div class="d-flex flex-wrap gap-3 justify-content-center animated" data-animate="fadeInUp" data-delay=".3">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/latest/download/paymenthood-whmcs.zip" 
                            class="vh-btn btn-xl btn-green-300 no-change">
-                            <i class="fas fa-download me-2"></i>
+                            <i class="fas fa-download me-2" aria-hidden="true"></i>
                             {{ t.cta_section_link }}
                         </a>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WHMCS" 
                            target="_blank" rel="noopener"
                            class="vh-btn btn-xl btn-outline-light no-change">
-                            <i class="fab fa-github me-2"></i>
+                            <i class="fab fa-github me-2" aria-hidden="true"></i>
                             {{ t.cta_section_link_2 }}
                         </a>
                     </div>

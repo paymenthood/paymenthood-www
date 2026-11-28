@@ -26,13 +26,24 @@
     var el = document.getElementById('ph-consent');
     if (!el || !window.phConsent) return;
 
-    // Already chosen: never show the banner again.
-    if (window.phConsent.state()) return;
-
     function close() {
       el.hidden = true;
       el.classList.remove('is-open');
     }
+
+    function open() {
+      el.hidden = false;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { el.classList.add('is-open'); });
+      });
+    }
+
+    // "Cookie settings" in the footer brings the banner back, so a choice can be changed or
+    // withdrawn as easily as it was given (VpnHood.www's banner does the same). Delegated: this
+    // script runs at the top of the body, before the footer exists.
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-ph-consent-open]')) open();
+    });
 
     document.getElementById('ph-consent-accept').addEventListener('click', function () {
       window.phConsent.accept();
@@ -44,10 +55,8 @@
       close();
     });
 
-    // Reveal after paint so the banner never competes with LCP.
-    el.hidden = false;
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { el.classList.add('is-open'); });
-    });
+    // Already chosen: the banner stays closed until "Cookie settings" opens it. Otherwise it is
+    // revealed after paint, so it never competes with LCP.
+    if (!window.phConsent.state()) open();
   })();
 </script>

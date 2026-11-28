@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -39,7 +39,7 @@ jobs:
 
       - name: Configure Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
@@ -47,17 +47,29 @@ jobs:
           JEKYLL_ENV: production
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Strip unused CSS (vendor.bundle.css / style.css)
         run: |
           npm ci
           npm run purge-css
 
+      # Cheap, read-only, no dependencies, as VpnHood.www's: a link to the page it is on is
+      # always a mistake, and easy to add without noticing, as a FAQ answer or a provider's copy is
+      # written once and rendered on several pages.
+      - name: Check for self-links
+        run: python3 scripts/check-self-links.py _site
+
+      # Every internal link, anchor and asset in every language tree must resolve, the whole page
+      # read, header and footer included; a link without its trailing slash, to a redirect stub,
+      # or empty fails too. Read-only and offline: external links are never fetched.
+      - name: Check internal links
+        run: python3 scripts/check-links.py _site
+
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
 
   deploy:
     needs: build
@@ -68,7 +80,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       # Clears Cloudflare's cache for www.paymenthood.com, then checks that every CSS and
       # JS URL the deployed pages stamp with ?v= serves the bytes its hash names: such a URL
@@ -76,7 +88,7 @@ jobs:
       # purged and fetched again, and the run fails if it stays wrong. The token may only
       # purge the paymenthood.com zone's cache (Cache Purge).
       - name: Check out the deploy check
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: scripts/verify-deploy.py
           sparse-checkout-cone-mode: false

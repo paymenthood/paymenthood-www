@@ -117,19 +117,19 @@
                     {% if p.supports_subscriptions %}
                     <div class="payment-type-row">
                         <div class="payment-type-item">
-                            <div class="ptype-icon">💳</div>
+                            <div class="ptype-icon" aria-hidden="true">💳</div>
                             <div class="ptype-label">{{ tip.hero_text_5 | default: tip_en.hero_text_5 }}</div>
                             <div class="ptype-title">{{ tip.hero_text_6 | default: tip_en.hero_text_6 }}</div>
                         </div>
                         <div class="payment-type-item">
-                            <div class="ptype-icon">🔄</div>
+                            <div class="ptype-icon" aria-hidden="true">🔄</div>
                             <div class="ptype-label">{{ tip.hero_text_7 | default: tip_en.hero_text_7 }}</div>
                             <div class="ptype-title">{{ tip.hero_text_8 | default: tip_en.hero_text_8 }}</div>
                         </div>
                     </div>
                     {% else %}
                     <div class="payment-type-box">
-                        <div class="ptype-icon">🛒</div>
+                        <div class="ptype-icon" aria-hidden="true">🛒</div>
                         <div class="ptype-label">{{ tip.hero_text_9 | default: tip_en.hero_text_9 }}</div>
                         <div class="ptype-title">{{ tip.hero_text_10 | default: tip_en.hero_text_10 }}</div>
                     </div>
@@ -141,7 +141,7 @@
                         <span class="provider-mini-pill">{{ tip.hero_label_5 | default: tip_en.hero_label_5 }}</span>
                         <span class="provider-mini-pill">{{ tip.hero_label_6 | default: tip_en.hero_label_6 }}</span>
                         <span class="provider-mini-pill">{{ tip.hero_label_7 | default: tip_en.hero_label_7 }}</span>
-                        {% assign ph_more = site.provider_count | minus: 6 %}<a href="{{ ph_base }}/providers.html" class="provider-mini-pill provider-mini-pill--more">{{ tip.providers_more | default: tip_en.providers_more | replace: '[count]', ph_more }}<svg aria-hidden="true" class="ms-1" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        {% assign ph_more = site.provider_count | minus: 6 %}<a href="{{ ph_base }}/providers/" class="provider-mini-pill provider-mini-pill--more">{{ tip.providers_more | default: tip_en.providers_more | replace: '[count]', ph_more }}<svg aria-hidden="true" class="ms-1" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -331,12 +331,12 @@
             </div>
         </div>
         <div class="row gy-4">
-            <div class="col-md-6"><div class="why-card"><div class="why-card-icon">🔌</div><div><h3 class="h5">{{ tip.why_heading | default: tip_en.why_heading | replace: '[noun_cap]', noun_cap }}</h3><p>{{ tip.why_text | default: tip_en.why_text | replace: '[noun]', noun | replace: '[provider_floor]', site.provider_floor | replace: '[platform]', p.platform }}</p></div></div></div>
-            <div class="col-md-6"><div class="why-card"><div class="why-card-icon">💸</div><div><h3 class="h5">{{ tip.why_heading_2 | default: tip_en.why_heading_2 | replace: '[noun_cap]', noun_cap }}</h3><p>{% capture ph_s %}{{ tip.why_text_2 | default: tip_en.why_text_2 | replace: '[noun]', noun }}{% endcapture %}{% include copy.html s=ph_s %}</p></div></div></div>
-            <div class="col-md-6"><div class="why-card"><div class="why-card-icon">🌍</div><div><h3 class="h5">{{ tip.why_heading_3 | default: tip_en.why_heading_3 }}</h3><p>{{ tip.why_text_3 | default: tip_en.why_text_3 | replace: '[platform]', p.platform }}</p></div></div></div>
-            <div class="col-md-6"><div class="why-card"><div class="why-card-icon">⚙️</div><div><h3 class="h5">{{ tip.why_heading_4 | default: tip_en.why_heading_4 }}</h3><p>{{ tip.why_text_4 | default: tip_en.why_text_4 | replace: '[platform]', p.platform }}</p></div></div></div>
-            <div class="col-md-6"><div class="why-card"><div class="why-card-icon">🧾</div><div><h3 class="h5">{{ tip.why_heading_5 | default: tip_en.why_heading_5 | replace: '[platform]', p.platform }}</h3><p>{{ tip.why_text_5 | default: tip_en.why_text_5 | replace: '[platform]', p.platform }}</p></div></div></div>
-            <div class="col-md-6"><div class="why-card"><div class="why-card-icon">🔄</div><div><h3 class="h5">{{ tip.why_heading_6 | default: tip_en.why_heading_6 }}</h3><p>{{ tip.why_text_6 | default: tip_en.why_text_6 | replace: '[platform]', p.platform | replace: '[noun]', noun }}</p></div></div></div>
+            <div class="col-md-6"><div class="why-card"><div class="why-card-icon" aria-hidden="true">🔌</div><div><h3 class="h5">{{ tip.why_heading | default: tip_en.why_heading | replace: '[noun_cap]', noun_cap }}</h3><p>{{ tip.why_text | default: tip_en.why_text | replace: '[noun]', noun | replace: '[provider_floor]', site.provider_floor | replace: '[platform]', p.platform }}</p></div></div></div>
+            <div class="col-md-6"><div class="why-card"><div class="why-card-icon" aria-hidden="true">💸</div><div><h3 class="h5">{{ tip.why_heading_2 | default: tip_en.why_heading_2 | replace: '[noun_cap]', noun_cap }}</h3><p>{% capture ph_s %}{{ tip.why_text_2 | default: tip_en.why_text_2 | replace: '[noun]', noun }}{% endcapture %}{% include copy.html s=ph_s %}</p></div></div></div>
+            <div class="col-md-6"><div class="why-card"><div class="why-card-icon" aria-hidden="true">🌍</div><div><h3 class="h5">{{ tip.why_heading_3 | default: tip_en.why_heading_3 }}</h3><p>{{ tip.why_text_3 | default: tip_en.why_text_3 | replace: '[platform]', p.platform }}</p></div></div></div>
+            <div class="col-md-6"><div class="why-card"><div class="why-card-icon" aria-hidden="true">⚙️</div><div><h3 class="h5">{{ tip.why_heading_4 | default: tip_en.why_heading_4 }}</h3><p>{{ tip.why_text_4 | default: tip_en.why_text_4 | replace: '[platform]', p.platform }}</p></div></div></div>
+            <div class="col-md-6"><div class="why-card"><div class="why-card-icon" aria-hidden="true">🧾</div><div><h3 class="h5">{{ tip.why_heading_5 | default: tip_en.why_heading_5 | replace: '[platform]', p.platform }}</h3><p>{{ tip.why_text_5 | default: tip_en.why_text_5 | replace: '[platform]', p.platform }}</p></div></div></div>
+            <div class="col-md-6"><div class="why-card"><div class="why-card-icon" aria-hidden="true">🔄</div><div><h3 class="h5">{{ tip.why_heading_6 | default: tip_en.why_heading_6 }}</h3><p>{{ tip.why_text_6 | default: tip_en.why_text_6 | replace: '[platform]', p.platform | replace: '[noun]', noun }}</p></div></div></div>
         </div>
     </div>
 </section>

@@ -39,8 +39,8 @@ logo: /assets/images/logos/logo2x.webp
 social:
   name: PaymentHood
   links:
+    - https://www.linkedin.com/company/paymenthood/
     - https://github.com/paymenthood
-    - https://docs.paymenthood.com
 
 # Default page settings
 defaults:
@@ -49,18 +49,13 @@ defaults:
     values:
       image: /assets/images/og-image.jpg
       author: PaymentHood
-  - scope:
-      path: ""
-      type: "pages"
-    values:
-      layout: "default"
   # Posts are the one content type with a Jekyll layout (_layouts/post.html);
   # every other page is a standalone file with `layout: none`.
   #
   # `permalink` is set HERE and not at the top level of this file. A top-level
-  # `permalink:` key also rewrites *page* URLs — it silently turns /pricing.html
-  # into /pricing/, /providers.html into /providers/ and so on, breaking every
-  # existing URL on the live site. Scoped to posts, it only affects posts.
+  # `permalink:` key also rewrites *page* URLs — it silently turns the legal pages' printed
+  # /privacy.html and /terms.html into /privacy/ and /terms/, breaking addresses printed in the
+  # console, the plugins and emails. Scoped to posts, it only affects posts.
   - scope:
       path: ""
       type: "posts"
@@ -70,9 +65,11 @@ defaults:
       nav_active: blog
 
 # Build settings
+# No auto-excerpts, as VpnHood.www: seo-tag must never take a post's body as its description
+# (every post has one).
+excerpt_separator: ""
 markdown: kramdown
 highlighter: rouge
-theme: minima
 
 # Sass configuration (sources in _sass/, entry files in assets/css/*.scss)
 sass:
@@ -88,7 +85,6 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
-  - jekyll-redirect-from
 
 # Exclude files from processing
 # Jekyll skips dot-directories by default, so .well-known must be opted in or
@@ -98,6 +94,8 @@ include:
 
 exclude:
   - README.md
+  - .tmp/
+  - idx.html       # an app shell committed by mistake (6c3d02a): its scripts are not in the site, and it was in the sitemap
   - CLAUDE.md
   - legals/        # raw .md sources; rendered into privacy-policy/term-of-use via include_relative
   - .gitignore

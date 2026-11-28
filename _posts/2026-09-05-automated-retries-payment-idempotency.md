@@ -5,7 +5,6 @@ date: 2026-09-05
 image: /assets/images/og/blog/automated-retries-payment-idempotency.jpg
 hero: /assets/images/blog/automated-retries-payment-idempotency.jpg
 tags: [architecture, payments]
-redirect_from: /blog/risks-of-letting-ai-agents-pay/
 ---
 
 Most writing about AI agents and money is about authority: how much an agent may
@@ -215,7 +214,7 @@ is proportional to traffic and therefore grows exactly as the business does.
 
 [PaymentHood](/) is a [payment orchestration
 platform](/payment-orchestration/): one integration between your application and
-[{{ site.provider_floor }} providers](/providers.html), with routing, failover,
+[{{ site.provider_floor }} providers](/providers/), with routing, failover,
 idempotency, webhook verification and reconciliation handled in the layer rather
 than in whatever is calling it.
 

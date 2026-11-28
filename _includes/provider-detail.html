@@ -50,7 +50,7 @@
 {%- if d.methods.size == 1 %}{% assign methods_label = tpd.methods_one | default: tpd_en.methods_one %}{% else %}{% assign methods_label = tpd.methods_many | default: tpd_en.methods_many %}{% endif -%}
 {%- assign on_request = false -%}
 {%- if d.status == 'on-request' -%}{%- assign on_request = true -%}{%- endif -%}
-{%- assign request_url = ph_base | append: '/contact-us.html?provider=' | append: d.slug -%}
+{%- assign request_url = ph_base | append: '/contact-us/?provider=' | append: d.slug -%}
 
 <main id="main-content" class="prose-links">
 <!-- Hero -->
@@ -81,7 +81,7 @@
                             <svg aria-hidden="true" class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
                             {{ tpd.hero_link | default: tpd_en.hero_link | replace: '[name]', d.name }}
                         </a>
-                        <a href="{{ ph_base }}/providers.html" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2 d-inline-flex align-items-center justify-content-center">
+                        <a href="{{ ph_base }}/providers/" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2 d-inline-flex align-items-center justify-content-center">
                             <svg aria-hidden="true" class="me-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                             {{ tpd.hero_link_2 | default: tpd_en.hero_link_2 }}
                         </a>
@@ -219,7 +219,7 @@
                           calling that "their pricing page" would be a small lie on every one of
                           those pages. When it is not a distinct URL, name the provider instead.
                         {% endcomment -%}
-                        <dd class="fact-value">{% if d.links.pricing != d.links.website %}{{ tpd.fees_billed_pricing | default: tpd_en.fees_billed_pricing | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}{% else %}{{ tpd.fees_billed_site | default: tpd_en.fees_billed_site | replace: '[biller]', biller | replace: '[website]', d.links.website }}{% endif %}</dd>
+                        <dd class="fact-value">{% if d.links.pricing and d.links.pricing != d.links.website %}{{ tpd.fees_billed_pricing | default: tpd_en.fees_billed_pricing | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}{% else %}{{ tpd.fees_billed_site | default: tpd_en.fees_billed_site | replace: '[biller]', biller | replace: '[website]', d.links.website }}{% endif %}</dd>
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">{{ tpd.overview_label_5 | default: tpd_en.overview_label_5 }}</dt>
@@ -313,7 +313,7 @@
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">{{ tpd.fees_label_4 | default: tpd_en.fees_label_4 }}</dt>
-                        <dd class="fact-value">{% if d.links.pricing != d.links.website %}{{ tpd.check_rates_pricing | default: tpd_en.check_rates_pricing | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}{% else %}{{ tpd.check_rates_site | default: tpd_en.check_rates_site | replace: '[biller]', biller | replace: '[website]', d.links.website }}{% endif %}</dd>
+                        <dd class="fact-value">{% if d.links.pricing and d.links.pricing != d.links.website %}{{ tpd.check_rates_pricing | default: tpd_en.check_rates_pricing | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}{% else %}{{ tpd.check_rates_site | default: tpd_en.check_rates_site | replace: '[biller]', biller | replace: '[website]', d.links.website }}{% endif %}</dd>
                     </div>
                 </dl>
             </div>
@@ -468,14 +468,14 @@
             <p class="lead mb-4 mw-narrow">{{ tpd.cta_desc | default: tpd_en.cta_desc | replace: '[name]', d.name }}</p>
             <div class="cta-buttons d-flex flex-wrap gap-3 justify-content-center">
                 <a href="{{ request_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ tpd.cta_link | default: tpd_en.cta_link | replace: '[name]', d.name }}</a>
-                <a href="{{ ph_base }}/providers.html" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">{{ tpd.cta_link_2 | default: tpd_en.cta_link_2 }}</a>
+                <a href="{{ ph_base }}/providers/" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">{{ tpd.cta_link_2 | default: tpd_en.cta_link_2 }}</a>
             </div>
             {%- else %}
             <h2 class="h2 fw-bold mb-3">{{ tpd.cta_title_2 | default: tpd_en.cta_title_2 | replace: '[name]', d.name }}</h2>
             <p class="lead mb-4 mw-narrow">{{ tpd.cta_desc_2 | default: tpd_en.cta_desc_2 }}</p>
             <div class="cta-buttons d-flex flex-wrap gap-3 justify-content-center">
                 <a href="{{ site.signup_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ tpd.cta_link_3 | default: tpd_en.cta_link_3 }}</a>
-                <a href="{{ ph_base }}/providers.html" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">{{ tpd.cta_link_4 | default: tpd_en.cta_link_4 }}</a>
+                <a href="{{ ph_base }}/providers/" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2">{{ tpd.cta_link_4 | default: tpd_en.cta_link_4 }}</a>
             </div>
             {%- endif %}
         </div>
