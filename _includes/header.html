@@ -16,7 +16,7 @@
       The one security header GitHub Pages lets us set, because <meta> can carry it.
       HSTS, X-Frame-Options and X-Content-Type-Options are response headers only, and
       Pages does not allow custom headers — they need a proxy (Cloudflare) in front of
-      the domain. A meta CSP is deliberately NOT set here: this page loads GTM, Clarity,
+      the domain. A meta CSP is deliberately NOT set here: this page loads Google Analytics,
       Fastbots and YouTube plus inline consent scripts, so any policy strict enough to
       be worth having would break the site. Add CSP at the proxy, in report-only first.
     {%- endcomment -%}
@@ -41,55 +41,32 @@
         })();
     </script>
 
-    <!-- Consent Mode v2 defaults + consent-gated Google Tag Manager -->
+    <!-- Google Analytics, consent-gated (Consent Mode v2, advanced) -->
     {%- comment -%}
-      Consent Mode v2 in ADVANCED mode (changed 2026-09-29; it was "basic"
-      before, where the loader itself was the gate).
+      Google Analytics through Google's own tag (gtag.js), with no tag manager: a container loads whatever is put in
+      it, a session recorder among them.
 
-      The container now loads for every visitor, but it loads *into* a denied
-      consent state set before it arrives. Tags that honour Consent Mode
-      therefore set no cookies and identify nobody until consent is granted;
-      GA4 sends anonymous cookieless pings instead, which is what lets Google
-      model the traffic that basic mode simply never saw. Under basic mode GA4
-      only ever heard from visitors who clicked Accept, so the numbers were a
-      self-selected sample rather than a count.
+      Consent Mode v2, advanced: the tag loads for every visitor into a denied state, so it stores nothing and
+      sends only cookieless pings until the visitor accepts in the banner (cookie-consent.html, which drives
+      window.phConsent); a returning visitor who accepted starts granted. It loads on the production site alone,
+      so a local or preview build never reports into the production property, and only after the first
+      interaction or 3 seconds, as loading it at once cost the page's main thread.
 
-      WHAT THIS DEPENDS ON, AND WHY IT IS NOT VISIBLE FROM THIS REPO:
-      Google Analytics and Microsoft Clarity are configured inside the GTM
-      container, and container config lives outside this repo. In basic mode
-      the loader gate protected us even if a tag ignored consent. That safety
-      net is gone. Every tag in the container that touches storage or records
-      a session MUST now be consent-gated in GTM itself:
-        - GA4 config tag: relies on Consent Mode natively, no extra work.
-        - Microsoft Clarity: does NOT respect Google Consent Mode on its own.
-          Its tag needs an "Additional Consent Checks" requirement on
-          analytics_storage, or a trigger gated on the consent update, or it
-          will start session recording before the visitor has chosen.
-        - Any Google Ads / remarketing tag: requires ad_storage.
-      If the container is not set up that way, this change is a privacy
-      regression, not an improvement.
-
-      The performance deferral is unchanged: the container still waits for the
-      first interaction or a 3s timeout, because loading it eagerly cost ~1.5s
-      of mobile main-thread time (Clarity 973ms + GA 356ms + GTM 215ms), which
-      was effectively all of the page's Total Blocking Time. The cost of that
-      deferral is that a visitor who bounces inside 3s without interacting is
-      still never counted. dataLayer is created up front so any
-      dataLayer.push() elsewhere queues and is picked up when GTM initialises.
+      The events the container's triggers made: generate_lead on the contact form's thank-you page, go_to_console
+      on a link to the console, and plugin_download with its plugin on a plugin's download, with whmcs_download or
+      woocommerce_download for those two. gtag() is window.gtag, for the pages' own events (copy-prompt.html).
     {%- endcomment -%}
     <script>
-        (function (w, d, s, l, i) {
+        (function (w, d) {
+            var ID = 'G-82EW36ZEBJ';
             var KEY = 'ph_consent';
             var NON_ESSENTIAL = ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage', 'personalization_storage'];
-
-            // Declared before the consent default so schedule() can run
-            // immediately after it. Both are plain `var`, so hoisting alone
-            // would leave them undefined at that point.
-            var injected = false;
             var EVENTS = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
+            var injected = false;
 
-            w[l] = w[l] || [];
-            function gtag() { w[l].push(arguments); }
+            w.dataLayer = w.dataLayer || [];
+            function gtag() { w.dataLayer.push(arguments); }
+            w.gtag = gtag;
 
             function signals(value) {
                 var o = { functionality_storage: 'granted', security_storage: 'granted' };
@@ -101,72 +78,52 @@
                 if (injected) return;
                 injected = true;
                 EVENTS.forEach(function (e) { w.removeEventListener(e, inject, { passive: true }); });
-                w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-                var f = d.getElementsByTagName(s)[0],
-                    j = d.createElement(s),
-                    dl = l != 'dataLayer' ? '&l=' + l : '';
+                var j = d.createElement('script');
                 j.async = true;
-                j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-                f.parentNode.insertBefore(j, f);
-            }
-
-            // Deferral for performance only. It no longer gates anything.
-            function schedule() {
-                // Load GTM ONLY on the production site. Local dev (jekyll serve on
-                // localhost:4000), preview builds, etc. must never beacon into the
-                // production GA4 property — that pollution showed up in GA4 as
-                // "localhost:4000 / referral" sessions. Off-production: no listeners,
-                // no timeout, no gtm.js — the container never loads.
-                var host = w.location.hostname;
-                if (host !== 'www.paymenthood.com' && host !== 'paymenthood.com') return;
-                EVENTS.forEach(function (e) { w.addEventListener(e, inject, { passive: true, once: true }); });
-                w.setTimeout(inject, 3000);
+                j.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+                d.head.appendChild(j);
             }
 
             function read() { try { return w.localStorage.getItem(KEY); } catch (e) { return null; } }
             function write(v) { try { w.localStorage.setItem(KEY, v); } catch (e) {} }
 
-            // An explicit dataLayer event for tags that cannot be trusted to honour
-            // Consent Mode on their own. Microsoft Clarity is the case in hand: it
-            // was verified to load and beacon even after an explicit Reject, so its
-            // GTM tag fires on this event instead of on All Pages. Queued before the
-            // container loads, so GTM picks it up on initialisation.
-            function grant() { w[l].push({ event: 'ph_consent_granted' }); }
-
-            // Deny every non-essential signal before the container can read it.
+            // Deny every non-essential signal before the tag can read it, and upgrade a visitor who accepted before.
             var def = signals('denied');
             def.wait_for_update = 500;
             gtag('consent', 'default', def);
+            if (read() === 'granted') gtag('consent', 'update', signals('granted'));
+            gtag('js', new Date());
+            gtag('config', ID);
 
-            // A returning visitor who already accepted is upgraded here, before
-            // the container loads, so it never starts from a state it has to undo.
-            if (read() === 'granted') {
-                gtag('consent', 'update', signals('granted'));
-                grant();
+            var host = w.location.hostname;
+            if (host === 'www.paymenthood.com' || host === 'paymenthood.com') {
+                EVENTS.forEach(function (e) { w.addEventListener(e, inject, { passive: true, once: true }); });
+                w.setTimeout(inject, 3000);
             }
 
-            // Advanced mode: the container loads for everyone, into whichever
-            // state the two calls above have just established.
-            schedule();
+            if (w.location.pathname === '/thank-you.html') gtag('event', 'generate_lead');
+            d.addEventListener('click', function (e) {
+                var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a) return;
+                if (a.href.indexOf('https://console.paymenthood.com') === 0) gtag('event', 'go_to_console');
+                var plugin = a.href.match(/github\.com\/paymenthood\/PaymentHood\.Plugins\.([^/]+)\/releases\/.*\.zip/i);
+                if (!plugin && a.href.indexOf('wordpress.org/plugins/paymenthood') === -1) return;
+                var name = plugin ? plugin[1].toLowerCase() : 'woocommerce-wporg';
+                gtag('event', 'plugin_download', { plugin: name });
+                if (name === 'whmcs') gtag('event', 'whmcs_download');
+                if (name === 'woocommerce') gtag('event', 'woocommerce_download');
+            }, true);
 
-            // The banner (cookie-consent.html) drives these. Both branches send an
-            // explicit update: it resolves wait_for_update straight away instead of
-            // leaving consent-aware tags idling for the full 500ms.
+            // The banner (cookie-consent.html) drives these: each choice is stored and sent as an explicit update,
+            // which ends wait_for_update at once.
             w.phConsent = {
                 state: read,
-                accept: function () {
-                    write('granted');
-                    gtag('consent', 'update', signals('granted'));
-                    grant();
-                },
-                reject: function () {
-                    write('denied');
-                    gtag('consent', 'update', signals('denied'));
-                }
+                accept: function () { write('granted'); gtag('consent', 'update', signals('granted')); },
+                reject: function () { write('denied'); gtag('consent', 'update', signals('denied')); }
             };
-        })(window, document, 'script', 'dataLayer', 'GTM-WZ5M4HR8');
+        })(window, document);
     </script>
-    <!-- End Google Tag Manager -->
+    <!-- End Google Analytics -->
 
     <meta name="author" content="PaymentHood">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover">
@@ -306,11 +263,8 @@
 <a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
 {% include cookie-consent.html %}
 {%- comment -%}
-  The GTM <noscript> iframe was removed deliberately. It fires the container
-  with no JavaScript, which means it cannot be gated by the consent banner and
-  would load tags before consent for every no-JS visitor. GTM's own tags need
-  JavaScript to do anything useful anyway, so the measurement loss is
-  negligible next to loading trackers without permission.
+  No <noscript> fallback for Analytics: it would count a visitor with no JavaScript
+  before any consent, and the tag needs JavaScript to do anything useful anyway.
 {%- endcomment -%}
     <div class="nk-wrap">
         <header class="nk-header page-header is-transparent is-sticky is-shrink" id="header">
