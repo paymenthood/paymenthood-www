@@ -61,7 +61,7 @@ const results = await new PurgeCSS().purge({
   css: cssFiles.map((f) => ({ raw: fs.readFileSync(f, 'utf8'), name: f })),
   safelist: {
     standard: [
-      // this site's own dynamically-toggled classes (scripts.js / faq + chat-widget inline JS)
+      // this site's own dynamically-toggled classes (scripts.js / faq inline JS)
       'open', 'open-nav', 'navbar-active', 'has-fixed', 'has-ovm', 'has-mask', 'loading',
       // animate.css keyframe classes assigned via data-animate at runtime
       /^fadeIn/, /^fadeOut/, /^animated$/,
@@ -69,8 +69,8 @@ const results = await new PurgeCSS().purge({
       // offcanvas (mobile nav) toggles .show/.offcanvas-backdrop at runtime;
       // .collapse is used once; .active/.disabled are nav/form states.
       /show/, /collaps/, /backdrop/, /offcanvas/, /active/, /disabled/,
-      // custom chat widget elements
-      /^ph-/, /^pheg-/,
+      // the cookie banner's elements
+      /^ph-/,
     ],
     // NOTE: previously `deep: [/carousel/,/modal/,/dropdown/,/tooltip/,/popover/,
     // /toast/]` force-kept ~28KB of Bootstrap component CSS this site never uses

@@ -3,7 +3,7 @@
      names come from _data/languages.yml. Each entry links to the current page's counterpart in that
      language when it exists, else to that language's home page. An explicit choice is stored by
      /assets/js/lang.js through data-ph-lang. PaymentHood's off-canvas menu is the desktop nav itself
-     (offcanvas-lg), so the selector is included once, as an item of the header's .menu-btns.
+     (offcanvas-xl), so the selector is included once, as an item of the header's .menu-btns.
      Requires ph_base_url (assigned in header.html), the page's language-neutral URL. {% endcomment %}
 {% if site.data.i18n.size > 1 %}
 {% assign ph_cur_lang = page.lang | default: 'en' %}

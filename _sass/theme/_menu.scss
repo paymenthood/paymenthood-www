@@ -210,7 +210,8 @@
 }
 
 // ---- desktop navbar & hover dropdowns ----
-@media (min-width: 992px) {
+// From 1200px; below it the menu is the slide-in drawer (_header.scss says why).
+@media (min-width: 1200px) {
   .header-menu {
     display: flex !important;
     width: auto;
@@ -329,8 +330,9 @@
     margin-bottom: -10px;
     margin-left: 10px;
   }
+  // The theme kept room here for a dropdown arrow that is never drawn (no rule gives the :after any
+  // content), which left a wider gap after "Integrations" than after any other label.
   .has-sub > a {
-    padding-right: 24px !important;
     position: relative;
 
     &:after {
@@ -378,40 +380,36 @@
   .logo img {
     height: 58px;
   }
-  .menu-btns > li {
-    padding: 6px;
-  }
 }
 
-// ---- wide desktop spacing ----
+// ---- the desktop row (1200px and up) ----
+// One line in every language. .header-wrap used to wrap, so a row too wide for the header box dropped
+// the whole menu below the logo, over the page title: English since the language selector came, and
+// most other languages at every width. Now the row never wraps (_header.scss), the navbar takes the
+// room right of the logo, and the labels share what is left evenly. Their minimum spacing, 14px labels with 6px sides
+// and tight buttons, is what the longest languages need in the 1080px the box gives the row at every
+// width from 1200px: Russian needs about 1040px, Turkish 1020, French 990, English 895, so English
+// gets gaps about as wide as the theme's 30px from the spread. A new or longer menu label must still
+// fit there in every language (.docs/translations.md, "The header row").
 @media (min-width: 1200px) {
-  .menu > .menu-item > a {
-    padding: 20px 15px;
+  .header-navbar {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-left: 8px;
   }
-  .menu-item.has-sub > a {
-    padding-right: 23px !important;
-
-    &:after {
-      right: 8px;
-    }
+  .menu {
+    flex: 1 1 auto;
+    justify-content: space-evenly;
+  }
+  .menu > .menu-item > a {
+    padding: 20px 6px;
+    font-size: 14px;
   }
   .menu-sub a {
     padding: 10px 15px;
   }
-}
-
-// ---- narrow desktop spacing (992-1199px) ----
-// The tightest desktop row. With the longest languages' labels (French, Portuguese, Russian,
-// Turkish), 10px a side at 15px folded a label and pushed the "Start free" button onto a second line, and
-// the taller header covered the page title. Measured in every language at 992, 1100 and 1199px, with
-// room left for another system's wider font metrics (+0.3px letter-spacing still fits).
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  .menu > .menu-item > a {
-    padding-right: 6px;
-    padding-left: 6px;
-    font-size: 14px;
-  }
   .menu-btns {
+    margin-right: -4px;
     margin-left: 4px;
   }
   .menu-btns > li {

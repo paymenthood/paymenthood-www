@@ -59,6 +59,49 @@
   }
 }
 
+// ---- never under the header --------------------------------------------------
+// The theme centres the hero's content in its box (.banner: a flex column, justify-content:
+// center), and the header is laid over the box's top. A longer title in another language makes the
+// content taller, and the centred block grew upward under the header box: Russian's first line sat
+// 14px under it at every desktop width, French, Spanish, Italian, Portuguese and Turkish from 992 to
+// 1199px, and English nearly touched it there. Two spacers now share the free space as the centring
+// did, but the top one has a minimum height, which keeps the first line about 20px below the header
+// box: a block too tall to centre moves down instead (slide 1's box grows with it; slide 2 has the
+// room, measured in every language). Where the content fits, nothing moves. The minimums follow the
+// header box's bottom edge: 97px from 1200px, 90px from 992px, 81px from 576px, 68px below (where
+// slide 1's own 1.75rem top padding comes first), less the .cpn's 30px top padding above the title.
+#heroSlider .banner {
+  justify-content: flex-start;
+
+  &:before,
+  &:after {
+    content: "";
+    flex: 1 1 0;
+  }
+
+  &:before {
+    min-height: 30px;
+  }
+}
+
+@media (min-width: 576px) {
+  #heroSlider .banner:before {
+    min-height: 71px;
+  }
+}
+
+@media (min-width: 992px) {
+  #heroSlider .banner:before {
+    min-height: 80px;
+  }
+}
+
+@media (min-width: 1200px) {
+  #heroSlider .banner:before {
+    min-height: 87px;
+  }
+}
+
 // ---- security slide backdrop ----------------------------------------------
 // Same overlay stack as #homeBannerMask (curve at the foot, diagonal shapes),
 // but a deep blue gradient with a soft glow behind the certificate card in

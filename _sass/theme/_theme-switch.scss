@@ -167,9 +167,9 @@ html[data-theme-pref="dark"] .ts-icon-dark {
   align-items: center;
 }
 
-// ---- inside the slide-in menu (below 992px) ------------------------------------
+// ---- inside the slide-in menu (below 1200px) -----------------------------------
 
-@media (max-width: 991px) {
+@media (max-width: 1199.98px) {
   .menu-btns > .menu-theme {
     flex: 0 0 100%;
   }

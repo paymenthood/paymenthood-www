@@ -44,13 +44,17 @@
   padding-right: 15px;
 }
 
+// Never wraps: a second line dropped the whole menu (on phones, the hamburger) under the logo and
+// over the page's title. The desktop row is sized to fit every language (_menu.scss); on phones the
+// "Start Free" button folds its label instead (.header-cta-mobile). Below 1200px the navbar is the
+// fixed drawer, out of this row.
 .header-wrap {
   position: relative;
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .header-logo {
@@ -58,11 +62,13 @@
   flex-shrink: 0;
 }
 
-// ---- mobile navbar drawer (Bootstrap Offcanvas below 992px) ----
-// .header-navbar is `.offcanvas-lg.offcanvas-start`: Bootstrap drives the
-// slide-in drawer, backdrop, focus-trap and ESC-to-close below lg. At lg+ the
+// ---- navbar drawer (Bootstrap Offcanvas below 1200px) ----
+// .header-navbar is `.offcanvas-xl.offcanvas-start`: Bootstrap drives the
+// slide-in drawer, backdrop, focus-trap and ESC-to-close below xl. At xl+ the
 // offcanvas is static and the desktop layout rules further down take over.
-.header-navbar.offcanvas-lg {
+// The switch is at 1200px, not 992px: from 992 to 1199px the menu of the longer
+// languages (Russian, Turkish, French) does not fit beside the logo at any spacing.
+.header-navbar.offcanvas-xl {
   --bs-offcanvas-width: 320px;
 }
 
@@ -134,17 +140,21 @@
 }
 
 // ---- desktop layout ----
-@media (min-width: 992px) {
+// The bar's size changes at 992px; the menu leaves the drawer at 1200px.
+@media (min-width: 1200px) {
   .header-navbar:not(.header-navbar-classic) {
     height: auto;
     width: auto;
     left: 0;
   }
-  .header-main {
-    padding: 20px 0;
-  }
   .header-nav-toggle {
     display: none;
+  }
+}
+
+@media (min-width: 992px) {
+  .header-main {
+    padding: 20px 0;
   }
   .header-container:not(.container) {
     padding: 0 25px;
@@ -187,20 +197,21 @@
 // ---- mobile-only "Start Free" CTA in the header bar ----
 // .header-wrap is justify-content:space-between; margin-left:auto absorbs the
 // free space so the logo stays left while this button and the hamburger sit
-// together on the right. Sized down to fit the compact mobile bar.
+// together on the right. Sized down to fit the compact mobile bar. A label too
+// long for a phone's bar ("Commencer gratuitement" at 414px) takes two lines
+// rather than pushing the hamburger onto a second row.
 .header-cta-mobile {
   margin-left: auto;
   margin-right: 14px;
   padding: 8px 16px;
   font-size: 12px;
   line-height: 1.2;
-  white-space: nowrap;
-  flex: 0 0 auto;
+  white-space: normal;
+  flex: 0 1 auto;
 }
 
-// Small phones (<=575px): the full-size 171px logo + CTA + hamburger overflow
-// the bar and .header-wrap (flex-wrap:wrap) drops the toggle to a second row,
-// doubling the header height. Scale the logo down so the row fits on one line.
+// Small phones (<=575px): the full-size 171px logo + CTA + hamburger do not fit
+// the bar. Scale the logo down so the row keeps its labels on one line.
 @media (max-width: 575px) {
   .logo img {
     height: 44px;
@@ -245,7 +256,7 @@
   color: #fff;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .tc-light .header-menu .vh-btn-outline:not(:hover), .is-transparent .header-menu .vh-btn-outline:not(:hover), .is-transparent:not(.has-fixed):not(.is-light) .header-menu .vh-btn-outline:not(:hover) {
     color: #fff;
   }
@@ -267,7 +278,7 @@
   }
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1199.98px) {
   .header-menu .vh-btn {
     line-height: 24px;
     padding: 6px 14px;

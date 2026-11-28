@@ -1,9 +1,9 @@
 // Integrations mega-menu in the navbar (dark logo-forward card on desktop,
 // stacked list inside mobile off-canvas nav); used by _includes/header.html.
 //
-// Desktop (>=992px): a wide card anchored to the navbar with the plugins in a
+// Desktop (>=1200px): a wide card anchored to the navbar with the plugins in a
 // two-column grid ("View all" fills the sixth cell).
-// Mobile (<992px): the same markup slide-toggles inside the off-canvas nav as
+// Below 1200px: the same markup slide-toggles inside the off-canvas nav as
 // a stacked list, like a regular submenu.
 // Self-contained dark card so it stands out on white sections, the dark hero,
 // and the (white) mobile nav panel alike.
@@ -139,7 +139,7 @@
 // logos sit directly on the white (they're designed for it), and each plugin is
 // a plain list row with the same hairline dividers as the rest of the mobile
 // menu. Descriptions are dropped — the wordmark logos are the label.
-@media (max-width: 991px) {
+@media (max-width: 1199.98px) {
   .integrations-menu {
     background: transparent;
     border-radius: 0;
@@ -228,7 +228,7 @@
 }
 
 // ---- desktop mega-menu card ----
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   // Anchor the panel to the navbar (position: relative at this width)
   // instead of the menu item, so the wide card right-aligns with the
   // header and can never overflow the viewport.
@@ -237,8 +237,8 @@
   }
 
   .menu-sub.integrations-menu {
-    min-width: 680px;
-    max-width: 680px;
+    min-width: 820px;
+    max-width: 820px;
     left: auto;
     right: 0;
     transform: translateY(-8px);
@@ -292,14 +292,5 @@
 
   .menu-sub.integrations-menu:before {
     display: none;
-  }
-}
-
-// From 1200px the header fits on one row and the navbar spans wider,
-// so the panel can open out to its full size.
-@media (min-width: 1200px) {
-  .menu-sub.integrations-menu {
-    min-width: 820px;
-    max-width: 820px;
   }
 }

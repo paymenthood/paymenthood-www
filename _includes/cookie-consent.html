@@ -1,12 +1,10 @@
 {%- comment -%}
-  Cookie consent banner for Google Analytics. Pairs with the Consent Mode v2 gate in
-  the <head> of header.html, which exposes window.phConsent. The tag loads for every
-  visitor, so this banner is not what keeps it quiet: the denied state set before it
-  arrives is. Reject is still a real choice, not a dismiss: it is stored, and it
-  sends an explicit denied update.
+  Cookie consent banner for Google Analytics, as VpnHood.www's: shown only to visitors in
+  the EU/EEA, the UK and Switzerland who have not chosen yet, and the footer's "Cookie
+  settings" only to them or to a visitor who chose. header.html's gate (window.phConsent)
+  loads the tag there only after Accept; everyone else gets it with no banner.
 
-  Rendered hidden and revealed by JS so it never appears for visitors who have
-  already chosen, and never blocks first paint.
+  Rendered hidden and revealed by JS, after paint, so it never blocks first paint.
 {%- endcomment -%}
 <div id="ph-consent" class="ph-consent" role="dialog" aria-modal="false" aria-labelledby="ph-consent-title" aria-describedby="ph-consent-desc" hidden>
   <div class="ph-consent-inner">
@@ -55,8 +53,19 @@
       close();
     });
 
-    // Already chosen: the banner stays closed until "Cookie settings" opens it. Otherwise it is
-    // revealed after paint, so it never competes with LCP.
-    if (!window.phConsent.state()) open();
+    // In the consent regions and not chosen yet: the banner, revealed after paint so it never
+    // competes with LCP. "Cookie settings" shows in those regions, or once a choice exists. The
+    // footer comes after this script, so the reveal waits for the page to be parsed.
+    window.phConsent.inRegion().then(function (inRegion) {
+      var chosen = !!window.phConsent.state();
+      function reveal() {
+        if (inRegion || chosen) {
+          document.querySelectorAll('[data-ph-consent-settings]').forEach(function (li) { li.hidden = false; });
+        }
+        if (inRegion && !chosen) open();
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+      else reveal();
+    });
   })();
 </script>
