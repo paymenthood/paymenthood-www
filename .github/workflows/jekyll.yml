@@ -9,6 +9,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Monthly, so security.txt's Expires (build time plus a year) never lapses
+  schedule:
+    - cron: "17 4 1 * *"
 
 # Permissions required by the official Pages deploy actions.
 permissions:
@@ -66,3 +69,28 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Clears Cloudflare's cache for www.paymenthood.com, then checks that every CSS and
+      # JS URL the deployed pages stamp with ?v= serves the bytes its hash names: such a URL
+      # is kept for a year, so a stale copy would be wrong for a year. A wrong one is
+      # purged and fetched again, and the run fails if it stays wrong. The token may only
+      # purge the paymenthood.com zone's cache (Cache Purge).
+      - name: Check out the deploy check
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/verify-deploy.py
+          sparse-checkout-cone-mode: false
+
+      - name: Download the deployed site
+        uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: deployed
+
+      - name: Clear Cloudflare's cache and check the stamped CSS and JS
+        env:
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+        run: |
+          mkdir deployed/site
+          tar -xf deployed/artifact.tar -C deployed/site
+          python3 scripts/verify-deploy.py deployed/site --host www.paymenthood.com --zone 87bc6ad30065625530a441c35a67cc3a
