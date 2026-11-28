@@ -55,7 +55,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/PalmPay (no signature check on notices).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/PalmPay (no signature check on notices).
 integration:
   auth: Merchant credentials with request signing, held server-side in PaymentHood
   webhook: Received on a PaymentHood URL that carries a secret key; PaymentHood holds no PalmPay key to check its signature, so the payload only identifies the payment and is never trusted for its status

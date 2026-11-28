@@ -87,7 +87,7 @@ links:
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual PaymentHood.Services provider implementation, not to the provider's docs.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Flutterwave (encryption key named; refund answer corrected).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Flutterwave (encryption key named; refund answer corrected).
 integration:
   auth: Client ID and client secret exchanged for a short-lived bearer token on Flutterwave's v4 API, and an encryption key the hosted checkout does not use, held server-side in PaymentHood
   webhook: Received on a PaymentHood URL that carries a secret key; the payload only identifies the payment and is never trusted for its status

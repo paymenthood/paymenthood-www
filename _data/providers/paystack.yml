@@ -85,7 +85,7 @@ links:
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual PaymentHood.Services provider implementation, not to the provider's docs.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Paystack (dropped the Dedicated Virtual Account method; XOF noted as not charged).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Paystack (dropped the Dedicated Virtual Account method; XOF noted as not charged).
 integration:
   auth: Secret key, held server-side in PaymentHood — never exposed to the storefront
   webhook: HMAC SHA512 signature on the x-paystack-signature header, verified before any order is marked paid

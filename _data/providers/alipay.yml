@@ -76,7 +76,7 @@ links:
 # CHANGED (2 of 3): the draft said the Stripe event signature is verified. The code does the
 # opposite on purpose: no Stripe signing secret is stored, the webhook only identifies the
 # payment, and its body is never trusted for the status.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/StripeAliPay (refund answer: what is left, dashboard refunds read back; one-time only as a present fact).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/StripeAliPay (refund answer: what is left, dashboard refunds read back; one-time only as a present fact).
 integration:
   auth: The merchant's own Stripe secret key, the same one used for cards, held server-side in PaymentHood and never exposed to the storefront
   webhook: Received on a PaymentHood URL that carries a secret key; the payload only identifies the payment and is never trusted for its status

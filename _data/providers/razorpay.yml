@@ -52,7 +52,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Razorpay (no webhook used; no INR, so cards only and the UPI answer).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Razorpay (no webhook used; no INR, so cards only and the UPI answer).
 integration:
   auth: Key ID and key secret, held server-side in PaymentHood
   webhook: No webhook is used; PaymentHood reads each payment link and its payment back from the Razorpay API instead

@@ -78,7 +78,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Tpay (TpayProvider.cs,
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Tpay (TpayProvider.cs,
 # TpayClient.cs): a client ID and secret exchanged at oauth/auth for the bearer token of each
 # call; a transaction in PLN whose payment URL takes the payer to Tpay's page, with no
 # notification address (GetOrderIdFromWebhook throws); its status read from
@@ -135,7 +135,7 @@ verification:
       - PaymentHood's OWN claims — that the module is free, what it costs, how
         it authenticates, how it learns of a payment and what it does on the
         merchant's behalf — are checked against the adapter as built,
-        PaymentHood.Provider/Providers/Tpay.
+        PaymentHood.Providers/Adapters/Tpay.
       - The provider's coverage, currencies, payment methods and onboarding
         terms are reproduced from that provider's own published documentation,
         listed under `sources` below. They remain the provider's statements to

@@ -64,7 +64,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/PayPal (credentials, no webhook, JPY dropped).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/PayPal (credentials, no webhook, JPY dropped).
 integration:
   auth: REST app client ID and secret, held server-side in PaymentHood and sent with each call to PayPal's API; PaymentHood checks them with PayPal when you save them
   webhook: PaymentHood takes no PayPal webhook, so no notice can release an order; each order's state is read from PayPal's API instead

@@ -65,7 +65,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/PayTabs (region, no callback, AED, USD, EUR and GBP).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/PayTabs (region, no callback, AED, USD, EUR and GBP).
 integration:
   auth: Profile ID and server key, plus your profile's PayTabs region (UAE when left empty), held server-side in PaymentHood
   webhook: No callback is used; PaymentHood asks PayTabs for none and reads each payment's transactions from the PayTabs API instead

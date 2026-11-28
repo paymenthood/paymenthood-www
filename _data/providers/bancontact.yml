@@ -2,7 +2,7 @@
 # schema contract and the verification rule — both apply here unchanged.
 #
 # Bancontact is served by the shared PPRO provider in payment-service
-# (PaymentHood.Provider/Providers/Ppro). One class covers Bizum, iDEAL and Bancontact;
+# (PaymentHood.Providers/Adapters/Ppro). One class covers Bizum, iDEAL and Bancontact;
 # the PaymentProviderType selects the scheme. Everything in `integration:` below was
 # read from that code on 2026-08-15, not from PPRO's documentation.
 #
@@ -58,7 +58,7 @@ links:
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual provider implementation, not to PPRO's docs.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/Ppro (no signature check on notices; each charge's notices name the payment).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/Ppro (no signature check on notices; each charge's notices name the payment).
 integration:
   auth: PPRO Global API bearer key plus a Merchant-Id header, held server-side in PaymentHood and never exposed to the storefront — sandbox and live keys are separate, and each is rejected by the other environment
   webhook: Sent for each charge to the payment profile's own PaymentHood address, which carries a per-profile secret key. PaymentHood checks no PPRO-Signature, even with a signing secret saved in the profile, so a notice only names the payment and is never trusted for its status

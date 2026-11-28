@@ -57,7 +57,7 @@ links:
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
-# 2026-11-27: checked against PaymentHood.Provider/Providers/BitPay (token, unsigned IPN, USD, EUR and GBP only).
+# 2026-11-27: checked against PaymentHood.Providers/Adapters/BitPay (token, unsigned IPN, USD, EUR and GBP only).
 integration:
   auth: A BitPay API token, held server-side in PaymentHood and sent with each invoice it creates and reads
   webhook: IPN callback used only to find the payment; PaymentHood checks no signature on it and reads the invoice back from the BitPay API
