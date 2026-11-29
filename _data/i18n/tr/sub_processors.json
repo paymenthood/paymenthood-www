@@ -43,12 +43,15 @@
   "subprocessors.5.purpose": "Web sitemizin, konsolumuzun ve API'lerimizin sunulması ve korunması (DNS, TLS, önbellekleme ve saldırı koruması) ile web sayfalarımızın ziyaretlerinin, çerez kullanmayan ve ziyaretçinin cihazında hiçbir şey saklamayan Cloudflare Web Analytics ile sayılması.",
   "subprocessors.5.data": "IP adresi, cihaz ve tarayıcı ile web sitemize, konsolumuza ve API'lerimize gönderilen, hesap verileri ve ödeme meta verileri taşıyan istekler. Kart sahibi verisi yok.",
   "subprocessors.5.location": "ABD'den yönetilen küresel ağ",
-  "subprocessors.6.purpose": "OmegaHood LLC'ye lisanslanan ve PaymentHood platformunun bazı bölümlerinde kullanılan ödeme teknolojisi API'leri. [removed], OmegaHood LLC'nin tedarikçisidir ve sözleşmenizin tarafı değildir.",
-  "subprocessors.6.data": "Ödeme meta verileri ve sağlayıcının oluşturduğu token'lar. Kart sahibi verisi yok.",
-  "subprocessors.6.location": "Amsterdam, Hollanda",
-  "subprocessors.6.dpa": "OmegaHood LLC ile [removed] arasındaki ticari sözleşme kapsamındadır. Müşterilere talep üzerine sunulur.",
-  "subprocessors.7.purpose": "Onlara yönlendirdiğiniz ödemelerin işlenmesi. Her sağlayıcıyı siz seçer ve bağlarsınız; sözleşmeniz doğrudan onlarladır.",
-  "subprocessors.7.data": "Sağlayıcının doğrudan müşterinizden topladığı kart sahibi verileri. PaymentHood bu verileri hiçbir zaman almaz.",
-  "subprocessors.7.location": "Sağlayıcıya göre değişir",
-  "subprocessors.7.dpa": "Etkinleştirdiğiniz her sağlayıcıyla yaptığınız sözleşmeye bakın"
+  "subprocessors.6.purpose": "Web sitemizdeki iletişim formu üzerinden gönderilen mesajların bize e-postayla iletilmesi.",
+  "subprocessors.6.data": "Ziyaretçinin iletişim formuna girdiği ad, e-posta adresi ve mesaj.",
+  "subprocessors.6.location": "Amerika Birleşik Devletleri",
+  "subprocessors.7.purpose": "OmegaHood LLC'ye lisanslanan ve PaymentHood platformunun bazı bölümlerinde kullanılan ödeme teknolojisi API'leri. [removed], OmegaHood LLC'nin tedarikçisidir ve sözleşmenizin tarafı değildir.",
+  "subprocessors.7.data": "Ödeme meta verileri ve sağlayıcının oluşturduğu token'lar. Kart sahibi verisi yok.",
+  "subprocessors.7.location": "Amsterdam, Hollanda",
+  "subprocessors.7.dpa": "OmegaHood LLC ile [removed] arasındaki ticari sözleşme kapsamındadır. Müşterilere talep üzerine sunulur.",
+  "subprocessors.8.purpose": "Onlara yönlendirdiğiniz ödemelerin işlenmesi. Her sağlayıcıyı siz seçer ve bağlarsınız; sözleşmeniz doğrudan onlarladır.",
+  "subprocessors.8.data": "Sağlayıcının doğrudan müşterinizden topladığı kart sahibi verileri. PaymentHood bu verileri hiçbir zaman almaz.",
+  "subprocessors.8.location": "Sağlayıcıya göre değişir",
+  "subprocessors.8.dpa": "Etkinleştirdiğiniz her sağlayıcıyla yaptığınız sözleşmeye bakın"
 }

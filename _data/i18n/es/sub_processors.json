@@ -43,12 +43,15 @@
   "subprocessors.5.purpose": "Entrega y protección de nuestro sitio web, nuestra consola y nuestras API (DNS, TLS, caché y protección frente a ataques), y recuento de las visitas a nuestras páginas web con Cloudflare Web Analytics, que no instala cookies ni almacena nada en el dispositivo del visitante.",
   "subprocessors.5.data": "Dirección IP, dispositivo y navegador, y las solicitudes enviadas a nuestro sitio web, nuestra consola y nuestras API, que contienen datos de la cuenta y metadatos de pago. Ningún dato del titular de la tarjeta.",
   "subprocessors.5.location": "Red mundial, operada desde Estados Unidos",
-  "subprocessors.6.purpose": "API de tecnología de pagos con licencia para OmegaHood LLC y utilizadas por partes de la plataforma PaymentHood. [removed] es un proveedor de OmegaHood LLC y no es parte de tu contrato.",
-  "subprocessors.6.data": "Metadatos de pago y tokens emitidos por el proveedor. Ningún dato del titular de la tarjeta.",
-  "subprocessors.6.location": "Ámsterdam, Países Bajos",
-  "subprocessors.6.dpa": "Cubierto por el acuerdo comercial entre OmegaHood LLC e [removed] Disponible para los clientes bajo solicitud.",
-  "subprocessors.7.purpose": "Procesan los pagos que les enrutas. Tú eliges y conectas cada proveedor, y tu contrato es directamente con ellos.",
-  "subprocessors.7.data": "Datos del titular de la tarjeta, que el proveedor recoge directamente de tu cliente. PaymentHood nunca los recibe.",
-  "subprocessors.7.location": "Varía según el proveedor",
-  "subprocessors.7.dpa": "Consulta el contrato con cada proveedor que actives"
+  "subprocessors.6.purpose": "Entrega por correo electrónico de los mensajes enviados a través del formulario de contacto de nuestro sitio web.",
+  "subprocessors.6.data": "El nombre, la dirección de correo electrónico y el mensaje que un visitante introduce en el formulario de contacto.",
+  "subprocessors.6.location": "Estados Unidos",
+  "subprocessors.7.purpose": "API de tecnología de pagos con licencia para OmegaHood LLC y utilizadas por partes de la plataforma PaymentHood. [removed] es un proveedor de OmegaHood LLC y no es parte de tu contrato.",
+  "subprocessors.7.data": "Metadatos de pago y tokens emitidos por el proveedor. Ningún dato del titular de la tarjeta.",
+  "subprocessors.7.location": "Ámsterdam, Países Bajos",
+  "subprocessors.7.dpa": "Cubierto por el acuerdo comercial entre OmegaHood LLC e [removed] Disponible para los clientes bajo solicitud.",
+  "subprocessors.8.purpose": "Procesan los pagos que les enrutas. Tú eliges y conectas cada proveedor, y tu contrato es directamente con ellos.",
+  "subprocessors.8.data": "Datos del titular de la tarjeta, que el proveedor recoge directamente de tu cliente. PaymentHood nunca los recibe.",
+  "subprocessors.8.location": "Varía según el proveedor",
+  "subprocessors.8.dpa": "Consulta el contrato con cada proveedor que actives"
 }
