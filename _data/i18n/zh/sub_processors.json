@@ -43,12 +43,15 @@
   "subprocessors.5.purpose": "为我们的网站、控制台和 API 提供分发与防护（DNS、TLS、缓存和攻击防护），并通过 Cloudflare Web Analytics 统计我们网页的访问量；它不设置 Cookie，也不在访客设备上存储任何内容。",
   "subprocessors.5.data": "IP 地址、设备和浏览器，以及发送到我们网站、控制台和 API 的请求，其中包含账户数据和支付元数据。不含持卡人数据。",
   "subprocessors.5.location": "全球网络，由美国运营",
-  "subprocessors.6.purpose": "授权给 OmegaHood LLC、并由 PaymentHood 平台部分组件使用的支付技术 API。InfyniPay B.V. 是 OmegaHood LLC 的供应商，不是您协议的当事方。",
-  "subprocessors.6.data": "支付元数据和服务商签发的令牌。不含持卡人数据。",
-  "subprocessors.6.location": "荷兰阿姆斯特丹",
-  "subprocessors.6.dpa": "受 OmegaHood LLC 与 InfyniPay B.V. 之间的商业协议约束。客户可应要求获取。",
-  "subprocessors.7.purpose": "处理您路由给它们的支付。每家服务商都由您选择并连接，您直接与其签订协议。",
-  "subprocessors.7.data": "持卡人数据，由服务商直接向您的客户收集。PaymentHood 从不接收这些数据。",
-  "subprocessors.7.location": "因服务商而异",
-  "subprocessors.7.dpa": "参见您与所启用的每家服务商签订的协议"
+  "subprocessors.6.purpose": "将通过我们网站联系表单发送的消息以电子邮件形式转交给我们。",
+  "subprocessors.6.data": "访客在联系表单中填写的姓名、邮箱地址和留言。",
+  "subprocessors.6.location": "美国",
+  "subprocessors.7.purpose": "授权给 OmegaHood LLC、并由 PaymentHood 平台部分组件使用的支付技术 API。InfyniPay B.V. 是 OmegaHood LLC 的供应商，不是您协议的当事方。",
+  "subprocessors.7.data": "支付元数据和服务商签发的令牌。不含持卡人数据。",
+  "subprocessors.7.location": "荷兰阿姆斯特丹",
+  "subprocessors.7.dpa": "受 OmegaHood LLC 与 InfyniPay B.V. 之间的商业协议约束。客户可应要求获取。",
+  "subprocessors.8.purpose": "处理您路由给它们的支付。每家服务商都由您选择并连接，您直接与其签订协议。",
+  "subprocessors.8.data": "持卡人数据，由服务商直接向您的客户收集。PaymentHood 从不接收这些数据。",
+  "subprocessors.8.location": "因服务商而异",
+  "subprocessors.8.dpa": "参见您与所启用的每家服务商签订的协议"
 }

@@ -41,6 +41,11 @@ subprocessors:
     role: processor
     dpa: https://www.cloudflare.com/cloudflare-customer-dpa/
 
+  - name: Formspree, Inc.
+    service: Formspree
+    role: processor
+    dpa: https://formspree.io/legal/privacy-policy/
+
   - name: InfyniPay B.V.
     service: InfyniPay APIs
     role: processor

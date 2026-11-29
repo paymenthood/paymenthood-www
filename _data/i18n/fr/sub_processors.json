@@ -43,12 +43,15 @@
   "subprocessors.5.purpose": "Diffusion et protection de notre site, de notre console et de nos API (DNS, TLS, cache et protection contre les attaques), et comptage des visites de nos pages web avec Cloudflare Web Analytics, qui ne dépose aucun cookie et ne stocke rien sur l'appareil du visiteur.",
   "subprocessors.5.data": "Adresse IP, appareil et navigateur, et les requêtes envoyées à notre site, à notre console et à nos API, qui contiennent des données de compte et des métadonnées de paiement. Aucune donnée de titulaire de carte.",
   "subprocessors.5.location": "Réseau mondial, exploité depuis les États-Unis",
-  "subprocessors.6.purpose": "API de technologie de paiement concédées sous licence à OmegaHood LLC et utilisées par certaines parties de la plateforme PaymentHood. InfyniPay B.V. est un fournisseur d'OmegaHood LLC et n'est pas partie à votre contrat.",
-  "subprocessors.6.data": "Métadonnées de paiement et tokens émis par les prestataires. Aucune donnée de titulaire de carte.",
-  "subprocessors.6.location": "Amsterdam, Pays-Bas",
-  "subprocessors.6.dpa": "Couvert par l'accord commercial entre OmegaHood LLC et InfyniPay B.V. Disponible pour les clients sur demande.",
-  "subprocessors.7.purpose": "Traitement des paiements que vous leur routez. Vous choisissez et connectez chaque prestataire, et votre contrat est conclu directement avec lui.",
-  "subprocessors.7.data": "Données de titulaire de carte, que le prestataire collecte directement auprès de votre client. PaymentHood ne les reçoit jamais.",
-  "subprocessors.7.location": "Variable selon le prestataire",
-  "subprocessors.7.dpa": "Consultez l'accord conclu avec chaque prestataire que vous activez"
+  "subprocessors.6.purpose": "Acheminement vers nous, par e-mail, des messages envoyés via le formulaire de contact de notre site.",
+  "subprocessors.6.data": "Le nom, l'adresse e-mail et le message qu'un visiteur saisit dans le formulaire de contact.",
+  "subprocessors.6.location": "États-Unis",
+  "subprocessors.7.purpose": "API de technologie de paiement concédées sous licence à OmegaHood LLC et utilisées par certaines parties de la plateforme PaymentHood. InfyniPay B.V. est un fournisseur d'OmegaHood LLC et n'est pas partie à votre contrat.",
+  "subprocessors.7.data": "Métadonnées de paiement et tokens émis par les prestataires. Aucune donnée de titulaire de carte.",
+  "subprocessors.7.location": "Amsterdam, Pays-Bas",
+  "subprocessors.7.dpa": "Couvert par l'accord commercial entre OmegaHood LLC et InfyniPay B.V. Disponible pour les clients sur demande.",
+  "subprocessors.8.purpose": "Traitement des paiements que vous leur routez. Vous choisissez et connectez chaque prestataire, et votre contrat est conclu directement avec lui.",
+  "subprocessors.8.data": "Données de titulaire de carte, que le prestataire collecte directement auprès de votre client. PaymentHood ne les reçoit jamais.",
+  "subprocessors.8.location": "Variable selon le prestataire",
+  "subprocessors.8.dpa": "Consultez l'accord conclu avec chaque prestataire que vous activez"
 }
