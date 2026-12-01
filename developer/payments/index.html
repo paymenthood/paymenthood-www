@@ -89,7 +89,7 @@ description: How a PaymentHood payment moves, its states, and capture, cancel, r
           <p>A customer is your <code>customerId</code>. A payment makes its customer when the app has none with that id, and otherwise updates the name, email and mobile number it sends. A customer may save payment methods, each charged through the gateway it was saved with:</p>
           <ul>
             <li><strong>At the checkout.</strong> Where the payer's provider can keep a card for later payments, the checkout offers to save it. A hosted-page request with <code>showPayRecurringInCheckout</code> false turns the offer off.</li>
-            <li><strong>In the customer's panel.</strong> <a href="/developer/api/#op-Customers_GetCustomerPanelLink"><code>GET /customers/{customerId}/panel-link</code></a> gives a link to PaymentHood's page where the customer adds and removes methods and chooses their default. The link works for ten minutes: make it when the customer asks for it.</li>
+            <li><strong>In the customer's panel.</strong> <a href="/developer/api/#op-Customers_GetCustomerPanelLink"><code>GET /customers/{customerId}/panel-link</code></a> gives a link to PaymentHood's page where the customer adds and removes methods and chooses their default. The link expires soon after it's made: make it when the customer asks for it.</li>
           </ul>
           <p>The API lists a customer's methods (<code>GET /customers/{customerId}/payment-methods</code>), makes one the default of its type, and removes one. Leave <code>registerAutoPayment</code> false when you create a payment: a method is saved at the checkout's offer or in the panel.</p>
 

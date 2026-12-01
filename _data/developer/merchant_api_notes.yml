@@ -139,7 +139,7 @@ operations:
     summary: Get a link to the customer's panel
     description: >-
       A link to PaymentHood's page where the customer adds, removes and chooses their saved payment methods. The link
-      works for ten minutes: make it when the customer asks for it. A customer the app does not have yet is made.
+      expires soon after it's made: make it when the customer asks for it. A customer the app does not have yet is made.
     params:
       customerPanelLinkAccessType: Which kinds of method the panel offers to add.
       customerPanelPaymentMethodVerificationType: How a bank account added in the panel is verified.
