@@ -1,40 +1,30 @@
 *Effective: 2026-12-01.*
 
-OmegaHood LLC ("we", "us", "our") owns and operates PaymentHood. This Privacy Policy explains what personal information we collect, why, who receives it and the choices you have. It covers the PaymentHood service (the console, the checkout pages, the APIs, our plugins and the PaymentHood ID account you sign in with) and our website, www.paymenthood.com. Our [Terms of Use](/legal/terms-of-use/) govern the use of the service.
+**OmegaHood LLC** ("we", "us", or "our") is the controller of the data described in this policy. This policy applies to **PaymentHood**: the hosted service for accepting payments, with its console at **console.paymenthood.com**, its checkout pages, its APIs and plugins, the **PaymentHood ID** you sign in with at **id.paymenthood.com**, and our website at **www.paymenthood.com**. It is for the people who use them: whoever owns a PaymentHood account, whoever works in an account's team, and whoever visits our website.
 
-## Our role
+A merchant's own customers are not covered by this policy. Each merchant decides how its customers' data is used and has its own privacy policy for them; we process that data only on the merchant's behalf, as our [Terms of Use](/legal/terms-of-use/) set out.
 
-- **For merchants and their teams, and for visitors to our website,** we decide how the information is used: we are its controller.
-- **For the customers of merchants,** the people who pay through PaymentHood, we process their information on the merchant's behalf and on its instructions: the merchant is the controller and we are its processor. If you paid a business through PaymentHood, that business's privacy notice applies, and requests about your information should go to it. We help merchants answer them.
+We never sell your data, and PaymentHood shows no ads.
 
-We never sell personal information, and we never share it for cross-context behavioural advertising.
+## What We Collect
 
-## Information we collect
+- **Your PaymentHood ID** — your email address, the name you give (it is optional), and when the account was made. Your password is never stored as you type it: we keep only a scrambled form of it from which it cannot be read back. When you sign up with your email address, the account is made only once you finish from the link we email you.
+- **Sign-in with Google or Apple** — if you choose to sign in with Google or Apple, they tell us your email address, whether they have confirmed it, your name, and an identifier of your account with them, which we keep so that we recognise you the next time. Apple may give us a private relay address in place of your own, which forwards our emails to you. We get nothing else from those accounts, and never your password there. If they have not confirmed your email address, we email you a link to confirm it before you can sign in.
+- **Your account** — your licenses and the apps in them, the teams you are in and what you are in each, and what you put there: your business's name, your payment providers, your routing and fraud rules, your webhook addresses, and the branding of a Premium checkout. The keys to your payment providers are kept encrypted.
+- **Someone adds you to a team** — they type your email address, and we keep it so that you get into that account when you sign in with it.
+- **Premium** — the plan of each license that has it, and its payments and invoices.
+- **Your messages** — what you write to us, and our replies.
+- **Your device and connection** — your IP address and the details of each request, such as the page and the time, are used for a short while to deliver the pages and to protect accounts, for example to slow down or stop repeated sign-in attempts. Our service does not store them with your account.
 
-### Merchants and their teams
+## Cookies and Browser Storage
 
-- **Your account:** your name and email address, and, if you sign in with Google or Apple, the name and email address that service shares with us. Your password, if you use one, is stored only as a one-way hash.
-- **Your business:** your business name and contact details, and your settings: licenses and apps, team members, payment providers, routing and fraud rules, and webhook addresses.
-- **Your payment provider credentials,** which we store encrypted and use only to act for you at those providers.
-- **Billing:** the plan and invoices of a Premium license. Your card for Premium is collected by our own payment provider, not by us.
-- **Your messages** to our support, and our replies.
+- **The PaymentHood ID** uses only the cookies it needs to work: one that keeps you signed in on that browser, for up to two weeks of not being used when you choose "Keep me signed in", one that protects its forms from being sent by other websites, and short-lived ones while you sign in with Google or Apple or confirm your address.
+- **The console** keeps your sign-in in your browser's storage until you sign out. It uses Google Analytics, which sets cookies holding a random identifier and shows us which pages are viewed and when someone signs up or signs in; its advertising features are off.
+- **Our website** uses what the next section describes.
 
-### Customers of merchants
+## Our Website
 
-- **Payment information:** the amount, currency and order details, the merchant's reference, and the information the merchant or the customer gives for the payment, such as a name, an email address, a billing or shipping address or a phone number.
-- **Payment method references:** the tokens and identifiers the payment provider returns, such as the card brand and its last four digits. We never receive or store full card numbers or card security codes: the customer enters them on the payment provider's own pages or fields.
-- **Fraud signals:** the IP address and the browser and device details of the checkout page's visitor, used to apply the merchant's fraud rules.
-- **Payment events:** the payment's state, refunds and disputes, as the payment provider reports them.
-
-### Used automatically
-
-- **Logs:** IP addresses, browser and device details, and the requests made to our console and APIs, kept to run, secure and troubleshoot the service.
-- **Cookies and browser storage:** to keep you signed in, protect your session and remember your preferences.
-- **Console analytics:** Google Analytics shows us how the console is used, such as the pages viewed and sign-ups and sign-ins.
-
-## Our website
-
-This policy also covers our website, www.paymenthood.com. It has no accounts of its own; it collects:
+Our website has no accounts of its own; it collects:
 
 - **Analytics** — Google Analytics shows us how the website is used: the pages you view, the links you follow (such as plugin downloads and the console), how you arrived, and your approximate location, device, browser and language. It sets cookies holding a random identifier, not your name or contact details, and its advertising features are off. In the European Economic Area, the United Kingdom and Switzerland it runs only after you accept it in the cookie banner; you can change your choice at any time under **Cookie settings** at the bottom of every page, and declining removes its cookies. Elsewhere it runs without a banner.
 - **Your country** — to decide whether to show the cookie banner, the website asks Cloudflare which country your IP address belongs to. The answer stays in your browser for the visit; we do not store it.
@@ -43,51 +33,63 @@ This policy also covers our website, www.paymenthood.com. It has no accounts of 
 - **Delivery and security** — Cloudflare and GitHub Pages deliver the website and protect it from abuse, processing your IP address and the details of each request.
 - **Your preferences** — the language, colour theme and cookie choice you make are remembered in your browser's local storage, on your device.
 
-## How we use information, and why
+## How We Use Your Data
 
-- **To provide the service** you signed up for: your account, your payments, your providers, your webhooks, and support. Where data-protection law asks for a legal basis, this is the performance of our contract with you, or, for a merchant's customers, the merchant's instructions.
-- **To secure the service and prevent fraud and abuse,** of PaymentHood, of merchants and of their customers: our legitimate interests.
-- **To improve the service and the website,** from analytics and from how the service is used: our legitimate interests, or your consent where the law requires it, as for Google Analytics on the website in the European Economic Area, the United Kingdom and Switzerland.
-- **To tell you about your account,** such as sign-in emails, security notices, and changes to the service or to these documents: the performance of our contract and our legitimate interests.
-- **To meet legal obligations,** such as tax and accounting records, and to answer lawful requests from authorities.
+- To create your account, sign you in, and keep you signed in.
+- To run your licenses as you set them: your payments, your payment providers, your checkout and your webhooks.
+- To let a team work together: the people of an account see who else is in it, and as what.
+- To send you the emails your account needs, such as the link to finish signing up or to choose a new password, and to write to you about your account when we need to. We send no newsletters or advertising from PaymentHood.
+- To bill Premium.
+- To see how the console and the website are used, and to answer the messages you send us.
+- To protect accounts and the service from abuse.
 
-## Who receives it
+## Who Receives Your Data
 
-- **The payment providers a merchant connects,** which process the merchant's payments under their own terms and privacy policies, as independent controllers.
-- **The companies that run parts of the service for us,** such as hosting, delivery, email and analytics, each under a written agreement and only on our instructions. They are listed, with what each one does and where, on our [Sub-processors](/sub-processors/) page.
-- **The merchant's own systems:** the webhook addresses and plugins a merchant sets up receive its payments' information.
-- **Authorities, courts and advisers,** when the law requires it or to protect the rights and safety of our users, of the public or of us.
-- **A buyer or successor,** if our business is merged, acquired or sold, under the same protections as this policy.
-
-## How long we keep it
-
-We keep account and payment information for as long as the account is open and the service needs it. After an account is closed, we delete or anonymise its information within a reasonable period, except records we must keep longer for legal, tax, accounting, fraud-prevention or dispute purposes, which we keep only as long as those purposes require. Logs are kept for a limited period to secure and troubleshoot the service. A sandbox app's test records may be deleted at any time.
+- **The people of your account.** The team of an account you are in sees your email address and what you are there.
+- **Your payment providers**, when you connect them: we act for you there, and they handle what we send them under their own policies.
+- **Google and Apple**, if you choose to sign in with them: they learn that you sign in to the PaymentHood ID, and handle that sign-in under their own policies.
+- **Google**, for the analytics of the console and the website, under its own policies.
+- **Service providers** that host our servers and database, deliver and protect the pages, deliver our emails and the website's contact form, and keep our encrypted backups. They process the data only for the purposes described above. A provider that delivers the pages may also keep its own records of requests, under its own policy.
 
 ## Security
 
-We protect information with encryption in transit, encrypted storage of payment provider credentials, access controls, signed webhooks and monitoring, and we never handle card numbers. No method of transmission or storage is perfectly secure, so we cannot guarantee absolute security. Our [Trust Center](/trust-center/) describes our security in more detail.
+Every page and connection is encrypted. Passwords are kept only in scrambled form, passwords that are too short or too widely used are refused, and the links we email stop working after a short time or once they are used. The keys to your payment providers are encrypted with keys of ours that are not kept with them, each merchant's data is kept apart from every other merchant's, and we never receive card numbers.
 
-## International transfers
+## How Long We Keep Data
 
-The service is run from the United States, and some of the companies on our Sub-processors page are based there or elsewhere. When personal information from the European Economic Area, the United Kingdom or Switzerland is transferred to another country, we rely on the safeguards the law provides, such as the European Commission's standard contractual clauses in those companies' data protection terms.
+We keep your account until you ask us to delete it. Deleted data stays in our encrypted backups for up to 14 days.
 
-## Your rights
+## Delete Your Account
 
-Depending on where you live, you may have the right to access the personal information we hold about you, to correct it, to delete it, to receive a copy of it, to object to or restrict how we use it, and to withdraw a consent you gave. Residents of California also have the right to know what we collect, use and disclose, and not to be treated differently for using these rights. To use any of them, write to support@paymenthood.com; we may need to confirm your identity first. You can also complain to your local data protection authority.
+To delete your account, and your PaymentHood ID with it, write to us from its email address (see **Contact Us** below). If you own licenses, tell us what should become of them.
 
-If you are a customer of a merchant, please contact that merchant, who controls your information; we will help it answer you.
+## Why We Process Data
 
-## Children
+Where data-protection law requires a legal basis, we rely on:
 
-PaymentHood is a service for businesses and is not directed to anyone under 18. We do not knowingly collect information from children. If you believe a child has given us personal information, contact us and we will delete it.
+- **contract**, to provide the account and the service you ask for;
+- **legitimate interests** in securing accounts and the service, preventing abuse, seeing how the console and the website are used, and answering the messages you send us; and
+- **consent**, for Google Analytics on our website in the European Economic Area, the United Kingdom and Switzerland.
 
-## Changes to this policy
+## International Transfers
 
-We may update this policy from time to time; the current version is always available on this page, and changes take effect when posted here. Every revision is recorded in our website's public repository: see the [change history of this policy](https://github.com/paymenthood/paymenthood-www/commits/main/_includes/legal/privacy-policy.md).
+We are based in the United States, and our providers may process data in the United States and other countries. Where required, transfers from the European Economic Area, United Kingdom, or Switzerland use a recognized safeguard, such as an adequacy decision or approved standard contractual clauses.
 
-## Contact us
+## Your Privacy Rights
+
+Depending on where you live, you may ask to access, correct, delete, restrict, or receive a copy of your personal data, or object to certain processing. You may also complain to your local data-protection authority. To exercise a right, contact us below; we may need to verify your request.
+
+## Children's Privacy
+
+PaymentHood is not directed to anyone under the age of 18, and we do not knowingly collect personal information from anyone under 18. If we learn that a minor has given us personal information, we delete it.
+
+## Changes to This Privacy Policy
+
+We may update this policy from time to time; the current version is always available on this page, and changes take effect when posted here. Every revision is recorded in our website's public repository — see the [change history of this policy](https://github.com/paymenthood/paymenthood-www/commits/main/_includes/legal/privacy-policy.md).
+
+## Contact Us
 
 Questions or privacy requests:
 
-- Mailing address: OmegaHood LLC, 8605 Santa Monica Blvd #281050, West Hollywood, CA 90069, USA
+- Mailing address: 8605 Santa Monica Blvd #281050, West Hollywood, CA 90069, USA
 - Email: **[support@paymenthood.com](mailto:support@paymenthood.com)**

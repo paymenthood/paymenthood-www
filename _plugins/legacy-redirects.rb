@@ -89,6 +89,11 @@ module PhLegacyRedirects
           languages.each { |lang| emit(site, taken, "/#{lang}#{from}", "/#{lang}#{to}", lang) }
         end
       end
+
+      # The Sub-processors page, removed on 2026-12-01 (the Terms of Use name the kinds of providers and an
+      # account's owner may ask which they are, as VpnHood.www's): every language lands on its Trust Center.
+      emit(site, taken, "/sub-processors/", "/trust-center/", "en")
+      languages.each { |lang| emit(site, taken, "/#{lang}/sub-processors/", "/#{lang}/trust-center/", lang) }
     end
 
     private
