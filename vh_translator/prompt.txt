@@ -14,4 +14,5 @@ RULES
 - A label of a platform's own admin screens (a WordPress, WooCommerce, WHMCS or Joomla menu, button or setting) is written as that platform's own translation into the language shows it, when you know it for certain; otherwise in English, exactly as written.
 - Say exactly what English says about security and compliance: "certified", "audited" or "compliant" only where English has them. CSA STAR Level 1 is a published self-assessment.
 - Capitalization and punctuation are part of a string: one heading style, one punctuation convention, across every file.
+- footer_developers stays "Developers", in English, in every language: it leads to the developer pages (/developer/), which are in English only.
 - Tone: business-to-business — plain, precise, confident, never hype. Never translate word for word.

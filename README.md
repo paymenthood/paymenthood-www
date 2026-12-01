@@ -11,4 +11,19 @@ confirmation handled for you.
 - 🧾 **Recurring / subscription billing** supported on WHMCS
 - 🛡️ **Signed webhooks + server-side verification** built in
 
-**Links:** [Website](https://www.paymenthood.com) · [Docs](https://docs.paymenthood.com) · [Integrations](https://www.paymenthood.com/integrations/) · [Create a free account](https://console.paymenthood.com/auth/signup)
+**Links:** [Website](https://www.paymenthood.com) · [Developers](https://www.paymenthood.com/developer/) · [Integrations](https://www.paymenthood.com/integrations/) · [Create a free account](https://console.paymenthood.com/auth/signup)
+
+## The developer pages
+
+`/developer/` is the documentation of the merchant API, in English only. Its reference, `/developer/api/`, is made from
+the API's OpenAPI document, which PaymentHood's build writes to
+`src/PaymentHood.Merchant.Client/PaymentHood.Merchant.Api.json`. After every release of the merchant API:
+
+1. `node scripts/developer-api.mjs` (or `node scripts/developer-api.mjs <path to PaymentHood.Merchant.Api.json>` when the
+   PaymentHood repository is not beside this one) writes `_data/developer/merchant_api.json` from the released document.
+2. It names every operation and type that has no words yet, and every note of an operation that is gone: write them in
+   `_data/developer/merchant_api_notes.yml`, from the code, and remove the stale ones.
+3. An operation a shop does not call goes in the script's `leftOutOperations`, with its reason in the notes' `left_out`.
+4. Read the guides (quick start, payments, webhook signing) against what changed. The verification samples are in
+   `_includes/developer/samples/`, shown as they are; prove a changed one against a signature PaymentHood makes before it
+   is published.

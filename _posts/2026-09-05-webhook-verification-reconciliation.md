@@ -241,7 +241,7 @@ same shape as the provider schemes above, so you can reuse well-known verificati
 code. A fixed `Authorization` header is available alongside it: the header proves
 the caller knows a shared secret, and the signature additionally proves the body
 was not altered. Both are documented with sample code in the [webhook signing
-reference](https://docs.paymenthood.com/webhooks/signing/).
+reference](/developer/webhooks/signing/).
 
 [Create a free PaymentHood account]({{ site.signup_url }}), or run your current
 integration against the [payment integration launch

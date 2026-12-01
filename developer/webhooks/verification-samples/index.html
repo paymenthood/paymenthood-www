@@ -1,0 +1,91 @@
+---
+layout: none
+title: Webhook verification samples
+description: Code that verifies a PaymentHood webhook's signature in PHP, Node.js, Python and C#, with no packages.
+---
+{%- comment -%}
+  English only, as every developer page (/developer/index.html says why). Each sample is the file in
+  _includes/developer/samples/, shown as it is: change it there, and prove it again against signatures made by
+  GrayMint.Webhooks' own signing code (the good case, a changed body, another secret, another id, an old time, a cut
+  signature, two secrets) before it is published.
+{%- endcomment -%}
+{% include header-secondary.html %}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/developer.css' | relative_url }}">
+
+<main id="main-content" class="prose-links">
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3">
+          {% include developer-nav.html %}
+        </div>
+        <article class="col-lg-9 dev-article">
+
+          <p class="dev-lead">Each sample checks a webhook's <code>webhook-signature</code> and <code>webhook-timestamp</code> with the app's signing secret, as <a href="/developer/webhooks/signing/#signature">Webhook signing</a> describes, using only the language's own library.</p>
+          <p>Every sample was run against webhooks signed by the code PaymentHood sends its webhooks with, a secret made as PaymentHood makes an app's, and the <a href="/developer/webhooks/signing/#test-vector">test vector</a>. Each accepted the good ones, one 4 minutes late and one signed with two secrets, and refused a changed body, another app's secret, another <code>webhook-id</code>, one 6 minutes old and a signature cut short. They ran on PHP 8.3 and 8.4, Node.js 24, Python 3.12 and .NET 11. The use shown under each ran too, as a receiver on PHP's own server, Express, Flask and ASP.NET Core: each answered <code>200</code> to a signed webhook and <code>401</code> to the same one with its body changed.</p>
+          <div class="info-box">
+            <p>Give each the body exactly as it arrived. Read it before any JSON parsing: PHP's <code>file_get_contents('php://input')</code>, Express's <code>express.raw({ type: 'application/json' })</code> on the webhook's route, Flask's <code>request.get_data()</code>, or ASP.NET Core's request body read to its end.</p>
+          </div>
+
+          <h2 id="php">PHP</h2>
+{%- capture dev_sample %}{% include developer/samples/verify-webhook.php %}{% endcapture %}
+<pre class="code-block" tabindex="0" aria-label="PHP sample"><code>{{ dev_sample | strip | escape }}</code></pre>
+<pre class="code-block" tabindex="0" aria-label="PHP use"><code>$valid = paymenthood_verify_webhook(
+    getenv('PAYMENTHOOD_WEBHOOK_SECRET'),
+    $_SERVER['HTTP_WEBHOOK_ID'] ?? null,
+    $_SERVER['HTTP_WEBHOOK_TIMESTAMP'] ?? null,
+    $_SERVER['HTTP_WEBHOOK_SIGNATURE'] ?? null,
+    file_get_contents('php://input')
+);
+if (!$valid) {
+    http_response_code(401);
+    exit;
+}</code></pre>
+
+          <h2 id="nodejs">Node.js</h2>
+{%- capture dev_sample %}{% include developer/samples/verify-webhook.js %}{% endcapture %}
+<pre class="code-block" tabindex="0" aria-label="Node.js sample"><code>{{ dev_sample | strip | escape }}</code></pre>
+<pre class="code-block" tabindex="0" aria-label="Node.js use with Express"><code>app.post('/paymenthood/webhook', express.raw({ type: 'application/json' }), (req, res) => {
+  if (!verifyPaymentHoodWebhook(process.env.PAYMENTHOOD_WEBHOOK_SECRET, req.headers, req.body))
+    return res.sendStatus(401);
+  // read the payment back, update the order, then answer
+  res.sendStatus(200);
+});</code></pre>
+
+          <h2 id="python">Python</h2>
+{%- capture dev_sample %}{% include developer/samples/verify_webhook.py %}{% endcapture %}
+<pre class="code-block" tabindex="0" aria-label="Python sample"><code>{{ dev_sample | strip | escape }}</code></pre>
+<pre class="code-block" tabindex="0" aria-label="Python use with Flask"><code>@app.post("/paymenthood/webhook")
+def paymenthood_webhook():
+    if not verify_paymenthood_webhook(os.environ["PAYMENTHOOD_WEBHOOK_SECRET"], request.headers, request.get_data()):
+        return "", 401
+    # read the payment back, update the order, then answer
+    return "", 200</code></pre>
+
+          <h2 id="csharp">C#</h2>
+{%- capture dev_sample %}{% include developer/samples/PaymentHoodWebhook.cs %}{% endcapture %}
+<pre class="code-block" tabindex="0" aria-label="C# sample"><code>{{ dev_sample | strip | escape }}</code></pre>
+<pre class="code-block" tabindex="0" aria-label="C# use with ASP.NET Core"><code>app.MapPost("/paymenthood/webhook", async (HttpRequest request, IConfiguration configuration) => {
+    using var body = new MemoryStream();
+    await request.Body.CopyToAsync(body);
+    var valid = PaymentHoodWebhook.Verify(configuration["PaymentHood:WebhookSecret"]!,
+        request.Headers["webhook-id"], request.Headers["webhook-timestamp"], request.Headers["webhook-signature"],
+        body.ToArray());
+    if (!valid)
+        return Results.Unauthorized();
+
+    // read the payment back, update the order, then answer
+    return Results.Ok();
+});</code></pre>
+
+          <h2 id="libraries">With a library</h2>
+          <p>The signature is the Standard Webhooks one, so a library of that specification verifies it with the same secret, <code>whsec_</code> included, and the same three headers.</p>
+
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
