@@ -1,0 +1,23 @@
+{
+  "meta_title": "Bir ödemeyi iade edin",
+  "meta_description": "Mağazanızdan veya konsoldan iade edin. PaymentHood ödemenin tamamını, ödemeyi alan sağlayıcı üzerinden iade eder; kısmi iadeyi sağlayıcıda yapın.",
+  "nav_title": "İadeler",
+  "answer": "Mağazanızdaki siparişten ya da konsoldaki ödemeden iade edin. PaymentHood ödemenin tamamını, ödemeyi alan sağlayıcı üzerinden iade eder. Kısmi iade için sağlayıcınızın panelini kullanın, ardından iadeyi mağazanıza kendiniz kaydedin.",
+  "art_alt": "Mağazadan ödemeyi yapanın kartına geri giden para",
+  "how_title": "İade nasıl yapılır?",
+  "how1_title": "Mağazanızdan",
+  "how1_text": "WooCommerce'te siparişi tam tutarla iade edin: daha küçük bir tutar reddedilir. WHMCS'te faturayı iade edin ve orada da tam tutarı girin: hangi tutarı girerseniz girin, PaymentHood ödemenin tamamını iade eder. VirtueMart, Phoca Cart ve J2Commerce'te iade düğmesi yoktur: konsolu kullanın.",
+  "how2_title": "Ya da konsoldan",
+  "how2_text": "<strong>Payments</strong> sayfasını, ardından ödemeyi açın ve <strong>Refund</strong> seçeneğini kullanın. Uygulamanız iki adımlı doğrulama kodu isteyebilir.",
+  "how3_title": "Sağlayıcıyı bekleyin",
+  "how3_text": "Ödeme önce <strong>Refunding</strong>, sağlayıcı onayladığında da <strong>Refunded</strong> olarak görünür; mağazanızdaki sipariş de aynı durumu alır.",
+  "trouble_title": "İade gerçekleşmediğinde",
+  "trouble_1": "<strong>Sağlayıcı iadeyi reddetti.</strong> Ödeme yeniden <strong>Captured</strong> durumuna döner ve nedenini <strong>Last error</strong> gösterir.",
+  "trouble_2": "<strong>Sağlayıcı iadeyi bir saat içinde onaylamadı.</strong> Ödeme, ödenmiş durumuna geri döner, son hatası sonucun bilinmediğini söyler ve <strong>Refund</strong> gizlenir. İadeyi sağlayıcınızın panelinde arayın; oradaysa <strong>Mark as refund</strong> seçeneğini kullanın.",
+  "trouble_3": "<strong>Sağlayıcı PaymentHood üzerinden iade yapamıyor:</strong> Adyen, Amazon Payment Services, BitPay, CCBill, Fincra, Interswitch, J.P. Morgan, Klasha, Kuda, OxaPay, SnapScan ve 2Checkout. İadeyi sağlayıcının panelinde yapın, ardından <strong>Mark as refund</strong> seçeneğini kullanın. WooCommerce ve WHMCS bunu sizin için işaretler ve sipariş notunda paranın hâlâ sizin tarafınızdan gönderilmesi gerektiğini belirtir.",
+  "trouble_4": "<strong>P2Flux:</strong> USDC'yi cüzdanınızdan geri gönderin, ardından <strong>Mark as refund</strong> seçeneğini kullanın. Bir P2Flux ödemesini <strong>Refund</strong> ile veya mağazanızdan iade etmeyin: ödeme <strong>Refunding</strong> durumunda kalır ve artık işaretlenemez.",
+  "know_title": "Bilmenizde fayda var",
+  "know_1": "<strong>App settings</strong>, <strong>Refund settings</strong>, <strong>Max refund count (daily)</strong> ayarı, 24 saat içinde kaç iade yapılabileceğini sınırlar; bu, bir hataya veya çalınmış bir anahtara karşı bir önlemdir. Siz bir sınır belirleyene kadar sınır yoktur.",
+  "know_2": "Ödemeyi yapan, ödediği tutarı ödediği para biriminde geri alır. Sağlayıcınız tutarı hak ediş ödemeniz için çevirdiyse bakiyenizden çıkan tutar biraz farklı olabilir.",
+  "know_3": "Paranın ekstrede ne zaman görüneceğine ödemeyi yapanın bankası karar verir; bu çoğu zaman birkaç gün sonradır."
+}

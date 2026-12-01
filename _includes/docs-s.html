@@ -1,0 +1,6 @@
+{%- comment -%}
+  One string of a help article, English where the page's language lacks it, rendered by copy.html (links keep the
+  reader's language; [code] placeholders filled):  include docs-s.html k='intro'
+{%- endcomment -%}
+{%- assign docs_s = t[include.k] | default: t_en[include.k] -%}
+{%- include copy.html s=docs_s -%}

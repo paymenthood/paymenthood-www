@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="dStopCardTestingTitle">
+<title id="dStopCardTestingTitle">A stream of cards stopped at a shield; one real card passes</title>
+<defs>
+  <linearGradient id="dStopCardTestingPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2763"/><stop offset="1" stop-color="#0e1431"/></linearGradient>
+  <linearGradient id="dStopCardTestingCard" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#2347c2" stop-opacity=".55"/><stop offset="1" stop-color="#18225a" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="dStopCardTestingSolid" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#2e5be0"/><stop offset="1" stop-color="#1a2a78"/></linearGradient>
+  <radialGradient id="dStopCardTestingAmbient" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#16a3fe" stop-opacity=".22"/><stop offset="1" stop-color="#16a3fe" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dStopCardTestingGlowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#23c99d" stop-opacity=".55"/><stop offset="1" stop-color="#23c99d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dStopCardTestingGlowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#16a3fe" stop-opacity=".55"/><stop offset="1" stop-color="#16a3fe" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dStopCardTestingGlowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6b81" stop-opacity=".5"/><stop offset="1" stop-color="#ff6b81" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dStopCardTestingGlowA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb547" stop-opacity=".5"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+  <pattern id="dStopCardTestingDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#b9d2f4" fill-opacity=".09"/></pattern>
+</defs>
+<rect width="600" height="450" rx="28" fill="url(#dStopCardTestingPlate)"/>
+<rect width="600" height="450" rx="28" fill="url(#dStopCardTestingDots)"/>
+<ellipse cx="300" cy="225" rx="260" ry="208" fill="url(#dStopCardTestingAmbient)"/>
+<g transform="rotate(-12 88.0 101.0)">
+<rect x="40" y="70" width="96" height="62" rx="14" fill="url(#dStopCardTestingCard)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5"/>
+<rect x="56" y="92" width="19" height="14" rx="5" fill="#ffb547" fill-opacity=".85"/>
+<rect x="56" y="102" width="52.800000000000004" height="9" rx="4.5" fill="#b9d2f4" fill-opacity=".7"/>
+<rect x="113.6" y="102" width="19.200000000000003" height="9" rx="4.5" fill="#16a3fe" fill-opacity=".9"/>
+</g>
+<g transform="rotate(-5 146.0 115.0)">
+<rect x="98" y="84" width="96" height="62" rx="14" fill="url(#dStopCardTestingCard)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5"/>
+<rect x="114" y="106" width="19" height="14" rx="5" fill="#ffb547" fill-opacity=".85"/>
+<rect x="114" y="116" width="52.800000000000004" height="9" rx="4.5" fill="#b9d2f4" fill-opacity=".7"/>
+<rect x="171.6" y="116" width="19.200000000000003" height="9" rx="4.5" fill="#16a3fe" fill-opacity=".9"/>
+</g>
+<g transform="rotate(2 204.0 129.0)">
+<rect x="156" y="98" width="96" height="62" rx="14" fill="url(#dStopCardTestingCard)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5"/>
+<rect x="172" y="120" width="19" height="14" rx="5" fill="#ffb547" fill-opacity=".85"/>
+<rect x="172" y="130" width="52.800000000000004" height="9" rx="4.5" fill="#b9d2f4" fill-opacity=".7"/>
+<rect x="229.6" y="130" width="19.200000000000003" height="9" rx="4.5" fill="#16a3fe" fill-opacity=".9"/>
+</g>
+<g transform="rotate(-11 110.0 206.0)">
+<rect x="62" y="175" width="96" height="62" rx="14" fill="url(#dStopCardTestingCard)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5"/>
+<rect x="78" y="197" width="19" height="14" rx="5" fill="#ffb547" fill-opacity=".85"/>
+<rect x="78" y="207" width="52.800000000000004" height="9" rx="4.5" fill="#b9d2f4" fill-opacity=".7"/>
+<rect x="135.6" y="207" width="19.200000000000003" height="9" rx="4.5" fill="#16a3fe" fill-opacity=".9"/>
+</g>
+<g transform="rotate(-4 168.0 220.0)">
+<rect x="120" y="189" width="96" height="62" rx="14" fill="url(#dStopCardTestingCard)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5"/>
+<rect x="136" y="211" width="19" height="14" rx="5" fill="#ffb547" fill-opacity=".85"/>
+<rect x="136" y="221" width="52.800000000000004" height="9" rx="4.5" fill="#b9d2f4" fill-opacity=".7"/>
+<rect x="193.6" y="221" width="19.200000000000003" height="9" rx="4.5" fill="#16a3fe" fill-opacity=".9"/>
+</g>
+<g transform="rotate(3 226.0 234.0)">
+<rect x="178" y="203" width="96" height="62" rx="14" fill="url(#dStopCardTestingCard)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5"/>
+<rect x="194" y="225" width="19" height="14" rx="5" fill="#ffb547" fill-opacity=".85"/>
+<rect x="194" y="235" width="52.800000000000004" height="9" rx="4.5" fill="#b9d2f4" fill-opacity=".7"/>
+<rect x="251.6" y="235" width="19.200000000000003" height="9" rx="4.5" fill="#16a3fe" fill-opacity=".9"/>
+</g>
+<g transform="rotate(-10 132.0 311.0)">
+<rect x="84" y="280" width="96" height="62" rx="14" fill="url(#dStopCardTestingCard)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5"/>
+<rect x="100" y="302" width="19" height="14" rx="5" fill="#ffb547" fill-opacity=".85"/>
+<rect x="100" y="312" width="52.800000000000004" height="9" rx="4.5" fill="#b9d2f4" fill-opacity=".7"/>
+<rect x="157.6" y="312" width="19.200000000000003" height="9" rx="4.5" fill="#16a3fe" fill-opacity=".9"/>
+</g>
+<g transform="rotate(-3 190.0 325.0)">
+<rect x="142" y="294" width="96" height="62" rx="14" fill="url(#dStopCardTestingCard)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5"/>
+<rect x="158" y="316" width="19" height="14" rx="5" fill="#ffb547" fill-opacity=".85"/>
+<rect x="158" y="326" width="52.800000000000004" height="9" rx="4.5" fill="#b9d2f4" fill-opacity=".7"/>
+<rect x="215.6" y="326" width="19.200000000000003" height="9" rx="4.5" fill="#16a3fe" fill-opacity=".9"/>
+</g>
+<g transform="rotate(4 248.0 339.0)">
+<rect x="200" y="308" width="96" height="62" rx="14" fill="url(#dStopCardTestingCard)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5"/>
+<rect x="216" y="330" width="19" height="14" rx="5" fill="#ffb547" fill-opacity=".85"/>
+<rect x="216" y="340" width="52.800000000000004" height="9" rx="4.5" fill="#b9d2f4" fill-opacity=".7"/>
+<rect x="273.6" y="340" width="19.200000000000003" height="9" rx="4.5" fill="#16a3fe" fill-opacity=".9"/>
+</g>
+<circle cx="395" cy="225" r="150" fill="url(#dStopCardTestingGlowB)"/>
+<path d="M395 95 L475 125 V215 C475 285, 430 330, 395 350 C360 330, 315 285, 315 215 V125 Z" fill="url(#dStopCardTestingSolid)" stroke="#8fd3ff" stroke-width="4" stroke-linejoin="round"/>
+<path d="M395 140 V300" fill="none" stroke="#b9d2f4" stroke-width="3" stroke-opacity=".35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 200 H438" fill="none" stroke="#b9d2f4" stroke-width="3" stroke-opacity=".35" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="395" cy="225" r="63.0" fill="url(#dStopCardTestingGlowR)"/>
+<circle cx="395" cy="225" r="30" fill="#0e1431" stroke="#ff6b81" stroke-width="4.3"/>
+<path d="M385.0 215.0 L405.0 235.0 M405.0 215.0 L385.0 235.0" fill="none" stroke="#ff6b81" stroke-width="5.0" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 225 H540" fill="none" stroke="#23c99d" stroke-width="4" stroke-opacity=".9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>
+<circle cx="556" cy="225" r="37.800000000000004" fill="url(#dStopCardTestingGlowG)"/>
+<circle cx="556" cy="225" r="18" fill="#0e1431" stroke="#23c99d" stroke-width="3.0"/>
+<path d="M548.8 225.6 L554.2 231.0 L563.8 219.6" fill="none" stroke="#23c99d" stroke-width="3.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

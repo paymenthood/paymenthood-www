@@ -1,0 +1,18 @@
+{
+  "meta_title": "Les payeurs abandonnent sur la page de paiement",
+  "meta_description": "Depuis votre boutique, les payeurs passent par la page de paiement de PaymentHood, puis souvent par celle du prestataire. Comment voir où ils abandonnent, et ce qui les fait rester.",
+  "nav_title": "Abandons au paiement",
+  "answer": "Depuis votre boutique, les payeurs arrivent sur la page de paiement de PaymentHood, choisissent un moyen de paiement, puis sont souvent redirigés vers la page du prestataire. Chaque nouvelle page en perd quelques-uns. Montrez-leur votre nom, proposez les moyens de paiement qu'ils attendent et dites-leur où ils vont.",
+  "art_alt": "Entre la boutique et la page de paiement, certains payeurs font demi-tour",
+  "see_title": "Voir où ils abandonnent",
+  "see_text": "Dans la console, sous <strong>Payments</strong>, un paiement qui reste à l'état <strong>Created</strong>, ou <strong>Authorizing</strong> chez certains prestataires, puis échoue une heure plus tard, correspond à un payeur parti. Si beaucoup d'entre eux ont choisi la même passerelle, examinez la page de ce prestataire.",
+  "path_alt": "La boutique, la page de paiement de PaymentHood et la page du prestataire, avec des payeurs qui font demi-tour entre elles",
+  "path_caption": "Chaque nouvelle page est une occasion de faire demi-tour. Une carte saisie sur la page de paiement de PaymentHood évite la page du prestataire.",
+  "help_title": "Ce qui aide",
+  "help_1": "<strong>Un mot avant leur départ.</strong> Sur la page de commande de votre boutique, indiquez que le paiement s'effectue sur une page de paiement sécurisée.",
+  "help_2": "<strong>Moins de pages.</strong> Avec une passerelle de cartes Stripe, Braintree ou Revolut, le payeur saisit sa carte sur la page de paiement de PaymentHood et n'est pas redirigé vers une autre page.",
+  "help_3": "<strong>Les moyens qu'ils connaissent.</strong> Les payeurs à l'étranger cherchent leur propre moyen de paiement local. Ajoutez une passerelle qui le propose, dans leur devise.",
+  "help_4": "<strong>Votre nom et votre identité visuelle.</strong> Avec <a href=\"/pricing/\">Premium</a>, la page de paiement affiche votre logo, votre couleur et vos textes, sur votre propre domaine : <strong>App settings</strong>, <strong>Checkout customization</strong>.",
+  "bank_title": "La vérification de la banque",
+  "bank_text": "La banque de certains payeurs leur demande de confirmer le paiement avec un code ou dans leur application bancaire. Votre prestataire et leur banque décident quand ; il n'y a rien à configurer dans PaymentHood. Un payeur qui abandonne à ce stade voit le paiement échouer et peut réessayer."
+}

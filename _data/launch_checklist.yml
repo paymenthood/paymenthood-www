@@ -2,9 +2,9 @@
 #
 # SCOPE (see .docs/seo-page-ownership.md): this page is the ENGINEERING
 # checklist for putting a payment integration into production. It must NOT
-# duplicate /blog/test-your-checkout-before-you-go-live/, which is the
-# merchant-level list (test a decline, check the order status, refund it, watch
-# the emails, then do one for real). That page is for the store owner; this one
-# is for whoever wrote the integration. Each links to the other once.
+# duplicate the help page /docs/test-your-checkout/, which is the merchant-level
+# list (a paid and a declined payment in the sandbox, the order's status, a
+# refund, the emails, then one real payment). That page is for the store owner;
+# this one is for whoever wrote the integration. Each links to the other once.
 
 # faqs: copy in _data/i18n/en/payment_infrastructure_checklist.json (faqs.N.a, faqs.N.q)

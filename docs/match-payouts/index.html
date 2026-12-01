@@ -1,0 +1,29 @@
+---
+layout: none
+i18n: docs_match_payouts
+nav_active: docs
+---
+{%- comment -%}
+  Help: Why your payout doesn't match your sales. Facts: the console's Payments list (filters, search, no export)
+  and payment card (Provider fee, Captured amount); PaymentHood holds no money and imports no payout report. The
+  frame and the parts are _includes/docs-*.html; the rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='match-payouts' %}
+
+          <h2 id="where">{% include docs-s.html k='where_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='where_1' %}</li>
+            <li>{% include docs-s.html k='where_2' %}</li>
+            <li>{% include docs-s.html k='where_3' %}</li>
+            <li>{% include docs-s.html k='where_4' %}</li>
+            <li>{% include docs-s.html k='where_5' %}</li>
+          </ul>
+
+          <h2 id="match">{% include docs-s.html k='match_title' %}</h2>
+          {% include docs-steps.html prefix='match' count=3 %}
+
+          <h2 id="currency">{% include docs-s.html k='currency_title' %}</h2>
+          <p>{% include docs-s.html k='currency_text' %}</p>
+          <p>{% include docs-s.html k='export' %}</p>
+
+{% include docs-article-end.html related='refunds,disputes,payouts-on-hold' %}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Disputes and chargebacks",
+    "meta_description": "A payer asked their bank to take a payment back. Where you see it, how to answer it at your provider, and how to prevent the most common kind.",
+    "nav_title": "Disputes",
+    "answer": "A dispute is a payer asking their bank to take a payment back. You answer it in your provider's dashboard, with evidence, before its deadline. Disputes from Stripe and Adyen show on the payment in the console by themselves, and PayPal's in a live app while its gateway is on; for other providers, mark the payment yourself.",
+    "art_alt": "A payer doesn't recognise a line on their statement and disputes it",
+    "steps_title": "Handle a dispute",
+    "step1_title": "See it",
+    "step1_text": "Your provider emails you. With Stripe and Adyen, and PayPal in a live app, the payment also becomes <strong>Disputed</strong> in the console, with the provider's <strong>Reason</strong>, and your store hears of it: WooCommerce marks the order failed and emails you.",
+    "step2_title": "Answer it at the provider",
+    "step2_text": "In the provider's dashboard, send what proves the sale: the order, the delivery or usage record, your messages with the customer, your terms. Answer before the provider's deadline.",
+    "step3_title": "Mark it in the console",
+    "step3_text": "For another provider, open the payment and use <strong>Mark as dispute</strong>, so your records and your store agree.",
+    "step4_title": "See how it ends",
+    "step4_text": "With Stripe, PayPal and Adyen, a dispute you win puts the payment back to <strong>Captured</strong>.",
+    "whmcs": "WHMCS doesn't change the invoice for a dispute: look at the payment in the console.",
+    "prevent_title": "Prevent the most common one: \"I don't recognise this\"",
+    "prevent_1": "Set the statement descriptor, the name on the payer's card statement, in each provider's dashboard: your shop's name or domain. PaymentHood doesn't set it, so a new provider starts with its own default.",
+    "prevent_2": "Say in your receipt how the charge will look on the statement.",
+    "prevent_3": "Make it easy to reach you and to get a refund: a customer who gets one from you doesn't need their bank.",
+    "refund_title": "Refund or fight?",
+    "refund_text": "If the customer is right, <a href=\"/docs/refunds/\">refund</a> before a dispute opens. A dispute usually costs a fee even when you win, and too many of them put your provider account at risk."
+  }
+}

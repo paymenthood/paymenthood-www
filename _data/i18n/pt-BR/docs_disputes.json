@@ -1,0 +1,23 @@
+{
+  "meta_title": "Contestações e chargebacks",
+  "meta_description": "Um pagador pediu ao banco para reverter um pagamento. Onde você vê isso, como responder no seu provedor e como evitar o tipo mais comum.",
+  "nav_title": "Contestações",
+  "answer": "Uma contestação é um pagador pedindo ao banco para reverter um pagamento. Você responde no painel do seu provedor, com evidências, antes do prazo. As contestações da Stripe e do Adyen aparecem automaticamente no pagamento, no console, e as do PayPal em um app de produção enquanto o gateway dele estiver ativo; com outros provedores, marque o pagamento você mesmo.",
+  "art_alt": "Um pagador não reconhece uma linha da fatura do cartão e a contesta",
+  "steps_title": "Como lidar com uma contestação",
+  "step1_title": "Veja a contestação",
+  "step1_text": "Seu provedor envia um e-mail a você. Com a Stripe e o Adyen, e com o PayPal em um app de produção, o pagamento também passa para <strong>Disputed</strong> no console, com o motivo dado pelo provedor em <strong>Reason</strong>, e sua loja fica sabendo: o WooCommerce marca o pedido como malsucedido e envia um e-mail a você.",
+  "step2_title": "Responda no provedor",
+  "step2_text": "No painel do provedor, envie o que comprova a venda: o pedido, o registro de entrega ou de uso, suas mensagens com o cliente, seus termos. Responda antes do prazo do provedor.",
+  "step3_title": "Marque no console",
+  "step3_text": "Com outro provedor, abra o pagamento e use <strong>Mark as dispute</strong>, para que seus registros e sua loja batam.",
+  "step4_title": "Veja como termina",
+  "step4_text": "Com a Stripe, o PayPal e o Adyen, uma contestação que você vence faz o pagamento voltar para <strong>Captured</strong>.",
+  "whmcs": "O WHMCS não altera a fatura por causa de uma contestação: veja o pagamento no console.",
+  "prevent_title": "Evite a mais comum: “Não reconheço esta compra”",
+  "prevent_1": "No painel de cada provedor, defina a descrição na fatura do cartão, o nome que aparece na fatura do pagador: o nome ou o domínio da sua loja. O PaymentHood não a define, então um provedor novo começa com o padrão dele.",
+  "prevent_2": "Diga no seu recibo como a cobrança vai aparecer na fatura.",
+  "prevent_3": "Facilite o contato com você e o reembolso: um cliente que recebe o reembolso de você não precisa do banco.",
+  "refund_title": "Reembolsar ou se defender?",
+  "refund_text": "Se o cliente tem razão, <a href=\"/docs/refunds/\">reembolse</a> antes que uma contestação seja aberta. Uma contestação costuma custar uma taxa mesmo quando você vence, e muitas delas colocam sua conta no provedor em risco."
+}

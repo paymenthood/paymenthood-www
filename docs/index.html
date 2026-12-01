@@ -1,0 +1,71 @@
+---
+layout: none
+i18n: docs_index
+nav_active: docs
+---
+{%- comment -%}
+  The help pages' own page: every article by group (_data/docs.yml), each a row with its picture, its title and its
+  line (meta_title and meta_description of its strings), and the plugins' installation guides with the first group.
+  The help is for merchants who use PaymentHood, in every language; the API is /developer/, in English.
+  SCOPE: .docs/seo-page-ownership.md, /docs/ row.
+{%- endcomment -%}
+{% include header-secondary.html %}
+{%- assign t = site.data.i18n[ph_lang][page.i18n] | default: site.data.i18n.en[page.i18n] -%}
+{%- assign t_en = site.data.i18n.en[page.i18n] -%}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/docs.css' | relative_url }}">
+
+<main id="main-content" class="prose-links">
+  <section class="py-5">
+    <div class="container doc-article">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-7">
+          <h2 class="mt-0">{{ t.start_title | default: t_en.start_title }}</h2>
+          {% include docs-steps.html prefix='start' count=3 %}
+          <p class="mb-0">{% include docs-s.html k='intro_dev' %}</p>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+          <img class="docs-art" src="/assets/images/docs/docs.svg" width="600" height="450" alt="">
+        </div>
+      </div>
+
+      {%- for g in site.data.docs.groups %}
+      {%- capture gk %}group_{{ g.key }}{% endcapture %}
+      {%- capture gd %}group_{{ g.key }}_desc{% endcapture %}
+      <section class="docs-group" aria-labelledby="group-{{ g.key }}">
+        <h2 id="group-{{ g.key }}">{{ t[gk] | default: t_en[gk] }}</h2>
+        <p>{% include docs-s.html k=gd %}</p>
+        <ul class="docs-rows">
+          {%- for slug in g.articles %}
+          {%- assign dk = 'docs_' | append: slug | replace: '-', '_' %}
+          {%- assign dt = site.data.i18n[ph_lang][dk] | default: site.data.i18n.en[dk] %}
+          {%- assign dt_en = site.data.i18n.en[dk] %}
+          <li>
+            <a class="docs-row" href="{{ ph_base }}/docs/{{ slug }}/">
+              <img src="/assets/images/docs/{{ slug }}.svg" width="600" height="450" alt="" loading="lazy">
+              <span class="docs-row-text">
+                <span class="docs-row-title">{{ dt.meta_title | default: dt_en.meta_title }}</span>
+                <span class="docs-row-desc">{{ dt.meta_description | default: dt_en.meta_description }}</span>
+              </span>
+              <em class="ti ti-arrow-right docs-row-arrow" aria-hidden="true"></em>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- if forloop.first %}
+        <h3 class="h5" id="install">{{ t.install_title | default: t_en.install_title }}</h3>
+        <ul class="docs-install">
+          {%- for p in site.data.docs.install %}
+          <li><a class="docs-install-link" href="{{ ph_base }}/integrations/{{ p.slug }}/installation/">{{ p.name }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </section>
+      {%- endfor %}
+
+      <p class="docs-contact mt-5">{% include docs-s.html k='contact' %}</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}

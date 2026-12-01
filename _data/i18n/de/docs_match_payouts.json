@@ -1,0 +1,23 @@
+{
+  "meta_title": "Warum Ihre Auszahlung nicht mit Ihren Umsätzen übereinstimmt",
+  "meta_description": "Ihr Anbieter zahlt Ihre Umsätze abzüglich Gebühren, Rückerstattungen, Anfechtungen und Umrechnung aus, Tage später. Wie Sie eine Auszahlung mit den Zahlungen in der Konsole abgleichen.",
+  "nav_title": "Auszahlungen vs. Umsätze",
+  "answer": "Ihr Anbieter zahlt Ihre Umsätze abzüglich seiner Gebühren, Rückerstattungen, Anfechtungen und etwaiger Währungsumrechnungen aus, meist Tage später und gebündelt. PaymentHood berührt das Geld nie: Es listet jede Zahlung über alle Ihre Anbieter hinweg auf, und den Rest enthält der Auszahlungsbericht des jeweiligen Anbieters.",
+  "art_alt": "Umsätze abzüglich Gebühren, Rückerstattungen und Umrechnung ergeben die kleinere Auszahlung",
+  "where_title": "Wo die Differenz bleibt",
+  "where_1": "<strong>Gebühren</strong>: Jeder Anbieter zieht seine Gebühr bei jeder Zahlung ab oder einmal im Monat.",
+  "where_2": "<strong>Rückerstattungen und Anfechtungen</strong>: Beides wird von Ihrem Guthaben abgezogen, eine Anfechtung oft zusammen mit einer Gebühr.",
+  "where_3": "<strong>Umrechnung</strong>: Umsätze in einer Währung, die in einer anderen ausgezahlt werden, rechnet der Anbieter zu seinem Kurs um.",
+  "where_4": "<strong>Zeitversatz</strong>: Eine Auszahlung umfasst frühere Tage, die heutigen Umsätze kommen also mit einer späteren.",
+  "where_5": "<strong>Reserven</strong>: Ein Anbieter kann einen Teil Ihrer Umsätze eine Zeit lang einbehalten: siehe <a href=\"/docs/payouts-on-hold/\">Zurückgehaltene Auszahlungen</a>.",
+  "match_title": "Eine Auszahlung abgleichen",
+  "match1_title": "Den Auszahlungsbericht des Anbieters öffnen",
+  "match1_text": "Er listet die Zahlungen der Auszahlung auf, jede mit ihrer Gebühr.",
+  "match2_title": "Dieselben Zahlungen in der Konsole finden",
+  "match2_text": "Öffnen Sie <strong>Payments</strong> und filtern Sie nach <strong>Gateways</strong>, <strong>Begin</strong> und <strong>End</strong>; der unter End gewählte Tag selbst ist nicht enthalten. <strong>Search</strong> findet eine Zahlung über Ihre Bestellnummer, die E-Mail-Adresse des Zahlers oder den Betrag und bei PayPal, Braintree, Adyen und Authorize.net über die ID des Anbieters.",
+  "match3_title": "Den Rest zuordnen",
+  "match3_text": "Zahlungen mit <strong>Captured</strong> sind Ihre Umsätze. Zahlungen mit <strong>Refunded</strong> und <strong>Disputed</strong> erklären zurückgeholtes Geld, und der Bericht des Anbieters zeigt seine Gebühren und die Umrechnung.",
+  "currency_title": "In einer anderen Währung ausgezahlt",
+  "currency_text": "Wenn Sie in Euro verkaufen und Ihr Anbieter Ihnen in Dollar auszahlt, verliert jede Auszahlung etwas durch die Umrechnung. Fragen Sie Ihren Anbieter nach einem Konto, das Euro hält oder auszahlt, oder fügen Sie ein Gateway für Euro bei einem Anbieter hinzu, der in Euro auszahlt: PaymentHood schickt jede Zahlung an ein Gateway in ihrer eigenen Währung.",
+  "export": "Die Konsole hat keinen Export: Die Berichte Ihrer Anbieter sind die Grundlage für Ihre Buchhaltung."
+}

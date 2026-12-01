@@ -1,0 +1,25 @@
+{%- comment -%}
+  Opens a help article (/docs/<slug>/): the title band, the stylesheets, and the article's opening, its short answer
+  beside its picture (assets/images/docs/<slug>.svg). docs-article-end.html closes it.
+    include docs-article-start.html slug='refunds'
+  The article reads its strings as t, and t_en for the English of a key its language lacks (docs-s.html).
+{%- endcomment -%}
+{% include header-secondary.html %}
+{%- assign t = site.data.i18n[ph_lang][page.i18n] | default: site.data.i18n.en[page.i18n] -%}
+{%- assign t_en = site.data.i18n.en[page.i18n] -%}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/docs.css' | relative_url }}">
+
+<main id="main-content" class="prose-links">
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5">
+        <article class="col-lg-9 order-lg-last doc-article">
+          <div class="row g-4 align-items-center docs-top">
+            <div class="col-md-7">
+              <p class="docs-answer">{% include docs-s.html k='answer' %}</p>
+            </div>
+            <div class="col-md-5">
+              <img class="docs-art" src="/assets/images/docs/{{ include.slug }}.svg" width="600" height="450" alt="{{ t.art_alt | default: t_en.art_alt }}">
+            </div>
+          </div>

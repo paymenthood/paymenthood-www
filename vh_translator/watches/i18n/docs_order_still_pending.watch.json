@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Paid, but the order is still pending",
+    "meta_description": "Your store marks an order paid when PaymentHood's webhook reaches it. How to find the payment, see whether the webhook got through, and send it again.",
+    "nav_title": "Order still pending",
+    "answer": "Your store marks an order paid when PaymentHood's webhook reaches it, or when the payer comes back to your store. If the payment is <strong>Captured</strong> in the console but the order still waits, your store hasn't accepted the webhook. Find out why, fix it, and send it again.",
+    "art_alt": "The provider shows the payment paid, but the message to the store is lost, so the order waits",
+    "find_title": "Find out what happened",
+    "find1_title": "Find the payment",
+    "find1_text": "In the console, <strong>Payments</strong>, then <strong>Search</strong> for the order or invoice number.",
+    "find2_title": "Read its state",
+    "find2_text": "<strong>Captured</strong>: the money is taken. <strong>Created</strong> or <strong>Authorizing</strong>: the payer hasn't finished, or the provider hasn't confirmed yet. <strong>Failed</strong>: it didn't go through, and the <strong>Last error</strong> says why.",
+    "find3_title": "Check its webhook",
+    "find3_text": "On the <strong>Webhook</strong> card, an empty <strong>Webhook sent time</strong> with a <strong>Retry count</strong> above 0 means your store hasn't accepted it.",
+    "find4_title": "Send it again",
+    "find4_text": "A live app's webhook is tried 8 times over about 28 hours, a sandbox app's for 15 minutes. Once it gives up, <strong>Send webhooks again</strong> appears on the card: fix the cause first, then use it.",
+    "hold": "A payment in <strong>CapturedHold</strong> is paid, but PaymentHood holds it for you to check: its amount or currency differs from the order's, your fraud policy refuses the card or the payer, or it came in after the payment had closed. Your store's order waits until you choose <strong>Unhold</strong>, or <strong>Refund</strong>.",
+    "why_title": "Why a store refuses a webhook",
+    "why_1": "A firewall or security plugin, such as Cloudflare or Wordfence, blocks PaymentHood's requests. Let them reach your store's webhook address.",
+    "why_2": "The store moved to another address. Connect the plugin to your license again, so PaymentHood knows the new one.",
+    "why_3": "WooCommerce couldn't save its webhook address when it connected, and said so. Connect to the same license again.",
+    "why_4": "The site was in maintenance mode, or took longer than 15 seconds to answer.",
+    "why_5": "The plugin is switched off.",
+    "why_log": "Your store has to answer with a 2xx status. Your web server's log shows what it answered.",
+    "unpaid_title": "If the payment isn't paid",
+    "unpaid_text": "A payment nobody finishes fails an hour after its last change, or after 15 minutes in the sandbox, and the order isn't paid. The payer can order again. To see why a payment failed, read <a href=\"/docs/payment-declined/\">why a payment was declined</a>."
+  }
+}

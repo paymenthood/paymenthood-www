@@ -1,0 +1,23 @@
+{
+  "meta_title": "Hak ediş ödemeniz neden satışlarınızla tutmuyor?",
+  "meta_description": "Sağlayıcınız satışlarınızı ücretler, iadeler, itirazlar ve döviz çevrimi düşülmüş olarak, günler sonra öder. Bir hak ediş ödemesini konsoldaki ödemelerle nasıl eşleştireceğiniz.",
+  "nav_title": "Hak ediş ile satış farkı",
+  "answer": "Sağlayıcınız satışlarınızı; kendi ücretleri, iadeler, itirazlar ve varsa döviz çevrimi düşülmüş olarak, genellikle günler sonra ve toplu halde öder. PaymentHood paraya hiç dokunmaz: tüm sağlayıcılarınızdaki her ödemeyi listeler; gerisi her sağlayıcının hak ediş raporundadır.",
+  "art_alt": "Satışlardan ücretler, iadeler ve döviz çevrimi düşülünce daha küçük bir hak ediş ödemesi kalıyor",
+  "where_title": "Fark nereye gidiyor?",
+  "where_1": "<strong>Ücretler</strong>: her sağlayıcı ücretini her ödemeden ya da ayda bir kez alır.",
+  "where_2": "<strong>İadeler ve itirazlar</strong>: bakiyenizden geri alınır; itirazda çoğu zaman bir ücret de kesilir.",
+  "where_3": "<strong>Döviz çevrimi</strong>: bir para biriminde yapılıp başka bir para biriminde ödenen satışlar, sağlayıcının kuruyla çevrilir.",
+  "where_4": "<strong>Zamanlama</strong>: bir hak ediş ödemesi önceki günleri kapsar; bugünkü satışlar daha sonraki bir hak ediş ödemesiyle gelir.",
+  "where_5": "<strong>Teminatlar</strong>: sağlayıcı satışlarınızın bir kısmını bir süre tutabilir; bkz. <a href=\"/docs/payouts-on-hold/\">bekletilen hak ediş ödemeleri</a>.",
+  "match_title": "Bir hak ediş ödemesini eşleştirin",
+  "match1_title": "Sağlayıcının hak ediş raporunu açın",
+  "match1_text": "Rapor, hak ediş ödemesindeki ödemeleri her birinin ücretiyle birlikte listeler.",
+  "match2_title": "Aynı ödemeleri konsolda bulun",
+  "match2_text": "<strong>Payments</strong> sayfasını açın ve <strong>Gateways</strong>, <strong>Begin</strong> ve <strong>End</strong> ile filtreleyin; End gününün kendisi dahil değildir. <strong>Search</strong>, bir ödemeyi sipariş numaranızla, ödemeyi yapanın e-postasıyla veya tutarla; PayPal, Braintree, Adyen ve Authorize.net'te ise sağlayıcının ID'siyle de bulur.",
+  "match3_title": "Kalan farkı açıklayın",
+  "match3_text": "<strong>Captured</strong> ödemeler satışlarınızdır. <strong>Refunded</strong> ve <strong>Disputed</strong> olanlar geri alınan parayı açıklar; sağlayıcının raporu da ücretlerini ve döviz çevrimini gösterir.",
+  "currency_title": "Başka bir para biriminde hak ediş ödemesi",
+  "currency_text": "Euro ile satış yapıyorsanız ve sağlayıcınız size dolar ödüyorsa, her hak ediş ödemesi döviz çevriminde bir miktar kaybeder. Sağlayıcınızdan euro tutan veya euro ödeyen bir hesap isteyin ya da euro ödeyen bir sağlayıcıyla euro için bir ödeme geçidi ekleyin: PaymentHood her ödemeyi kendi para birimindeki bir ödeme geçidine gönderir.",
+  "export": "Konsolda dışa aktarma yoktur: muhasebeniz için esas kayıt, sağlayıcılarınızın raporlarıdır."
+}

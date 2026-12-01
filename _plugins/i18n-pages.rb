@@ -6,8 +6,8 @@
 # Languages are discovered from _data/i18n/<code>/ folders, the rule the language selector uses
 # too: committing a translated data folder is all it takes for its whole page tree to exist. Every
 # page that declares `i18n:` front matter (and not `translate: false`) is cloned once per language
-# and served at /<lang><its URL> through an explicit permalink; the legal pages, the blog and the
-# asset pages have no `i18n:` key and are never cloned. The clones join site.pages, so hreflang,
+# and served at /<lang><its URL> through an explicit permalink; the legal pages, the developer pages
+# and the asset pages have no `i18n:` key and are never cloned. The clones join site.pages, so hreflang,
 # the language selector, jekyll-seo-tag and jekyll-sitemap all see them as ordinary pages. While
 # _data/i18n/ holds only en/, nothing is generated.
 module PhI18nPages

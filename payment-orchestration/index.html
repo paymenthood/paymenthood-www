@@ -1,11 +1,6 @@
 ---
 layout: none
 i18n: payment_orchestration
-# "Read next" (related-posts.html). The first entry also links this page to the
-# post Google ranks for "payment orchestration", so the two reinforce each other.
-related:
-  - /blog/what-is-payment-orchestration/
-  - /blog/switch-payment-providers-without-losing-sales/
 ---
 
 {% include header-secondary.html %}
@@ -143,16 +138,6 @@ related:
   </section>
 
   {% include providers-strip.html eyebrow=t.strip_eyebrow title=t.strip_title description=t.strip_desc %}
-
-  <section class="section">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          {% include related-posts.html heading=t.related_heading limit=5 %}
-        </div>
-      </div>
-    </div>
-  </section>
 
   {% assign ph_faq = site.data.payment_orchestration | i18n_data: 'payment_orchestration' %}{% include faq.html items=ph_faq.faqs eyebrow=t.faq_eyebrow bg="bg-light" %}
 </main>

@@ -1,0 +1,23 @@
+{
+  "meta_title": "Refund a payment",
+  "meta_description": "Refund from your store or the console. PaymentHood refunds the whole payment through the provider that took it; make a partial refund at the provider.",
+  "nav_title": "Refunds",
+  "answer": "Refund from your store's order, or from the payment in the console. PaymentHood refunds the whole payment, through the provider that took it. For a partial refund, use your provider's dashboard, then record it in your store yourself.",
+  "art_alt": "Money going back from the store to the payer's card",
+  "how_title": "How to refund",
+  "how1_title": "From your store",
+  "how1_text": "In WooCommerce, refund the order with the full amount: a smaller amount is refused. In WHMCS, refund the invoice, and enter the full amount there too: whatever amount you enter, PaymentHood refunds the whole payment. VirtueMart, Phoca Cart and J2Commerce have no refund button: use the console.",
+  "how2_title": "Or from the console",
+  "how2_text": "Open <strong>Payments</strong>, the payment, then <strong>Refund</strong>. Your app may ask for a two-factor code.",
+  "how3_title": "Wait for the provider",
+  "how3_text": "The payment shows <strong>Refunding</strong>, then <strong>Refunded</strong> once the provider confirms, and your store's order follows.",
+  "trouble_title": "When a refund doesn't go through",
+  "trouble_1": "<strong>The provider refused it.</strong> The payment goes back to <strong>Captured</strong>, and its <strong>Last error</strong> says why.",
+  "trouble_2": "<strong>The provider didn't confirm it within an hour.</strong> The payment goes back to its paid state, its last error says the outcome is unknown, and <strong>Refund</strong> is hidden. Look for the refund in your provider's dashboard; once it's there, use <strong>Mark as refund</strong>.",
+  "trouble_3": "<strong>The provider can't refund through PaymentHood:</strong> Adyen, Amazon Payment Services, BitPay, CCBill, Fincra, Interswitch, J.P. Morgan, Klasha, Kuda, OxaPay, SnapScan and 2Checkout. Refund in the provider's dashboard, then use <strong>Mark as refund</strong>. WooCommerce and WHMCS mark it for you and say in the order's note that the money is still yours to send.",
+  "trouble_4": "<strong>P2Flux:</strong> send the USDC back from your wallet, then use <strong>Mark as refund</strong>. Don't refund a P2Flux payment with <strong>Refund</strong> or from your store: it would stay <strong>Refunding</strong> and could no longer be marked.",
+  "know_title": "Good to know",
+  "know_1": "<strong>App settings</strong>, <strong>Refund settings</strong>, <strong>Max refund count (daily)</strong> limits how many refunds can be made in 24 hours, a guard against a mistake or a stolen key. There is no limit until you set one.",
+  "know_2": "The payer gets back what they paid, in the currency they paid. If your provider converted it for your payout, what leaves your balance can differ a little.",
+  "know_3": "The payer's bank decides when the money shows on their statement, often several days later."
+}

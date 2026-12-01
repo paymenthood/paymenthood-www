@@ -1,0 +1,23 @@
+{
+  "meta_title": "Litiges et chargebacks",
+  "meta_description": "Un payeur a demandé à sa banque de récupérer un paiement. Où le voir, comment y répondre chez votre prestataire, et comment éviter le cas le plus fréquent.",
+  "nav_title": "Litiges",
+  "answer": "Un litige, c'est un payeur qui demande à sa banque de récupérer un paiement. Vous y répondez dans le tableau de bord de votre prestataire, avec des preuves, avant sa date limite. Les litiges de Stripe et d'Adyen apparaissent d'eux-mêmes sur le paiement dans la console, et ceux de PayPal dans une application de production tant que sa passerelle est active ; pour les autres prestataires, marquez le paiement vous-même.",
+  "art_alt": "Un payeur ne reconnaît pas une ligne de son relevé et la conteste",
+  "steps_title": "Traiter un litige",
+  "step1_title": "Le repérer",
+  "step1_text": "Votre prestataire vous envoie un e-mail. Avec Stripe et Adyen, et avec PayPal dans une application de production, le paiement passe aussi à l'état <strong>Disputed</strong> dans la console, avec le motif du prestataire dans <strong>Reason</strong>, et votre boutique en est informée : WooCommerce marque la commande comme échouée et vous envoie un e-mail.",
+  "step2_title": "Y répondre chez le prestataire",
+  "step2_text": "Dans le tableau de bord du prestataire, envoyez ce qui prouve la vente : la commande, la preuve de livraison ou d'utilisation, vos échanges avec le client, vos conditions. Répondez avant la date limite du prestataire.",
+  "step3_title": "Le marquer dans la console",
+  "step3_text": "Pour un autre prestataire, ouvrez le paiement et utilisez <strong>Mark as dispute</strong>, pour que vos registres et votre boutique concordent.",
+  "step4_title": "Suivre son issue",
+  "step4_text": "Avec Stripe, PayPal et Adyen, un litige que vous gagnez remet le paiement à l'état <strong>Captured</strong>.",
+  "whmcs": "WHMCS ne modifie pas la facture en cas de litige : consultez le paiement dans la console.",
+  "prevent_title": "Éviter le litige le plus fréquent : « Je ne reconnais pas cette opération »",
+  "prevent_1": "Dans le tableau de bord de chaque prestataire, définissez le libellé de relevé bancaire, le nom qui figure sur le relevé de carte du payeur : le nom ou le domaine de votre boutique. PaymentHood ne le définit pas, donc un nouveau prestataire démarre avec sa propre valeur par défaut.",
+  "prevent_2": "Indiquez dans votre reçu comment le débit apparaîtra sur le relevé.",
+  "prevent_3": "Facilitez le contact et le remboursement : un client que vous remboursez n'a pas besoin de passer par sa banque.",
+  "refund_title": "Rembourser ou se défendre ?",
+  "refund_text": "Si le client a raison, <a href=\"/docs/refunds/\">remboursez</a> avant qu'un litige ne soit ouvert. Un litige entraîne généralement des frais, même si vous le gagnez, et trop de litiges mettent en danger votre compte chez le prestataire."
+}

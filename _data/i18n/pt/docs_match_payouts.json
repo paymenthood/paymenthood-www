@@ -1,0 +1,23 @@
+{
+  "meta_title": "Porque é que a transferência não bate certo com as vendas",
+  "meta_description": "O seu fornecedor transfere-lhe as vendas menos taxas, reembolsos, disputas e câmbio, dias depois. Como conciliar uma transferência com os pagamentos da consola.",
+  "nav_title": "Transferências vs. vendas",
+  "answer": "O seu fornecedor transfere-lhe as vendas menos as respetivas taxas, os reembolsos, as disputas e qualquer câmbio de moeda, normalmente dias depois e em lotes. O PaymentHood nunca toca no dinheiro: lista todos os pagamentos de todos os seus fornecedores, e o relatório de transferências de cada fornecedor tem o resto.",
+  "art_alt": "As vendas, menos as taxas, os reembolsos e o câmbio, resultam numa transferência menor",
+  "where_title": "Para onde vai a diferença",
+  "where_1": "<strong>Taxas</strong>: cada fornecedor retira a respetiva taxa de cada pagamento, ou uma vez por mês.",
+  "where_2": "<strong>Reembolsos e disputas</strong>: retirados do seu saldo, uma disputa muitas vezes acompanhada de uma taxa.",
+  "where_3": "<strong>Câmbio</strong>: as vendas numa moeda transferidas noutra são convertidas à taxa de câmbio do fornecedor.",
+  "where_4": "<strong>Calendário</strong>: uma transferência cobre dias anteriores, por isso as vendas de hoje chegam numa transferência posterior.",
+  "where_5": "<strong>Reservas</strong>: um fornecedor pode reter parte das suas vendas durante algum tempo: consulte <a href=\"/docs/payouts-on-hold/\">transferências retidas</a>.",
+  "match_title": "Conciliar uma transferência",
+  "match1_title": "Abra o relatório de transferências do fornecedor",
+  "match1_text": "Lista os pagamentos incluídos na transferência, cada um com a respetiva taxa.",
+  "match2_title": "Encontre os mesmos pagamentos na consola",
+  "match2_text": "Abra <strong>Payments</strong> e filtre por <strong>Gateways</strong>, <strong>Begin</strong> e <strong>End</strong>; o próprio dia indicado em End não é incluído. <strong>Search</strong> encontra um pagamento pelo número da sua encomenda, pelo email do pagador ou pelo montante e, com PayPal, Braintree, Adyen e Authorize.net, pelo ID do fornecedor.",
+  "match3_title": "Explique a diferença que resta",
+  "match3_text": "Os pagamentos em <strong>Captured</strong> são as suas vendas. Os que estão em <strong>Refunded</strong> e <strong>Disputed</strong> explicam o dinheiro retirado, e o relatório do fornecedor mostra as respetivas taxas e o câmbio.",
+  "currency_title": "Transferências noutra moeda",
+  "currency_text": "Se vende em euros e o seu fornecedor lhe paga em dólares, cada transferência perde algo no câmbio. Peça ao seu fornecedor uma conta que mantenha saldo ou faça transferências em euros, ou adicione um gateway em euros com um fornecedor que transfira nessa moeda: o PaymentHood envia cada pagamento para um gateway na mesma moeda do pagamento.",
+  "export": "A consola não permite exportar: os relatórios dos seus fornecedores são o registo para a sua contabilidade."
+}

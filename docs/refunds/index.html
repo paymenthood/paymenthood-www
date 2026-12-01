@@ -1,0 +1,32 @@
+---
+layout: none
+i18n: docs_refunds
+nav_active: docs
+---
+{%- comment -%}
+  Help: Refund a payment. Facts: IRefund (no amount), PaymentProviderService (Refunding, its outcomes, the daily
+  count cap), the console's Refund and Mark as refund, the plugins' refund calls (WooCommerce and WHMCS only), the
+  adapters without a refund. The frame and the parts are _includes/docs-*.html; the rules are
+  .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='refunds' %}
+
+          <h2 id="how">{% include docs-s.html k='how_title' %}</h2>
+          {% include docs-steps.html prefix='how' count=3 %}
+
+          <h2 id="trouble">{% include docs-s.html k='trouble_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='trouble_1' %}</li>
+            <li>{% include docs-s.html k='trouble_2' %}</li>
+            <li>{% include docs-s.html k='trouble_3' %}</li>
+            <li>{% include docs-s.html k='trouble_4' %}</li>
+          </ul>
+
+          <h2 id="know">{% include docs-s.html k='know_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='know_1' %}</li>
+            <li>{% include docs-s.html k='know_2' %}</li>
+            <li>{% include docs-s.html k='know_3' %}</li>
+          </ul>
+
+{% include docs-article-end.html related='disputes,match-payouts,order-still-pending' %}

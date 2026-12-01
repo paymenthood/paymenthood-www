@@ -2,7 +2,7 @@
   Renders one string of copy, as VpnHood.www's copy.html does: every [name] from _data/code.yml
   becomes its code, and every internal link (href="/...") gets the page's language prefix
   (ph_href_lang, from header.html), except a link to a page that exists in English only, the legal
-  pages, the blog and the developer pages (/developer/), which keeps its English address.
+  pages and the developer pages (/developer/), which keeps its English address.
 
     include copy.html s=t.key
 
@@ -13,12 +13,11 @@
 {%- assign ph_copy = include.s | replace: 'href="/', ph_href_lang -%}
 {%- if ph_base != '' -%}
   {%- capture ph_copy_legal %}href="{{ ph_base }}/legal/{% endcapture -%}
-  {%- capture ph_copy_blog %}href="{{ ph_base }}/blog/{% endcapture -%}
   {%- capture ph_copy_developer %}href="{{ ph_base }}/developer/{% endcapture -%}
   {%- comment -%} Files no language tree has: security.txt (/.well-known/) and the assets. {%- endcomment -%}
   {%- capture ph_copy_wellknown %}href="{{ ph_base }}/.well-known/{% endcapture -%}
   {%- capture ph_copy_assets %}href="{{ ph_base }}/assets/{% endcapture -%}
-  {%- assign ph_copy = ph_copy | replace: ph_copy_legal, 'href="/legal/' | replace: ph_copy_blog, 'href="/blog/' | replace: ph_copy_developer, 'href="/developer/' | replace: ph_copy_wellknown, 'href="/.well-known/' | replace: ph_copy_assets, 'href="/assets/' -%}
+  {%- assign ph_copy = ph_copy | replace: ph_copy_legal, 'href="/legal/' | replace: ph_copy_developer, 'href="/developer/' | replace: ph_copy_wellknown, 'href="/.well-known/' | replace: ph_copy_assets, 'href="/assets/' -%}
 {%- endif -%}
 {%- if ph_copy contains '[' -%}
   {%- for ph_code in site.data.code -%}

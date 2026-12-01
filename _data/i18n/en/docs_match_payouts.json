@@ -1,0 +1,23 @@
+{
+  "meta_title": "Why your payout doesn't match your sales",
+  "meta_description": "Your provider pays out your sales minus fees, refunds, disputes and exchange, days later. How to match a payout with the console's payments.",
+  "nav_title": "Payouts vs sales",
+  "answer": "Your provider pays out your sales minus its fees, refunds, disputes and any currency exchange, usually days later and in batches. PaymentHood never touches the money: it lists every payment across your providers, and each provider's payout report has the rest.",
+  "art_alt": "Sales, less fees, refunds and exchange, make the smaller payout",
+  "where_title": "Where the difference goes",
+  "where_1": "<strong>Fees</strong>: each provider takes its fee from each payment, or once a month.",
+  "where_2": "<strong>Refunds and disputes</strong>: taken back from your balance, a dispute often with a fee.",
+  "where_3": "<strong>Exchange</strong>: sales in one currency paid out in another are converted at the provider's rate.",
+  "where_4": "<strong>Timing</strong>: a payout covers earlier days, so today's sales come in a later one.",
+  "where_5": "<strong>Reserves</strong>: a provider can keep part of your sales for a while: see <a href=\"/docs/payouts-on-hold/\">payouts on hold</a>.",
+  "match_title": "Match a payout",
+  "match1_title": "Open the provider's payout report",
+  "match1_text": "It lists the payments in the payout, each with its fee.",
+  "match2_title": "Find the same payments in the console",
+  "match2_text": "Open <strong>Payments</strong> and filter by <strong>Gateways</strong>, <strong>Begin</strong> and <strong>End</strong>; the End day itself is not included. <strong>Search</strong> finds a payment by your order number, the payer's email or the amount, and by the provider's id with PayPal, Braintree, Adyen and Authorize.net.",
+  "match3_title": "Account for what's left",
+  "match3_text": "<strong>Captured</strong> payments are your sales. <strong>Refunded</strong> and <strong>Disputed</strong> ones explain money taken back, and the provider's report shows its fees and exchange.",
+  "currency_title": "Paid out in another currency",
+  "currency_text": "If you sell in euros and your provider pays you in dollars, every payout loses something to exchange. Ask your provider for an account that holds or pays out euros, or add a gateway for euros with a provider that pays out in them: PaymentHood sends each payment to a gateway in its own currency.",
+  "export": "The console has no export: your providers' reports are the record for your accounts."
+}

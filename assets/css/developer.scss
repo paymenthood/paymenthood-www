@@ -1,182 +1,11 @@
 ---
 ---
 
-// Page stylesheet for the developer pages (/developer/): the menu beside the text, the text itself, and the
-// reference's operations and types. Code boxes are the theme's .code-block and notes its .info-box and .warning-box;
-// tables are Bootstrap's .table. English only, as the pages are, so nothing here is mirrored for a right-to-left page.
-
-// ── Menu ─────────────────────────────────────────────────────────────────────────────────────
-// Pinned (sticky-lg-top) below the fixed header, whose stuck height is at most 93px. The pages wrap it in py-5, not the
-// theme's .section, whose overflow-x: hidden would make the section the nav's scroller and stop it sticking.
-.dev-nav {
-  top: 110px;
-  padding: 20px 22px;
-  background: var(--gray-100);
-  border: 1px solid var(--gray-200);
-  border-radius: 16px;
-  font-size: .95rem;
-
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  li + li {
-    margin-top: 2px;
-  }
-
-  // a class of their own keeps the running text's underline (_a11y.scss, a:not([class])) off them
-  .dev-nav-link,
-  .dev-nav-current {
-    display: block;
-    padding: 6px 10px;
-    border-radius: 8px;
-    color: var(--blue-400);
-    text-decoration: none;
-  }
-
-  .dev-nav-link:hover,
-  .dev-nav-link:focus-visible {
-    background: var(--blue-30);
-    color: var(--blue-200);
-  }
-
-  .dev-nav-current {
-    background: var(--blue-30);
-    color: var(--blue-600);
-    font-weight: 600;
-  }
-}
-
-.dev-nav-title {
-  margin: 0 0 8px 10px;
-  color: var(--blue-600);
-  font-weight: 700;
-}
-
-// ── Text ─────────────────────────────────────────────────────────────────────────────────────
-.dev-article {
-  min-width: 0;
-  color: var(--blue-400);
-  font-size: 16px;
-  line-height: 1.7;
-
-  // a heading jumped to lands below the fixed header
-  [id] {
-    scroll-margin-top: 110px;
-  }
-
-  h2 {
-    margin: 2.6rem 0 1rem;
-    color: var(--blue-600);
-    font-size: 1.6rem;
-  }
-
-  > h2:first-child {
-    margin-top: 0;
-  }
-
-  h3 {
-    margin: 2rem 0 .8rem;
-    color: var(--blue-600);
-    font-size: 1.2rem;
-  }
-
-  h4 {
-    margin: 1.4rem 0 .6rem;
-    color: var(--blue-600);
-    font-size: 1rem;
-  }
-
-  strong {
-    color: var(--blue-600);
-  }
-
-  // the theme takes the markers off every list; running text has them back
-  ul {
-    padding-left: 1.4rem;
-    list-style: disc;
-  }
-
-  ol {
-    padding-left: 1.4rem;
-    list-style: decimal;
-  }
-
-  h3 code {
-    color: inherit;
-    font-size: inherit;
-  }
-
-  li {
-    margin-bottom: .35rem;
-  }
-
-  .table {
-    font-size: .92rem;
-
-    th {
-      color: var(--blue-600);
-      white-space: nowrap;
-    }
-
-    td:first-child code {
-      white-space: nowrap;
-    }
-  }
-
-  .table-responsive {
-    margin-bottom: 1.4rem;
-  }
-
-  // a link in a table is marked as one in running text is (_a11y.scss), in the colour .prose-links gives those
-  td a {
-    color: var(--blue-200);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  // code that is a link takes the link's colour
-  a code {
-    color: inherit;
-  }
-
-  .info-box,
-  .warning-box {
-    margin: 1.4rem 0;
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-  }
-
-  // The theme's code box with the system's monospace and the code's own line breaks: a line that does not fit
-  // scrolls rather than wrapping, so the code reads as it is written.
-  pre.code-block {
-    margin: 1rem 0 1.4rem;
-    padding: 18px 20px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: 13.5px;
-    line-height: 1.6;
-    white-space: pre;
-
-    code {
-      color: inherit;
-      font-size: inherit;
-    }
-
-    &:focus-visible {
-      outline: 3px solid var(--blue-100);
-      outline-offset: 2px;
-    }
-  }
-}
-
-.dev-lead {
-  color: var(--blue-600);
-  font-size: 1.1rem;
-}
+// Page stylesheet for the developer pages (/developer/): the quick start's numbered steps, and the reference's
+// operations and types. The menu beside the text and the text itself are the doc-pages component
+// (_sass/components/_doc-pages.scss), shared with the help pages (/docs/). Code boxes are the theme's .code-block
+// and notes its .info-box and .warning-box; tables are Bootstrap's .table. English only, as the pages are, so
+// nothing here is mirrored for a right-to-left page.
 
 // a numbered step of the quick start
 .dev-step {
@@ -257,7 +86,7 @@
   white-space: nowrap;
 }
 
-.dev-article .dev-values {
+.doc-article .dev-values {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -270,7 +99,7 @@
   }
 }
 
-.dev-article .dev-toc {
+.doc-article .dev-toc {
   columns: 2 16rem;
   margin-bottom: 1.4rem;
   padding-left: 0;

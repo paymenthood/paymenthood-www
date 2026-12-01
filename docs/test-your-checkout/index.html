@@ -1,0 +1,29 @@
+---
+layout: none
+i18n: docs_test_your_checkout
+nav_active: docs
+---
+{%- comment -%}
+  Help: Test your checkout before you go live. Facts: AppCreateService (the sandbox app's Test Provider),
+  TestProvider (Approve and Decline), the plugins' sandbox settings, AppSettings (the 15-minute and 1-hour expiry).
+  The frame and the parts are _includes/docs-*.html; the rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='test-your-checkout' %}
+
+          <h2 id="prepare">{% include docs-s.html k='prepare_title' %}</h2>
+          <p>{% include docs-s.html k='prepare_text' %}</p>
+
+          <h2 id="checks">{% include docs-s.html k='checks_title' %}</h2>
+          {% include docs-steps.html prefix='check' count=4 %}
+
+          <h2 id="live">{% include docs-s.html k='live_title' %}</h2>
+          <p>{% include docs-s.html k='live_text' %}</p>
+
+          <h2 id="know">{% include docs-s.html k='know_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='know_1' %}</li>
+            <li>{% include docs-s.html k='know_2' %}</li>
+            <li>{% include docs-s.html k='know_3' %}</li>
+          </ul>
+
+{% include docs-article-end.html related='stop-card-testing,refunds,order-still-pending' %}

@@ -1,0 +1,28 @@
+---
+layout: none
+i18n: docs_disputes
+nav_active: docs
+---
+{%- comment -%}
+  Help: Disputes and chargebacks. Facts: the adapters that report disputes (Stripe, PayPal on live apps, Adyen,
+  Paystack when a read finds it), the console's Mark as dispute, what each plugin does with Disputed, PaymentHood
+  sets no statement descriptor. The frame and the parts are _includes/docs-*.html; the rules are
+  .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='disputes' %}
+
+          <h2 id="steps">{% include docs-s.html k='steps_title' %}</h2>
+          {% include docs-steps.html prefix='step' count=4 %}
+          <p>{% include docs-s.html k='whmcs' %}</p>
+
+          <h2 id="prevent">{% include docs-s.html k='prevent_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='prevent_1' %}</li>
+            <li>{% include docs-s.html k='prevent_2' %}</li>
+            <li>{% include docs-s.html k='prevent_3' %}</li>
+          </ul>
+
+          <h2 id="refund">{% include docs-s.html k='refund_title' %}</h2>
+          <p>{% include docs-s.html k='refund_text' %}</p>
+
+{% include docs-article-end.html related='refunds,payouts-on-hold,stop-card-testing' %}

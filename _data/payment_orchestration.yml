@@ -3,9 +3,8 @@
 #
 # SCOPE (see .docs/seo-page-ownership.md): this page owns "how PaymentHood's
 # orchestration layer works" - routing, failover, idempotency, verification,
-# reconciliation. It must NOT redefine payment orchestration (the blog post
-# /blog/what-is-payment-orchestration/ owns the definition and its FAQ owns the
-# definitional questions), must NOT describe named providers, and must NOT
+# reconciliation, and the definition of payment orchestration since the blog went
+# (2026-12-01). It must NOT describe named providers, and must NOT
 # answer platform setup questions. Every answer here is about behaviour of the
 # layer itself.
 

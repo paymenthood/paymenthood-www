@@ -1,0 +1,10 @@
+{%- comment -%}
+  A picture in a help article, from assets/images/docs/ (scripts/make-docs-art.py), with its alt text and caption
+  from the strings <k>_alt and <k>_caption:  include docs-figure.html img='order-flow' k='flow'
+{%- endcomment -%}
+{%- capture docs_ka %}{{ include.k }}_alt{% endcapture -%}
+{%- capture docs_kc %}{{ include.k }}_caption{% endcapture -%}
+<figure class="docs-figure">
+    <img src="/assets/images/docs/{{ include.img }}.svg" width="600" height="450" alt="{{ t[docs_ka] | default: t_en[docs_ka] }}" loading="lazy">
+    <figcaption>{% include docs-s.html k=docs_kc %}</figcaption>
+</figure>

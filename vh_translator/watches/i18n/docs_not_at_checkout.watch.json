@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "The payment method is missing at checkout",
+    "meta_description": "PaymentHood isn't offered, or the payment won't start. Check the plugin's settings, its connection, and your gateways in the order's currency.",
+    "nav_title": "Missing at checkout",
+    "answer": "PaymentHood offers only active gateways in the order's currency. If none takes that currency, the payment can't start. The plugin also has to be switched on and connected to your license.",
+    "art_alt": "The order's currency has no gateway, so the checkout has nothing to offer",
+    "check_title": "Check, in this order",
+    "check1_title": "The plugin is on",
+    "check1_text": "In WooCommerce, the plugin's <strong>Availability</strong> setting, <strong>Enable PaymentHood at checkout</strong>, is off until you turn it on. In VirtueMart, the payment method must be published. In J2Commerce, check its <strong>Geo-zone restriction</strong> and its <strong>Minimum subtotal</strong> and <strong>Maximum subtotal</strong>.",
+    "check2_title": "The plugin is connected",
+    "check2_text": "Its settings show the license it is connected to. If not, connect it.",
+    "check3_title": "A gateway takes the order's currency",
+    "check3_text": "In the console, <strong>Gateways</strong> lists each gateway's <strong>Currency</strong>. Add one for the order's currency, in the app your store uses: the sandbox one while its sandbox setting is on.",
+    "check4_title": "That gateway is active",
+    "check4_text": "A gateway with <strong>Is active</strong> off is never offered.",
+    "messages_title": "What the messages mean",
+    "msg_h1": "Message",
+    "msg_h2": "What to do",
+    "msg_1_1": "\"PaymentHood is not configured for this currency\" (WHMCS)",
+    "msg_1_2": "Add a gateway in that currency.",
+    "msg_2_1": "\"We could not start your payment\" (WHMCS), \"There was a problem starting your PaymentHood payment\" (WooCommerce), \"Your payment could not be started\" (VirtueMart), \"Payment could not be started\" (J2Commerce), \"Your previous payment session has expired\" (Phoca Cart)",
+    "msg_2_2": "Check the four steps above. If they're fine, look at your store's log for PaymentHood's answer.",
+    "msg_3_1": "\"Payment service is temporarily unavailable\" (WHMCS and the Joomla stores)",
+    "msg_3_2": "The store's license was closed, so its apps take no payments: connect the store to another license, or <a href=\"/contact-us/\">write to us</a> to open it again. In J2Commerce and Phoca Cart it also shows when the plugin isn't connected, no gateway is active, or PaymentHood can't be reached.",
+    "abroad_title": "Selling in a currency your provider doesn't take",
+    "abroad_text": "Ask your provider to turn the currency on, or add a gateway for it with another provider: payers then see the methods of that currency's gateways. The <a href=\"/providers/\">providers</a> list shows which currencies each one takes."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Your provider is holding your payouts",
+    "meta_description": "Why a provider holds payouts or keeps a rolling reserve, what to send it, and how to keep selling through another gateway in the meantime.",
+    "nav_title": "Payouts on hold",
+    "answer": "A provider can hold your payouts, or keep part of each sale as a reserve, usually after a jump in sales, disputes or refunds, or for a business it sees as risky. PaymentHood never holds your money, so the hold is between you and the provider. Answer its review quickly, and keep selling through another gateway if you need to.",
+    "art_alt": "A provider keeps your money locked and releases it over time",
+    "do_title": "What to do",
+    "do1_title": "Ask why, and what ends it",
+    "do1_text": "The provider's email or dashboard names the review. Ask which documents it needs, and by when.",
+    "do2_title": "Send them quickly",
+    "do2_text": "Usually: invoices from your suppliers, proof of delivery, your refund policy and terms, and your identity and company documents.",
+    "do3_title": "Keep selling",
+    "do3_text": "Add another provider as a gateway and switch off the gateway of the provider holding your money: see <a href=\"/docs/switch-providers/\">switch providers</a>. Refunds of its payments still work while it is off.",
+    "do4_title": "Lower the risk",
+    "do4_text": "Refund unhappy customers before they dispute, describe what you sell clearly, and set a statement descriptor they recognise: see <a href=\"/docs/disputes/\">disputes</a>.",
+    "reserve_title": "A rolling reserve",
+    "reserve_text": "The provider keeps a share of each day's sales, say 10%, for a set time, say 90 days, then releases it day by day. Plan your cash for it: the first money held comes back only after that time."
+  }
+}

@@ -1,0 +1,60 @@
+---
+layout: none
+i18n: docs_switch_providers
+nav_active: docs
+---
+{%- comment -%}
+  Help: Switch to another payment provider. Facts: GatewayAddDialog and GatewayCard (Is active, no delete),
+  PaymentProfilesToCheckoutMethodsHelper (one card gateway per currency: the first, else the lowest active),
+  PaymentProviderService (an inactive gateway still refunds; its saved methods are refused). The frame and the parts
+  are _includes/docs-*.html; the rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='switch-providers' %}
+
+          <h2 id="steps">{% include docs-s.html k='steps_title' %}</h2>
+          {% include docs-steps.html prefix='step' count=4 %}
+
+          <h2 id="moves">{% include docs-s.html k='moves_title' %}</h2>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col">{% include docs-s.html k='moves_h2' %}</th>
+                  <th scope="col">{% include docs-s.html k='moves_h3' %}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='moves_1_1' %}</th>
+                  <td>{% include docs-s.html k='moves_1_2' %}</td>
+                  <td>{% include docs-s.html k='moves_1_3' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='moves_2_1' %}</th>
+                  <td>{% include docs-s.html k='moves_2_2' %}</td>
+                  <td>{% include docs-s.html k='moves_2_3' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='moves_3_1' %}</th>
+                  <td>{% include docs-s.html k='moves_3_2' %}</td>
+                  <td>{% include docs-s.html k='moves_3_3' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='moves_4_1' %}</th>
+                  <td>{% include docs-s.html k='moves_4_2' %}</td>
+                  <td>{% include docs-s.html k='moves_4_3' %}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="know">{% include docs-s.html k='know_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='know_1' %}</li>
+            <li>{% include docs-s.html k='know_2' %}</li>
+            <li>{% include docs-s.html k='know_3' %}</li>
+            <li>{% include docs-s.html k='know_4' %}</li>
+          </ul>
+
+{% include docs-article-end.html related='test-your-checkout,payouts-on-hold,whmcs-renewals' %}
