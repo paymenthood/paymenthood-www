@@ -59,18 +59,6 @@ data file has been human-verified and `noindex` removed._
 {%- endfor %}
 {%- endif %}
 
-## Provider setup guides by platform
-{% assign combo_pages = site.pages | where_exp: "p", "p.provider" | where_exp: "p", "p.noindex != true" | sort: "title" %}
-{%- if combo_pages.size == 0 %}
-_None published yet. One page per provider × platform pairing is drafted under
-/integrations/<platform>/<provider>/ and appears here once both its provider data file and its
-combo file have been human-verified._
-{%- else %}
-{%- for p in combo_pages %}
-- [{{ p.title }}]({{ site.url }}{{ p.url }}): {{ p.description }}
-{%- endfor %}
-{%- endif %}
-
 ## Writing
 {% assign posts = site.posts %}
 {%- if posts.size == 0 %}

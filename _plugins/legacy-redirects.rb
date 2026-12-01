@@ -27,11 +27,11 @@ module PhLegacyRedirects
     "/blog/woocommerce-multiple-payment-gateways-one-plugin/" => "/integrations/woocommerce/",  # integrations/woocommerce/index.html
     "/contact-us.html" => "/contact-us/",  # contact-us.html
     "/features.html" => "/",  # index.html
-    "/integrations/j2commerce/amazon-pay/" => "/integrations/j2commerce/amazon-payment-services/",  # integrations/j2commerce/amazon-payment-services/index.html
-    "/integrations/phoca-cart/amazon-pay/" => "/integrations/phoca-cart/amazon-payment-services/",  # integrations/phoca-cart/amazon-payment-services/index.html
-    "/integrations/virtuemart/amazon-pay/" => "/integrations/virtuemart/amazon-payment-services/",  # integrations/virtuemart/amazon-payment-services/index.html
-    "/integrations/whmcs/amazon-pay/" => "/integrations/whmcs/amazon-payment-services/",  # integrations/whmcs/amazon-payment-services/index.html
-    "/integrations/woocommerce/amazon-pay/" => "/integrations/woocommerce/amazon-payment-services/",  # integrations/woocommerce/amazon-payment-services/index.html
+    "/integrations/j2commerce/amazon-pay/" => "/integrations/j2commerce/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
+    "/integrations/phoca-cart/amazon-pay/" => "/integrations/phoca-cart/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
+    "/integrations/virtuemart/amazon-pay/" => "/integrations/virtuemart/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
+    "/integrations/whmcs/amazon-pay/" => "/integrations/whmcs/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
+    "/integrations/woocommerce/amazon-pay/" => "/integrations/woocommerce/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
     "/j2commerce/" => "/integrations/j2commerce/",  # integrations/j2commerce/index.html
     "/j2commerce/installation/" => "/integrations/j2commerce/installation/",  # integrations/j2commerce/installation/index.html
     "/phoca-cart/" => "/integrations/phoca-cart/",  # integrations/phoca-cart/index.html
@@ -77,6 +77,18 @@ module PhLegacyRedirects
         next if ENGLISH_ONLY.include?(from)
         languages.each { |lang| emit(site, taken, "/#{lang}#{from}", "/#{lang}#{to}", lang) }
       end
+
+      # The /integrations/<platform>/<provider>/ pages, retired on 2026-11-30 for the provider grid
+      # of each platform page (_includes/provider-links-grid.html): every pair a provider's
+      # `platforms` names, in every language, lands on that provider's card.
+      (site.data["providers"] || {}).each_value do |prov|
+        (prov["platforms"] || []).each do |plat|
+          from = "/integrations/#{plat}/#{prov["slug"]}/"
+          to = "/integrations/#{plat}/#provider-#{prov["slug"]}"
+          emit(site, taken, from, to, "en")
+          languages.each { |lang| emit(site, taken, "/#{lang}#{from}", "/#{lang}#{to}", lang) }
+        end
+      end
     end
 
     private
@@ -97,16 +109,18 @@ module PhLegacyRedirects
       data["permalink"] = url
       data["sitemap"] = false # jekyll-sitemap must not advertise a redirect stub
       data["layout"] = nil
-      # The script keeps the #fragment (a meta refresh drops it); the refresh covers no-JS.
+      # The script keeps the visitor's #fragment (a meta refresh drops it); the refresh covers
+      # no-JS. A target with a fragment of its own keeps that one, and the canonical never has one.
+      keep_hash = target.include?("#") ? "" : " + location.hash"
       self.content = <<~HTML
         <!doctype html>
         <html lang="#{lang}">
           <head>
             <meta charset="utf-8" />
             <title>Redirecting&hellip;</title>
-            <link rel="canonical" href="#{absolute(site, target)}" />
+            <link rel="canonical" href="#{absolute(site, target.split("#").first)}" />
             <meta name="robots" content="noindex" />
-            <script>location.replace(#{target.to_json} + location.hash)</script>
+            <script>location.replace(#{target.to_json}#{keep_hash})</script>
             <meta http-equiv="refresh" content="0; url=#{target}" />
           </head>
           <body>

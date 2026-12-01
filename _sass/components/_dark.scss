@@ -10,8 +10,8 @@
   :where(html[data-theme="dark"]) {
 
     // ---- cards and panels: white becomes the card surface -----------------------------------
-    // Not .combo-tile: it holds a provider's and a platform's own logos, drawn for a white ground,
-    // and a dark one (Kuda's wordmark) vanished on the card surface.
+    // Not a logo plate (.provider-fact-logo): logos are drawn for a white ground, and a dark one
+    // (Kuda's wordmark) vanished on the card surface.
     .fact-table,
     .stats-bar,
     .feat-card,
@@ -21,18 +21,19 @@
     .faq-answer,
     .install-hero,
     .method-card,
+    .provider-fact,
     a.how-step,
     .chip {
       background: var(--gray-100);
     }
 
-    // ---- sticky in-page nav (provider and combo pages) ---------------------------------------------
+    // ---- sticky in-page nav (provider pages) ---------------------------------------------
     .page-nav {
       background: rgba(var(--bs-light-rgb), .92);
     }
 
     // ---- per-page accent colour used as TEXT --------------------------------------------------------
-    // Each product, provider and combo stub sets --pp-accent-text: its brand colour darkened
+    // Each product and provider stub sets --pp-accent-text: its brand colour darkened
     // until it reads on WHITE (4.5:1). On a dark page that same value is too dark, so the text
     // uses it lightened toward white. color-mix keeps the hue, and a browser without it keeps
     // the original value (these declarations are simply ignored).
@@ -42,6 +43,7 @@
     .page-nav a:focus-visible,
     .page-nav a.active,
     .chip--code,
+    .provider-fact-renews,
     .method-icon,
     .source-note a {
       color: color-mix(in srgb, var(--pp-accent-text, var(--pp-accent, var(--blue-200))) 52%, #fff);

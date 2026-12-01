@@ -5,28 +5,23 @@
 # copy field taken from the strings of the page's language:
 #
 #   {% assign d = site.data.providers[slug] | i18n_data: 'provider_stripe' %}
-#   {% assign c = site.data.combos['woocommerce-paystack'] | i18n_data: 'integration_woocommerce_combos', 'paystack' %}
 #
 # A copy key is its field's path, dotted, list items counted from 1: summary, integration.auth,
 # methods.2.detail, faqs.3.q, countries.1. A list or map that holds only copy is not in the YAML at
-# all; its keys build it. With a prefix, only the keys under "<prefix>." count. A key missing or
-# empty in the page's language falls back to English, per key, as the Liquid side does. Every other
+# all; its keys build it. A key missing or empty in the page's language falls back to English,
+# per key, as the Liquid side does. Every other
 # key in the file (a page's own snake_case copy, meta_title) ends up as an unused field.
 module PhI18nData
   CACHE = {}
 
-  def self.merged(site, data, file, prefix, lang)
-    CACHE[[data.object_id, file, prefix, lang]] ||= begin
+  def self.merged(site, data, file, lang)
+    CACHE[[data.object_id, file, lang]] ||= begin
       i18n = site.data["i18n"] || {}
       english = (i18n["en"] || {})[file] || {}
       localized = lang == "en" ? english : ((i18n[lang] || {})[file] || {})
       out = deep_copy(data || {})
       english.each do |key, value|
-        if prefix
-          next unless key.start_with?("#{prefix}.")
-          key = key.delete_prefix("#{prefix}.")
-        end
-        text = localized[prefix ? "#{prefix}.#{key}" : key]
+        text = localized[key]
         text = value if text.to_s.empty?
         put(out, key.split("."), text)
       end
@@ -57,9 +52,9 @@ module PhI18nData
     end
   end
 
-  def i18n_data(data, file, prefix = nil)
+  def i18n_data(data, file)
     page = @context.registers[:page] || {}
-    PhI18nData.merged(@context.registers[:site], data, file.to_s, prefix && prefix.to_s, page["lang"] || "en")
+    PhI18nData.merged(@context.registers[:site], data, file.to_s, page["lang"] || "en")
   end
 end
 
