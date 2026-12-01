@@ -12,14 +12,13 @@
 {%- endcomment -%}
 {%- assign ph_copy = include.s | replace: 'href="/', ph_href_lang -%}
 {%- if ph_base != '' -%}
-  {%- capture ph_copy_privacy %}href="{{ ph_base }}/privacy.html{% endcapture -%}
-  {%- capture ph_copy_terms %}href="{{ ph_base }}/terms.html{% endcapture -%}
+  {%- capture ph_copy_legal %}href="{{ ph_base }}/legal/{% endcapture -%}
   {%- capture ph_copy_blog %}href="{{ ph_base }}/blog/{% endcapture -%}
   {%- capture ph_copy_developer %}href="{{ ph_base }}/developer/{% endcapture -%}
   {%- comment -%} Files no language tree has: security.txt (/.well-known/) and the assets. {%- endcomment -%}
   {%- capture ph_copy_wellknown %}href="{{ ph_base }}/.well-known/{% endcapture -%}
   {%- capture ph_copy_assets %}href="{{ ph_base }}/assets/{% endcapture -%}
-  {%- assign ph_copy = ph_copy | replace: ph_copy_privacy, 'href="/privacy.html' | replace: ph_copy_terms, 'href="/terms.html' | replace: ph_copy_blog, 'href="/blog/' | replace: ph_copy_developer, 'href="/developer/' | replace: ph_copy_wellknown, 'href="/.well-known/' | replace: ph_copy_assets, 'href="/assets/' -%}
+  {%- assign ph_copy = ph_copy | replace: ph_copy_legal, 'href="/legal/' | replace: ph_copy_blog, 'href="/blog/' | replace: ph_copy_developer, 'href="/developer/' | replace: ph_copy_wellknown, 'href="/.well-known/' | replace: ph_copy_assets, 'href="/assets/' -%}
 {%- endif -%}
 {%- if ph_copy contains '[' -%}
   {%- for ph_code in site.data.code -%}

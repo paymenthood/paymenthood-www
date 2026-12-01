@@ -1,0 +1,32 @@
+---
+layout: none
+title: Legal
+description: PaymentHood's Terms of Use and Privacy Policy, for the service and this website alike.
+---
+{%- comment -%}
+  The legal section's index, as VpnHood.www's: every document lives at /legal/<document>/, and these
+  addresses are printed in the console, the PaymentHood ID's sign-in pages and the plugins, so they never move.
+  The sources are _includes/legal/*.md.
+{%- endcomment -%}
+
+    {% include header-secondary.html %}
+
+    <link rel="stylesheet" href="{{ '/assets/css/legal.css' | relative_url }}">
+
+    <main id="main-content" class="legal-main">
+        <div class="container">
+            <div class="legal-card" role="article">
+                <article>
+                    <p>These documents cover PaymentHood: the console, the checkout, the APIs and the plugins, and this website.</p>
+                    <h2 id="terms-of-use">Terms of Use</h2>
+                    <p>The agreement for using PaymentHood. Using the service means accepting it.</p>
+                    <p><a href="/legal/terms-of-use/">Read the Terms of Use</a></p>
+                    <h2 id="privacy-policy">Privacy Policy</h2>
+                    <p>What PaymentHood collects, for the service and this website alike, why, and who receives it.</p>
+                    <p><a href="/legal/privacy-policy/">Read the Privacy Policy</a></p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    {% include footer.html %}

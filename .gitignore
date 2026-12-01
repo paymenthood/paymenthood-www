@@ -19,10 +19,10 @@
 #
 # The exceptions below are NOT documentation; they are part of the build
 # and removing them breaks the site:
-#   legals/*.md  -> rendered into /privacy.html and /terms.html via include_relative
+#   _includes/legal/*.md  -> rendered into /legal/privacy-policy/ and /legal/terms-of-use/
 #   _posts/*.md  -> the blog itself
 *.md
-!legals/*.md
+!_includes/legal/*.md
 !_posts/*.md
 
 # Local tooling: useful on a developer's machine, no reason to publish.

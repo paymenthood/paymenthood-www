@@ -1,11 +1,11 @@
 ---
 ---
 
-// Shared stylesheet for the legal pages (/terms.html, /privacy.html). Both
+// Shared stylesheet for the legal pages (/legal/ and its documents). Both
 // previously carried an identical ~50-line inline <style> block, which CLAUDE.md
 // disallows and which had to be edited in two places to change one rule.
 //
-// The markdown in legals/*.md starts at `##`, so the visible page H1 comes from
+// The markdown in _includes/legal/*.md starts at `##`, so the visible page H1 comes from
 // header-secondary.html and sits outside .legal-card. A `.legal-card h1` rule
 // therefore never matched anything and has been dropped.
 
