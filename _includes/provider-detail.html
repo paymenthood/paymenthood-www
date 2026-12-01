@@ -361,8 +361,9 @@
 </section>
 {%- endunless %}
 
-<!-- Platform availability. Also the internal-link hub that keeps the
-     provider × platform pages out of orphan status. -->
+<!-- Platform availability: a live provider's card opens that platform's
+     installation guide, an on-request one's the platform page, whose provider
+     grid lists it. -->
 <section class="section bg-light anchor-offset" id="platforms">
     <div class="container">
         <div class="row justify-content-center mb-5">
@@ -381,7 +382,7 @@
             {%- for plat in d.platforms %}
             {%- assign plat_name = labels[plat] | default: plat %}
             <div class="col-lg-4 col-md-6">
-                <a href="{{ ph_base }}/integrations/{{ plat }}/{{ d.slug }}/" class="how-step">
+                <a href="{{ ph_base }}/integrations/{{ plat }}/{% unless on_request %}installation/{% endunless %}" class="how-step">
                     <h3 class="h5">{{ tpd.platforms_heading | default: tpd_en.platforms_heading | replace: '[name]', d.name | replace: '[plat_name]', plat_name }}</h3>
                     {%- if on_request %}
                     <p>{{ tpd.platforms_text | default: tpd_en.platforms_text | replace: '[name]', d.name | replace: '[plat_name]', plat_name }}</p>

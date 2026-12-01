@@ -1,10 +1,9 @@
 // _provider.scss — components introduced by the provider pages
-// (_includes/provider-detail.html) and the provider × platform pages
-// (_includes/integration-provider.html).
+// (_includes/provider-detail.html).
 //
 // Everything here is a pattern the existing partials genuinely cannot express:
-// a sticky in-page nav, data chips, icon-led method cards, the two-logo combo
-// lockup, a dark-theme spec list, connected step flow, and the review banner.
+// a sticky in-page nav, data chips, icon-led method cards, a dark-theme spec
+// list, connected step flow, and the review banner.
 // Anything the shared/product partials already cover (feat-card, fact-table,
 // how-step, cta-banner, check-list) is reused rather than re-implemented.
 //
@@ -52,7 +51,7 @@
 }
 
 // ── Sticky in-page nav ───────────────────────────────────────── //
-// Provider and combo pages run long. This keeps the section list reachable
+// Provider pages run long. This keeps the section list reachable
 // without a scroll back to the top. Scrolls horizontally on narrow screens
 // instead of wrapping into a two-line block that eats the viewport.
 //
@@ -207,54 +206,6 @@
     color: var(--pp-accent-text, var(--pp-accent, var(--blue-200)));
 
     svg { width: 22px; height: 22px; }
-}
-
-// ── Combo lockup ─────────────────────────────────────────────── //
-// The "<platform> + <provider>" logo pair that opens every combo page. It says
-// what the page is about before a word is read.
-.combo-lockup {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    flex-wrap: wrap;
-}
-
-.combo-tile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #fff;
-    border-radius: 18px;
-    padding: 22px 26px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
-    min-width: 132px;
-    min-height: 96px;
-
-    img {
-        display: block;
-        max-width: 150px;
-        max-height: 46px;
-        width: auto;
-        height: auto;
-        object-fit: contain;
-    }
-}
-
-.combo-plus {
-    flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, .16);
-    border: 1px solid rgba(255, 255, 255, .3);
-    color: #fff;
-    font-size: 1.3rem;
-    font-weight: 300;
-    line-height: 1;
 }
 
 // ── Spec list (dark) ─────────────────────────────────────────── //

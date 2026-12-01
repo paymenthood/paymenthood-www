@@ -193,6 +193,67 @@
     line-height: 1.6;
 }
 
+// ── Provider facts ───────────────────────────────────────────── //
+// A product page's grid of the providers its plugin connects
+// (_includes/provider-links-grid.html): logo, region, methods, currencies.
+// Data to scan, so the cards are dense and the methods and currencies are
+// .chip rows. The logo keeps a white plate in both themes, as every logo does.
+.provider-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.provider-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 22px;
+
+    p { margin-bottom: 0; }
+    .chip { padding: 4px 10px; font-size: .78rem; }
+}
+.provider-fact-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    h3 { font-size: 1.05rem; font-weight: 700; margin: 0 0 2px; }
+    p { font-size: .82rem; color: var(--blue-400); }
+}
+.provider-fact-logo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 48px;
+    padding: 6px 10px;
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+
+    img { max-width: 100%; max-height: 32px; object-fit: contain; }
+}
+.provider-fact-label {
+    margin-top: 6px;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: calc(.06em * var(--ph-tracking));
+    color: var(--blue-400);
+}
+.provider-fact-renews {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--pp-accent-text, var(--pp-accent, var(--blue-200)));
+}
+
 // ── Providers strip ──────────────────────────────────────────── //
 // Dark band — background is themeable per page via the `bg` include param
 // (defaults to the page accent, falling back to blue-600); white logos.

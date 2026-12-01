@@ -23,19 +23,9 @@ module PhI18nMeta
     localized = (i18n[lang] || {})[key] || {}
     english = (i18n["en"] || {})[key] || {}
 
-    # Pages that share one data file each name their own pair with `i18n_meta: <prefix>`, read as
-    # <prefix>_meta_title and <prefix>_meta_description (the provider-and-platform pages: one file per
-    # platform, one pair per provider). Without it the pair is meta_title and meta_description.
-    prefix = page.data["i18n_meta"].to_s.empty? ? "" : "#{page.data["i18n_meta"]}_"
     # An empty string (a skipped translation) falls back like a missing key.
-    title = [localized["#{prefix}meta_title"], english["#{prefix}meta_title"]].find { |v| !v.to_s.empty? }
-    description = [localized["#{prefix}meta_description"], english["#{prefix}meta_description"]].find { |v| !v.to_s.empty? }
-    # A page that shares its data file with others fills the file's [placeholders] from its own
-    # `i18n_vars` front matter (a provider-and-platform page puts both names in its title).
-    (page.data["i18n_vars"] || {}).each do |name, value|
-      title = title.gsub("[#{name}]", value.to_s) if title
-      description = description.gsub("[#{name}]", value.to_s) if description
-    end
+    title = [localized["meta_title"], english["meta_title"]].find { |v| !v.to_s.empty? }
+    description = [localized["meta_description"], english["meta_description"]].find { |v| !v.to_s.empty? }
     # The provider claim is one value for the whole site (_config.yml's provider_floor), so a meta
     # line states it as [provider_floor], as the copy does.
     floor = site.config["provider_floor"].to_s
