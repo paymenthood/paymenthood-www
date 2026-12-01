@@ -1,0 +1,30 @@
+---
+layout: none
+i18n: docs_whmcs_renewals
+nav_active: docs
+---
+{%- comment -%}
+  Help: Automatic renewals in WHMCS. Facts: the WHMCS addon's AfterCronJob charge (which invoices, the default saved
+  method, no retry after a failure), the callback (Unpaid, the failure email, a first payment's failure cancels the
+  invoice), the providers that save a method, the WooCommerce and Joomla plugins (no renewals). The frame and the
+  parts are _includes/docs-*.html; the rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='whmcs-renewals' %}
+
+          <h2 id="how">{% include docs-s.html k='how_title' %}</h2>
+          {% include docs-steps.html prefix='how' count=3 %}
+          {% include docs-figure.html img='renewal-cycle' k='cycle' %}
+          <p>{% include docs-s.html k='how_scope' %}</p>
+
+          <h2 id="fails">{% include docs-s.html k='fails_title' %}</h2>
+          <p>{% include docs-s.html k='fails_text' %}</p>
+          <div class="info-box"><p>{% include docs-s.html k='first' %}</p></div>
+
+          <h2 id="know">{% include docs-s.html k='know_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='know_1' %}</li>
+            <li>{% include docs-s.html k='know_2' %}</li>
+            <li>{% include docs-s.html k='know_3' %}</li>
+          </ul>
+
+{% include docs-article-end.html related='payment-declined,switch-providers,refunds' %}

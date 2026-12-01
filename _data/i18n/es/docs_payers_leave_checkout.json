@@ -1,0 +1,18 @@
+{
+  "meta_title": "Los pagadores abandonan en la página de pago",
+  "meta_description": "Desde tu tienda, los pagadores van a la página de pago de PaymentHood y, a menudo, después a la página del proveedor. Cómo ver dónde abandonan y qué hace que se queden.",
+  "nav_title": "Los pagadores abandonan el pago",
+  "answer": "Desde tu tienda, los pagadores van a la página de pago de PaymentHood, eligen un método y, a menudo, se les envía a la página del proveedor. Con cada página nueva se pierden algunos. Muéstrales tu nombre, ofrece los métodos que esperan y diles adónde van.",
+  "art_alt": "Entre la tienda y la página de pago, algunos pagadores se dan la vuelta",
+  "see_title": "Mira dónde abandonan",
+  "see_text": "En <strong>Payments</strong>, en la consola, un pago que se queda en <strong>Created</strong>, o en <strong>Authorizing</strong> con algunos proveedores, y falla una hora después es un pagador que se fue. Si muchos eligieron la misma pasarela, revisa la página de ese proveedor.",
+  "path_alt": "La tienda, la página de pago de PaymentHood y la página del proveedor, con pagadores que se dan la vuelta entre ellas",
+  "path_caption": "Cada página nueva es un lugar donde darse la vuelta. Una tarjeta escrita en la página de pago de PaymentHood se salta la página del proveedor.",
+  "help_title": "Qué ayuda",
+  "help_1": "<strong>Unas palabras antes de que se vayan.</strong> En la página de pago de tu tienda, indica que el pago se hace en una página de pago segura.",
+  "help_2": "<strong>Menos páginas.</strong> Con una pasarela de tarjetas de Stripe, Braintree o Revolut, el pagador escribe la tarjeta en la página de pago de PaymentHood y no se le envía a otra página.",
+  "help_3": "<strong>Los métodos que conocen.</strong> Los pagadores de otros países buscan su propio método local. Añade una pasarela que lo ofrezca, en su moneda.",
+  "help_4": "<strong>Tu nombre y tu imagen.</strong> Con <a href=\"/pricing/\">Premium</a>, la página de pago muestra tu logotipo, tu color y tus textos, en tu propio dominio: <strong>App settings</strong>, <strong>Checkout customization</strong>.",
+  "bank_title": "La verificación del banco",
+  "bank_text": "A algunos pagadores su banco les pide que confirmen el pago con un código o en su app bancaria. Tu proveedor y su banco deciden cuándo; no hay nada que configurar en PaymentHood. Un pagador que abandona en ese punto ve que el pago falla y puede volver a intentarlo."
+}

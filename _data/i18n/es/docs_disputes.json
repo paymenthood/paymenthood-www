@@ -1,0 +1,23 @@
+{
+  "meta_title": "Disputas y contracargos",
+  "meta_description": "Un pagador pidió a su banco que le devolviera un pago. Dónde lo ves, cómo responder en tu proveedor y cómo evitar el tipo más habitual.",
+  "nav_title": "Disputas",
+  "answer": "Una disputa se produce cuando un pagador pide a su banco que le devuelva un pago. La respondes en el panel de tu proveedor, con pruebas, antes de que venza su plazo. Las disputas de Stripe y Adyen aparecen solas en el pago, en la consola, y las de PayPal, en una aplicación de producción mientras su pasarela está activa; con otros proveedores, marca tú mismo el pago.",
+  "art_alt": "Un pagador no reconoce una línea de su extracto y la disputa",
+  "steps_title": "Gestiona una disputa",
+  "step1_title": "Detéctala",
+  "step1_text": "Tu proveedor te envía un correo. Con Stripe y Adyen, y con PayPal en una aplicación de producción, el pago también pasa a <strong>Disputed</strong> en la consola, con el <strong>Reason</strong> del proveedor, y tu tienda se entera: WooCommerce marca el pedido como fallido y te envía un correo.",
+  "step2_title": "Respóndela en el proveedor",
+  "step2_text": "En el panel del proveedor, envía lo que demuestre la venta: el pedido, el registro de entrega o de uso, tus mensajes con el cliente, tus condiciones. Responde antes de que venza el plazo del proveedor.",
+  "step3_title": "Márcala en la consola",
+  "step3_text": "Con otro proveedor, abre el pago y usa <strong>Mark as dispute</strong>, para que tus registros y tu tienda coincidan.",
+  "step4_title": "Mira cómo termina",
+  "step4_text": "Con Stripe, PayPal y Adyen, una disputa que ganas devuelve el pago a <strong>Captured</strong>.",
+  "whmcs": "WHMCS no cambia la factura por una disputa: mira el pago en la consola.",
+  "prevent_title": "Evita la más habitual: «No reconozco este cargo»",
+  "prevent_1": "Configura el descriptor del extracto, el nombre que aparece en el extracto de la tarjeta del pagador, en el panel de cada proveedor: el nombre o el dominio de tu tienda. PaymentHood no lo configura, así que un proveedor nuevo empieza con el suyo predeterminado.",
+  "prevent_2": "Indica en tu recibo cómo aparecerá el cargo en el extracto.",
+  "prevent_3": "Facilita que te contacten y que obtengan un reembolso: un cliente que lo consigue de ti no necesita a su banco.",
+  "refund_title": "¿Reembolsar o defenderte?",
+  "refund_text": "Si el cliente tiene razón, <a href=\"/docs/refunds/\">reembolsa</a> antes de que se abra una disputa. Una disputa suele costar una comisión aunque ganes, y demasiadas ponen en riesgo tu cuenta con el proveedor."
+}

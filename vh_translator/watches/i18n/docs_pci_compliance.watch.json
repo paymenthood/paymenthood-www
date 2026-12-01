@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "PCI compliance for your store",
+    "meta_description": "Your payers type their card details on a payment page, never on your website, so most stores qualify for the shortest PCI questionnaire, SAQ A.",
+    "nav_title": "PCI compliance",
+    "answer": "Your payers type their card details on PaymentHood's checkout, in fields your provider serves, or on your provider's own page: never on your website. That usually puts your store on the shortest PCI questionnaire, SAQ A. Your provider or bank decides which one you fill in, so tell them you use a hosted payment page.",
+    "art_alt": "The card goes to a secure payment page and never reaches the store",
+    "why_title": "Why it matters where the card is typed",
+    "why_text": "The card industry's security standard, PCI DSS, asks every business that takes cards to fill in a yearly self-assessment questionnaire. Which one depends on where the card number is typed:",
+    "saq_h1": "Where the card is typed",
+    "saq_h2": "Questionnaire",
+    "saq_1_1": "On a payment page run by someone else, which your site sends the payer to",
+    "saq_1_2": "SAQ A",
+    "saq_2_1": "In fields your provider serves inside your own page",
+    "saq_2_2": "SAQ A",
+    "saq_3_1": "In a form on your own page that your provider's script sends on",
+    "saq_3_2": "SAQ A-EP",
+    "saq_4_1": "On your own server",
+    "saq_4_2": "SAQ D, the longest",
+    "why_ph": "With PaymentHood your store is in the first row: it sends the payer to the checkout, and only hears back whether the payment went through. PaymentHood doesn't store card numbers: a card saved for later is kept by the provider.",
+    "do_title": "What you still do",
+    "do_1": "Fill in the questionnaire your provider or bank asks for, once a year.",
+    "do_2": "Keep your store secure: updates for its software and plugins, strong passwords and two-factor sign-in for its admins, and HTTPS on every page.",
+    "do_trust": "How PaymentHood protects its side is in the <a href=\"/trust-center/\">trust center</a>."
+  }
+}

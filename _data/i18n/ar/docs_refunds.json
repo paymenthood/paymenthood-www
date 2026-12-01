@@ -1,0 +1,23 @@
+{
+  "meta_title": "استرداد دفعة",
+  "meta_description": "نفّذ الاسترداد من متجرك أو من لوحة التحكم. يُجري PaymentHood استرداد الدفعة كاملة عبر مزوّد الدفع الذي حصّلها؛ أما الاسترداد الجزئي فنفّذه لدى مزوّد الدفع.",
+  "nav_title": "الاستردادات",
+  "answer": "نفّذ الاسترداد من الطلب في متجرك، أو من الدفعة في لوحة التحكم. يُجري PaymentHood استرداد الدفعة كاملة، عبر مزوّد الدفع الذي حصّلها. وللاسترداد الجزئي، استخدم لوحة تحكم مزوّد الدفع، ثم سجّله في متجرك بنفسك.",
+  "art_alt": "أموال تعود من المتجر إلى بطاقة الدافع",
+  "how_title": "كيفية الاسترداد",
+  "how1_title": "من متجرك",
+  "how1_text": "في WooCommerce، نفّذ استرداد الطلب بالمبلغ الكامل: فالمبلغ الأقل يُرفض. وفي WHMCS، نفّذ استرداد الفاتورة، وأدخل المبلغ الكامل هناك أيضًا: فأيًّا كان المبلغ الذي تدخله، يُجري PaymentHood استرداد الدفعة كاملة. ولا يوجد زر استرداد في VirtueMart وPhoca Cart وJ2Commerce: استخدم لوحة التحكم.",
+  "how2_title": "أو من لوحة التحكم",
+  "how2_text": "افتح <strong>Payments</strong>، ثم الدفعة، ثم <strong>Refund</strong>. وقد يطلب تطبيقك رمز المصادقة الثنائية.",
+  "how3_title": "انتظر مزوّد الدفع",
+  "how3_text": "تظهر الدفعة بحالة <strong>Refunding</strong>، ثم <strong>Refunded</strong> بعد أن يؤكد مزوّد الدفع، وتتبعها حالة الطلب في متجرك.",
+  "trouble_title": "عندما لا يتم الاسترداد",
+  "trouble_1": "<strong>رفضه مزوّد الدفع.</strong> تعود الدفعة إلى <strong>Captured</strong>، ويذكر <strong>Last error</strong> فيها السبب.",
+  "trouble_2": "<strong>لم يؤكده مزوّد الدفع خلال ساعة.</strong> تعود الدفعة إلى حالتها كدفعة مدفوعة، ويذكر آخر خطأ فيها أن النتيجة غير معروفة، ويُخفى <strong>Refund</strong>. ابحث عن الاسترداد في لوحة تحكم مزوّد الدفع؛ وعندما تجده هناك، استخدم <strong>Mark as refund</strong>.",
+  "trouble_3": "<strong>لا يستطيع مزوّد الدفع الاسترداد عبر PaymentHood:</strong> Adyen وAmazon Payment Services وBitPay وCCBill وFincra وInterswitch وJ.P. Morgan وKlasha وKuda وOxaPay وSnapScan و2Checkout. نفّذ الاسترداد في لوحة تحكم مزوّد الدفع، ثم استخدم <strong>Mark as refund</strong>. ويعلّم WooCommerce وWHMCS الدفعة نيابة عنك، ويذكران في ملاحظة الطلب أن إرسال المبلغ ما زال عليك.",
+  "trouble_4": "<strong>P2Flux:</strong> ردّ مبلغ USDC من محفظتك، ثم استخدم <strong>Mark as refund</strong>. لا تسترد دفعة P2Flux باستخدام <strong>Refund</strong> أو من متجرك: فستبقى بحالة <strong>Refunding</strong> ولن يعود بالإمكان تعليمها.",
+  "know_title": "من المفيد أن تعرف",
+  "know_1": "في <strong>App settings</strong>، <strong>Refund settings</strong>، يحدّ <strong>Max refund count (daily)</strong> من عدد الاستردادات الممكنة خلال 24 ساعة، وهو حماية من خطأ أو مفتاح مسروق. ولا يوجد حد إلى أن تضعه.",
+  "know_2": "يسترد الدافع ما دفعه، بالعملة التي دفع بها. وإذا صرف مزوّد الدفع المبلغ إلى عملة أخرى عند تحويل مستحقاتك، فقد يختلف ما يُخصم من رصيدك قليلًا.",
+  "know_3": "يقرر بنك الدافع متى يظهر المبلغ في كشف حسابه، وغالبًا ما يكون ذلك بعد عدة أيام."
+}

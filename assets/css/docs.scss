@@ -1,0 +1,251 @@
+---
+---
+
+// Page stylesheet for the help pages (/docs/): the docs page's rows of articles and its plugin links, and an
+// article's own parts: its short answer beside its picture, numbered steps, a figure, and the related articles at its
+// end. The menu beside the text and the text itself are the doc-pages component (_sass/components/_doc-pages.scss),
+// shared with /developer/. The pictures carry their own navy plate, so they need no dark rule. Every colour is a
+// palette var the dark theme re-points, or white on the brand blue's rgb twin, which it leaves as it is. Written left
+// to right: a right-to-left page loads the mirrored twin, and the arrows turn by _sass/theme/_languages.scss.
+
+// ── Menu ─────────────────────────────────────────────────────────────────────────────────────
+// the menu's title is the link to the docs page
+.doc-nav .doc-nav-home {
+  display: block;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--blue-200);
+  }
+}
+
+// ── An article's opening ─────────────────────────────────────────────────────────────────────
+.docs-top {
+  margin-bottom: 1.6rem;
+}
+
+.doc-article .docs-answer {
+  margin: 0;
+  padding: 20px 24px;
+  border-left: 4px solid rgb(var(--blue-200-rgb));
+  border-radius: 12px;
+  background: var(--blue-30);
+  color: var(--blue-600);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.docs-art {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 14px 22px rgba(var(--blue-600-rgb), .18));
+}
+
+// ── Steps ────────────────────────────────────────────────────────────────────────────────────
+// The number is the list's own counter in a brand-blue circle, white on the rgb twin in both themes.
+.doc-article .docs-steps {
+  margin: 1.2rem 0 1.8rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: docs-step;
+
+  > li {
+    position: relative;
+    min-height: 34px;
+    margin-bottom: 1.1rem;
+    padding-left: 50px;
+    counter-increment: docs-step;
+
+    &::before {
+      content: counter(docs-step);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgb(var(--blue-200-rgb));
+      color: #fff;
+      font-weight: 700;
+    }
+  }
+
+  h3 {
+    margin: 5px 0 4px;
+    font-size: 1.05rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// ── Figures ──────────────────────────────────────────────────────────────────────────────────
+.docs-figure {
+  margin: 1.6rem 0 2rem;
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    filter: drop-shadow(0 14px 22px rgba(var(--blue-600-rgb), .16));
+  }
+
+  figcaption {
+    max-width: 520px;
+    margin-top: 10px;
+    color: var(--blue-400);
+    font-size: .92rem;
+  }
+}
+
+// ── Tables ───────────────────────────────────────────────────────────────────────────────────
+// A row's own header, the first cell of each row, wraps as any cell does: the developer pages keep a header on one
+// line, which suits their short column heads but pushed a long message, and the column beside it, off the page.
+.doc-article .table tbody th {
+  white-space: normal;
+}
+
+// ── Rows of articles: the docs page and an article's related list ───────────────────────────
+.doc-article .docs-rows,
+.docs-rows {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+}
+
+// one link per row: the article's picture, its title and line, and an arrow; scoped by its list, so it outranks
+// .prose-links' underline and colour for a link in running text
+.docs-rows .docs-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 18px 12px 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  background: var(--blue-30);
+  color: var(--blue-400);
+  text-decoration: none;
+  transition: border-color .2s, transform .2s;
+
+  img {
+    flex: 0 0 clamp(76px, 16vw, 128px);
+    width: clamp(76px, 16vw, 128px);
+    height: auto;
+    border-radius: 10px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--blue-100);
+    color: var(--blue-400);
+    transform: translateY(-1px);
+  }
+}
+
+.docs-row-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.docs-row-title {
+  color: var(--blue-600);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.docs-row-desc {
+  font-size: .93rem;
+  line-height: 1.5;
+}
+
+.docs-row-arrow {
+  flex: 0 0 auto;
+  color: var(--blue-200);
+  font-size: 1.1rem;
+}
+
+// the related list is smaller: a title per row, no line
+.docs-rows--small .docs-row {
+  padding: 8px 16px 8px 8px;
+
+  img {
+    flex-basis: 72px;
+    width: 72px;
+  }
+}
+
+.docs-related {
+  margin-top: 3rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--gray-200);
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+}
+
+.doc-article .docs-contact {
+  margin: 0;
+  color: var(--blue-400);
+}
+
+// ── The docs page ────────────────────────────────────────────────────────────────────────────
+.docs-group {
+  margin-top: 2.6rem;
+
+  h2 {
+    margin-bottom: .4rem;
+  }
+
+  > p {
+    margin-bottom: 1.2rem;
+  }
+}
+
+// the plugins' installation guides: one link per plugin
+.doc-article .docs-install,
+.docs-install {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .docs-install-link {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--gray-200);
+    border-radius: 999px;
+    background: var(--blue-30);
+    color: var(--blue-600);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--blue-100);
+      color: var(--blue-200);
+    }
+  }
+}

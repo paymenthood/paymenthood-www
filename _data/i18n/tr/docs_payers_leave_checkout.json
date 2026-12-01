@@ -1,0 +1,18 @@
+{
+  "meta_title": "Ödemeyi yapanlar ödeme sayfasında vazgeçiyor",
+  "meta_description": "Ödemeyi yapanlar mağazanızdan PaymentHood'un ödeme sayfasına, oradan da çoğu zaman sağlayıcının sayfasına gider. Nerede vazgeçtiklerini nasıl göreceğiniz ve onları neyin tuttuğu.",
+  "nav_title": "Ödeme sayfasında vazgeçenler",
+  "answer": "Ödemeyi yapanlar mağazanızdan PaymentHood'un ödeme sayfasına gider, bir yöntem seçer ve çoğu zaman oradan sağlayıcının sayfasına yönlendirilir. Her yeni sayfada birkaçını kaybedersiniz. Onlara adınızı gösterin, bekledikleri yöntemleri sunun ve nereye gittiklerini söyleyin.",
+  "art_alt": "Mağaza ile ödeme sayfası arasında ödemeyi yapanların bir kısmı geri dönüyor",
+  "see_title": "Nerede vazgeçtiklerini görün",
+  "see_text": "Konsolun <strong>Payments</strong> sayfasında <strong>Created</strong> durumunda (bazı sağlayıcılarda <strong>Authorizing</strong> durumunda) kalan ve bir saat sonra başarısız olan bir ödeme, vazgeçen birine aittir. Bunların çoğu aynı ödeme geçidini seçtiyse o sağlayıcının sayfasına bakın.",
+  "path_alt": "Mağaza, PaymentHood'un ödeme sayfası ve sağlayıcının sayfası; aralarında geri dönen ödemeyi yapanlar",
+  "path_caption": "Her yeni sayfa, geri dönülebilecek bir yerdir. Kart PaymentHood'un ödeme sayfasında girildiğinde sağlayıcının sayfası atlanır.",
+  "help_title": "Neler işe yarar?",
+  "help_1": "<strong>Gitmeden önce kısa bir not.</strong> Mağazanızın ödeme sayfasında, ödemenin güvenli bir ödeme sayfasında yapıldığını belirtin.",
+  "help_2": "<strong>Daha az sayfa.</strong> Stripe, Braintree veya Revolut'un kart ödeme geçidiyle ödemeyi yapan, kartını PaymentHood'un ödeme sayfasında girer ve başka bir sayfaya yönlendirilmez.",
+  "help_3": "<strong>Tanıdıkları yöntemler.</strong> Yurt dışındaki ödemeyi yapanlar kendi yerel yöntemlerini arar. Bu yöntemi sunan bir ödeme geçidini onların para biriminde ekleyin.",
+  "help_4": "<strong>Adınız ve görünümünüz.</strong> <a href=\"/pricing/\">Premium</a> ile ödeme sayfası kendi alan adınızda logonuzu, renginizi ve metinlerinizi gösterir: <strong>App settings</strong>, <strong>Checkout customization</strong>.",
+  "bank_title": "Bankanın kontrolü",
+  "bank_text": "Bazı durumlarda banka, ödemeyi yapandan işlemi bir kodla veya bankacılık uygulamasında onaylamasını ister. Bunun ne zaman isteneceğine sağlayıcınız ve ödemeyi yapanın bankası karar verir; PaymentHood'da ayarlanacak bir şey yoktur. Bu adımda vazgeçen ödemeyi yapan, ödemenin başarısız olduğunu görür ve yeniden deneyebilir."
+}

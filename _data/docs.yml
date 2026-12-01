@@ -1,0 +1,30 @@
+# The help pages (/docs/) in reading order: the /docs/ page lists them by group, and so does the menu beside every
+# article (_includes/docs-nav.html). An article is docs/<slug>/index.html. Its strings are
+# _data/i18n/en/docs_<slug, with _ for ->.json: meta_title is its heading, meta_description its line on the /docs/
+# page, nav_title its label in the menu. Its picture is assets/images/docs/<slug>.svg, drawn by
+# scripts/make-docs-art.py. A group's name is group_<key> in docs_index.json.
+#
+# SCOPE (see .docs/seo-page-ownership.md): help for a merchant who uses PaymentHood, one task or one problem per
+# article, every step as the console and the plugins have it. Not the API (/developer/), not a plugin's installation
+# (/integrations/<platform>/installation/), and never a sales page.
+groups:
+  - key: start
+    articles: [test-your-checkout, stop-card-testing, pci-compliance]
+  - key: run
+    articles: [refunds, whmcs-renewals, switch-providers, accept-crypto, match-payouts]
+  - key: fix
+    articles: [order-still-pending, not-at-checkout, payment-declined, disputes, payers-leave-checkout, payouts-on-hold]
+
+# The plugins' installation guides, listed with the first group: the folder under /integrations/ and the product's
+# name, which is never translated.
+install:
+  - slug: woocommerce
+    name: WooCommerce
+  - slug: whmcs
+    name: WHMCS
+  - slug: virtuemart
+    name: VirtueMart
+  - slug: phoca-cart
+    name: Phoca Cart
+  - slug: j2commerce
+    name: J2Commerce

@@ -1,0 +1,19 @@
+---
+layout: none
+i18n: docs_payouts_on_hold
+nav_active: docs
+---
+{%- comment -%}
+  Help: Your provider is holding your payouts. Facts: PaymentHood holds no money; an inactive gateway still refunds;
+  its saved methods are refused. The frame and the parts are _includes/docs-*.html; the rules are
+  .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='payouts-on-hold' %}
+
+          <h2 id="do">{% include docs-s.html k='do_title' %}</h2>
+          {% include docs-steps.html prefix='do' count=4 %}
+
+          <h2 id="reserve">{% include docs-s.html k='reserve_title' %}</h2>
+          <p>{% include docs-s.html k='reserve_text' %}</p>
+
+{% include docs-article-end.html related='switch-providers,disputes,match-payouts' %}

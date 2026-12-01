@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Stop card testing",
+    "meta_description": "Card testers try stolen cards on your checkout with many small payments. How to spot them, and what to change in the console and in your store.",
+    "nav_title": "Stop card testing",
+    "answer": "Card testers use your checkout to find out which stolen cards still work: many small payments, most of them declined. Block the customers doing it, put a challenge in front of your store's forms, and ask us to set a rule that stops a customer after a few declined payments.",
+    "art_alt": "A stream of cards stopped at a shield, with one real card let through",
+    "spot_title": "How to spot it",
+    "spot_1": "Many payments in a short time, most of them <strong>Failed</strong>.",
+    "spot_2": "Many different cards from one customer or one email address.",
+    "spot_3": "Small amounts, often your cheapest product or a trial.",
+    "spot_4": "A warning from your provider, or a jump in its declines.",
+    "spot_text": "In the console, filter <strong>Payments</strong> by the <strong>State</strong> Failed, and look at <strong>Fraud activities</strong> for what your policy stopped.",
+    "console_title": "What to change in the console",
+    "set1_title": "Block the customers doing it",
+    "set1_text": "Open <strong>Customers</strong>, the customer, then the <strong>Fraud policy</strong> tab, and switch on <strong>Blocked</strong>. Their next payments are refused.",
+    "set2_title": "Keep watching",
+    "set2_text": "The dashboard's <strong>Fraud activities (last 30 days)</strong> shows whether the attack has stopped.",
+    "guests": "A guest's order in WooCommerce, VirtueMart, Phoca Cart or J2Commerce comes with a new customer each time, so a block, or a rule that counts one customer's payments, never reaches a guest's next order. There, the checks in your store matter most.",
+    "rules_note": "The rule that stops card testing counts one customer's declined payments over a day. A policy's <strong>Fraud rules</strong> and <strong>Firewall</strong> show in the console but can't be changed there, and a new app's only rule refuses a customer's payment after 1,000 different cards paid in a day, which a card tester never reaches. To have a rule such as \"no more than 3 declined payments a day\" set for you, <a href=\"/contact-us/\">write to us</a>.",
+    "store_title": "What to change in your store",
+    "store_1": "Put a challenge, such as Cloudflare Turnstile or reCAPTCHA, on your checkout and sign-up forms.",
+    "store_2": "Deliver nothing before the payment is paid: a free trial behind a card check draws card testers.",
+    "store_3": "Turn on your provider's own fraud tools too, such as Stripe Radar."
+  }
+}

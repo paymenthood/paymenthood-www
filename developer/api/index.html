@@ -21,9 +21,9 @@ description: Every operation of PaymentHood's merchant API for shops, with its p
         <div class="col-lg-3">
           {% include developer-nav.html %}
         </div>
-        <article class="col-lg-9 dev-article">
+        <article class="col-lg-9 doc-article">
 
-          <p class="dev-lead">The merchant API is at <code>https://api.paymenthood.com</code>. Every request carries a key of the app its path names, <code>Authorization: Bearer &lt;key&gt;</code>; bodies and answers are JSON, with fields in camelCase.</p>
+          <p class="doc-lead">The merchant API is at <code>https://api.paymenthood.com</code>. Every request carries a key of the app its path names, <code>Authorization: Bearer &lt;key&gt;</code>; bodies and answers are JSON, with fields in camelCase.</p>
           <p>This reference is made from the API's own OpenAPI document ({{ api.title }} {{ api.version }}, OpenAPI {{ api.openapi }}), which the API also serves at <code>https://api.paymenthood.com/openapi/v1.json</code>. A field marked <em>required</em> must be sent; a field that may be <em>null</em> may also be left out. <a href="/developer/#errors">Errors</a> and <a href="/developer/#apps-and-keys">keys</a> are on the overview.</p>
 
           {%- for group in api.groups %}

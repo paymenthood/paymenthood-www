@@ -19,10 +19,10 @@ description: Build PaymentHood into your own shop or app with the merchant API, 
         <div class="col-lg-3">
           {% include developer-nav.html %}
         </div>
-        <article class="col-lg-9 dev-article">
+        <article class="col-lg-9 doc-article">
 
           <h2 id="merchant-api">What the merchant API is for</h2>
-          <p class="dev-lead">Your server talks to one API, PaymentHood's merchant API, and PaymentHood talks to the payment providers you connect in its console.</p>
+          <p class="doc-lead">Your server talks to one API, PaymentHood's merchant API, and PaymentHood talks to the payment providers you connect in its console.</p>
           <p>Your server creates a payment and sends the payer to PaymentHood's hosted payment page. There the payer chooses a method and pays at the provider. When the payment changes, PaymentHood posts a signed webhook to your server, and your server reads the payment back to learn where it stands. Your server never handles the payer's card details.</p>
           <p>The merchant API is at <code>https://api.paymenthood.com</code>. It covers what a shop needs while it sells:</p>
           <ul>

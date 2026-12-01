@@ -15,4 +15,5 @@ RULES
 - Say exactly what English says about security and compliance: "certified", "audited" or "compliant" only where English has them. CSA STAR Level 1 is a published self-assessment.
 - Capitalization and punctuation are part of a string: one heading style, one punctuation convention, across every file.
 - footer_developers stays "Developers", in English, in every language: it leads to the developer pages (/developer/), which are in English only.
+- The help pages (docs_*): PaymentHood's console is in English only, so every label of it in <strong> (a menu, button or field, a payment state such as Captured or Failed) stays in English exactly as written, and so does a plugin's setting or message quoted from its screen; everything else is translated.
 - Tone: business-to-business — plain, precise, confident, never hype. Never translate word for word.

@@ -4,7 +4,7 @@
      language-neutral URL, and ph_href_lang the rewrite _includes/copy.html applies to links inside
      copy. tc holds the chrome strings (_data/i18n/<lang>/chrome.json), English until a language's
      file exists. Includes share scope, so the page body and footer.html see all of them.
-     The legal pages and the blog exist in English only and are never prefixed. {%- endcomment -%}
+     The legal pages and the developer pages exist in English only and are never prefixed. {%- endcomment -%}
 {%- assign ph_lang = page.lang | default: 'en' -%}
 {%- assign ph_dir = site.data.languages[ph_lang].dir | default: 'ltr' -%}
 {%- assign ph_base_url = page.url -%}
@@ -493,7 +493,7 @@
                                     <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'providers' %} active{% endif %}"{% if page.nav_active == 'providers' %} aria-current="page"{% endif %} href="{{ ph_base }}/providers/">{{ tc.nav_providers }}</a></li>
                                     <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'security' %} active{% endif %}"{% if page.nav_active == 'security' %} aria-current="page"{% endif %} href="{{ ph_base }}/trust-center/">{{ tc.nav_security }}</a></li>
                                     <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'pricing' %} active{% endif %}"{% if page.nav_active == 'pricing' %} aria-current="page"{% endif %} href="{{ ph_base }}/pricing/">{{ tc.nav_pricing }}</a></li>
-                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'blog' %} active{% endif %}"{% if page.nav_active == 'blog' %} aria-current="page"{% endif %} href="/blog/">{{ tc.nav_blog }}</a></li>
+                                    <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'docs' %} active{% endif %}"{% if page.nav_active == 'docs' %} aria-current="page"{% endif %} href="{{ ph_base }}/docs/">{{ tc.nav_docs }}</a></li>
                                     <li class="menu-item"><a class="menu-link nav-link{% if page.nav_active == 'contact' %} active{% endif %}"{% if page.nav_active == 'contact' %} aria-current="page"{% endif %} href="{{ ph_base }}/contact-us/">{{ tc.nav_contact }}</a></li>
                                 </ul>
                                 <ul class="menu-btns">

@@ -11,5 +11,5 @@
 @use "components/cta";
 @use "components/install";
 @use "components/provider";
-@use "components/blog-card";
+@use "components/doc-pages";     // the menu and text of /docs/ and /developer/
 @use "components/dark";        // dark theme overrides; must stay LAST

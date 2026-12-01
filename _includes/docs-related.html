@@ -1,0 +1,25 @@
+{%- comment -%}
+  The end of a help article: the articles it sends its reader on to, and the way to us.
+    include docs-related.html list='disputes,refunds'
+{%- endcomment -%}
+{%- assign tdi = site.data.i18n[ph_lang].docs_index | default: site.data.i18n.en.docs_index -%}
+{%- assign tdi_en = site.data.i18n.en.docs_index -%}
+<nav class="docs-related" aria-labelledby="docs-related-title">
+    <h2 id="docs-related-title">{{ tdi.related_title | default: tdi_en.related_title }}</h2>
+    <ul class="docs-rows docs-rows--small">
+        {%- assign docs_list = include.list | split: ',' %}
+        {%- for slug in docs_list %}
+        {%- assign dk = 'docs_' | append: slug | replace: '-', '_' %}
+        {%- assign dt = site.data.i18n[ph_lang][dk] | default: site.data.i18n.en[dk] %}
+        <li>
+            <a class="docs-row" href="{{ ph_base }}/docs/{{ slug }}/">
+                <img src="/assets/images/docs/{{ slug }}.svg" width="600" height="450" alt="" loading="lazy">
+                <span class="docs-row-text"><span class="docs-row-title">{{ dt.meta_title | default: site.data.i18n.en[dk].meta_title }}</span></span>
+                <em class="ti ti-arrow-right docs-row-arrow" aria-hidden="true"></em>
+            </a>
+        </li>
+        {%- endfor %}
+    </ul>
+    {%- assign docs_c = tdi.contact_text | default: tdi_en.contact_text %}
+    <p class="docs-contact">{% include copy.html s=docs_c %}</p>
+</nav>

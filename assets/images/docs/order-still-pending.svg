@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="dOrderStillPendingTitle">
+<title id="dOrderStillPendingTitle">The provider shows the payment paid, but the notice to the store is lost, so the order waits</title>
+<defs>
+  <linearGradient id="dOrderStillPendingPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2763"/><stop offset="1" stop-color="#0e1431"/></linearGradient>
+  <linearGradient id="dOrderStillPendingCard" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#2347c2" stop-opacity=".55"/><stop offset="1" stop-color="#18225a" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="dOrderStillPendingSolid" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#2e5be0"/><stop offset="1" stop-color="#1a2a78"/></linearGradient>
+  <radialGradient id="dOrderStillPendingAmbient" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#16a3fe" stop-opacity=".22"/><stop offset="1" stop-color="#16a3fe" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dOrderStillPendingGlowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#23c99d" stop-opacity=".55"/><stop offset="1" stop-color="#23c99d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dOrderStillPendingGlowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#16a3fe" stop-opacity=".55"/><stop offset="1" stop-color="#16a3fe" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dOrderStillPendingGlowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6b81" stop-opacity=".5"/><stop offset="1" stop-color="#ff6b81" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dOrderStillPendingGlowA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb547" stop-opacity=".5"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+  <pattern id="dOrderStillPendingDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#b9d2f4" fill-opacity=".09"/></pattern>
+</defs>
+<rect width="600" height="450" rx="28" fill="url(#dOrderStillPendingPlate)"/>
+<rect width="600" height="450" rx="28" fill="url(#dOrderStillPendingDots)"/>
+<ellipse cx="300" cy="225" rx="260" ry="208" fill="url(#dOrderStillPendingAmbient)"/>
+<path d="M40 190 L110.0 150 L180 190 Z" fill="url(#dOrderStillPendingSolid)" stroke="#b9d2f4" stroke-opacity=".5" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="61.8" y="200" width="14" height="56" rx="4" fill="#b9d2f4" fill-opacity=".45"/>
+<rect x="89.2" y="200" width="14" height="56" rx="4" fill="#b9d2f4" fill-opacity=".45"/>
+<rect x="116.8" y="200" width="14" height="56" rx="4" fill="#b9d2f4" fill-opacity=".45"/>
+<rect x="144.2" y="200" width="14" height="56" rx="4" fill="#b9d2f4" fill-opacity=".45"/>
+<rect x="44" y="260" width="132" height="14" rx="6" fill="#b9d2f4" fill-opacity=".55"/>
+<circle cx="110" cy="120" r="54.6" fill="url(#dOrderStillPendingGlowG)"/>
+<circle cx="110" cy="120" r="26" fill="#0e1431" stroke="#23c99d" stroke-width="3.7"/>
+<path d="M99.6 120.9 L107.4 128.7 L121.3 112.2" fill="none" stroke="#23c99d" stroke-width="4.333333333333334" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="420" y="184" width="140" height="96" rx="14" fill="url(#dOrderStillPendingCard)" stroke="#b9d2f4" stroke-opacity=".4" stroke-width="2.5"/>
+<path d="M420.0 188 L428.0 150 H454.0 L448.0 188 Q434.0 202 420.0 188 Z" fill="#16a3fe" fill-opacity=".85"/>
+<path d="M448.0 188 L456.0 150 H482.0 L476.0 188 Q462.0 202 448.0 188 Z" fill="#b9d2f4" fill-opacity=".35"/>
+<path d="M476.0 188 L484.0 150 H510.0 L504.0 188 Q490.0 202 476.0 188 Z" fill="#16a3fe" fill-opacity=".85"/>
+<path d="M504.0 188 L512.0 150 H538.0 L532.0 188 Q518.0 202 504.0 188 Z" fill="#b9d2f4" fill-opacity=".35"/>
+<path d="M532.0 188 L540.0 150 H566.0 L560.0 188 Q546.0 202 532.0 188 Z" fill="#16a3fe" fill-opacity=".85"/>
+<rect x="436" y="216" width="59" height="42" rx="6" fill="#b9d2f4" fill-opacity=".18" stroke="#b9d2f4" stroke-opacity=".35" stroke-width="2"/>
+<rect x="508" y="220" width="36" height="60" rx="6" fill="#b9d2f4" fill-opacity=".14" stroke="#b9d2f4" stroke-opacity=".35" stroke-width="2"/>
+<circle cx="490" cy="120" r="54.6" fill="url(#dOrderStillPendingGlowA)"/>
+<circle cx="490" cy="120" r="26" fill="#0e1431" stroke="#ffb547" stroke-width="3.7"/>
+<path d="M490.0 109.6 V120.0 L497.8 125.2" fill="none" stroke="#ffb547" stroke-width="4.333333333333334" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 225 H280" fill="none" stroke="#16a3fe" stroke-width="4" stroke-opacity=".9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/>
+<path d="M320 225 H395" fill="none" stroke="#16a3fe" stroke-width="4" stroke-opacity=".35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/>
+<path d="M389.6 231.0 L400 225 L389.6 219.0" fill="none" stroke="#16a3fe" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="225" r="42.0" fill="url(#dOrderStillPendingGlowR)"/>
+<circle cx="300" cy="225" r="20" fill="#0e1431" stroke="#ff6b81" stroke-width="3.0"/>
+<path d="M293.3 218.3 L306.7 231.7 M306.7 218.3 L293.3 231.7" fill="none" stroke="#ff6b81" stroke-width="3.5" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="80" y="318" width="120" height="10" rx="5.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="80" y="340" width="90" height="10" rx="5.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="460" y="318" width="120" height="10" rx="5.0" fill="#ffb547" fill-opacity=".5"/>
+<rect x="460" y="340" width="90" height="10" rx="5.0" fill="#ffb547" fill-opacity=".5"/>
+</svg>

@@ -1,0 +1,26 @@
+{%- comment -%}
+  The menu beside every help article (/docs/<slug>/), from _data/docs.yml: the docs page, then each group and its
+  articles. The current page is named, not linked: a link to the page it is on is a dead end
+  (scripts/check-self-links.py). Its look is the doc-pages component, shared with /developer/.
+{%- endcomment -%}
+{%- assign tdi = site.data.i18n[ph_lang].docs_index | default: site.data.i18n.en.docs_index -%}
+{%- assign tdi_en = site.data.i18n.en.docs_index -%}
+<nav class="doc-nav sticky-lg-top" aria-label="{{ tdi.nav_label | default: tdi_en.nav_label }}">
+    <a class="doc-nav-title doc-nav-home" href="{{ ph_base }}/docs/">{{ tdi.nav_home | default: tdi_en.nav_home }}</a>
+    {%- for g in site.data.docs.groups %}
+    {%- assign gk = 'group_' | append: g.key %}
+    <p class="doc-nav-group">{{ tdi[gk] | default: tdi_en[gk] }}</p>
+    <ul>
+        {%- for slug in g.articles %}
+        {%- assign dk = 'docs_' | append: slug | replace: '-', '_' %}
+        {%- assign dt = site.data.i18n[ph_lang][dk] | default: site.data.i18n.en[dk] %}
+        {%- assign du = '/docs/' | append: slug | append: '/' %}
+        {%- if ph_base_url == du %}
+        <li><span class="doc-nav-current" aria-current="page">{{ dt.nav_title | default: site.data.i18n.en[dk].nav_title }}</span></li>
+        {%- else %}
+        <li><a class="doc-nav-link" href="{{ ph_base }}{{ du }}">{{ dt.nav_title | default: site.data.i18n.en[dk].nav_title }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+    </ul>
+    {%- endfor %}
+</nav>

@@ -1,0 +1,23 @@
+{
+  "meta_title": "Eine Zahlung erstatten",
+  "meta_description": "Erstatten Sie über Ihren Shop oder die Konsole. PaymentHood erstattet die gesamte Zahlung über den Anbieter, der sie angenommen hat; eine Teilerstattung nehmen Sie beim Anbieter vor.",
+  "nav_title": "Rückerstattungen",
+  "answer": "Erstatten Sie über die Bestellung in Ihrem Shop oder über die Zahlung in der Konsole. PaymentHood erstattet die gesamte Zahlung, über den Anbieter, der sie angenommen hat. Für eine Teilerstattung nutzen Sie das Dashboard Ihres Anbieters und tragen sie danach selbst in Ihrem Shop ein.",
+  "art_alt": "Geld fließt vom Shop zurück auf die Karte des Zahlers",
+  "how_title": "So erstatten Sie",
+  "how1_title": "Über Ihren Shop",
+  "how1_text": "Erstatten Sie in WooCommerce die Bestellung mit dem vollen Betrag: Ein kleinerer Betrag wird abgelehnt. Erstatten Sie in WHMCS die Rechnung und geben Sie auch dort den vollen Betrag ein: Egal, welchen Betrag Sie eingeben, PaymentHood erstattet die gesamte Zahlung. VirtueMart, Phoca Cart und J2Commerce haben keine Schaltfläche zum Erstatten: Nutzen Sie die Konsole.",
+  "how2_title": "Oder über die Konsole",
+  "how2_text": "Öffnen Sie <strong>Payments</strong>, die Zahlung, dann <strong>Refund</strong>. Ihre App fragt möglicherweise nach einem Zwei-Faktor-Code.",
+  "how3_title": "Auf den Anbieter warten",
+  "how3_text": "Die Zahlung zeigt <strong>Refunding</strong>, dann <strong>Refunded</strong>, sobald der Anbieter bestätigt, und die Bestellung in Ihrem Shop zieht nach.",
+  "trouble_title": "Wenn eine Rückerstattung nicht durchgeht",
+  "trouble_1": "<strong>Der Anbieter hat sie abgelehnt.</strong> Die Zahlung kehrt zu <strong>Captured</strong> zurück, und ihr <strong>Last error</strong> nennt den Grund.",
+  "trouble_2": "<strong>Der Anbieter hat sie nicht innerhalb einer Stunde bestätigt.</strong> Die Zahlung kehrt in ihren bezahlten Zustand zurück, ihr letzter Fehler meldet ein unbekanntes Ergebnis, und <strong>Refund</strong> wird ausgeblendet. Suchen Sie die Rückerstattung im Dashboard Ihres Anbieters; sobald sie dort erscheint, nutzen Sie <strong>Mark as refund</strong>.",
+  "trouble_3": "<strong>Der Anbieter kann nicht über PaymentHood erstatten:</strong> Adyen, Amazon Payment Services, BitPay, CCBill, Fincra, Interswitch, J.P. Morgan, Klasha, Kuda, OxaPay, SnapScan und 2Checkout. Erstatten Sie im Dashboard des Anbieters und nutzen Sie dann <strong>Mark as refund</strong>. WooCommerce und WHMCS übernehmen die Markierung für Sie und vermerken in der Notiz zur Bestellung, dass Sie das Geld noch selbst zurückzahlen müssen.",
+  "trouble_4": "<strong>P2Flux:</strong> Senden Sie die USDC aus Ihrer Wallet zurück und nutzen Sie dann <strong>Mark as refund</strong>. Erstatten Sie eine P2Flux-Zahlung nicht mit <strong>Refund</strong> oder über Ihren Shop: Die Zahlung bliebe auf <strong>Refunding</strong> und ließe sich nicht mehr markieren.",
+  "know_title": "Gut zu wissen",
+  "know_1": "<strong>App settings</strong>, <strong>Refund settings</strong>, <strong>Max refund count (daily)</strong> begrenzt, wie viele Rückerstattungen in 24 Stunden möglich sind – ein Schutz vor einem Versehen oder einem gestohlenen Schlüssel. Ein Limit gibt es erst, wenn Sie eines festlegen.",
+  "know_2": "Der Zahler erhält zurück, was er bezahlt hat, in der Währung, in der er bezahlt hat. Hat Ihr Anbieter den Betrag für Ihre Auszahlung umgerechnet, kann das, was von Ihrem Guthaben abgeht, etwas abweichen.",
+  "know_3": "Die Bank des Zahlers entscheidet, wann das Geld auf seinem Kontoauszug erscheint, oft erst einige Tage später."
+}

@@ -2,14 +2,14 @@
   The menu of the developer pages (/developer/), from _data/developer/nav.yml. The current page is named, not linked:
   a link to the page it is on is a dead end (scripts/check-self-links.py). English only, as the pages are.
 {%- endcomment -%}
-<nav class="dev-nav sticky-lg-top" aria-label="Developer documentation">
-    <p class="dev-nav-title">Developers</p>
+<nav class="doc-nav sticky-lg-top" aria-label="Developer documentation">
+    <p class="doc-nav-title">Developers</p>
     <ul>
         {%- for item in site.data.developer.nav %}
         {%- if page.url == item.url %}
-        <li><span class="dev-nav-current" aria-current="page">{{ item.title }}</span></li>
+        <li><span class="doc-nav-current" aria-current="page">{{ item.title }}</span></li>
         {%- else %}
-        <li><a class="dev-nav-link" href="{{ item.url }}">{{ item.title }}</a></li>
+        <li><a class="doc-nav-link" href="{{ item.url }}">{{ item.title }}</a></li>
         {%- endif %}
         {%- endfor %}
     </ul>

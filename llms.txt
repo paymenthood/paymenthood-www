@@ -59,15 +59,14 @@ data file has been human-verified and `noindex` removed._
 {%- endfor %}
 {%- endif %}
 
-## Writing
-{% assign posts = site.posts %}
-{%- if posts.size == 0 %}
-_No articles published yet._
-{%- else %}
-{%- for post in posts limit: 30 %}
-- [{{ post.title }}]({{ site.url }}{{ post.url }}): {{ post.description }}
+## Help
+{% for g in site.data.docs.groups -%}
+{%- for slug in g.articles -%}
+{%- assign dk = 'docs_' | append: slug | replace: '-', '_' -%}
+{%- assign dt = site.data.i18n.en[dk] %}
+- [{{ dt.meta_title }}]({{ site.url }}/docs/{{ slug }}/): {{ dt.meta_description }}
+{%- endfor -%}
 {%- endfor %}
-{%- endif %}
 
 ## Trust & compliance
 

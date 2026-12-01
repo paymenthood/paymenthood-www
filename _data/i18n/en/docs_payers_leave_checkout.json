@@ -1,0 +1,18 @@
+{
+  "meta_title": "Payers leave at the payment page",
+  "meta_description": "From your store, payers go to PaymentHood's checkout, then often to the provider's page. How to see where they leave, and what makes them stay.",
+  "nav_title": "Payers leave checkout",
+  "answer": "From your store, payers go to PaymentHood's checkout, choose a method, and are often sent on to the provider's page. Each new page loses a few of them. Show them your name, offer the methods they expect, and tell them where they are going.",
+  "art_alt": "Between the store and the payment page, some payers turn back",
+  "see_title": "See where they leave",
+  "see_text": "In the console's <strong>Payments</strong>, a payment that stays <strong>Created</strong>, or <strong>Authorizing</strong> with some providers, and fails an hour later is a payer who left. If many of them chose the same gateway, look at that provider's page.",
+  "path_alt": "The store, PaymentHood's checkout and the provider's page, with payers turning back between them",
+  "path_caption": "Each new page is a place to turn back. A card typed on PaymentHood's checkout skips the provider's page.",
+  "help_title": "What helps",
+  "help_1": "<strong>A word before they go.</strong> On your store's checkout page, say that the payment is made on a secure payment page.",
+  "help_2": "<strong>Fewer pages.</strong> With a card gateway from Stripe, Braintree or Revolut, the payer types the card on PaymentHood's checkout and isn't sent on to another page.",
+  "help_3": "<strong>The methods they know.</strong> Payers abroad look for their own local method. Add a gateway that offers it, in their currency.",
+  "help_4": "<strong>Your name and look.</strong> With <a href=\"/pricing/\">Premium</a>, the checkout shows your logo, colour and words, at your own domain: <strong>App settings</strong>, <strong>Checkout customization</strong>.",
+  "bank_title": "The bank's check",
+  "bank_text": "Some payers are asked by their bank to confirm the payment with a code or in their banking app. Your provider and their bank decide when; there is nothing to set in PaymentHood. A payer who gives up there sees the payment fail and can try again."
+}

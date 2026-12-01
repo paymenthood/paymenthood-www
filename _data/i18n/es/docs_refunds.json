@@ -1,0 +1,23 @@
+{
+  "meta_title": "Reembolsa un pago",
+  "meta_description": "Reembolsa desde tu tienda o desde la consola. PaymentHood reembolsa el pago completo a través del proveedor que lo cobró; los reembolsos parciales, hazlos en el proveedor.",
+  "nav_title": "Reembolsos",
+  "answer": "Reembolsa desde el pedido de tu tienda o desde el pago en la consola. PaymentHood reembolsa el pago completo, a través del proveedor que lo cobró. Para un reembolso parcial, usa el panel de tu proveedor y después regístralo tú mismo en tu tienda.",
+  "art_alt": "Dinero que vuelve de la tienda a la tarjeta del pagador",
+  "how_title": "Cómo reembolsar",
+  "how1_title": "Desde tu tienda",
+  "how1_text": "En WooCommerce, reembolsa el pedido por el importe completo: un importe menor se rechaza. En WHMCS, reembolsa la factura e introduce también allí el importe completo: sea cual sea el importe que introduzcas, PaymentHood reembolsa el pago completo. VirtueMart, Phoca Cart y J2Commerce no tienen botón de reembolso: usa la consola.",
+  "how2_title": "O desde la consola",
+  "how2_text": "Abre <strong>Payments</strong>, el pago y luego <strong>Refund</strong>. Puede que tu aplicación te pida un código de verificación en dos pasos.",
+  "how3_title": "Espera al proveedor",
+  "how3_text": "El pago muestra <strong>Refunding</strong> y luego <strong>Refunded</strong> cuando el proveedor lo confirma, y el pedido de tu tienda hace lo mismo.",
+  "trouble_title": "Cuando un reembolso no se completa",
+  "trouble_1": "<strong>El proveedor lo rechazó.</strong> El pago vuelve a <strong>Captured</strong> y su <strong>Last error</strong> indica el motivo.",
+  "trouble_2": "<strong>El proveedor no lo confirmó en una hora.</strong> El pago vuelve a su estado de pagado, su último error indica que el resultado es desconocido y <strong>Refund</strong> se oculta. Busca el reembolso en el panel de tu proveedor; cuando aparezca, usa <strong>Mark as refund</strong>.",
+  "trouble_3": "<strong>El proveedor no puede reembolsar a través de PaymentHood:</strong> Adyen, Amazon Payment Services, BitPay, CCBill, Fincra, Interswitch, J.P. Morgan, Klasha, Kuda, OxaPay, SnapScan y 2Checkout. Reembolsa en el panel del proveedor y después usa <strong>Mark as refund</strong>. WooCommerce y WHMCS lo marcan por ti e indican en la nota del pedido que aún te toca enviar el dinero.",
+  "trouble_4": "<strong>P2Flux:</strong> devuelve los USDC desde tu billetera y después usa <strong>Mark as refund</strong>. No reembolses un pago de P2Flux con <strong>Refund</strong> ni desde tu tienda: se quedaría en <strong>Refunding</strong> y ya no podría marcarse.",
+  "know_title": "A tener en cuenta",
+  "know_1": "<strong>App settings</strong>, <strong>Refund settings</strong>, <strong>Max refund count (daily)</strong> limita cuántos reembolsos se pueden hacer en 24 horas, una protección contra un error o una clave robada. No hay límite hasta que configures uno.",
+  "know_2": "El pagador recupera lo que pagó, en la moneda en que pagó. Si tu proveedor lo convirtió para tu desembolso, lo que sale de tu saldo puede variar un poco.",
+  "know_3": "El banco del pagador decide cuándo aparece el dinero en su extracto, a menudo varios días después."
+}

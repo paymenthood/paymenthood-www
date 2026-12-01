@@ -1,0 +1,46 @@
+---
+layout: none
+i18n: docs_not_at_checkout
+nav_active: docs
+---
+{%- comment -%}
+  Help: The payment method is missing at checkout. Facts: the backend's refusals (no gateway in the currency, none
+  active, the app not active), WooCommerce's Availability setting, WHMCS's currency message, J2Commerce's geo-zone
+  and subtotal limits, VirtueMart's publishing. The frame and the parts are _includes/docs-*.html; the rules are
+  .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='not-at-checkout' %}
+
+          <h2 id="check">{% include docs-s.html k='check_title' %}</h2>
+          {% include docs-steps.html prefix='check' count=4 %}
+
+          <h2 id="messages">{% include docs-s.html k='messages_title' %}</h2>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">{% include docs-s.html k='msg_h1' %}</th>
+                  <th scope="col">{% include docs-s.html k='msg_h2' %}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='msg_1_1' %}</th>
+                  <td>{% include docs-s.html k='msg_1_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='msg_2_1' %}</th>
+                  <td>{% include docs-s.html k='msg_2_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='msg_3_1' %}</th>
+                  <td>{% include docs-s.html k='msg_3_2' %}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="abroad">{% include docs-s.html k='abroad_title' %}</h2>
+          <p>{% include docs-s.html k='abroad_text' %}</p>
+
+{% include docs-article-end.html related='test-your-checkout,payers-leave-checkout,switch-providers' %}

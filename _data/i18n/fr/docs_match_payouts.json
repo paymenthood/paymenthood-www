@@ -1,0 +1,23 @@
+{
+  "meta_title": "Pourquoi votre versement ne correspond pas à vos ventes",
+  "meta_description": "Votre prestataire vous verse vos ventes moins les frais, les remboursements, les litiges et le change, quelques jours plus tard. Comment rapprocher un versement des paiements de la console.",
+  "nav_title": "Versements et ventes",
+  "answer": "Votre prestataire vous verse vos ventes moins ses frais, les remboursements, les litiges et un éventuel change de devises, généralement quelques jours plus tard et par lots. PaymentHood ne touche jamais à l'argent : il répertorie chaque paiement, tous prestataires confondus, et le rapport de versements de chaque prestataire fournit le reste.",
+  "art_alt": "Les ventes, moins les frais, les remboursements et le change, donnent un versement plus petit",
+  "where_title": "Où passe la différence",
+  "where_1": "<strong>Frais</strong> : chaque prestataire prélève ses frais sur chaque paiement, ou une fois par mois.",
+  "where_2": "<strong>Remboursements et litiges</strong> : déduits de votre solde, et un litige s'accompagne souvent de frais.",
+  "where_3": "<strong>Change</strong> : les ventes réalisées dans une devise et versées dans une autre sont converties au taux du prestataire.",
+  "where_4": "<strong>Délais</strong> : un versement couvre des jours précédents, donc les ventes du jour arrivent dans un versement ultérieur.",
+  "where_5": "<strong>Réserves</strong> : un prestataire peut conserver une partie de vos ventes pendant un certain temps : voir <a href=\"/docs/payouts-on-hold/\">versements retenus</a>.",
+  "match_title": "Rapprocher un versement",
+  "match1_title": "Ouvrir le rapport de versements du prestataire",
+  "match1_text": "Il liste les paiements inclus dans le versement, chacun avec ses frais.",
+  "match2_title": "Retrouver les mêmes paiements dans la console",
+  "match2_text": "Ouvrez <strong>Payments</strong> et filtrez par <strong>Gateways</strong>, <strong>Begin</strong> et <strong>End</strong> ; le jour choisi dans End n'est pas inclus. <strong>Search</strong> trouve un paiement par votre numéro de commande, l'e-mail du payeur ou le montant, et par l'identifiant du prestataire avec PayPal, Braintree, Adyen et Authorize.net.",
+  "match3_title": "Expliquer le reste",
+  "match3_text": "Les paiements <strong>Captured</strong> sont vos ventes. Les paiements <strong>Refunded</strong> et <strong>Disputed</strong> expliquent l'argent repris, et le rapport du prestataire indique ses frais et le change.",
+  "currency_title": "Versé dans une autre devise",
+  "currency_text": "Si vous vendez en euros et que votre prestataire vous paie en dollars, chaque versement perd un peu au change. Demandez à votre prestataire un compte qui conserve ou verse des euros, ou ajoutez une passerelle en euros chez un prestataire qui verse en euros : PaymentHood envoie chaque paiement vers une passerelle dans sa propre devise.",
+  "export": "La console ne propose pas d'export : les rapports de vos prestataires font foi pour votre comptabilité."
+}

@@ -1,0 +1,23 @@
+{
+  "meta_title": "Por que seu repasse não bate com suas vendas",
+  "meta_description": "Seu provedor repassa suas vendas menos taxas, reembolsos, contestações e câmbio, dias depois. Como conciliar um repasse com os pagamentos do console.",
+  "nav_title": "Repasses x vendas",
+  "answer": "Seu provedor repassa suas vendas menos as taxas dele, os reembolsos, as contestações e qualquer câmbio, normalmente dias depois e em lotes. O PaymentHood nunca toca no dinheiro: ele lista todos os pagamentos de todos os seus provedores, e o relatório de repasses de cada provedor traz o resto.",
+  "art_alt": "Vendas, menos taxas, reembolsos e câmbio, resultam no repasse menor",
+  "where_title": "Para onde vai a diferença",
+  "where_1": "<strong>Taxas</strong>: cada provedor desconta a taxa dele de cada pagamento ou uma vez por mês.",
+  "where_2": "<strong>Reembolsos e contestações</strong>: descontados do seu saldo, uma contestação muitas vezes com uma taxa.",
+  "where_3": "<strong>Câmbio</strong>: vendas em uma moeda repassadas em outra são convertidas pela cotação do provedor.",
+  "where_4": "<strong>Prazos</strong>: um repasse cobre dias anteriores, então as vendas de hoje entram em um repasse posterior.",
+  "where_5": "<strong>Reservas</strong>: um provedor pode reter parte das suas vendas por um tempo: veja <a href=\"/docs/payouts-on-hold/\">repasses retidos</a>.",
+  "match_title": "Concilie um repasse",
+  "match1_title": "Abra o relatório de repasses do provedor",
+  "match1_text": "Ele lista os pagamentos do repasse, cada um com sua taxa.",
+  "match2_title": "Encontre os mesmos pagamentos no console",
+  "match2_text": "Abra <strong>Payments</strong> e filtre por <strong>Gateways</strong>, <strong>Begin</strong> e <strong>End</strong>; o próprio dia informado em End não é incluído. <strong>Search</strong> encontra um pagamento pelo número do seu pedido, pelo e-mail do pagador ou pelo valor e, com PayPal, Braintree, Adyen e Authorize.net, pelo ID do provedor.",
+  "match3_title": "Explique o restante",
+  "match3_text": "Pagamentos em <strong>Captured</strong> são suas vendas. Os que estão em <strong>Refunded</strong> e <strong>Disputed</strong> explicam o dinheiro descontado, e o relatório do provedor mostra as taxas e o câmbio dele.",
+  "currency_title": "Repasse em outra moeda",
+  "currency_text": "Se você vende em euros e seu provedor paga em dólares, todo repasse perde algo no câmbio. Peça ao seu provedor uma conta que mantenha ou repasse euros, ou adicione um gateway em euros com um provedor que repasse nessa moeda: o PaymentHood envia cada pagamento para um gateway na mesma moeda do pagamento.",
+  "export": "O console não exporta dados: os relatórios dos seus provedores são o registro para a sua contabilidade."
+}

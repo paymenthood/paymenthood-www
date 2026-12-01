@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="dDocsTitle">
+<title id="dDocsTitle">Three help pages stacked in steps, the last one ticked</title>
+<defs>
+  <linearGradient id="dDocsPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2763"/><stop offset="1" stop-color="#0e1431"/></linearGradient>
+  <linearGradient id="dDocsCard" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#2347c2" stop-opacity=".55"/><stop offset="1" stop-color="#18225a" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="dDocsSolid" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#2e5be0"/><stop offset="1" stop-color="#1a2a78"/></linearGradient>
+  <radialGradient id="dDocsAmbient" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#16a3fe" stop-opacity=".22"/><stop offset="1" stop-color="#16a3fe" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dDocsGlowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#23c99d" stop-opacity=".55"/><stop offset="1" stop-color="#23c99d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dDocsGlowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#16a3fe" stop-opacity=".55"/><stop offset="1" stop-color="#16a3fe" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dDocsGlowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6b81" stop-opacity=".5"/><stop offset="1" stop-color="#ff6b81" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dDocsGlowA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb547" stop-opacity=".5"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+  <pattern id="dDocsDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#b9d2f4" fill-opacity=".09"/></pattern>
+</defs>
+<rect width="600" height="450" rx="28" fill="url(#dDocsPlate)"/>
+<rect width="600" height="450" rx="28" fill="url(#dDocsDots)"/>
+<ellipse cx="300" cy="225" rx="260" ry="208" fill="url(#dDocsAmbient)"/>
+<path d="M70 400 C 160 400, 200 330, 270 300 S 420 190, 500 120" fill="none" stroke="#16a3fe" stroke-width="4" stroke-opacity=".7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/>
+<rect x="70" y="270" width="170" height="110" rx="18" fill="url(#dDocsCard)" stroke="#b9d2f4" stroke-opacity=".55" stroke-width="2.5"/>
+<rect x="90" y="294" width="70" height="10" rx="5.0" fill="#16a3fe" fill-opacity=".9"/>
+<rect x="90" y="320" width="124" height="8" rx="4.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="90" y="338" width="104" height="8" rx="4.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="90" y="356" width="84" height="8" rx="4.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="220" y="175" width="170" height="110" rx="18" fill="url(#dDocsCard)" stroke="#b9d2f4" stroke-opacity=".55" stroke-width="2.5"/>
+<rect x="240" y="199" width="70" height="10" rx="5.0" fill="#16a3fe" fill-opacity=".9"/>
+<rect x="240" y="225" width="124" height="8" rx="4.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="240" y="243" width="104" height="8" rx="4.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="240" y="261" width="84" height="8" rx="4.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="370" y="80" width="170" height="110" rx="18" fill="url(#dDocsSolid)" stroke="#b9d2f4" stroke-opacity=".55" stroke-width="2.5"/>
+<rect x="390" y="104" width="70" height="10" rx="5.0" fill="#23c99d" fill-opacity=".9"/>
+<rect x="390" y="130" width="124" height="8" rx="4.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="390" y="148" width="104" height="8" rx="4.0" fill="#b9d2f4" fill-opacity=".55"/>
+<rect x="390" y="166" width="84" height="8" rx="4.0" fill="#b9d2f4" fill-opacity=".55"/>
+<circle cx="530" cy="90" r="54.6" fill="url(#dDocsGlowG)"/>
+<circle cx="530" cy="90" r="26" fill="#0e1431" stroke="#23c99d" stroke-width="3.7"/>
+<path d="M519.6 90.9 L527.4 98.7 L541.3 82.2" fill="none" stroke="#23c99d" stroke-width="4.333333333333334" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

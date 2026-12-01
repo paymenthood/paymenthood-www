@@ -1,0 +1,31 @@
+---
+layout: none
+i18n: docs_order_still_pending
+nav_active: docs
+---
+{%- comment -%}
+  Help: Paid, but the order is still pending. Facts: the plugins' webhook and return paths (each re-reads the
+  payment), the console's payment card (Webhook card, Send webhooks again), GrayMint.Webhooks' retries (8 attempts
+  over about 28 hours, 15 seconds each), the 1-hour expiry. The frame and the parts are _includes/docs-*.html; the
+  rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='order-still-pending' %}
+
+          <h2 id="find">{% include docs-s.html k='find_title' %}</h2>
+          {% include docs-steps.html prefix='find' count=4 %}
+          <div class="info-box"><p>{% include docs-s.html k='hold' %}</p></div>
+
+          <h2 id="why">{% include docs-s.html k='why_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='why_1' %}</li>
+            <li>{% include docs-s.html k='why_2' %}</li>
+            <li>{% include docs-s.html k='why_3' %}</li>
+            <li>{% include docs-s.html k='why_4' %}</li>
+            <li>{% include docs-s.html k='why_5' %}</li>
+          </ul>
+          <p>{% include docs-s.html k='why_log' %}</p>
+
+          <h2 id="unpaid">{% include docs-s.html k='unpaid_title' %}</h2>
+          <p>{% include docs-s.html k='unpaid_text' %}</p>
+
+{% include docs-article-end.html related='payment-declined,payers-leave-checkout,test-your-checkout' %}

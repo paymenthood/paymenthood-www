@@ -1,5 +1,5 @@
-# Post authors for jekyll-seo-tag's BlogPosting. The company writes the blog, so its author is an
-# Organization, not a person named PaymentHood (posts get `author: PaymentHood` from _config.yml).
+# The site's author for jekyll-seo-tag: every page gets `author: PaymentHood` from _config.yml, and the company
+# is an Organization, not a person named PaymentHood.
 PaymentHood:
   name: PaymentHood
   type: Organization

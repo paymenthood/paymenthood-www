@@ -1,0 +1,52 @@
+---
+layout: none
+i18n: docs_pci_compliance
+nav_active: docs
+---
+{%- comment -%}
+  Help: PCI compliance for your store. Facts: the checkout (card fields served by the provider, or the provider's
+  page), direct entry off unless App:EnableDirectEntry, no card number stored. The frame and the parts are
+  _includes/docs-*.html; the rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='pci-compliance' %}
+
+          <h2 id="why">{% include docs-s.html k='why_title' %}</h2>
+          <p>{% include docs-s.html k='why_text' %}</p>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">{% include docs-s.html k='saq_h1' %}</th>
+                  <th scope="col">{% include docs-s.html k='saq_h2' %}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='saq_1_1' %}</th>
+                  <td>{% include docs-s.html k='saq_1_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='saq_2_1' %}</th>
+                  <td>{% include docs-s.html k='saq_2_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='saq_3_1' %}</th>
+                  <td>{% include docs-s.html k='saq_3_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='saq_4_1' %}</th>
+                  <td>{% include docs-s.html k='saq_4_2' %}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{% include docs-s.html k='why_ph' %}</p>
+
+          <h2 id="do">{% include docs-s.html k='do_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='do_1' %}</li>
+            <li>{% include docs-s.html k='do_2' %}</li>
+          </ul>
+          <p>{% include docs-s.html k='do_trust' %}</p>
+
+{% include docs-article-end.html related='test-your-checkout,stop-card-testing,payers-leave-checkout' %}

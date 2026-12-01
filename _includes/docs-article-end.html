@@ -1,0 +1,16 @@
+{%- comment -%}
+  Closes a help article that docs-article-start.html opened: its related articles and the way to us, then the menu,
+  which comes after the text in the page and on a phone, and beside it, on its left, from 992px.
+    include docs-article-end.html related='disputes,refunds'
+{%- endcomment -%}
+          {% include docs-related.html list=include.related %}
+        </article>
+        <div class="col-lg-3 order-lg-first">
+          {% include docs-nav.html %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}

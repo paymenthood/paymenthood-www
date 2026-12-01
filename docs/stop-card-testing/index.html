@@ -1,0 +1,34 @@
+---
+layout: none
+i18n: docs_stop_card_testing
+nav_active: docs
+---
+{%- comment -%}
+  Help: Stop card testing. Facts: the console's FraudPolicyCard (what can be edited), CustomerFraudTab (Blocked),
+  FraudPolicyService (the default policy's one rule), FraudActivitiesPage. The frame and the parts are
+  _includes/docs-*.html; the rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='stop-card-testing' %}
+
+          <h2 id="spot">{% include docs-s.html k='spot_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='spot_1' %}</li>
+            <li>{% include docs-s.html k='spot_2' %}</li>
+            <li>{% include docs-s.html k='spot_3' %}</li>
+            <li>{% include docs-s.html k='spot_4' %}</li>
+          </ul>
+          <p>{% include docs-s.html k='spot_text' %}</p>
+
+          <h2 id="console">{% include docs-s.html k='console_title' %}</h2>
+          {% include docs-steps.html prefix='set' count=2 %}
+          <p>{% include docs-s.html k='guests' %}</p>
+          <div class="info-box"><p>{% include docs-s.html k='rules_note' %}</p></div>
+
+          <h2 id="store">{% include docs-s.html k='store_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='store_1' %}</li>
+            <li>{% include docs-s.html k='store_2' %}</li>
+            <li>{% include docs-s.html k='store_3' %}</li>
+          </ul>
+
+{% include docs-article-end.html related='payment-declined,disputes,test-your-checkout' %}

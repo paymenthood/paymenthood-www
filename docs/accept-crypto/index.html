@@ -1,0 +1,64 @@
+---
+layout: none
+i18n: docs_accept_crypto
+nav_active: docs
+---
+{%- comment -%}
+  Help: Accept crypto payments. Facts: the Binance Pay, OxaPay, BitPay and P2Flux adapters (currencies, what the
+  merchant receives, refunds) and their status on the providers pages; Quidax on request. The frame and the parts
+  are _includes/docs-*.html; the rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='accept-crypto' %}
+
+          <h2 id="providers">{% include docs-s.html k='providers_title' %}</h2>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">{% include docs-s.html k='prov_h1' %}</th>
+                  <th scope="col">{% include docs-s.html k='prov_h2' %}</th>
+                  <th scope="col">{% include docs-s.html k='prov_h3' %}</th>
+                  <th scope="col">{% include docs-s.html k='prov_h4' %}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='prov_1_1' %}</th>
+                  <td>{% include docs-s.html k='prov_1_2' %}</td>
+                  <td>{% include docs-s.html k='prov_1_3' %}</td>
+                  <td>{% include docs-s.html k='prov_1_4' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='prov_2_1' %}</th>
+                  <td>{% include docs-s.html k='prov_2_2' %}</td>
+                  <td>{% include docs-s.html k='prov_2_3' %}</td>
+                  <td>{% include docs-s.html k='prov_2_4' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='prov_3_1' %}</th>
+                  <td>{% include docs-s.html k='prov_3_2' %}</td>
+                  <td>{% include docs-s.html k='prov_3_3' %}</td>
+                  <td>{% include docs-s.html k='prov_3_4' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='prov_4_1' %}</th>
+                  <td>{% include docs-s.html k='prov_4_2' %}</td>
+                  <td>{% include docs-s.html k='prov_4_3' %}</td>
+                  <td>{% include docs-s.html k='prov_4_4' %}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{% include docs-s.html k='quidax' %}</p>
+
+          <h2 id="setup">{% include docs-s.html k='setup_title' %}</h2>
+          {% include docs-steps.html prefix='setup' count=3 %}
+
+          <h2 id="know">{% include docs-s.html k='know_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='know_1' %}</li>
+            <li>{% include docs-s.html k='know_2' %}</li>
+            <li>{% include docs-s.html k='know_3' %}</li>
+          </ul>
+
+{% include docs-article-end.html related='refunds,match-payouts,not-at-checkout' %}

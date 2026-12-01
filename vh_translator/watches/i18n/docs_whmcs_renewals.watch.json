@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Automatic renewals in WHMCS",
+    "meta_description": "How PaymentHood charges WHMCS renewal invoices with a saved payment method, which providers can save one, and what happens when a renewal fails.",
+    "nav_title": "WHMCS renewals",
+    "answer": "PaymentHood's WHMCS module charges a due renewal invoice by itself, with the payment method the customer saved on an earlier payment. Stripe, Revolut, PayPal, Klarna and Authorize.net can save one. If the charge fails, the invoice stays unpaid and the customer has to pay it with your help.",
+    "art_alt": "A saved card charged again each month",
+    "how_title": "How it works",
+    "how1_title": "The customer saves a method",
+    "how1_text": "When an invoice has a recurring hosting product, PaymentHood's checkout offers <strong>Recurring Payment</strong> next to <strong>One-Time Payment</strong>. With Stripe or Revolut the card is saved with the payment; PayPal, Klarna and Authorize.net take the customer to the provider to agree.",
+    "how2_title": "WHMCS's cron charges the renewal",
+    "how2_text": "After each WHMCS cron run, the module charges every unpaid renewal invoice that is due and at least two hours old, with the customer's default saved method.",
+    "how3_title": "The invoice is paid",
+    "how3_text": "When the provider takes the payment, WHMCS records it and marks the invoice <strong>Paid</strong>.",
+    "cycle_alt": "A saved card, three monthly invoices, and the charge either paying the invoice or leaving it unpaid",
+    "cycle_caption": "The first payment saves the method. Each renewal is charged with it, and either pays the invoice or leaves it unpaid.",
+    "how_scope": "Only hosting products are renewed this way. Domain and addon invoices are left for the customer to pay. The console's <strong>Gateways</strong> list shows which of your gateways can save a method, in its <strong>Supports auto-pay</strong> column.",
+    "fails_title": "When a renewal fails",
+    "fails_text": "The invoice stays <strong>Unpaid</strong>, and WHMCS sends the customer your \"Invoice Payment Failed\" email. The module doesn't try again, and that invoice can no longer be paid online through PaymentHood: contact the customer and take the payment another way. The reason is on the payment in the console: see <a href=\"/docs/payment-declined/\">why a payment was declined</a>.",
+    "first": "Every other invoice is different: a first order's, a domain's or an addon's. When its payment fails, or the customer starts paying and lets it expire, WHMCS cancels the invoice and any pending order.",
+    "know_title": "Good to know",
+    "know_1": "A saved method belongs to the gateway it was saved with. Switch that gateway off while another in its currency is on, and each renewal charged with that method fails: the invoice stays <strong>Unpaid</strong> and can no longer be paid online through PaymentHood.",
+    "know_2": "Keep the WHMCS cron running: renewals are charged only when it runs.",
+    "know_3": "WooCommerce Subscriptions renewals and the Joomla stores' orders are not charged by PaymentHood: every payment there is made by the customer."
+  }
+}

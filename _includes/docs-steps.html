@@ -1,0 +1,17 @@
+{%- comment -%}
+  Numbered steps of a help article, from its strings <prefix>1_title and <prefix>1_text up to <prefix><count>_...:
+    include docs-steps.html prefix='step' count=4
+  A step without a _text string is its title alone.
+{%- endcomment -%}
+<ol class="docs-steps">
+    {%- for i in (1..include.count) %}
+    {%- capture docs_kt %}{{ include.prefix }}{{ i }}_title{% endcapture %}
+    {%- capture docs_kx %}{{ include.prefix }}{{ i }}_text{% endcapture %}
+    <li>
+        <h3>{% include docs-s.html k=docs_kt %}</h3>
+        {%- if t_en[docs_kx] %}
+        <p>{% include docs-s.html k=docs_kx %}</p>
+        {%- endif %}
+    </li>
+    {%- endfor %}
+</ol>

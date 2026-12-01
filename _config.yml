@@ -53,19 +53,6 @@ defaults:
     values:
       image: /assets/images/og-image.jpg
       author: PaymentHood
-  # Posts are the one content type with a Jekyll layout (_layouts/post.html);
-  # every other page is a standalone file with `layout: none`.
-  #
-  # `permalink` is set HERE and not at the top level of this file. A top-level
-  # `permalink:` key also rewrites *page* URLs, such as /404.html.
-  # Scoped to posts, it only affects posts.
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "post"
-      permalink: /blog/:title/
-      nav_active: blog
 
 # Build settings
 # No auto-excerpts, as VpnHood.www: seo-tag must never take a post's body as its description
@@ -85,7 +72,6 @@ sass:
 
 # GitHub Pages configuration
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
 

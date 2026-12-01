@@ -20,9 +20,9 @@ description: Code that verifies a PaymentHood webhook's signature in PHP, Node.j
         <div class="col-lg-3">
           {% include developer-nav.html %}
         </div>
-        <article class="col-lg-9 dev-article">
+        <article class="col-lg-9 doc-article">
 
-          <p class="dev-lead">Each sample checks a webhook's <code>webhook-signature</code> and <code>webhook-timestamp</code> with the app's signing secret, as <a href="/developer/webhooks/signing/#signature">Webhook signing</a> describes, using only the language's own library.</p>
+          <p class="doc-lead">Each sample checks a webhook's <code>webhook-signature</code> and <code>webhook-timestamp</code> with the app's signing secret, as <a href="/developer/webhooks/signing/#signature">Webhook signing</a> describes, using only the language's own library.</p>
           <p>Every sample was run against webhooks signed by the code PaymentHood sends its webhooks with, a secret made as PaymentHood makes an app's, and the <a href="/developer/webhooks/signing/#test-vector">test vector</a>. Each accepted the good ones, one 4 minutes late and one signed with two secrets, and refused a changed body, another app's secret, another <code>webhook-id</code>, one 6 minutes old and a signature cut short. They ran on PHP 8.3 and 8.4, Node.js 24, Python 3.12 and .NET 11. The use shown under each ran too, as a receiver on PHP's own server, Express, Flask and ASP.NET Core: each answered <code>200</code> to a signed webhook and <code>401</code> to the same one with its body changed.</p>
           <div class="info-box">
             <p>Give each the body exactly as it arrived. Read it before any JSON parsing: PHP's <code>file_get_contents('php://input')</code>, Express's <code>express.raw({ type: 'application/json' })</code> on the webhook's route, Flask's <code>request.get_data()</code>, or ASP.NET Core's request body read to its end.</p>

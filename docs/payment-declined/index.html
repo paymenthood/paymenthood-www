@@ -1,0 +1,64 @@
+---
+layout: none
+i18n: docs_payment_declined
+nav_active: docs
+---
+{%- comment -%}
+  Help: Why a payment was declined. Facts: the console's payment card (Last error, Firewall error, State logs),
+  TestProvider's message, the blocked customer's message. The frame and the parts are _includes/docs-*.html; the
+  rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='payment-declined' %}
+
+          <h2 id="find">{% include docs-s.html k='find_title' %}</h2>
+          <p>{% include docs-s.html k='find_text' %}</p>
+
+          <h2 id="reasons">{% include docs-s.html k='reasons_title' %}</h2>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">{% include docs-s.html k='why_h1' %}</th>
+                  <th scope="col">{% include docs-s.html k='why_h2' %}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='why_1_1' %}</th>
+                  <td>{% include docs-s.html k='why_1_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='why_2_1' %}</th>
+                  <td>{% include docs-s.html k='why_2_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='why_3_1' %}</th>
+                  <td>{% include docs-s.html k='why_3_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='why_4_1' %}</th>
+                  <td>{% include docs-s.html k='why_4_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='why_5_1' %}</th>
+                  <td>{% include docs-s.html k='why_5_2' %}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='why_6_1' %}</th>
+                  <td>{% include docs-s.html k='why_6_2' %}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{% include docs-s.html k='firewall' %}</p>
+
+          <h2 id="tell">{% include docs-s.html k='tell_title' %}</h2>
+          <p>{% include docs-s.html k='tell_text' %}</p>
+
+          <h2 id="many">{% include docs-s.html k='many_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='many_1' %}</li>
+            <li>{% include docs-s.html k='many_2' %}</li>
+          </ul>
+
+{% include docs-article-end.html related='stop-card-testing,payers-leave-checkout,order-still-pending' %}

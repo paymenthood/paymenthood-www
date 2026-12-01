@@ -2,9 +2,7 @@
 #
 # SCOPE (see .docs/seo-page-ownership.md): this page owns the DECISION - one
 # gateway or a layer above several. It must NOT redefine payment orchestration
-# (that belongs to /blog/what-is-payment-orchestration/, which also owns the
-# gateway-vs-orchestration comparison TABLE) and must NOT restate the capability
-# tour on /payment-orchestration/. Its job is the cost, risk and timing of the
+# or restate the capability tour, both of which belong to /payment-orchestration/. Its job is the cost, risk and timing of the
 # choice, and naming the real alternatives honestly.
 
 # faqs: copy in _data/i18n/en/payment_infrastructure_orchestration_vs_single_gateway.json (faqs.N.a, faqs.N.q)

@@ -1,0 +1,28 @@
+---
+layout: none
+i18n: docs_payers_leave_checkout
+nav_active: docs
+---
+{%- comment -%}
+  Help: Payers leave at the payment page. Facts: the checkout (Select Payment Method, Card, a provider gateway
+  redirects), card-form gateways (Stripe, Braintree, Revolut), Premium's checkout customization, the 1-hour expiry.
+  The frame and the parts are _includes/docs-*.html; the rules are .claude/rules/docs-pages.md.
+{%- endcomment -%}
+{% include docs-article-start.html slug='payers-leave-checkout' %}
+
+          <h2 id="see">{% include docs-s.html k='see_title' %}</h2>
+          <p>{% include docs-s.html k='see_text' %}</p>
+          {% include docs-figure.html img='payers-path' k='path' %}
+
+          <h2 id="help">{% include docs-s.html k='help_title' %}</h2>
+          <ul>
+            <li>{% include docs-s.html k='help_1' %}</li>
+            <li>{% include docs-s.html k='help_2' %}</li>
+            <li>{% include docs-s.html k='help_3' %}</li>
+            <li>{% include docs-s.html k='help_4' %}</li>
+          </ul>
+
+          <h2 id="bank">{% include docs-s.html k='bank_title' %}</h2>
+          <p>{% include docs-s.html k='bank_text' %}</p>
+
+{% include docs-article-end.html related='not-at-checkout,payment-declined,order-still-pending' %}
