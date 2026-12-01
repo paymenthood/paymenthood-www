@@ -141,13 +141,12 @@
     "billing_title": "Built for One-Time Checkout",
     "comparison_open_invoice": "[audience] pay open invoice",
     "grid_eyebrow": "Providers",
-    "grid_heading": "Set up a provider on [platform]",
-    "grid_desc": "Each guide covers the payment methods, currencies and setup steps for that provider on [platform].",
-    "grid_desc_request": "Each guide covers the payment methods, currencies and setup steps for that provider on [platform]. PaymentHood connects the ones marked available on request when you ask for them.",
-    "grid_methods_one": "[region] · [count] payment method",
-    "grid_methods": "[region] · [count] payment methods",
-    "grid_on_request": "Available on request",
-    "grid_details": "Details",
-    "grid_setup_guide": "Setup guide"
+    "grid_heading": "Payment providers for [platform]",
+    "grid_desc": "Every provider below works on [platform] through the same free plugin. Compare their regions, payment methods and currencies here; each name opens the provider's own page.",
+    "grid_desc_request": "Every provider below works on [platform] through the same free plugin. Compare their regions, payment methods and currencies here; each name opens the provider's own page. PaymentHood connects the ones marked available on request when you ask for them.",
+    "grid_methods_label": "Payment methods",
+    "grid_currencies": "Currencies",
+    "grid_renewals": "Automatic renewals",
+    "grid_on_request": "Available on request"
   }
 }
