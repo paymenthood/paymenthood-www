@@ -9,7 +9,7 @@
 
 # The parameters most operations share; an operation's own params below win over these.
 params:
-  appId: The app's id. A license has two apps, its sandbox app and its live app, each with its own id and keys.
+  appId: The app's id. An app made in the console has two, its sandbox app and its live app, each with its own id and keys.
   paymentId: The payment's id, from the answer that created it or a webhook.
   customerId: Your id for the customer, the <code>customerId</code> its payments named.
   paymentMethodId: The saved payment method's id, from the customer's payment methods.
