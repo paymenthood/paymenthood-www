@@ -1,0 +1,93 @@
+---
+layout: none
+title: Quick start
+description: From a new PaymentHood account to a first paid sandbox payment through the hosted payment page.
+---
+{%- comment -%}
+  English only, as every developer page (/developer/index.html says why). Every step was read from PaymentHood's code
+  and its console; change one only against them.
+{%- endcomment -%}
+{% include header-secondary.html %}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/developer.css' | relative_url }}">
+
+<main id="main-content" class="prose-links">
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3">
+          {% include developer-nav.html %}
+        </div>
+        <article class="col-lg-9 dev-article">
+
+          <p class="dev-lead">Six steps, all in a sandbox app: no provider account and no real money. You need a way to send an HTTP request, such as <code>curl</code>, and a browser.</p>
+
+          <h2 id="account"><span class="dev-step" aria-hidden="true">1</span>An account and a license</h2>
+          <p><a href="{{ site.signup_url }}">Create an account in the console</a>. On its home page, <strong>New license</strong> makes a license with a sandbox app and a live app. Open the <strong>Sandbox</strong> app: its settings page shows its <strong>App ID</strong>, which every path of the API names.</p>
+          <p>A new sandbox app has one gateway, <strong>Test Provider</strong>, which takes US dollars. Its payment page has an Approve and a Decline button, so this first payment needs no provider account.</p>
+
+          <h2 id="key"><span class="dev-step" aria-hidden="true">2</span>A key</h2>
+          <p>In the sandbox app, open <strong>Team</strong> and <strong>New API key</strong>. Name it, choose the <strong>Bot</strong> role, and copy the value the console shows once. Keep it on your server, never in a page or an app a buyer can read. Below, the app's id is <code>$APP_ID</code> and the key <code>$API_KEY</code>.</p>
+
+          <h2 id="create"><span class="dev-step" aria-hidden="true">3</span>Create a payment</h2>
+          <p>Your server creates the payment, with its own reference for the order and the amount read from its own records, never from the buyer's browser:</p>
+<pre class="code-block" tabindex="0"><code>curl -X POST "https://api.paymenthood.com/api/apps/$APP_ID/payments" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "referenceId": "order-1001",
+    "amount": 20.00,
+    "currency": "USD",
+    "autoCapture": true,
+    "registerAutoPayment": false,
+    "returnUrl": "https://shop.example.com/orders/1001",
+    "customerOrder": {
+      "customer": { "customerId": "customer-42", "email": "buyer@example.com" }
+    }
+  }'</code></pre>
+          <ul>
+            <li><code>amount</code> is in the currency's major unit: <code>20.00</code> is twenty dollars, not cents.</li>
+            <li><code>referenceId</code> is yours, at most 40 characters and unique in the app. Sending the same request again creates nothing: it answers with the payment that reference already has, so a retried request never makes a second payment.</li>
+            <li><code>autoCapture</code> true takes the money as soon as the payer's payment is authorized.</li>
+            <li><code>returnUrl</code> is where the checkout sends the payer when they are done, an <code>https</code> address.</li>
+            <li><code>customerId</code> is your id for the buyer; PaymentHood makes the customer on its first payment.</li>
+          </ul>
+          <p>The answer is <code>201</code> with the payment:</p>
+<pre class="code-block" tabindex="0"><code>{
+  "appId": "…",
+  "paymentId": 1001,
+  "paymentState": "Created",
+  "paymentStateId": 1,
+  "amount": 20.00,
+  "referenceId": "order-1001",
+  "currency": "USD",
+  "autoCapture": true,
+  "redirectUrl": "https://…/pay?appId=…&amp;paymentKey=…",
+  …
+}</code></pre>
+          <p>Keep <code>paymentId</code> with your order.</p>
+
+          <h2 id="pay"><span class="dev-step" aria-hidden="true">4</span>Pay</h2>
+          <p>Send the buyer's browser to <code>redirectUrl</code>, PaymentHood's hosted payment page. Open it yourself now: choose the Test Provider, then <strong>Approve Payment</strong> on its page. The checkout shows the result, with the way back to your <code>returnUrl</code>.</p>
+          <p>Coming back to the return address proves nothing: anyone can open it. The next step is what tells you the payment is paid.</p>
+
+          <h2 id="read"><span class="dev-step" aria-hidden="true">5</span>Read the payment back</h2>
+<pre class="code-block" tabindex="0"><code>curl "https://api.paymenthood.com/api/apps/$APP_ID/payments/1001" \
+  -H "Authorization: Bearer $API_KEY"</code></pre>
+          <p>Its <code>paymentState</code> is now <code>Captured</code>: the money is taken. By your reference, <code>GET /api/apps/$APP_ID/payments/referenceId:order-1001</code> answers the same. Mark the order paid on <code>Captured</code> only; <a href="/developer/payments/#states">a payment's states</a> says what the others mean. A payment you leave unpaid closes as <code>Failed</code> 15 minutes after its last change.</p>
+
+          <h2 id="webhook"><span class="dev-step" aria-hidden="true">6</span>Hear of it by webhook</h2>
+          <p>Your server should not have to ask. Add <code>"webhookUrl": "https://shop.example.com/paymenthood/webhook"</code> to the payment, or set the app's webhook address on its settings page in the console, and PaymentHood posts to it when the payment is captured, fails, is refunded or disputed:</p>
+<pre class="code-block" tabindex="0"><code>{"payment":{"paymentId":1001,"paymentState":"Captured","paymentStateId":7,"referenceId":"order-1001","eventType":"paymentStateChanged"}}</code></pre>
+          <p>Your receiver checks the signature with the app's signing secret, reads the payment back as in step 5, updates the order from what it reads, and answers <code>200</code>. The address must be public and <code>https</code>: PaymentHood delivers to no other. <a href="/developer/webhooks/signing/">Webhook signing</a> has the headers, the algorithm and where the secret comes from, and <a href="/developer/webhooks/verification-samples/">the samples</a> have the check in four languages.</p>
+
+          <h2 id="live">Going live</h2>
+          <p>Add your providers' live accounts as gateways of the live app in the console, make a key of the live app, and use the live app's id and key. Nothing else changes: the address, the requests and the webhooks are the same.</p>
+
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}

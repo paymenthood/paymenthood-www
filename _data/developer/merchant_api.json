@@ -1,0 +1,3447 @@
+{
+  "title": "payment",
+  "version": "1.0.0",
+  "openapi": "3.2.0",
+  "groups": [
+    {
+      "name": "Payments",
+      "operations": [
+        {
+          "id": "Payments_CreatePayment",
+          "method": "POST",
+          "path": "/api/apps/{appId}/payments",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": {
+            "type": "CreatePaymentRequest",
+            "ref": "CreatePaymentRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "201",
+              "type": "PaymentResult",
+              "ref": "PaymentResult"
+            }
+          ]
+        },
+        {
+          "id": "Payments_CreateByHostedPage",
+          "method": "POST",
+          "path": "/api/apps/{appId}/payments/hosted-page",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": {
+            "type": "PaymentCreateByHostedPageRequest",
+            "ref": "PaymentCreateByHostedPageRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "201",
+              "type": "Payment",
+              "ref": "Payment"
+            }
+          ]
+        },
+        {
+          "id": "Payments_CreateByProviderHostedPage",
+          "method": "POST",
+          "path": "/api/apps/{appId}/payments/provider-hosted-page",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": {
+            "type": "PaymentCreateByProviderHostedPageRequest",
+            "ref": "PaymentCreateByProviderHostedPageRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "201",
+              "type": "Payment",
+              "ref": "Payment"
+            }
+          ]
+        },
+        {
+          "id": "Payments_CreateByAutoPayment",
+          "method": "POST",
+          "path": "/api/apps/{appId}/payments/auto-payment",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": {
+            "type": "CreateByAutoPaymentRequest",
+            "ref": "CreateByAutoPaymentRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "200",
+              "type": "Payment",
+              "ref": "Payment"
+            }
+          ]
+        },
+        {
+          "id": "Payments_Get",
+          "method": "GET",
+          "path": "/api/apps/{appId}/payments/{paymentId}",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "paymentId",
+              "in": "path",
+              "type": "integer (int64)",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Payment",
+              "ref": "Payment"
+            }
+          ]
+        },
+        {
+          "id": "Payments_GetByReferenceId",
+          "method": "GET",
+          "path": "/api/apps/{appId}/payments/referenceId:{referenceId}",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "referenceId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Payment",
+              "ref": "Payment"
+            }
+          ]
+        },
+        {
+          "id": "Payments_Capture",
+          "method": "POST",
+          "path": "/api/apps/{appId}/payments/{paymentId}/capture",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "paymentId",
+              "in": "path",
+              "type": "integer (int64)",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Payment",
+              "ref": "Payment"
+            }
+          ]
+        },
+        {
+          "id": "Payments_Cancel",
+          "method": "POST",
+          "path": "/api/apps/{appId}/payments/{paymentId}/cancel",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "paymentId",
+              "in": "path",
+              "type": "integer (int64)",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Payment",
+              "ref": "Payment"
+            }
+          ]
+        },
+        {
+          "id": "Payments_Refund",
+          "method": "POST",
+          "path": "/api/apps/{appId}/payments/{paymentId}/refund",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "paymentId",
+              "in": "path",
+              "type": "integer (int64)",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "description",
+              "in": "query",
+              "type": "string",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "otpCode",
+              "in": "query",
+              "type": "string",
+              "ref": null,
+              "required": false,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Payment",
+              "ref": "Payment"
+            }
+          ]
+        },
+        {
+          "id": "Payments_Recheck",
+          "method": "POST",
+          "path": "/api/apps/{appId}/payments/{paymentId}/recheck",
+          "group": "Payments",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "paymentId",
+              "in": "path",
+              "type": "integer (int64)",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Payment",
+              "ref": "Payment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "operations": [
+        {
+          "id": "Customers_Create",
+          "method": "POST",
+          "path": "/api/apps/{appId}/customers",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": {
+            "type": "CreateCustomerRequest",
+            "ref": "CreateCustomerRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "201",
+              "type": "Customer",
+              "ref": "Customer"
+            }
+          ]
+        },
+        {
+          "id": "Customers_Get",
+          "method": "GET",
+          "path": "/api/apps/{appId}/customers/{customerId}",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Customer",
+              "ref": "Customer"
+            }
+          ]
+        },
+        {
+          "id": "Customers_List",
+          "method": "GET",
+          "path": "/api/apps/{appId}/customers",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "searchCriteria",
+              "in": "query",
+              "type": "string",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "isBlocked",
+              "in": "query",
+              "type": "boolean",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "fraudPolicyId",
+              "in": "query",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "isCheckAccountBalanceActivated",
+              "in": "query",
+              "type": "boolean",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "pageNumber",
+              "in": "query",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "pageSize",
+              "in": "query",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "hitFraudPolicyId",
+              "in": "query",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "hitFraudRuleId",
+              "in": "query",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "hitBeginTime",
+              "in": "query",
+              "type": "string (date-time)",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "hitEndTime",
+              "in": "query",
+              "type": "string (date-time)",
+              "ref": null,
+              "required": false,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Customer[]",
+              "ref": "Customer"
+            }
+          ]
+        },
+        {
+          "id": "Customers_UpdateCustomer",
+          "method": "PATCH",
+          "path": "/api/apps/{appId}/customers/{customerId}",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": {
+            "type": "UpdateCustomerRequest",
+            "ref": "UpdateCustomerRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "200",
+              "type": "Customer",
+              "ref": "Customer"
+            }
+          ]
+        },
+        {
+          "id": "Customers_GetCustomerPanelLink",
+          "method": "GET",
+          "path": "/api/apps/{appId}/customers/{customerId}/panel-link",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerPanelLinkAccessType",
+              "in": "query",
+              "type": "CustomerPanelLinkAccessType",
+              "ref": "CustomerPanelLinkAccessType",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "customerPanelPaymentMethodVerificationType",
+              "in": "query",
+              "type": "PaymentMethodVerificationType",
+              "ref": "PaymentMethodVerificationType",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "addElectronicCheckWithoutVerification",
+              "in": "query",
+              "type": "boolean",
+              "ref": null,
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "connectBankAccount",
+              "in": "query",
+              "type": "boolean",
+              "ref": null,
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "unauthorizedRedirectUrl",
+              "in": "query",
+              "type": "string (uri)",
+              "ref": null,
+              "required": false,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "string (uri)",
+              "ref": null
+            }
+          ]
+        },
+        {
+          "id": "Customers_GetCustomerPaymentMethods",
+          "method": "GET",
+          "path": "/api/apps/{appId}/customers/{customerId}/payment-methods",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "onlyVerifiedPaymentMethods",
+              "in": "query",
+              "type": "boolean",
+              "ref": null,
+              "required": false,
+              "default": "false"
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "PaymentMethod[]",
+              "ref": "PaymentMethod"
+            }
+          ]
+        },
+        {
+          "id": "Customers_GetCustomerPaymentMethod",
+          "method": "GET",
+          "path": "/api/apps/{appId}/customers/{customerId}/payment-method/{paymentMethodId}",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "paymentMethodId",
+              "in": "path",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "PaymentMethod",
+              "ref": "PaymentMethod"
+            }
+          ]
+        },
+        {
+          "id": "External_GetCustomerPaymentMethodsEx",
+          "method": "GET",
+          "path": "/api/apps/{appId}/customers/{customerId}/payment-methods-ex",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "profileId",
+              "in": "query",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "PaymentMethod[]",
+              "ref": "PaymentMethod"
+            }
+          ]
+        },
+        {
+          "id": "Customers_SetDefaultPaymentMethod",
+          "method": "POST",
+          "path": "/api/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}/set-default",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "paymentMethodId",
+              "in": "path",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "PaymentMethod",
+              "ref": "PaymentMethod"
+            }
+          ]
+        },
+        {
+          "id": "Customers_RemovePaymentMethod",
+          "method": "DELETE",
+          "path": "/api/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "paymentMethodId",
+              "in": "path",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": null,
+              "ref": null
+            }
+          ]
+        },
+        {
+          "id": "Customers_RemoveAutoPayment",
+          "method": "DELETE",
+          "path": "/api/apps/{appId}/customers/{customerId}/auto-payments/{customerAutomaticProfileId}",
+          "group": "Customers",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "customerAutomaticProfileId",
+              "in": "path",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": true,
+              "default": null
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Customer",
+              "ref": "Customer"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "id": "Payments_Unhold",
+      "method": "POST",
+      "path": "/api/apps/{appId}/payments/{paymentId}/unhold"
+    },
+    {
+      "id": "Authentication_GetCurrentUser",
+      "method": "GET",
+      "path": "/api/authentication/current"
+    },
+    {
+      "id": "Authentication_SignOutAll",
+      "method": "POST",
+      "path": "/api/authentication/current/signout-all"
+    },
+    {
+      "id": "Authentication_SignIn",
+      "method": "POST",
+      "path": "/api/authentication/signin"
+    },
+    {
+      "id": "Authentication_SignUp",
+      "method": "POST",
+      "path": "/api/authentication/signup"
+    },
+    {
+      "id": "Authentication_RefreshToken",
+      "method": "POST",
+      "path": "/api/authentication/refresh-token"
+    }
+  ],
+  "types": [
+    {
+      "name": "AppSummary",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "appId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "friendlyName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "checkoutSlogan1",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "checkoutSlogan2",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "logo",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "checkoutColor",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "isSandbox",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "hasAppliance",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "isWhiteLabel",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "AutoPayment",
+      "kind": "enum",
+      "values": [
+        "None",
+        "Register",
+        "Use"
+      ],
+      "fields": []
+    },
+    {
+      "name": "AutoPayPaymentMethodType",
+      "kind": "enum",
+      "values": [
+        "CreditCard",
+        "ElectronicCheck"
+      ],
+      "fields": []
+    },
+    {
+      "name": "CardType",
+      "kind": "enum",
+      "values": [
+        "Credit",
+        "Debit"
+      ],
+      "fields": []
+    },
+    {
+      "name": "CreateByAutoPaymentRequest",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "referenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "autoCapture",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentMethodProviderProfileId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "paymentMethodId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "paymentMethodType",
+          "type": "AutoPayPaymentMethodType",
+          "ref": "AutoPayPaymentMethodType",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "fraudPolicyId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "webhookUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "customerOrder",
+          "type": "CustomerOrder",
+          "ref": "CustomerOrder",
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "CreateCustomerRequest",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "fraudPolicyId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "firstName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "lastName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "mobileNumber",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "CreatePaymentRequest",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "referenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "currency",
+          "type": "PaymentProviderCurrency",
+          "ref": "PaymentProviderCurrency",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "customerOrder",
+          "type": "CustomerOrder",
+          "ref": "CustomerOrder",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "returnUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "webhookUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "autoCapture",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "expirationTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "fraudPolicyId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "registerAutoPayment",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "CreditCardPayProcess",
+      "kind": "enum",
+      "values": [
+        "PayByCreditCard",
+        "PayByProviderIntent",
+        "PayBy3DSecure"
+      ],
+      "fields": []
+    },
+    {
+      "name": "Customer",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "mobileNumber",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "firstName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "lastName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "app",
+          "type": "AppSummary",
+          "ref": "AppSummary",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "isBlocked",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "fraudPolicyId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "lastAffectedCheckPolicyTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "payPalAcceptedEmail",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "isCheckAccountBalanceActivated",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "createdTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "CustomerOrder",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "customer",
+          "type": "OrderCustomer",
+          "ref": "OrderCustomer",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "orderId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "customId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "amount",
+          "type": "OrderAmount",
+          "ref": "OrderAmount",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "OrderItem[]",
+          "ref": "OrderItem",
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "CustomerPanelLinkAccessType",
+      "kind": "enum",
+      "values": [
+        "CreditCard",
+        "ElectronicCheck",
+        "All"
+      ],
+      "fields": []
+    },
+    {
+      "name": "Dispute",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "disputeId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "orderId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "outcome",
+          "type": "DisputeOutcome",
+          "ref": "DisputeOutcome",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "amount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "createdTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "fundsWithdrawnAmount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "fundsReinstatedAmount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "fundsCurrency",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "DisputeOutcome",
+      "kind": "enum",
+      "values": [
+        "Open",
+        "Won",
+        "Lost",
+        "Closed"
+      ],
+      "fields": []
+    },
+    {
+      "name": "ElectronicCheckAccountType",
+      "kind": "enum",
+      "values": [
+        "Checking",
+        "Savings"
+      ],
+      "fields": []
+    },
+    {
+      "name": "FeeCalculationDetail",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "initialFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "percentageFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "percentageAmount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "totalFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "baseAmount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "FraudStatus",
+      "kind": "enum",
+      "values": [
+        "Unknown",
+        "Verified",
+        "RuleViolated",
+        "Suspicious",
+        "Fraudulent",
+        "Ignored"
+      ],
+      "fields": []
+    },
+    {
+      "name": "InternationalPhone",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "countryCode",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "phoneNumber",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "OrderAmount",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "total",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "handling",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "insurance",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "discount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "shipping",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "shippingDiscount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "totalTax",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "OrderCustomer",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentCustomerId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "accountCreatedTime",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "firstName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "lastName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "phoneNumber",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "internationalPhone",
+          "type": "InternationalPhone",
+          "ref": "InternationalPhone",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "mobileNumber",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "OrderItem",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "amount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "tax",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "sku",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "category",
+          "type": "OrderItemCategory",
+          "ref": "OrderItemCategory",
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "OrderItemCategory",
+      "kind": "enum",
+      "values": [
+        "DigitalGoods",
+        "PhysicalGoods"
+      ],
+      "fields": []
+    },
+    {
+      "name": "PatchOfBoolean",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "value",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PatchOfInteger",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "value",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PatchOfString",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PayablePaymentMethodVerificationType",
+      "kind": "enum",
+      "values": [
+        "CreditCard",
+        "ElectronicCheck",
+        "All"
+      ],
+      "fields": []
+    },
+    {
+      "name": "Payer",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "firstName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "lastName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "fullName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "ip",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "postalCode",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "addressLine1",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PayInfo",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "providerReferenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "authorizeId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "captureId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "providerFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "paymentProfile",
+          "type": "PaymentProfile",
+          "ref": "PaymentProfile",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "payer",
+          "type": "Payer",
+          "ref": "Payer",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "card",
+          "type": "ProviderCard",
+          "ref": "ProviderCard",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "disputeInfo",
+          "type": "Dispute",
+          "ref": "Dispute",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "refundInfo",
+          "type": "RefundInfo",
+          "ref": "RefundInfo",
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Payment",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "appId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentId",
+          "type": "integer (int64)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentState",
+          "type": "PaymentState",
+          "ref": "PaymentState",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentStateId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "capturedAmount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "referenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "lastError",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "firewallError",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "returnUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "webhookUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "intentData",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "redirectUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "autoCapture",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentKey",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "fraudPolicyId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "fraudPolicyName",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "expirationTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "PaymentProviderCurrency",
+          "ref": "PaymentProviderCurrency",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentFlow",
+          "type": "PaymentFlow",
+          "ref": "PaymentFlow",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "autoPayment",
+          "type": "AutoPayment",
+          "ref": "AutoPayment",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "hasProviderInfo",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "createdTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "fraudStatus",
+          "type": "FraudStatus",
+          "ref": "FraudStatus",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentProfiles",
+          "type": "PaymentProfile[]",
+          "ref": "PaymentProfile",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "payInfo",
+          "type": "PayInfo",
+          "ref": "PayInfo",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "customerOrder",
+          "type": "CustomerOrder",
+          "ref": "CustomerOrder",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "paymentMethodProviderProfileId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "paymentMethodId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "canUnhold",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "canRefund",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "canCaptured",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "canCancel",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "checkBalancePolicy",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "currentBalance",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "payablePaymentMethodVerificationType",
+          "type": "PayablePaymentMethodVerificationType",
+          "ref": "PayablePaymentMethodVerificationType",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "customerPanelPaymentMethodVerificationType",
+          "type": "PaymentMethodVerificationType",
+          "ref": "PaymentMethodVerificationType",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "showAvailablePaymentMethodsInCheckout",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "canMarkAsDispute",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "canMarkAsRefund",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "canRecheck",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "canGetPaymentLinkInfo",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "canGetRawInfo",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "canGetLogDetails",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "payerIp",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "rejectedTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "ignoredFirewallProviderUnavailability",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "feeBreakdown",
+          "type": "PaymentFeeBreakdown",
+          "ref": "PaymentFeeBreakdown",
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "extendedInfo",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PaymentCreateByHostedPageRequest",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "referenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "returnUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "webhookUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "autoCapture",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentProfiles",
+          "type": "integer (int32)[]",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "PaymentProviderCurrency",
+          "ref": "PaymentProviderCurrency",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "registerAutoPayment",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "fraudPolicyId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "expirationTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "checkoutMethods",
+          "type": "string[]",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "showPayRecurringInCheckout",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "customerOrder",
+          "type": "CustomerOrder",
+          "ref": "CustomerOrder",
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PaymentCreateByProviderHostedPageRequest",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "referenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "returnUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "webhookUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "autoCapture",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentProfileId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "currency",
+          "type": "PaymentProviderCurrency",
+          "ref": "PaymentProviderCurrency",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "registerAutoPayment",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "fraudPolicyId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "expirationTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "checkPaymentMethodVerification",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "customerOrder",
+          "type": "CustomerOrder",
+          "ref": "CustomerOrder",
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PaymentFeeBreakdown",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "totalAmount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "netAmount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "appFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "providerFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "appFeeDetail",
+          "type": "FeeCalculationDetail",
+          "ref": "FeeCalculationDetail",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "providerFeeDetail",
+          "type": "FeeCalculationDetail",
+          "ref": "FeeCalculationDetail",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "PaymentProviderCurrency",
+          "ref": "PaymentProviderCurrency",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "isProviderFeeActual",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PaymentFlow",
+      "kind": "enum",
+      "values": [
+        "HostedPage",
+        "Redeem"
+      ],
+      "fields": []
+    },
+    {
+      "name": "PaymentMethod",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "paymentMethodId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentMethodType",
+          "type": "PaymentMethodType",
+          "ref": "PaymentMethodType",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentMethodTypeId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentMethodNumber",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "isDefault",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "accountType",
+          "type": "ElectronicCheckAccountType",
+          "ref": "ElectronicCheckAccountType",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "verifiedTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "blockedTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "verificationState",
+          "type": "PaymentMethodVerificationState",
+          "ref": "PaymentMethodVerificationState",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentMethodAddCategory",
+          "type": "PaymentMethodAddCategory",
+          "ref": "PaymentMethodAddCategory",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentMethodAddMode",
+          "type": "PaymentMethodAddMode",
+          "ref": "PaymentMethodAddMode",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "paymentMethodVerificationType",
+          "type": "PaymentMethodVerificationType",
+          "ref": "PaymentMethodVerificationType",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "nickname",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "bank",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "providerProfiles",
+          "type": "PaymentMethodProviderProfile[]",
+          "ref": "PaymentMethodProviderProfile",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "balanceCheckServiceActivatedTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "balanceCheckLoginRequiredTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "needToReAuthorizeByPlaid",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "canSetAsDefault",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PaymentMethodAddCategory",
+      "kind": "enum",
+      "values": [
+        "CreditCard",
+        "ElectronicCheck"
+      ],
+      "fields": []
+    },
+    {
+      "name": "PaymentMethodAddMode",
+      "kind": "enum",
+      "values": [
+        "Direct",
+        "ClientSideIntent",
+        "None",
+        "Plaid",
+        "RedirectToProvider",
+        "InitialPaymentWithTokenization",
+        "AfterPayWithoutTokenization",
+        "InitialProviderIntentPaymentWithTokenization",
+        "RedirectToProviderByFormData"
+      ],
+      "fields": []
+    },
+    {
+      "name": "PaymentMethodProviderProfile",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "paymentMethodProviderProfileId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "profileId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentMethodId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "profileName",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "provider",
+          "type": "PaymentProviderType",
+          "ref": "PaymentProviderType",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "iconUri1",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "iconUri2",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PaymentMethodType",
+      "kind": "enum",
+      "values": [
+        "CreditCard",
+        "ElectronicCheck",
+        "Crypto",
+        "Paypal"
+      ],
+      "fields": []
+    },
+    {
+      "name": "PaymentMethodVerificationState",
+      "kind": "enum",
+      "values": [
+        "Verified",
+        "SendVerificationPayments",
+        "ReadyToConfirm",
+        "HostedProvider"
+      ],
+      "fields": []
+    },
+    {
+      "name": "PaymentMethodVerificationType",
+      "kind": "enum",
+      "values": [
+        "MicroDeposit",
+        "AutoVerification"
+      ],
+      "fields": []
+    },
+    {
+      "name": "PaymentProfile",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "paymentProfileId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentProvider",
+          "type": "PaymentProvider",
+          "ref": "PaymentProvider",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "currency",
+          "type": "PaymentProviderCurrency",
+          "ref": "PaymentProviderCurrency",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentProfileName",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "providerFlow",
+          "type": "ProviderFlow",
+          "ref": "ProviderFlow",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentMethodTypeString",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "paymentMethodType",
+          "type": "PaymentMethodType",
+          "ref": "PaymentMethodType",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "paymentMethodAddCategory",
+          "type": "PaymentMethodAddCategory",
+          "ref": "PaymentMethodAddCategory",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "creditCardPayProcess",
+          "type": "CreditCardPayProcess",
+          "ref": "CreditCardPayProcess",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "providerInitialFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "providerPercentageFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "appInitialFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "appPercentageFee",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PaymentProvider",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "provider",
+          "type": "PaymentProviderType",
+          "ref": "PaymentProviderType",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "iconUri1",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "iconUri2",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": true
+        },
+        {
+          "name": "providerConfigFormat",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "isSupportTokenizationPayment",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "currencies",
+          "type": "PaymentProviderCurrency[]",
+          "ref": "PaymentProviderCurrency",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "isOnRequest",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "requestedTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PaymentProviderCurrency",
+      "kind": "enum",
+      "values": [
+        "USD",
+        "AED",
+        "EUR",
+        "AUD",
+        "CAD",
+        "CZK",
+        "DKK",
+        "HUF",
+        "MXN",
+        "NZD",
+        "NOK",
+        "PLN",
+        "RON",
+        "SEK",
+        "CHF",
+        "GBP",
+        "BDT",
+        "INR",
+        "MYR",
+        "SGD",
+        "SAR",
+        "THB",
+        "QAR",
+        "NGN",
+        "GHS",
+        "KES",
+        "ZAR"
+      ],
+      "fields": []
+    },
+    {
+      "name": "PaymentProviderType",
+      "kind": "enum",
+      "values": [
+        "JpMorgan",
+        "PayPal",
+        "PayTabs",
+        "Amazon",
+        "TapAed",
+        "Braintree",
+        "Tron",
+        "BitPay",
+        "Binance",
+        "JpMorganElectronicCheck",
+        "Stripe",
+        "Adyen",
+        "Crypto",
+        "Oxapay",
+        "Revolut",
+        "TapUsd",
+        "AuthorizeNet",
+        "Klarna",
+        "TwoCheckout",
+        "Tpay",
+        "Razorpay",
+        "Test",
+        "SslCommerz",
+        "Paystack",
+        "Monnify",
+        "Kuda",
+        "PalmPay",
+        "OPay",
+        "Quidax",
+        "Moniepoint",
+        "Interswitch",
+        "SeerBit",
+        "Fincra",
+        "Paga",
+        "Flutterwave",
+        "Pesapal",
+        "Ozow",
+        "PayFast",
+        "Stitch",
+        "Dpo",
+        "Zapper",
+        "SnapScan",
+        "CcBill",
+        "Bizum",
+        "Ideal",
+        "Bancontact",
+        "HiPin",
+        "StripeAliPay",
+        "NexiXPay",
+        "P2Flux",
+        "Klasha",
+        "GatePay"
+      ],
+      "fields": []
+    },
+    {
+      "name": "PaymentResult",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "appId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentId",
+          "type": "integer (int64)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentState",
+          "type": "PaymentState",
+          "ref": "PaymentState",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentStateId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "capturedAmount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "referenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "currency",
+          "type": "PaymentProviderCurrency",
+          "ref": "PaymentProviderCurrency",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "autoCapture",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "returnUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "webhookUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "redirectUrl",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "expirationTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "createdTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "paymentFlow",
+          "type": "PaymentFlow",
+          "ref": "PaymentFlow",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "autoPayment",
+          "type": "AutoPayment",
+          "ref": "AutoPayment",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "fraudStatus",
+          "type": "FraudStatus",
+          "ref": "FraudStatus",
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "fraudPolicyId",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "payerIp",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "lastError",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "firewallError",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "rejectedTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "payInfo",
+          "type": "PayInfo",
+          "ref": "PayInfo",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "customerOrder",
+          "type": "CustomerOrder",
+          "ref": "CustomerOrder",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "feeBreakdown",
+          "type": "PaymentFeeBreakdown",
+          "ref": "PaymentFeeBreakdown",
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PaymentState",
+      "kind": "enum",
+      "values": [
+        "Reserved0",
+        "Created",
+        "Reserved2",
+        "Authorized",
+        "Authorizing",
+        "Approved",
+        "Capturing",
+        "Captured",
+        "Failed",
+        "Disputed",
+        "SaleInProgress",
+        "ProviderAuthorizedHold",
+        "Cancelling",
+        "CapturedHold",
+        "Refunded",
+        "Refunding"
+      ],
+      "fields": []
+    },
+    {
+      "name": "ProviderCard",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "cardNumber",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "cardType",
+          "type": "CardType",
+          "ref": "CardType",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "cardBrand",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "cardExpiryMonth",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "cardExpiryYear",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ProviderFlow",
+      "kind": "enum",
+      "values": [
+        "HostedPage",
+        "CreditCard",
+        "ElectronicCheck"
+      ],
+      "fields": []
+    },
+    {
+      "name": "RefundInfo",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "refundedAmount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "isFullyRefunded",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "refunds",
+          "type": "RefundItem[]",
+          "ref": "RefundItem",
+          "nullable": false,
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "RefundItem",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "refundId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number (decimal)",
+          "ref": null,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "createdTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "UpdateCustomerRequest",
+      "kind": "object",
+      "values": [],
+      "fields": [
+        {
+          "name": "isBlocked",
+          "type": "PatchOfBoolean",
+          "ref": "PatchOfBoolean",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "fraudPolicyId",
+          "type": "PatchOfInteger",
+          "ref": "PatchOfInteger",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "firstName",
+          "type": "PatchOfString",
+          "ref": "PatchOfString",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "lastName",
+          "type": "PatchOfString",
+          "ref": "PatchOfString",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "email",
+          "type": "PatchOfString",
+          "ref": "PatchOfString",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "mobile",
+          "type": "PatchOfString",
+          "ref": "PatchOfString",
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "payPalAcceptedEmail",
+          "type": "PatchOfString",
+          "ref": "PatchOfString",
+          "nullable": true,
+          "required": false
+        }
+      ]
+    }
+  ]
+}

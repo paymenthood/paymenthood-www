@@ -143,7 +143,7 @@ generic prompt is not enough.
 PaymentHood publishes ready-made prompts for six groups of AI builders and coding
 agents, each stating the rules above for that tool and written against the real API.
 They are on the [AI builders page](/integrations/ai-builders/), next to the
-documentation at <a href="https://docs.paymenthood.com/" target="_blank" rel="noopener">docs.paymenthood.com<span class="visually-hidden"> (opens in new tab)</span></a>
+documentation at <a href="/developer/">www.paymenthood.com/developer</a>
 that they are built from. Run any of them in sandbox first: a prompt makes the first
 draft better, and it does not replace a test payment.
 

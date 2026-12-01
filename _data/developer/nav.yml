@@ -1,0 +1,14 @@
+# The developer pages' menu (_includes/developer-nav.html), in reading order. English only, as every page of
+# /developer/ (.claude/rules/translations.md).
+- url: /developer/
+  title: Overview
+- url: /developer/quickstart/
+  title: Quick start
+- url: /developer/payments/
+  title: Payments
+- url: /developer/webhooks/signing/
+  title: Webhook signing
+- url: /developer/webhooks/verification-samples/
+  title: Verification samples
+- url: /developer/api/
+  title: API reference

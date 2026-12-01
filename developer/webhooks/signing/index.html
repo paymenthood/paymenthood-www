@@ -1,0 +1,133 @@
+---
+layout: none
+title: Webhook signing
+description: What PaymentHood posts to your webhook address, how each webhook is signed, and how it is delivered and retried.
+---
+{%- comment -%}
+  English only, as every developer page (/developer/index.html says why). Read from PaymentHood's code
+  (PaymentUpdaterService, PaymentWebhookSubscribers, PaymentWebhookSignature, WebhookSigningSecrets) and from
+  GrayMint.Webhooks, which signs and delivers them. The test vector is made by GrayMint.Webhooks' own signing code, and
+  every sample on /developer/webhooks/verification-samples/ verifies it; change it only with them.
+{%- endcomment -%}
+{% include header-secondary.html %}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/developer.css' | relative_url }}">
+
+<main id="main-content" class="prose-links">
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3">
+          {% include developer-nav.html %}
+        </div>
+        <article class="col-lg-9 dev-article">
+
+          <p class="dev-lead">A webhook tells your server that a payment changed. It is signed as the <a href="https://www.standardwebhooks.com/" rel="noopener">Standard Webhooks</a> specification has it, so any of that specification's libraries verifies it, and so do <a href="/developer/webhooks/verification-samples/">our samples</a>.</p>
+
+          <h2 id="request">The request</h2>
+          <p>PaymentHood posts to the payment's <code>webhookUrl</code>, or to the app's webhook address (its settings page in the console) when the payment has none:</p>
+<pre class="code-block" tabindex="0"><code>POST /paymenthood/webhook HTTP/1.1
+Host: shop.example.com
+Content-Type: application/json; charset=utf-8
+User-Agent: PaymentHood-Webhooks
+webhook-id: msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60
+webhook-timestamp: 1795000000
+webhook-signature: v1,g7GANUj/PrHMbSfm45O4E4dUFa+Pt5fv9oMSnS/2DW0=
+
+{"payment":{"paymentId":1001,"paymentState":"Captured","paymentStateId":7,"referenceId":"order-1001","eventType":"paymentStateChanged"}}</code></pre>
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th scope="col">Header</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>webhook-id</code></td><td>The webhook's id, <code>msg_</code> and 32 hexadecimal digits. The same in every attempt of one webhook: use it to know one you have already handled.</td></tr>
+                <tr><td><code>webhook-timestamp</code></td><td>The time of this attempt, in Unix seconds.</td></tr>
+                <tr><td><code>webhook-signature</code></td><td>The signature: <code>v1,</code> and a base64 HMAC-SHA256, as below.</td></tr>
+                <tr><td><code>Authorization</code></td><td>Only when the app's webhook settings name one: the scheme and value set there, such as <code>Bearer</code> and a token of yours. The plugins check it too.</td></tr>
+                <tr><td><code>X-PaymentHood-Signature</code>, <code>X-PaymentHood-Timestamp</code></td><td>An older signature, kept for receivers written before the standard one: <code>t=</code> the time, <code>,v1=</code> and the hexadecimal HMAC-SHA256 of <code>{timestamp}.{body}</code> made with the secret's text as it is written. Verify <code>webhook-signature</code> instead.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="body">The body</h2>
+          <p>The body is JSON, one object, <code>payment</code>:</p>
+          <div class="table-responsive">
+            <table class="table">
+              <thead><tr><th scope="col">Field</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>paymentId</code></td><td>PaymentHood's id of the payment.</td></tr>
+                <tr><td><code>paymentState</code></td><td>Its state when the webhook was queued, by name.</td></tr>
+                <tr><td><code>paymentStateId</code></td><td>The same state, by number.</td></tr>
+                <tr><td><code>referenceId</code></td><td>Your reference of the payment.</td></tr>
+                <tr><td><code>eventType</code></td><td><code>paymentStateChanged</code>, <code>refundUpdated</code> or <code>disputeUpdated</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The body says which payment changed, not all of what changed, and a webhook can be late. Read the payment back (<code>GET /api/apps/{appId}/payments/{paymentId}</code>) and act on what it is now.</p>
+
+          <h2 id="events">When PaymentHood sends one</h2>
+          <ul>
+            <li><code>paymentStateChanged</code>, when the payment becomes <code>Captured</code>, <code>CapturedHold</code>, <code>Failed</code>, <code>Refunded</code> or <code>Disputed</code>, or <code>Authorized</code> when it was made with <code>autoCapture</code> false. The states on the way send none; see <a href="/developer/payments/#states">a payment's states</a>.</li>
+            <li><code>refundUpdated</code>, when its refunds change and its state does not, such as a partial refund made at the provider.</li>
+            <li><code>disputeUpdated</code>, when its dispute moves on and its state does not.</li>
+          </ul>
+          <p>A webhook is queued in the same database transaction as the change it tells of: there is never a webhook of a change that did not happen, nor a change with no webhook.</p>
+
+          <h2 id="signature">The signature</h2>
+          <ol>
+            <li>Take the app's signing secret, <code>whsec_</code> and base64. The key is the base64 after <code>whsec_</code>, decoded to its bytes.</li>
+            <li>Join the <code>webhook-id</code>, the <code>webhook-timestamp</code> and the body exactly as it arrived, with a dot between them: <code>{webhook-id}.{webhook-timestamp}.{body}</code>. Use the raw body, before any JSON parsing: JSON parsed and written again is other bytes.</li>
+            <li>Make the HMAC-SHA256 of that, with the key, and encode it in base64.</li>
+            <li><code>webhook-signature</code> holds one or more entries separated by spaces, each a version, a comma and a signature. The webhook is PaymentHood's if any <code>v1</code> entry equals yours. Compare in constant time.</li>
+            <li>Refuse a <code>webhook-timestamp</code> more than five minutes from your clock, either way: an old one is a webhook someone kept and sends again. PaymentHood stamps each attempt with its own time, so a retry is never old.</li>
+          </ol>
+
+          <h3 id="test-vector">A test vector</h3>
+          <p>Your check must accept this webhook when its clock reads <code>1795000000</code>, and refuse it with any byte of the body changed:</p>
+          <div class="table-responsive">
+            <table class="table">
+              <tbody>
+                <tr><th scope="row">Secret</th><td><code>whsec_TLuI2PYn+dZhuxsBf/1DBQD6OJIf6boLr4Lp/zk9GC0=</code></td></tr>
+                <tr><th scope="row"><code>webhook-id</code></th><td><code>msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60</code></td></tr>
+                <tr><th scope="row"><code>webhook-timestamp</code></th><td><code>1795000000</code></td></tr>
+                <tr><th scope="row">Body</th><td><code>{"payment":{"paymentId":1001,"paymentState":"Captured","paymentStateId":7,"referenceId":"order-1001","eventType":"paymentStateChanged"}}</code></td></tr>
+                <tr><th scope="row"><code>webhook-signature</code></th><td><code>v1,g7GANUj/PrHMbSfm45O4E4dUFa+Pt5fv9oMSnS/2DW0=</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>It was made by the signing code PaymentHood sends its webhooks with.</p>
+
+          <h2 id="secret">The signing secret</h2>
+          <p>Each app has its own secret, made with the app: <code>whsec_</code> and the base64 of 32 random bytes. A sandbox app's and a live app's are different, so a receiver that serves both checks with the secret of the app the payment belongs to.</p>
+          <p>The secret comes with <a href="/developer/#connect">a store's connection to its license</a>, beside each app's key. A person on the app's team can make a new one through the console's API, <code>POST https://appapi.paymenthood.com/api/apps/{appId}/webhook-signing-secret</code>, signed in as themselves; a shop's key is refused. The answer shows the new secret once, and from then on webhooks are signed with it alone: put it in your receiver at once.</p>
+
+          <h2 id="authorization">The Authorization header</h2>
+          <p>An app can also send an <code>Authorization</code> header of your choice with its webhooks: a scheme and a value, on the app's settings page under Webhook. A store's key may set them, with the webhook address, through <code>PATCH https://appapi.paymenthood.com/api/apps/{appId}</code>; the plugins send a token of their own there and check it with the signature. It is an extra check, never a substitute for the signature.</p>
+
+          <h2 id="delivery">Delivery and retries</h2>
+          <ul>
+            <li>Answer with a <code>2xx</code> status within 15 seconds; what your answer's body says is not read. Do the slow work after answering, or keep it short.</li>
+            <li>Any other status, no answer within 15 seconds, or a connection that fails, and PaymentHood tries again after at least 5 seconds, 5 minutes, 30 minutes, 2 hours, 5 hours, 10 hours and 10 hours: eight attempts over some 28 hours. Then the webhook is given up; a person can send it again from the payment's page in the console.</li>
+            <li><code>410 Gone</code> gives the webhook up at once.</li>
+            <li>A redirect is not followed: it counts as a failed attempt.</li>
+            <li>Webhooks go by <code>https</code> to public addresses only, never to a private network or to the machine that sends them.</li>
+            <li>A sandbox app's webhook not delivered within 15 minutes of its queueing is given up; a live app's only after its attempts.</li>
+            <li>One payment's webhooks arrive in the order they were queued: a later one waits until the one before is delivered or given up.</li>
+            <li>A webhook can arrive twice, when your answer is lost on its way back. Handle one you have seen, by its <code>webhook-id</code>, as done.</li>
+          </ul>
+
+          <h2 id="receiver">A receiver, step by step</h2>
+          <ol>
+            <li>Read the raw body and the three <code>webhook-</code> headers.</li>
+            <li>Verify the signature and the time, with the secret of the right app. Refuse a webhook that fails, with <code>401</code>.</li>
+            <li>Skip a <code>webhook-id</code> you have handled.</li>
+            <li>Read the payment back from the API, and update your order from what you read. Never move an order backwards, from paid to unpaid, because of a webhook.</li>
+            <li>Answer <code>200</code>. If the read or your update fails, answer <code>500</code>, and the webhook comes again.</li>
+          </ol>
+
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}

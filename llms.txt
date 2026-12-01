@@ -14,7 +14,7 @@ sitemap: false
 > PaymentHood charges no percentage and no per-transaction fee; merchants pay their chosen
 > provider directly and funds never pass through PaymentHood.
 
-Operated by OmegaHood LLC. Marketing site: {{ site.url }} · API documentation: https://docs.paymenthood.com/
+Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documentation: {{ site.url }}/developer/
 
 ## Product
 
@@ -28,6 +28,15 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · API documentation: 
 - [Pricing]({{ site.url }}/pricing/): Plans. PaymentHood takes no cut of transactions at any volume.
 - [Payment providers]({{ site.url }}/providers/): Every supported provider, filterable by global, regional and crypto.
 - [Integrations]({{ site.url }}/integrations/): The e-commerce and billing platforms with a ready-made PaymentHood plugin.
+
+## Developer documentation
+
+- [Overview]({{ site.url }}/developer/): The merchant API, apps and keys, sandbox and live, and errors.
+- [Quick start]({{ site.url }}/developer/quickstart/): From an account to a first paid sandbox payment through the hosted payment page.
+- [Payments]({{ site.url }}/developer/payments/): A payment's states, capture, cancel, refund, recheck, saved payment methods and auto-payments.
+- [Webhook signing]({{ site.url }}/developer/webhooks/signing/): The webhook PaymentHood posts, its Standard Webhooks signature, a test vector, and its retries.
+- [Verification samples]({{ site.url }}/developer/webhooks/verification-samples/): Signature checks in PHP, Node.js, Python and C#.
+- [API reference]({{ site.url }}/developer/api/): Every operation and type of the merchant API a shop calls.
 
 ## Platform integrations
 

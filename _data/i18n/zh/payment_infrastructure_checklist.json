@@ -81,7 +81,7 @@
   "checklist_item_56": "<a href=\"/integrations/hosting/\">面向主机和网络服务企业的支付</a>——当收入主要来自无人值守的续费时，会有哪些不同。",
   "checklist_item_57": "<a href=\"/payment-infrastructure/\">完整的基础设施指南</a>——上述所有工作集中在一处。",
   "checklist_title_12": "PaymentHood 的定位",
-  "checklist_text_9": "第 2 节和第 3 节是团队最常只做对一部分的地方，也正是 <a href=\"/\">PaymentHood</a> 集中处理的部分。扣款创建基于您自己的订单参考号实现幂等，并在联系任何支付服务商之前完成检查。支付服务商的 Webhook 签名在编排层中统一验证，而不是由每个集成各自处理。订单在服务器端向支付服务商确认，而 PaymentHood 发送给您的 Webhook 本身也使用 HMAC-SHA256 对带时间戳的内容签名，因此您自己的处理程序可以用同样的方式进行验证——签名方案和示例验证代码见 <a href=\"https://docs.paymenthood.com/webhooks/signing/\" target=\"_blank\" rel=\"noopener\">API 文档<span class=\"visually-hidden\">（在新标签页中打开）</span></a>。",
+  "checklist_text_9": "第 2 节和第 3 节是团队最常只做对一部分的地方，也正是 <a href=\"/\">PaymentHood</a> 集中处理的部分。扣款创建基于您自己的订单参考号实现幂等，并在联系任何支付服务商之前完成检查。支付服务商的 Webhook 签名在编排层中统一验证，而不是由每个集成各自处理。订单在服务器端向支付服务商确认，而 PaymentHood 发送给您的 Webhook 本身也使用 HMAC-SHA256 对带时间戳的内容签名，因此您自己的处理程序可以用同样的方式进行验证——签名方案和示例验证代码见 <a href=\"/developer/webhooks/signing/\" target=\"_blank\" rel=\"noopener\">API 文档<span class=\"visually-hidden\">（在新标签页中打开）</span></a>。",
   "checklist_text_10": "第 5 节到第 7 节仍由您负责，这理所应当——它们关乎您的业务，而不是您的支付层。改变的是，您只需做一次，而不是每家支付服务商各做一次。",
   "checklist_heading": "从一个已经通过第 2 节和第 3 节的支付层起步",
   "checklist_text_11": "免费创建账户，完成一笔沙箱支付。幂等性、签名验证和服务器端确认均已就绪。",
