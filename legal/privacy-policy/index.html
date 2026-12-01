@@ -10,10 +10,10 @@ description: Read PaymentHood's Privacy Policy.
 
     <main id="main-content" class="legal-main">
         <div class="container">
-            <div class="legal-card" role="article" aria-labelledby="privacy-title">
+            <div class="legal-card" role="article">
                 <article>
-                    {% capture privacy_content %}{% include_relative legals/privacy-policy.md %}{% endcapture %}
-                    {{ privacy_content | markdownify }}
+                    {% capture legal_content %}{% include legal/privacy-policy.md %}{% endcapture %}
+                    {{ legal_content | markdownify }}
                 </article>
             </div>
         </div>

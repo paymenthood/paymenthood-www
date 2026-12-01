@@ -57,9 +57,8 @@ defaults:
   # every other page is a standalone file with `layout: none`.
   #
   # `permalink` is set HERE and not at the top level of this file. A top-level
-  # `permalink:` key also rewrites *page* URLs — it silently turns the legal pages' printed
-  # /privacy.html and /terms.html into /privacy/ and /terms/, breaking addresses printed in the
-  # console, the plugins and emails. Scoped to posts, it only affects posts.
+  # `permalink:` key also rewrites *page* URLs, such as /404.html.
+  # Scoped to posts, it only affects posts.
   - scope:
       path: ""
       type: "posts"
@@ -101,7 +100,6 @@ exclude:
   - .tmp/
   - idx.html       # an app shell committed by mistake (6c3d02a): its scripts are not in the site, and it was in the sitemap
   - CLAUDE.md
-  - legals/        # raw .md sources; rendered into privacy-policy/term-of-use via include_relative
   - .gitignore
   - .git/
   - .vs/
