@@ -9,7 +9,7 @@
   "methods.1.detail": "Visa، Mastercard، American Express، Discover، JCB و UnionPay",
   "methods.2.label": "کیف پول‌های دیجیتال",
   "methods.2.detail": "Apple Pay و Google Pay که صفحه پرداخت Stripe آن‌ها را به‌عنوان کارت می‌پذیرد",
-  "integration.auth": "کلید محرمانه، استاندارد یا محدودشده، که سمت سرور در PaymentHood نگهداری می‌شود و هرگز در اختیار فروشگاه قرار نمی‌گیرد، به‌علاوه کلید قابل‌انتشاری (publishable key) که فرم کارت Stripe به آن نیاز دارد",
+  "integration.auth": "اتصال به Stripe در یک مرحله از کنسول PaymentHood، از طریق Stripe App متعلق به PaymentHood که دسترسی خود را هر ساعت تمدید می‌کند؛ یا کلید محرمانه، استاندارد یا محدودشده، که سمت سرور در PaymentHood نگهداری می‌شود و هرگز در اختیار فروشگاه قرار نمی‌گیرد، به‌علاوه کلید قابل‌انتشاری (publishable key) که فرم کارت Stripe به آن نیاز دارد",
   "integration.webhook": "PaymentHood نقطه پایانی وب‌هوک خود را روی حساب Stripe شما ثبت می‌کند و هدر Stripe-Signature هر اعلان را با کلید امضای همان نقطه پایانی بررسی می‌کند؛ اعلانی که امضای معتبر نداشته باشد رد می‌شود و اعلان معتبر فقط پرداخت را نام می‌برد که PaymentHood وضعیت آن را دوباره از Stripe می‌خواند",
   "integration.verification": "بررسی دوباره وضعیت PaymentIntent سمت سرور با API مربوط به Stripe پیش از تحویل سفارش",
   "faqs.1.q": "در کدام کشورها می‌توان حساب Stripe ثبت کرد؟",

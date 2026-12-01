@@ -11,7 +11,7 @@
   "methods.2.detail": "Visa、Mastercard、American Express 和 Discover，支持访客结账",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "在 PayPal 于买家所在市场提供分期选项的情况下可用",
-  "integration.auth": "REST 应用的客户端 ID 和密钥，保存在 PaymentHood 服务器端，并随每次 PayPal API 调用发送；您保存时，PaymentHood 会向 PayPal 校验这些凭据",
+  "integration.auth": "在 PaymentHood 控制台中一步连接 PayPal：您在 PayPal 页面上授权 PaymentHood，PaymentHood 便为您的账户调用 PayPal，且不保存您的任何密钥；或使用 REST 应用的客户端 ID 和密钥，保存在 PaymentHood 服务器端，您保存时会向 PayPal 校验",
   "integration.webhook": "PaymentHood 不接收 PayPal Webhook，因此任何通知都无法放行订单；每笔订单的状态改为从 PayPal 的 API 读取",
   "integration.verification": "履约前通过 PayPal API 在服务器端对订单请款并重新核查状态",
   "faqs.1.q": "既然我已经接受银行卡，为什么还要提供 PayPal？",

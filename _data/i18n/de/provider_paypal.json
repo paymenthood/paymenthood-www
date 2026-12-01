@@ -11,7 +11,7 @@
   "methods.2.detail": "Visa, Mastercard, American Express und Discover, auch im Gast-Checkout",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "Ratenzahlungsoptionen, wo PayPal sie im Markt des Käufers anbietet",
-  "integration.auth": "Client-ID und Secret der REST-App, serverseitig in PaymentHood gespeichert und mit jedem Aufruf an die API von PayPal gesendet; PaymentHood prüft sie beim Speichern bei PayPal",
+  "integration.auth": "Verbindung mit PayPal in einem Schritt aus der PaymentHood-Konsole: Sie erlauben PaymentHood den Zugriff auf der Seite von PayPal, und PaymentHood ruft PayPal für Ihr Konto auf, ohne ein Secret von Ihnen zu speichern; oder Client-ID und Secret einer REST-App, serverseitig in PaymentHood gespeichert und beim Speichern bei PayPal geprüft",
   "integration.webhook": "PaymentHood nimmt keinen PayPal-Webhook an, daher kann keine Zahlungsbenachrichtigung eine Bestellung freigeben; der Status jeder Bestellung wird stattdessen über die API von PayPal gelesen",
   "integration.verification": "Serverseitige Erfassung der Bestellung und erneute Statusprüfung über die API von PayPal vor der Auftragserfüllung",
   "faqs.1.q": "Warum PayPal anbieten, wenn ich bereits Karten akzeptiere?",

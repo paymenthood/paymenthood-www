@@ -11,7 +11,7 @@
   "methods.2.detail": "Visa, Mastercard, American Express y Discover, también como invitado sin cuenta de PayPal",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "Opciones de pago a plazos donde PayPal las ofrece en el mercado del comprador",
-  "integration.auth": "ID de cliente y secreto de una app REST, guardados en el servidor de PaymentHood y enviados con cada llamada a la API de PayPal; PaymentHood los comprueba con PayPal cuando los guardas",
+  "integration.auth": "Conexión con PayPal en un solo paso desde la consola de PaymentHood: autorizas a PaymentHood en la página de PayPal y PaymentHood llama a PayPal para tu cuenta sin guardar ningún secreto tuyo; o el ID de cliente y el secreto de una aplicación REST, guardados en el servidor de PaymentHood y comprobados con PayPal cuando los guardas",
   "integration.webhook": "PaymentHood no recibe ningún webhook de PayPal, así que ninguna notificación puede liberar un pedido; el estado de cada pedido se lee en la API de PayPal",
   "integration.verification": "Captura del pedido y nueva comprobación, desde el servidor, de su estado en la API de PayPal antes de entregar el pedido",
   "faqs.1.q": "¿Por qué ofrecer PayPal si ya acepto tarjetas?",

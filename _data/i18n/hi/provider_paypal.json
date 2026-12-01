@@ -11,7 +11,7 @@
   "methods.2.detail": "Visa, Mastercard, American Express और Discover, गेस्ट चेकआउट समेत",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "जहां PayPal खरीदार के बाज़ार में किस्तों के विकल्प देता है",
-  "integration.auth": "REST ऐप क्लाइंट ID और सीक्रेट, जो PaymentHood में सर्वर-साइड रखे जाते हैं और PayPal के API को हर कॉल के साथ भेजे जाते हैं; सेव करते समय PaymentHood इन्हें PayPal से जांचता है",
+  "integration.auth": "PaymentHood कंसोल से एक ही कदम में PayPal कनेक्शन: आप PayPal के पेज पर PaymentHood को अनुमति देते हैं, और PaymentHood आपका कोई सीक्रेट रखे बिना आपके अकाउंट के लिए PayPal को कॉल करता है; या किसी REST ऐप का क्लाइंट ID और सीक्रेट, जो PaymentHood में सर्वर-साइड रखे जाते हैं और सेव करते समय PayPal से जांचे जाते हैं",
   "integration.webhook": "PaymentHood कोई PayPal वेबहुक नहीं लेता, इसलिए कोई भी नोटिफ़िकेशन ऑर्डर जारी नहीं कर सकता; इसके बजाय हर ऑर्डर की स्थिति PayPal के API से पढ़ी जाती है",
   "integration.verification": "ऑर्डर पूरा करने से पहले PayPal API पर ऑर्डर कैप्चर और स्टेटस की सर्वर-साइड दोबारा जांच",
   "faqs.1.q": "जब मैं पहले से कार्ड स्वीकार करता हूं, तो PayPal क्यों दूं?",

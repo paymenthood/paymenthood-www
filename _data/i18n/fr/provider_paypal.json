@@ -11,7 +11,7 @@
   "methods.2.detail": "Visa, Mastercard, American Express et Discover, y compris le paiement sans compte",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "Options de paiement en plusieurs fois là où PayPal les propose sur le marché de l'acheteur",
-  "integration.auth": "Identifiant client et secret de l'application REST, conservés côté serveur dans PaymentHood et envoyés avec chaque appel à l'API de PayPal ; PaymentHood les vérifie auprès de PayPal lorsque vous les enregistrez",
+  "integration.auth": "Connexion à PayPal en une étape depuis la console PaymentHood : vous autorisez PaymentHood sur la page de PayPal, et PaymentHood appelle PayPal pour votre compte sans conserver aucun secret de votre part ; ou l'identifiant client et le secret d'une application REST, conservés côté serveur dans PaymentHood et vérifiés auprès de PayPal lorsque vous les enregistrez",
   "integration.webhook": "PaymentHood ne prend aucun webhook PayPal : aucune notification ne peut donc libérer une commande ; l'état de chaque commande est plutôt lu via l'API de PayPal",
   "integration.verification": "Capture de la commande et revérification de son statut côté serveur auprès de l'API PayPal avant l'exécution de la commande",
   "faqs.1.q": "Pourquoi proposer PayPal si j'accepte déjà les cartes ?",

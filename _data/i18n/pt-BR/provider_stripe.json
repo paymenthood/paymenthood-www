@@ -9,7 +9,7 @@
   "methods.1.detail": "Visa, Mastercard, American Express, Discover, JCB e UnionPay",
   "methods.2.label": "Carteiras digitais",
   "methods.2.detail": "Apple Pay e Google Pay, que a página de checkout da Stripe aceita como cartões",
-  "integration.auth": "Chave secreta, padrão ou restrita, guardada no servidor do PaymentHood e nunca exposta à loja, além da chave publicável de que o formulário de cartão da Stripe precisa",
+  "integration.auth": "Conexão com a Stripe em um só passo pelo console do PaymentHood, por meio do Stripe App do PaymentHood, que renova o próprio acesso a cada hora; ou uma chave secreta, padrão ou restrita, guardada no servidor do PaymentHood e nunca exposta à loja, além da chave publicável de que o formulário de cartão da Stripe precisa",
   "integration.webhook": "O PaymentHood registra o próprio endpoint de webhook na sua conta Stripe e verifica o header Stripe-Signature de cada notificação com o segredo de assinatura desse endpoint; uma notificação sem assinatura válida é recusada, e uma válida só identifica o pagamento, cujo status o PaymentHood lê novamente na Stripe",
   "integration.verification": "Nova verificação, no servidor, do status do PaymentIntent na API da Stripe antes de liberar o pedido",
   "faqs.1.q": "Quais países podem registrar uma conta Stripe?",

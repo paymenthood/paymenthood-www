@@ -11,7 +11,7 @@
   "methods.2.detail": "Visa وMastercard وAmerican Express وDiscover، بما في ذلك الدفع كزائر",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "خيارات التقسيط حيث يقدّمها PayPal في سوق المشتري",
-  "integration.auth": "معرّف العميل والسر لتطبيق REST، محفوظان من جهة الخادم في PaymentHood ويُرسلان مع كل استدعاء لواجهة PayPal API؛ وتتحقق PaymentHood منهما لدى PayPal عند حفظهما",
+  "integration.auth": "ربط PayPal بخطوة واحدة من لوحة التحكم في PaymentHood: تمنح PaymentHood الإذن على صفحة PayPal، فتتصل PaymentHood بـ PayPal لحسابك دون تخزين أي سر خاص بك؛ أو معرّف العميل والسر لتطبيق REST، محفوظان من جهة الخادم في PaymentHood وتتحقق PaymentHood منهما لدى PayPal عند حفظهما",
   "integration.webhook": "لا تستقبل PaymentHood أي Webhook من PayPal، لذا لا يمكن لأي إشعار أن يحرر الطلب؛ بل تُقرأ حالة كل طلب من واجهة PayPal API",
   "integration.verification": "تحصيل الطلب وإعادة التحقق من حالته من جهة الخادم عبر واجهة PayPal API قبل تنفيذ الطلب",
   "faqs.1.q": "لماذا أقدّم PayPal وأنا أقبل البطاقات بالفعل؟",

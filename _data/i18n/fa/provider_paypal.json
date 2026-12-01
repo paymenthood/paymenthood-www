@@ -11,7 +11,7 @@
   "methods.2.detail": "Visa، Mastercard، American Express و Discover، از جمله پرداخت بدون ثبت‌نام (guest checkout)",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "گزینه‌های اقساطی، هر جا PayPal آن‌ها را در بازار خریدار ارائه دهد",
-  "integration.auth": "شناسه کلاینت و کلید محرمانه اپلیکیشن REST که سمت سرور در PaymentHood نگهداری می‌شوند و همراه هر فراخوانی API مربوط به PayPal فرستاده می‌شوند؛ PaymentHood هنگام ذخیره آن‌ها را با PayPal بررسی می‌کند",
+  "integration.auth": "اتصال به PayPal در یک مرحله از کنسول PaymentHood: شما در صفحه PayPal به PaymentHood اجازه می‌دهید و PaymentHood بدون نگهداری هیچ کلید محرمانه‌ای از شما، برای حساب شما با PayPal کار می‌کند؛ یا شناسه کلاینت و کلید محرمانه یک اپلیکیشن REST که سمت سرور در PaymentHood نگهداری می‌شوند و PaymentHood هنگام ذخیره آن‌ها را با PayPal بررسی می‌کند",
   "integration.webhook": "PaymentHood هیچ وب‌هوکی از PayPal نمی‌پذیرد، بنابراین هیچ اعلانی نمی‌تواند سفارشی را آزاد کند؛ به‌جای آن وضعیت هر سفارش از API مربوط به PayPal خوانده می‌شود",
   "integration.verification": "برداشت نهایی سفارش و بررسی دوباره وضعیت سمت سرور با API مربوط به PayPal پیش از تحویل سفارش",
   "faqs.1.q": "وقتی از قبل کارت می‌پذیرم، چرا PayPal ارائه کنم؟",
