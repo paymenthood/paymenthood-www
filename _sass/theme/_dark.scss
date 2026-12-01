@@ -109,14 +109,6 @@
       color: var(--blue-600);
     }
 
-    .customer-text-logo {
-      color: var(--blue-400);
-
-      .clt-bit {
-        color: #6ea0ff;
-      }
-    }
-
     // Outline buttons are drawn as a coloured ring around a white pill (the pill is :before).
     // On dark pages the pill takes the card colour and the label turns light. The header's
     // own rules for these buttons are more specific and are left as they are.
@@ -150,7 +142,6 @@
     .card,
     .step-card,
     .transaction-card,
-    .customer-card,
     .about-feature-item:hover {
       background: var(--gray-100);
     }
