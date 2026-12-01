@@ -83,8 +83,11 @@ PaymentHood is a service for businesses and is not directed to anyone under 18. 
 
 ## Changes to this policy
 
-We may update this policy. The current version is always on this page, with its effective date at the top. If a change is material, we will tell merchants by email or in the console before it takes effect.
+We may update this policy from time to time; the current version is always available on this page, and changes take effect when posted here. Every revision is recorded in our website's public repository: see the [change history of this policy](https://github.com/paymenthood/paymenthood-www/commits/main/_includes/legal/privacy-policy.md).
 
-## Contact
+## Contact us
 
-OmegaHood LLC, the company behind PaymentHood: support@paymenthood.com.
+Questions or privacy requests:
+
+- Mailing address: OmegaHood LLC, 8605 Santa Monica Blvd #281050, West Hollywood, CA 90069, USA
+- Email: **[support@paymenthood.com](mailto:support@paymenthood.com)**
