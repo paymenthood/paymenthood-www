@@ -11,7 +11,6 @@ image: /assets/images/og/blog/3d-secure-step-up-friction-lost-sales.jpg
 published: false
 related:
   - /blog/why-customers-abandon-checkout-at-the-redirect/
-  - /blog/how-to-improve-your-payment-approval-rate/
   - /blog/why-payments-fail/
 ---
 

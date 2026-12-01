@@ -6,7 +6,6 @@ image: /assets/images/og/blog/card-testing-fraud-signup-forms.jpg
 hero: /assets/images/blog/card-testing-fraud-signup-forms.jpg
 tags: [fraud, payments]
 related:
-  - /blog/how-to-improve-your-payment-approval-rate/
   - /blog/why-payments-fail/
   - /blog/do-you-need-pci-compliance-to-accept-payments/
 ---
@@ -45,7 +44,7 @@ The charges themselves are rarely the expensive part. What follows is:
 - **Your decline rate**, which your provider watches. Every acquirer has a
   threshold, and crossing it starts a review, and a review of a merchant whose
   traffic looks like card testing does not go well. [The limits of a single
-  payment processor](/blog/single-payment-processor-limitations/) covers what an
+  payment processor](/payment-infrastructure/orchestration-vs-single-gateway/) covers what an
   account review actually does to a business.
 - **Chargebacks later.** The cards that worked get used elsewhere, and some of
   those disputes trace back through your small charge.

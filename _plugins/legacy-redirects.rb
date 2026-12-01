@@ -15,8 +15,16 @@
 # gone), no Cloudflare rule without its entry here.
 module PhLegacyRedirects
   REDIRECTS = {
+    "/blog/best-free-payment-gateway-plugins-woocommerce/" => "/integrations/woocommerce/",  # integrations/woocommerce/index.html
+    "/blog/how-payment-orchestration-works/" => "/payment-orchestration/",  # payment-orchestration/index.html
+    "/blog/how-to-improve-your-payment-approval-rate/" => "/payment-infrastructure/global-payments/",  # payment-infrastructure/global-payments/index.html
+    "/blog/payment-gateway-downtime-failover/" => "/payment-infrastructure/failover/",  # payment-infrastructure/failover/index.html
+    "/blog/payment-provider-not-supported/" => "/providers/",  # providers/index.html
     "/blog/risks-of-letting-ai-agents-pay/" => "/blog/automated-retries-payment-idempotency/",  # _posts/2026-09-05-automated-retries-payment-idempotency.md
+    "/blog/single-payment-processor-limitations/" => "/payment-infrastructure/orchestration-vs-single-gateway/",  # payment-infrastructure/orchestration-vs-single-gateway/index.html
+    "/blog/vibe-coding-payments-adding-a-second-provider/" => "/integrations/ai-builders/",  # integrations/ai-builders/index.html
     "/blog/webhooks-for-payment-events/" => "/blog/webhook-verification-reconciliation/",  # _posts/2026-09-05-webhook-verification-reconciliation.md
+    "/blog/woocommerce-multiple-payment-gateways-one-plugin/" => "/integrations/woocommerce/",  # integrations/woocommerce/index.html
     "/contact-us.html" => "/contact-us/",  # contact-us.html
     "/features.html" => "/",  # index.html
     "/integrations/j2commerce/amazon-pay/" => "/integrations/j2commerce/amazon-payment-services/",  # integrations/j2commerce/amazon-payment-services/index.html
@@ -53,8 +61,8 @@ module PhLegacyRedirects
     "/woocommerce/" => "/integrations/woocommerce/",  # integrations/woocommerce/index.html
     "/woocommerce/installation/" => "/integrations/woocommerce/installation/",  # integrations/woocommerce/installation/index.html
   }.freeze
-  # Every address above was retired before the site had a second language, so none ever existed
-  # under /<lang>/. A URL retired from now on, from a translated page, is not listed here.
+  # Every address above existed in English only: retired before the site had a second language,
+  # or a blog post, which was never translated. A URL retired from a translated page is not listed here.
   ENGLISH_ONLY = REDIRECTS.keys.freeze
 
   class Generator < Jekyll::Generator

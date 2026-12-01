@@ -7,7 +7,6 @@ hero: /assets/images/blog/local-payment-methods-why-cards-lose-sales.jpg
 image: /assets/images/og/blog/local-payment-methods-why-cards-lose-sales.jpg
 related:
   - /blog/payment-method-not-available-for-your-currency/
-  - /blog/how-to-improve-your-payment-approval-rate/
   - /blog/how-to-accept-crypto-payments/
 ---
 

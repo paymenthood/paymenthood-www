@@ -7,7 +7,6 @@ hero: /assets/images/blog/payment-method-not-available-for-your-currency.svg
 image: /assets/images/og/blog/payment-method-not-available-for-your-currency.jpg
 related:
   - /blog/local-payment-methods-why-cards-lose-sales/
-  - /blog/payment-provider-not-supported/
   - /blog/switch-payment-providers-without-losing-sales/
 ---
 
@@ -31,7 +30,7 @@ refuses rather than guesses. The usual triggers:
   Spain) or a local scheme are currency- and country-bound by design: correct for
   their market, unavailable outside it.
 - **Multi-currency pricing without multi-currency acceptance.** Your storefront
-  shows prices in the visitor's currency, but the [single gateway](/blog/single-payment-processor-limitations/) behind it can only
+  shows prices in the visitor's currency, but the [single gateway](/payment-infrastructure/orchestration-vs-single-gateway/) behind it can only
   charge in one, so the display and the charge disagree.
 
 ## How to confirm it's the currency

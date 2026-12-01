@@ -7,8 +7,6 @@ hero: /assets/images/blog/payment-account-hold-rolling-reserve.jpg
 image: /assets/images/og/blog/payment-account-hold-rolling-reserve.jpg
 image_alt: "Payouts from a processor are blocked by a lock while part of the balance is held in reserve"
 related:
-  - /blog/single-payment-processor-limitations/
-  - /blog/payment-gateway-downtime-failover/
   - /blog/switch-payment-providers-without-losing-sales/
 ---
 
@@ -82,7 +80,7 @@ version of this article says so plainly.
 That last point is why the real fix isn't a better response to a hold. It's not
 being entirely dependent on the account that's holding you. We touched this
 briefly as one of the [structural limits of a single
-processor](/blog/single-payment-processor-limitations/); this is the version of it
+processor](/payment-infrastructure/orchestration-vs-single-gateway/); this is the version of it
 that actually happens to real businesses.
 
 ## How PaymentHood addresses this

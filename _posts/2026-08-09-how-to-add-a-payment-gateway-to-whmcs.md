@@ -47,7 +47,7 @@ That covers one provider. In WHMCS specifically, the friction is:
 - **Recurring billing.** Hosting renews. For automatic renewals to work, the
   gateway must support tokenised/merchant-initiated payments, and each module
   handles this differently, or not at all.
-- **No failover.** If your provider has an [outage](/blog/payment-gateway-downtime-failover/) on a renewal run, those
+- **No failover.** If your provider has an [outage](/payment-infrastructure/failover/) on a renewal run, those
   invoices fail and dunning kicks in.
 - **A module per gateway,** each updated (and broken) on its own schedule.
 

@@ -10,7 +10,6 @@ image: /assets/images/og/blog/settlement-currency-why-your-payout-is-smaller-tha
 # Delete this line when they are in place.
 published: false
 related:
-  - /blog/single-payment-processor-limitations/
   - /blog/payment-method-not-available-for-your-currency/
   - /blog/payment-reconciliation-across-multiple-providers/
 ---
@@ -77,7 +76,7 @@ entirely on their side of the transaction.
   for that revenue; there's no spread on a conversion that never happens.
 - **Match each currency of sale to whichever connected provider settles it best.**
   Different providers have different strengths by currency and market, in the
-  same way they differ on [approval rates and coverage](/blog/single-payment-processor-limitations/).
+  same way they differ on [approval rates and coverage](/payment-infrastructure/orchestration-vs-single-gateway/).
   A provider worth using for USD and GBP isn't automatically the right one to
   settle NGN or BRL.
 - **Treat the spread as a cost to negotiate, not accept.** Once it's isolated
