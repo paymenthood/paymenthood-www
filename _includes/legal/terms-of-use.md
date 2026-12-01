@@ -1,107 +1,148 @@
-## **PaymentHood**
+*Effective: 2026-12-01.*
 
-## **Terms of Use**
+**In short:** PaymentHood is software that connects your business to the payment providers you choose. We never hold your money: your providers pay you directly, under your own agreements with them. The service is provided as it is, without guarantees, and our liability is limited as these terms set out. You are responsible for your business, your customers and your use of the service. These short lines are not a substitute for the terms below.
 
-**SUMMARY (SIMPLIFIED)**
+## 1. Who we are and what these terms cover
 
-We have limited liability, and you are not allowed to use our Service for any illegal activity according to the laws that govern payment services. You are responsible for any unlawful activity by your clients or merchants. We may suspend our service at any time. Please read these Terms of Use carefully.
+PaymentHood is owned and operated by **OmegaHood LLC** ("OmegaHood", "we", "us", "our"). These Terms of Use ("Terms") are an agreement between OmegaHood LLC and the business that uses PaymentHood ("you", the "Merchant").
 
-**OVERVIEW**
+They cover the PaymentHood service: the console, the checkout pages, the APIs, the webhooks, the PaymentHood ID account you sign in with, our plugins and integrations, our documentation, and the website www.paymenthood.com (together, the "Service").
 
-**OMEGAHOOD LLC, WE, US, OUR:** OmegaHood LLC, the owner and operator of PaymentHood
+You accept these Terms when you create an account, connect a plugin, call our APIs or otherwise use the Service. If you use the Service on behalf of a company or other organisation, you confirm that you are authorised to accept these Terms for it, and "you" means that organisation. The Service is for businesses: you must be at least 18 years old and use it for your trade, business or profession, not as a consumer.
 
-**CLIENT:** Your customers who make payments through PaymentHood
+## 2. Words we use
 
-**MERCHANT:** You, as a business that uses PaymentHood to process payments on your behalf
+- **Customer:** a person who pays you through the Service.
+- **Payment provider:** a payment service provider, such as Stripe or PayPal, that you connect to PaymentHood to process your payments.
+- **License:** the pair of apps we make for you, a live app for real payments and a sandbox app for tests, which you connect your store or plugin to. You may hold more than one.
+- **Premium:** the paid option of a license, which lets you brand the checkout as your own.
+- **Your data:** the information you and your customers put into the Service, including your settings, your payment provider credentials and your payment records.
 
-**PAYMENTHOOD:** The SaaS payment gateway service that facilitates transactions between merchants and their customers
+## 3. What PaymentHood is, and what it is not
 
-**HOSTING:** Any infrastructure or third-party service that hosts or supports PaymentHood operations
+PaymentHood is payment orchestration software. It creates payments at the payment providers you connect, shows your customers a checkout page, routes each payment according to your settings, applies the fraud rules you configure, keeps a record of each payment and tells your systems what happened.
 
-**YOU:** Refers to you, the merchant using the Service
+PaymentHood is **not** a bank, a payment processor, an acquirer, a money transmitter or a payment facilitator, and we are not a party to your sales. In particular:
 
-By visiting our site and/or using the Service, you agree to be bound by the following terms and conditions (“Terms of Use” or “Terms”), including those additional terms and conditions and policies referenced herein and/or available by hyperlink. These Terms of Use apply to all users of the Service, including merchants and their customers.
+- **We never receive, hold or transfer your funds.** Each payment is settled by your payment provider directly to you, under your agreement with that provider.
+- **We do not collect card numbers.** Card details are entered on your payment provider's own pages or fields and go directly to that provider. We work only with the references and tokens the provider returns.
+- **We do not decide whether a payment succeeds.** Your payment provider and the card networks approve or decline it; our part is to carry out your settings, including your fraud rules.
 
-Please read these Terms of Use carefully before accessing or using the Service. By accessing or using any part of the Service, you agree to be bound by these Terms of Use. If you do not agree to all the Terms of Use, then you are not authorized to access the website or use the Service.
+## 4. Your account and its security
 
-We can use third-party service providers to provide metrics and other services. These third parties can use cookies, web beacons, and other technologies to collect information, such as your IP address, identifiers associated with your device, the browsers you use to access our Services, webpages viewed, time spent on webpages, links clicked, and conversion information.
+You sign in to the console with a PaymentHood ID account, by email or with Google or Apple. You must give us accurate information and keep it current.
 
-**GENERAL TERMS**
+You are responsible for everything done through your account, by the people you invite to your team, and with your API keys and webhook signing secrets. Keep them secret, give each person and each system only the access it needs, and replace a key or secret at once if you think someone else has it. Tell us without delay at support@paymenthood.com if you learn of any unauthorised use.
 
-By agreeing to these Terms of Use, you represent that you are at least 18 years of age and are eligible to use the Services and have the right, power, and ability to enter into and perform under these Terms. If you are under 18 years old, you may only use the Service with the approval of your parent or guardian. You will comply with any instructions provided to you by the Company in connection with your use of the Service. The Company may establish general practices and limits concerning the use of the Service and reserves the right to change its instructions, general practices, and limits at any time, in its sole discretion, with or without notice to you.
+## 5. Your payment providers
 
-**MODIFICATIONS TO THE SERVICE, PRICES, AND TERMS OF USE**
+To accept real payments you need your own account with each payment provider you connect, and you must comply with that provider's terms, rules and restrictions, including its lists of businesses it does not serve. Your relationship with each provider is directly between you and that provider. You alone are responsible for its fees, refunds, chargebacks, disputes, reserves and any other obligations under that agreement.
 
-We reserve the right to modify or discontinue the Service (or any part thereof), including these Terms of Use, without notice at any time. You can review the most current version of the Terms of Use at any time on this page. We reserve the right to update, change or replace any part of these Terms of Use by posting updates and/or changes to our website. It is your responsibility to check this page periodically for changes. Your continued use of or access to this website following the posting of any changes constitutes acceptance of those changes. In addition, prices for our products are subject to change without notice. We shall not be liable to you or any third party for any modification, price change, suspension, or discontinuance of the Service.
+When you connect a payment provider, you authorise us to use the credentials or connection you give us to act for you at that provider: to create, capture, cancel and refund payments, to read their status, disputes and settlement information, and to receive the provider's notifications. We store payment provider credentials encrypted and use them only to run the Service for you.
 
-**PRODUCTS OR SERVICES**
+Payment providers are independent of us. We are not responsible for their availability, their decisions, the money they hold or release, or changes to their services that affect how PaymentHood can work with them. We may stop supporting a payment provider, for example when it changes or ends its service, and will tell you in advance when we reasonably can.
 
-We reserve the right to limit the availability of our products or Services to any person, geographic region, or jurisdiction, and may exercise this right on a case-by-case basis. We also reserve the right to limit the quantities of any products or services that we offer. All descriptions of products or product pricing are subject to change at any time without notice, at our sole discretion. We reserve the right to discontinue any product at any time. Any offer for any product or service made on this site is void where prohibited. Although we have made every effort to display as accurately as possible the details of our Services, we cannot guarantee that your computer monitor's display of any detail will be accurate. We do not warrant that the quality of any products, services, information, or other material purchased or obtained by you will meet your expectations or that any errors in the Service will be corrected.
+## 6. Your business and your customers
 
-**ACCURACY OF BILLING AND ACCOUNT INFORMATION**
+You are the seller in every sale you make through the Service. You are responsible for your products and services, your prices and taxes, receipts and invoices, delivery, refunds, customer support, and compliance with the laws that apply to your business, including consumer protection, anti-money-laundering, sanctions and data protection laws.
 
-We may, in our sole discretion, limit or cancel transactions processed through the Service. Such restrictions may include orders placed by or under the same customer account, the same credit card, and/or transactions that use the same billing address. In the event that we make a change to or cancel a transaction, we may attempt to notify you by contacting the e-mail and/or billing address/phone number provided at the time. We reserve the right to limit or prohibit transactions that, in our sole judgment, appear to be fraudulent or abusive.
+You must tell your customers, in your own privacy notice, how their information is used, and have a lawful basis for sending it to us and to your payment providers. You must not send card numbers or other card security data to our APIs. You remain responsible for the security of your own systems, your website and your store.
 
-You agree to provide current, complete, and accurate account information for all use of our Service. You agree to promptly update your account and other information, including your email address and payment method details, so that we can complete your transactions and contact you as needed.
+Our webhooks tell your systems that something has changed. Before you deliver goods or services, confirm the payment's state from our API or your console, as our [developer documentation](/developer/) describes.
 
-**PERSONAL INFORMATION**
+## 7. Data
 
-Your submission of personal information through the Service is governed by our Privacy Policy. You should accept our Privacy Policy by reading the following page:
+Our [Privacy Policy](/legal/privacy-policy/) explains how we handle personal information.
 
-[Privacy Policy](https://www.paymenthood.com/legal/privacy-policy/)
+**Your customers' personal information.** When the Service processes personal information about your customers, we do so on your behalf and on your instructions, which are your use and configuration of the Service, and only to provide the Service to you. You are the controller of that information and we are your processor. We use the companies listed on our [Sub-processors](/sub-processors/) page, and we give notice before that list changes, as that page describes.
 
-**ERRORS, INACCURACIES, AND OMISSIONS**
+**Your data stays yours.** You give us the right to host, copy, process and transmit your data only as needed to provide, secure and support the Service, to keep records the law requires, and to prevent fraud and abuse. We may use statistics drawn from the Service that identify neither you nor any person to operate and improve it.
 
-From time to time, there may be information available through the Service that contains typographical errors, inaccuracies, or omissions that may relate to, among other things, service descriptions, pricing, promotions, offers, and availability. We reserve the right to correct any errors, inaccuracies, or omissions and to change or update information or suspend transactions if any information in the Service or on any related website is inaccurate at any time without prior notice.
+**When you leave.** You can read your payment records through the console and the APIs, and keep your own copy, while your account is open. After your account is closed we delete or anonymise your data within a reasonable period, except records we must keep for legal, tax, fraud-prevention or dispute purposes.
 
-**PROHIBITED USES**
+## 8. The sandbox
 
-In addition to the other prohibitions described in these Terms of Use, you are prohibited from using the Service, our site, or its content: (a) for any unlawful purpose; (b) to solicit others to perform or participate in any unlawful acts; (c) to violate any international, federal, provincial or state regulations, rules, laws, or local ordinances; (d) to infringe upon or violate our intellectual property rights or the intellectual property rights of others; (e) to harass, abuse, insult, harm, defame, slander, disparage, intimidate, or discriminate based on gender, sexual orientation, religion, ethnicity, race, age, national origin, or disability; (f) to submit false or misleading information; (g) to upload or transmit viruses or any other type of malicious code; (h) to collect or track the personal information of others outside of normal payment processing; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security features of the Service. The Company reserves the right to terminate your use of the Service for violating this Section or any other prohibited uses.
+Each license includes a sandbox app for tests. It runs no real payments and moves no money, its records may be cleared, and it must not be used for real transactions or real customers' data.
 
-**OVERUSING**
+## 9. Plans, prices and payment
 
-We offer UI and RESTful API to access PaymentHood. You should not overuse our system by sending too many API requests frequently and putting a heavy load on our infrastructure. In this case, we may put some limitations on our service or suspend your access.
+The free plan includes every payment feature. We charge no fee per transaction on any plan; your payment providers charge their own fees, which you pay to them directly.
 
-**DISCLAIMER OF WARRANTIES; LIMITATION OF LIABILITY**
+Premium is billed for each license that has it, monthly and in advance, at the price shown on our [pricing page](/pricing/) when you subscribe, plus any taxes that apply. It renews each month until you cancel it. You can cancel Premium at any time, and that license then returns to the free plan. Fees already paid are not refunded, except where the law requires it. If a payment for Premium fails, we may return that license to the free plan.
 
-OmegaHood LLC does not guarantee, represent, or warrant that your use of the Service will be uninterrupted, timely, secure, or error-free. To the extent permitted by law, we may make and preserve copies of any information or data you provide through the Service for internal backup and regulatory purposes.
+We may change our prices. A change to the price of a subscription you already pay for takes effect from your next billing period that begins at least 30 days after we tell you about it.
 
-We do not warrant that the results that may be obtained from the use of the Service will be accurate or reliable.
+## 10. Acceptable use
 
-You expressly agree that your use of, or inability to use, the Service is at your sole risk. The Service and all products and services delivered to you through the Service are (except as expressly stated by us) provided 'as is' and 'as available.'
+You must not use the Service:
 
-In no case shall OmegaHood LLC, our directors, officers, employees, affiliates, agents, contractors, suppliers, or licensors be liable for any injury, loss, claim, or any direct, indirect, incidental, punitive, special, or consequential damages of any kind, including lost profits, lost revenue, lost savings, loss of data, or replacement costs, whether based in contract, tort, or otherwise, arising from your use of the Service. Because some states or jurisdictions do not allow the exclusion or limitation of liability, in such jurisdictions, our liability shall be limited to the maximum extent permitted by law.
+- for anything unlawful, fraudulent or deceptive, or to sell anything your payment providers or the law forbid;
+- to test stolen or unauthorised payment cards, or to help anyone else do so;
+- in breach of the export control or sanctions laws of the United States or of any other country that apply to you or to us. You confirm that you are not a person or organisation with whom United States law prohibits us from doing business;
+- to send malicious code, or to interfere with, overload or disrupt the Service or the systems of anyone connected to it;
+- to get around its security, its access controls or its limits, or to reach accounts and data that are not yours;
+- to copy, resell or offer it to others as a service of your own, other than through your own stores, without our written agreement; or
+- to reverse engineer it, except to the extent the law allows despite this restriction.
 
-**INDEMNIFICATION**
+The APIs have rate limits and fair-use controls. If your use puts the Service or other merchants at risk, we may limit it. Security research is welcome on the terms of our [vulnerability disclosure policy](/disclosure/).
 
-You agree to indemnify, defend and hold harmless OmegaHood LLC and our affiliates, officers, directors, agents, contractors, licensors, service providers, suppliers, and employees, harmless from any claim or demand, including attorneys’ fees, made by any third party due to or arising out of your breach of these Terms of Use or your violation of any applicable law or the rights of a third-party.
+## 11. Plugins, code samples and documentation
 
-**SEVERABILITY**
+Our plugins and other downloadable code are provided under the license that comes with each of them, which governs that code; for example, the WooCommerce plugin is open source under the GNU General Public License. These Terms govern the Service those plugins connect to. You may use and adapt the code samples in our documentation in your own integration with the Service.
 
-In the event that any provision of these Terms of Use is determined to be unlawful, void, or unenforceable, such provision shall nonetheless be enforceable to the fullest extent permitted by applicable law, and the unenforceable portion shall be deemed severed from these Terms of Use. Such determination shall not affect the validity and enforceability of any other remaining provisions.
+## 12. Ownership
 
-**TERMINATION**
+We and our licensors own the Service, including its software, design, documentation and the PaymentHood name and marks. These Terms give you a right to use the Service while they are in force; they do not transfer any ownership to you.
 
-The obligations and liabilities of the parties incurred prior to the termination date shall survive the termination of this agreement for all purposes.
+If you use Premium, you give us the right to show your name, logo and other branding on your checkout pages. If you send us feedback or suggestions, we may use them freely, without any obligation to you.
 
-These Terms of Use are effective unless and until terminated by either you or us. You may terminate these Terms of Use at any time by notifying us that you no longer wish to use our Services or when you cease using your account. If in our sole judgment you fail, or we suspect that you have failed, to comply with any term or provision of these Terms of Use, we also may terminate this agreement at any time without notice, and you will remain liable for all amounts due up to and including the date of termination.
+## 13. Changes to the Service
 
-**ENTIRE AGREEMENT**
+The Service changes as we improve it: we may add, change or remove features. When a change will materially reduce what you rely on, such as removing an API or a feature you use, we will tell you in advance when we reasonably can, through the console, by email or in our documentation.
 
-The failure of us to exercise or enforce any right or provision of these Terms of Use shall not constitute a waiver of such right or provision.
+## 14. Suspension and termination
 
-These Terms of Use and any policies or operating rules posted by us on this site or in respect to the Service constitutes the entire agreement and understanding between you and us and govern your use of the Service, superseding any prior agreements or communications.
+You may stop using the Service at any time, and you may ask us to close your account by writing to support@paymenthood.com.
 
-In no event shall any ambiguities in the interpretation of these Terms of Use be construed against the drafting party.
+We may suspend or end your access, wholly or in part, if you breach these Terms; if your use is unlawful, fraudulent or harmful to us, your customers, other merchants or payment providers; if a payment provider, a court or an authority requires it; or if you do not pay for Premium. Where we reasonably can, we will tell you beforehand and give you a chance to put things right.
 
-**GOVERNING LAW**
+When these Terms end, your right to use the Service ends. Sections 5, 6, 7, 9 (for amounts due), 12, 15, 16, 17, 18 and 20 continue to apply.
 
-These Terms of Use and any separate agreements whereby we provide you Services shall be governed by and construed in accordance with the laws of the state of CA.
+## 15. No warranties
 
-**MERCHANT AND CUSTOMER PRIVACY**
+THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING ANY WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, TIMELY, SECURE OR ERROR-FREE, THAT ANY PAYMENT WILL BE APPROVED OR COMPLETED, THAT ANY PAYMENT PROVIDER WILL BE AVAILABLE, OR THAT FRAUD RULES WILL STOP EVERY FRAUDULENT PAYMENT. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF CERTAIN WARRANTIES, SO SOME OF THESE EXCLUSIONS MAY NOT APPLY TO YOU.
 
-We process certain information about merchants and customers. Please make sure you read our Privacy Policy. You are responsible for complying with your own customers’ privacy obligations.
+## 16. Limitation of liability
 
-**OUR ROLE**
+TO THE FULLEST EXTENT THE LAW ALLOWS:
 
-PaymentHood is a SaaS payment gateway. We do not hold or store customer funds. We act solely as a mediator, facilitating transactions between merchants and their customers. PaymentHood does not manage merchant servers or accounts, and merchants remain responsible for their own business operations and compliance.
+- NEITHER OMEGAHOOD LLC NOR ITS MEMBERS, MANAGERS, EMPLOYEES, CONTRACTORS, AFFILIATES, SUPPLIERS OR LICENSORS WILL BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, SALES, BUSINESS, GOODWILL OR DATA, OR FOR CHARGEBACKS, FINES OR FEES IMPOSED BY PAYMENT PROVIDERS OR CARD NETWORKS, ARISING OUT OF OR RELATED TO THE SERVICE OR THESE TERMS, EVEN IF WE WERE TOLD THEY WERE POSSIBLE; AND
+- OUR TOTAL LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATED TO THE SERVICE OR THESE TERMS WILL NOT EXCEED THE GREATER OF (A) THE AMOUNTS YOU PAID US FOR THE SERVICE IN THE 12 MONTHS BEFORE THE EVENT THAT GAVE RISE TO THE CLAIM, AND (B) ONE HUNDRED US DOLLARS (US$100).
+
+These limits apply whatever the legal basis of the claim, whether contract, tort (including negligence) or otherwise. They do not limit liability that the law does not allow to be limited.
+
+## 17. Your responsibility to us
+
+You will defend, indemnify and hold harmless OmegaHood LLC and its members, managers, employees, contractors and affiliates against any claim, loss, damage, fine or cost, including reasonable lawyers' fees, brought by a third party (including a customer, a payment provider or an authority) that arises out of your business, your products or services, your dealings with your customers or payment providers, your data, your breach of these Terms, or your violation of any law or of anyone's rights.
+
+## 18. Governing law and disputes
+
+These Terms, and any dispute arising out of or related to them or the Service, are governed by the laws of the State of California, United States, without regard to its conflict-of-laws rules. Before starting any proceedings, the party with a complaint will first write to the other, and both will try in good faith to resolve it within 30 days. If they cannot, the state and federal courts located in California have exclusive jurisdiction, and both parties consent to it. Either party may still seek urgent injunctive relief in any competent court.
+
+## 19. Changes to these Terms
+
+We may update these Terms. The current version is always on this page, with its effective date at the top. If a change is material, we will tell you by email or in the console at least 15 days before it takes effect, except where a change is required by law or by a payment provider sooner. If you keep using the Service after a change takes effect, you accept the updated Terms; if you do not agree, stop using the Service and close your account.
+
+## 20. General
+
+- **Entire agreement:** these Terms and the Privacy Policy are the whole agreement between you and us about the Service. If we sign a separate written agreement with you, it prevails where the two differ.
+- **Assignment:** you may not transfer these Terms without our written consent. We may transfer them as part of a merger, acquisition or sale of our business or assets.
+- **Events beyond control:** neither party is liable for a delay or failure caused by events beyond its reasonable control, such as a failure of a payment provider, a network, a hosting provider or a power supply, a natural disaster, war, or an act of government.
+- **No waiver; severability:** if we do not enforce a provision, we do not waive it. If any provision is found unenforceable, it is enforced to the extent possible and the rest of these Terms remain in effect.
+- **Relationship:** you and we are independent contractors. These Terms create no partnership, agency, employment or fiduciary relationship.
+- **Notices:** we send notices to the email address of your account or show them in the console. You send notices to us at support@paymenthood.com.
+- **Language:** these Terms are written in English. If we provide a translation, the English version prevails.
+
+## 21. Contact
+
+OmegaHood LLC, the company behind PaymentHood: support@paymenthood.com.
