@@ -13,7 +13,7 @@
     "methods.2.detail": "Visa, Mastercard, American Express and Discover, including guest checkout",
     "methods.3.label": "Pay Later",
     "methods.3.detail": "Instalment options where PayPal offers them in the buyer's market",
-    "integration.auth": "REST app client ID and secret, held server-side in PaymentHood and sent with each call to PayPal's API; PaymentHood checks them with PayPal when you save them",
+    "integration.auth": "Connect with PayPal in one step from the PaymentHood console: you allow PaymentHood on PayPal's page, and it calls PayPal for your account with no secret of yours stored; or a REST app's client ID and secret, held server-side in PaymentHood and checked with PayPal when you save them",
     "integration.webhook": "PaymentHood takes no PayPal webhook, so no notice can release an order; each order's state is read from PayPal's API instead",
     "integration.verification": "Server-side order capture and status re-check against the PayPal API before fulfilment",
     "faqs.1.q": "Why offer PayPal when I already accept cards?",

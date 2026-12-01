@@ -9,7 +9,7 @@
   "methods.1.detail": "Visa, Mastercard, American Express, Discover, JCB ve UnionPay",
   "methods.2.label": "Dijital cüzdanlar",
   "methods.2.detail": "Stripe'ın ödeme sayfasının kart olarak işlediği Apple Pay ve Google Pay",
-  "integration.auth": "Standart veya kısıtlı gizli anahtar (PaymentHood'da sunucu tarafında saklanır ve mağaza ön yüzüne hiçbir zaman açılmaz), ayrıca Stripe'ın kart formunun ihtiyaç duyduğu yayımlanabilir anahtar",
+  "integration.auth": "PaymentHood konsolundan tek adımda, erişimini her saat kendisi yenileyen PaymentHood Stripe App'i üzerinden Stripe bağlantısı; ya da standart veya kısıtlı gizli anahtar (PaymentHood'da sunucu tarafında saklanır ve mağaza ön yüzüne hiçbir zaman açılmaz), ayrıca Stripe'ın kart formunun ihtiyaç duyduğu yayımlanabilir anahtar",
   "integration.webhook": "PaymentHood, Stripe hesabınıza kendi webhook uç noktasını kaydeder ve her bildirimin Stripe-Signature başlığını o uç noktanın imzalama sırrıyla kontrol eder. Geçerli imzası olmayan bildirim reddedilir; geçerli imzalı bildirim ise yalnızca ödemeyi belirtir, ödemenin durumunu PaymentHood Stripe'tan geri okur",
   "integration.verification": "Sipariş teslim edilmeden önce PaymentIntent durumunun Stripe API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "Hangi ülkelerden Stripe hesabı açılabilir?",

@@ -11,7 +11,7 @@
   "methods.2.detail": "Visa, Mastercard, American Express и Discover, в том числе оплата без аккаунта PayPal",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "Оплата частями там, где PayPal предлагает ее на рынке покупателя",
-  "integration.auth": "Client ID и secret REST-приложения; хранятся на сервере PaymentHood и передаются с каждым вызовом API PayPal; PaymentHood проверяет их в PayPal при сохранении",
+  "integration.auth": "Подключение PayPal в один шаг из консоли PaymentHood: вы разрешаете доступ PaymentHood на странице PayPal, и PaymentHood обращается к PayPal от имени вашего аккаунта, не храня ни одного вашего секрета; или Client ID и secret REST-приложения, которые хранятся на сервере PaymentHood и проверяются в PayPal при сохранении",
   "integration.webhook": "PaymentHood не принимает вебхуки PayPal, поэтому никакое уведомление не может передать заказ в выполнение; статус каждого заказа считывается через API PayPal",
   "integration.verification": "Списание по заказу и повторная проверка статуса на сервере через API PayPal до выполнения заказа",
   "faqs.1.q": "Зачем предлагать PayPal, если я уже принимаю карты?",

@@ -11,7 +11,7 @@
   "methods.2.detail": "Misafir ödeme dahil Visa, Mastercard, American Express ve Discover",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "PayPal'ın alıcının pazarında sunduğu yerlerde taksit seçenekleri",
-  "integration.auth": "REST uygulamasının istemci kimliği ve sırrı; PaymentHood'da sunucu tarafında saklanır ve PayPal API'sine yapılan her çağrıyla gönderilir. PaymentHood, siz bunları kaydettiğinizde PayPal ile kontrol eder",
+  "integration.auth": "PaymentHood konsolundan tek adımda PayPal bağlantısı: PayPal'ın sayfasında PaymentHood'a izin verirsiniz ve PaymentHood, sizin hiçbir sırrınızı saklamadan hesabınız adına PayPal'ı çağırır; ya da bir REST uygulamasının istemci kimliği ve sırrı (PaymentHood'da sunucu tarafında saklanır, siz kaydettiğinizde PayPal ile kontrol edilir)",
   "integration.webhook": "PaymentHood hiçbir PayPal webhook'u almaz; bu yüzden hiçbir bildirim bir siparişi serbest bırakamaz. Bunun yerine her siparişin durumu PayPal API'sinden okunur",
   "integration.verification": "Sipariş teslim edilmeden önce siparişin PayPal API'si üzerinden sunucu tarafında tahsil edilmesi ve durumunun yeniden kontrol edilmesi",
   "faqs.1.q": "Zaten kart kabul ediyorsam neden PayPal sunayım?",
