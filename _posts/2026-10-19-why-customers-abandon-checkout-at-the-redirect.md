@@ -54,7 +54,7 @@ measure the right gap.
   many orders reached the redirect; your provider knows how many customers started
   filling the form. The difference *is* redirect abandonment — a different number from
   your decline rate. Mixing the two is why this gets mistaken for a
-  [payment approval rate](/blog/how-to-improve-your-payment-approval-rate/) problem.
+  payment approval rate problem.
 - **Split it by device and country.** Abandonment at the handover is almost always far
   worse on mobile, and worse where the provider is not a known brand. An aggregate
   figure hides both.

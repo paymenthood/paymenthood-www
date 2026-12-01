@@ -5,15 +5,13 @@ i18n: payment_infrastructure_failover
 {% comment %}
   Cluster page under the /payment-infrastructure/ pillar.
 
-  OWNERSHIP (see .docs/seo-page-ownership.md). Three pages on this site touch
+  OWNERSHIP (see .docs/seo-page-ownership.md). Two pages on this site touch
   failover and they are deliberately different:
-    - /blog/payment-gateway-downtime-failover/  -> "my provider is down right
-      now, what do I do" (incident, merchant-facing).
     - /payment-orchestration/                   -> the capability as a product,
       one section among six.
     - this page                                 -> the ARCHITECTURE: how failover
       is designed, and the duplicate charge it must never cause.
-  Each links to the other two. None of them repeats the others' paragraphs.
+  Each links to the other. Neither repeats the other's paragraphs.
 
   Hand-written page, not a product stub: there is no data file driving it beyond
   _data/failover.yml (FAQs only), because this is a concept page rather than a
@@ -36,13 +34,6 @@ i18n: payment_infrastructure_failover
         <p class="lead animated" data-animate="fadeInUp" data-delay=".3">
           {{ t.intro_desc }}
         </p>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-9">
-          <p class="txt-blue-400 animated" data-animate="fadeInUp" data-delay=".3">
-            {% include copy.html s=t.intro_text %}
-          </p>
-        </div>
       </div>
     </div>
   </section>

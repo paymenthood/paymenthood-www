@@ -10,9 +10,7 @@ image: /assets/images/og/blog/entering-a-new-market-cross-border-acquiring.jpg
 # Delete this line when they are in place.
 published: false
 related:
-  - /blog/how-to-improve-your-payment-approval-rate/
   - /blog/local-payment-methods-why-cards-lose-sales/
-  - /blog/single-payment-processor-limitations/
 ---
 
 The launch plan looked right. You translated the storefront, priced in the local
@@ -83,7 +81,7 @@ currency and not the method.
   be the right acquirer everywhere else, and treating it as a single point of
   coverage is how this problem gets inherited silently with every new launch.
 - **Expect approval rate to need its own look per market**, the same way you'd
-  look at [approval rate generally](/blog/how-to-improve-your-payment-approval-rate/):
+  look at approval rate generally:
   a market you've just entered is close to a fresh start for that number, not a
   continuation of your average.
 - **Build the decision to add a market's acquirer as routine, not a crisis

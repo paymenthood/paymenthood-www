@@ -27,8 +27,7 @@ status: on-request           # live | on-request | development; see the STATUS n
 # live sale (CCBillProvider.CreateSaleForHostedPage, decision 10 of the owner's plan: CCBill's
 # post signs neither the payment it names nor the price), so only sandbox payments run. Its
 # page and its five integrations/*/ccbill/ pages are built with the "Available on request"
-# badge and a request link, the link in _posts/2026-08-13-payment-provider-not-supported.md is
-# back, and the pages say nothing of how PaymentHood's integration behaves: the FAQ answers on
+# badge and a request link, and the pages say nothing of how PaymentHood's integration behaves: the FAQ answers on
 # PaymentHood's CCBill notices, currencies and one-time payments are gone, and `integration:`
 # below, kept as the adapter does it, is not rendered. JPY is back in `currencies`, as the
 # page now lists CCBill's own. To offer it once live sales run: `status: live`, one more

@@ -85,7 +85,7 @@
   "deep_dive_text_36": "在继续之前，有一个术语值得先明确，因为它的用法很宽泛，一次就涵盖了本页的多项工作：<a href=\"/blog/what-is-payment-orchestration/\">什么是支付编排</a>给出了它的定义，而本页其余部分描述的正是它所指的工作。",
   "deep_dive_title_13": "自建还是采购",
   "deep_dive_text_37": "自建完全可行，也有团队做得很好。他们低估的是比例：路由这个有意思的部分，大概只占工作量的五分之一。其余是幂等性、按服务商的错误分类、每家服务商各自的签名方案、彼此一致的状态机、对账，以及在每家服务商按自己的节奏修改 API 时持续维护这一切。",
-  "deep_dive_text_38": "坦诚的检验标准不在技术层面。当您的路由逻辑确实与众不同，或者支付<em>本身就是</em>产品时，选择自建。当支付对业务至关重要、但并非业务本身时，选择采购——<a href=\"/payment-infrastructure/orchestration-vs-single-gateway/\">支付编排与单一网关对比</a>从成本而非能力的角度讨论的是同一个决策，而<a href=\"/blog/single-payment-processor-limitations/\">单一支付处理商的局限</a>则介绍了在您做决定期间所承担的风险。",
+  "deep_dive_text_38": "坦诚的检验标准不在技术层面。当您的路由逻辑确实与众不同，或者支付<em>本身就是</em>产品时，选择自建。当支付对业务至关重要、但并非业务本身时，选择采购——<a href=\"/payment-infrastructure/orchestration-vs-single-gateway/\">支付编排与单一网关对比</a>从成本而非能力的角度讨论的是同一个决策。",
   "deep_dive_text_39": "有一个趋势让这一切的风险更高。代表用户付款的软件会立即以完全相同的方式重试，而不像人那样犹豫，这会让支付层中原本可以容忍的弱点暴露无遗——见<a href=\"/blog/automated-retries-payment-idempotency/\">让 AI 代理付款的风险</a>。",
   "deep_dive_title_14": "PaymentHood 的定位",
   "deep_dive_text_40": "<a href=\"/\">PaymentHood</a> 就是上述边界中支付的那一半，以一次集成的形式交付。您的产品只需对接一个 API——如果您使用 WooCommerce、WHMCS 或 Joomla，也可以用一个<a href=\"/integrations/\">免费插件</a>——其后连接着 <a href=\"/providers/\">[provider_floor] 家支付服务商</a>，路由、故障转移、幂等性、Webhook 验证和对账都只处理一次，而不是每家服务商各做一次。每个服务商账户都以您自己的名义签约，资金直接结算给您；PaymentHood 不是支付处理商、收单机构或记录商户（Merchant of Record），无论交易量多大，都不抽取任何百分比，也不收取任何按笔费用。",

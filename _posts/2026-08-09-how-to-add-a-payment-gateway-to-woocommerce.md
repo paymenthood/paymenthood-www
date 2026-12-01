@@ -42,7 +42,7 @@ That covers one provider. The friction shows up later:
 
 - **Every extra provider is another plugin,** another set of keys, another thing
   to keep updated.
-- **No fallback.** If your provider has an [outage](/blog/payment-gateway-downtime-failover/), checkout is down until they
+- **No fallback.** If your provider has an [outage](/payment-infrastructure/failover/), checkout is down until they
   recover.
 - **Regional gaps.** Some providers your customers ask for have no maintained
   WooCommerce plugin at all.

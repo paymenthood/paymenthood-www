@@ -3,9 +3,8 @@
 #
 # SCOPE (see .docs/seo-page-ownership.md): this page owns the ARCHITECTURE of
 # payment failover - how it is designed and what it must not break. It must NOT
-# duplicate /blog/payment-gateway-downtime-failover/ (which owns "my provider is
-# down right now, what do I do"), must NOT redefine payment orchestration (the
-# blog post what-is-payment-orchestration owns the definition), and must NOT
-# restate the capability list from /payment-orchestration/.
+# redefine payment orchestration (the blog post what-is-payment-orchestration
+# owns the definition), and must NOT restate the capability list from
+# /payment-orchestration/.
 
 # faqs: copy in _data/i18n/en/payment_infrastructure_failover.json (faqs.N.a, faqs.N.q)
