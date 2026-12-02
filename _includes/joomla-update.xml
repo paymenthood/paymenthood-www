@@ -1,0 +1,33 @@
+{%- comment -%}
+  A Joomla plugin's update manifest (https://docs.joomla.org/Deploying_an_Update_Server), for the pages under
+  /updates/joomla/: include.integration names the plugin's _data/integrations/ file. Joomla offers the version to a
+  shop on an older one, downloads the zip of its GitHub release (the tag v<version>) and installs it only when the
+  zip's SHA-256 matches. Nothing may come before the XML declaration.
+{%- endcomment -%}
+{%- assign data = site.data.integrations[include.integration] -%}
+{%- assign software = data.software -%}
+{%- assign update = data.joomla_update -%}
+{%- assign tagged = 'releases/download/v' | append: software.version | append: '/' -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<updates>
+    <update>
+        <name>{{ update.name | xml_escape }}</name>
+        <description>{{ software.name | xml_escape }}</description>
+        <element>{{ update.element }}</element>
+        <type>plugin</type>
+        <folder>{{ update.folder }}</folder>
+        <client>site</client>
+        <version>{{ software.version }}</version>
+        <infourl title="{{ software.name | xml_escape }}">{{ site.url }}/integrations/{{ include.integration }}/</infourl>
+        <downloads>
+            <downloadurl type="full" format="zip">{{ software.download_url | replace: 'releases/latest/download/', tagged }}</downloadurl>
+        </downloads>
+        <sha256>{{ update.sha256 }}</sha256>
+        <tags>
+            <tag>stable</tag>
+        </tags>
+        <maintainer>PaymentHood</maintainer>
+        <maintainerurl>{{ site.url }}</maintainerurl>
+        <targetplatform name="joomla" version="{{ update.targetplatform }}"/>
+    </update>
+</updates>

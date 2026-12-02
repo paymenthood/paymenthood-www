@@ -1,0 +1,7 @@
+---
+# The J2Commerce plugin's Joomla update server, the address its manifest names in <updateservers>: built from
+# _data/integrations/j2commerce.yml by _includes/joomla-update.xml. No `i18n:` key, so one copy, never translated.
+layout: none
+sitemap: false
+---
+{% include joomla-update.xml integration="j2commerce" %}

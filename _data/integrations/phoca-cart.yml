@@ -3,7 +3,18 @@
 software:
   name: PaymentHood Phoca Cart Plugin
   operating_system: Joomla 4.0+
+  version: "1.1.0"
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.PhocaCart/releases/latest/download/paymenthood-phocacart.zip
+
+# The Joomla update server, /updates/joomla/plg_pcp_paymenthood.xml, the address the plugin's manifest names in
+# <updateservers>. A release raises software.version above and puts its zip's SHA-256 here: Joomla offers the
+# version to every shop on an older one and installs the zip only when the hash matches.
+joomla_update:
+  name: plg_pcp_paymenthood                # the manifest's <name>
+  folder: pcp
+  element: paymenthood
+  targetplatform: '(4|5)\.[0-9]+'
+  sha256: 45c4ebad0441317e04bf913fa2d4d084c2f7f138caedbd5b5c4e9e65fc4d9082
 
 # `product` drives the whole product page via _includes/integration-product.html.
 product:
