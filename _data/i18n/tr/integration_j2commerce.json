@@ -2,19 +2,5 @@
   "meta_title": "J2Commerce Ödeme Geçidi Eklentisi",
   "meta_description": "J2Commerce ile Joomla mağazanızda tek seferlik ödemeler alın.",
   "product.requires": "Joomla 4, 5 veya 6, J2Commerce 6, PHP 8.1 veya üzeri",
-  "product.native": "Ödeme yöntemini bir coğrafi bölgeyle ve en düşük ya da en yüksek ara toplamla sınırlayın; her ödeme durumunun siparişe hangi durumu vereceğini seçin.",
-  "faqs.1.q": "Eklenti hangi Joomla ve J2Commerce sürümlerini destekliyor?",
-  "faqs.1.a": "J2Commerce için PaymentHood, Joomla 4.0 veya üzeri ve desteklenen bir J2Commerce sürümüyle çalışır. En son kararlı Joomla ve J2Commerce sürümlerinde test edilir.",
-  "faqs.2.q": "PaymentHood abonelikleri veya tekrarlayan faturalandırmayı destekliyor mu?",
-  "faqs.2.a": "Şu an için hayır. Mevcut sürüm yalnızca ödeme sayfasında alınan tek seferlik ödemeleri destekler. Abonelik / tekrarlayan faturalandırma desteği gelecekteki bir sürüm için planlanmaktadır.",
-  "faqs.3.q": "PaymentHood API anahtarını nasıl alırım?",
-  "faqs.3.a": "Ücretsiz bir PaymentHood hesabı oluşturun, seçtiğiniz ödeme sağlayıcısını konsola ekleyin ve bir API anahtarı oluşturun. Ardından bu anahtarı J2Commerce eklentisinin ayarlar sayfasına yapıştırın.",
-  "faqs.4.q": "Canlıya geçmeden önce ödemeleri test edebilir miyim?",
-  "faqs.4.a": "Evet. Eklentide bir sandbox modu anahtarı bulunur. Etkinleştirildiğinde tüm işlemler ödeme sağlayıcınızın sandbox ortamı üzerinden yönlendirilir; böylece gerçek ödeme işlemeden ödeme akışının tamamını doğrulayabilirsiniz.",
-  "faqs.5.q": "Eklenti Joomla'ya nasıl kurulur?",
-  "faqs.5.a": "Diğer tüm Joomla uzantıları gibi kurulur. Paketi indirin, <em>Extensions → Manage → Install</em> bölümüne gidin, dosyayı yükleyin ve ardından PaymentHood ödeme eklentisini etkinleştirin. Eklenti bundan sonra J2Commerce içinde bir ödeme yöntemi olarak görünür.",
-  "faqs.6.q": "Eklentiyi kullanmanın bir maliyeti var mı?",
-  "faqs.6.a": "Hayır. PaymentHood J2Commerce eklentisini indirmek ve kullanmak ücretsizdir. Yalnızca seçtiğiniz ödeme sağlayıcısının aldığı işlem ücretlerini ödersiniz. PaymentHood hiçbir hacimde yüzde veya işlem başına pay almaz. İsteğe bağlı <a href=\"/pricing/\" class=\"txt-blue-100\">Premium planı</a>, ödeme sayfasına white-label markalama ekler.",
-  "faqs.7.q": "Eklentiyi yeniden kurmadan ödeme sağlayıcısını değiştirebilir miyim?",
-  "faqs.7.a": "Evet. Sağlayıcı değişikliği PaymentHood konsolunuzda yapılır; orada farklı bir sağlayıcıyı etkinleştirmeniz yeterlidir. J2Commerce eklentiniz, Joomla tarafında hiçbir değişiklik gerektirmeden çalışmaya devam eder."
+  "product.native": "Ödeme yöntemini bir coğrafi bölgeyle ve en düşük ya da en yüksek ara toplamla sınırlayın; her ödeme durumunun siparişe hangi durumu vereceğini seçin."
 }

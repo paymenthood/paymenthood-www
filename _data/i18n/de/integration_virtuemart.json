@@ -3,19 +3,5 @@
   "meta_description": "Akzeptieren Sie Einmalzahlungen in Ihrem Joomla-Shop über VirtueMart.",
   "product.requires": "Joomla 4 oder 5, VirtueMart 4, PHP 8.0 oder neuer",
   "product.native": "Für jede Zahlungsart legen Sie fest, welchen Bestellstatus jeder Zahlungszustand setzt, und der Joomla-Updater installiert neue Versionen.",
-  "product.works_text_2": "Öffnen Sie <em>Extensions → Manage → Install</em> und laden Sie das Paket hoch. Legen Sie dann unter <em>VirtueMart → Shop → Payment Methods</em> eine Zahlungsart an und wählen Sie dafür PaymentHood.",
-  "faqs.1.q": "Welche Joomla- und VirtueMart-Versionen unterstützt das Plugin?",
-  "faqs.1.a": "PaymentHood für VirtueMart läuft unter Joomla 4.0 oder höher mit einer unterstützten Version von VirtueMart 4. Getestet wird es mit den neuesten stabilen Versionen von Joomla und VirtueMart.",
-  "faqs.2.q": "Unterstützt PaymentHood Abonnements oder wiederkehrende Rechnungsstellung?",
-  "faqs.2.a": "Derzeit nicht. Die aktuelle Version unterstützt ausschließlich Einmalzahlungen im Checkout. Unterstützung für Abonnements und wiederkehrende Rechnungsstellung ist für eine künftige Version geplant.",
-  "faqs.3.q": "Wie erhalte ich einen PaymentHood-API-Schlüssel?",
-  "faqs.3.a": "Erstellen Sie ein kostenloses PaymentHood-Konto, fügen Sie im Dashboard den gewünschten Zahlungsanbieter hinzu und generieren Sie einen API-Schlüssel. Fügen Sie diesen Schlüssel anschließend auf der Einstellungsseite der VirtueMart-Zahlungsart ein.",
-  "faqs.4.q": "Kann ich Zahlungen testen, bevor ich live gehe?",
-  "faqs.4.a": "Ja. Das Plugin hat einen Schalter für den Sandbox-Modus. Ist er aktiviert, laufen alle Transaktionen über die Sandbox-Umgebung Ihres Zahlungsanbieters, sodass Sie den gesamten Checkout-Ablauf prüfen können, ohne echte Zahlungen abzuwickeln.",
-  "faqs.5.q": "Wie wird das Plugin in Joomla installiert?",
-  "faqs.5.a": "Es wird wie jede Joomla-Erweiterung installiert. Laden Sie das Paket herunter, öffnen Sie <em>Extensions → Manage → Install</em>, laden Sie die Datei hoch und aktivieren Sie anschließend das PaymentHood-Zahlungs-Plugin. Danach erscheint es in VirtueMart als Zahlungsart.",
-  "faqs.6.q": "Kostet die Nutzung des Plugins etwas?",
-  "faqs.6.a": "Nein. Das PaymentHood-Plugin für VirtueMart lässt sich kostenlos herunterladen und nutzen. Sie zahlen nur die Transaktionsgebühren Ihres gewählten Zahlungsanbieters. PaymentHood erhebt weder einen Prozentsatz noch eine Gebühr pro Transaktion – unabhängig vom Volumen. Der optionale <a href=\"/pricing/\" class=\"txt-blue-100\">Premium-Tarif</a> ergänzt White-Label-Branding für den Checkout.",
-  "faqs.7.q": "Kann ich den Zahlungsanbieter wechseln, ohne das Plugin neu zu installieren?",
-  "faqs.7.a": "Ja. Der Anbieterwechsel erfolgt in Ihrem PaymentHood-Dashboard: Aktivieren Sie dort einfach einen anderen Anbieter. Ihr VirtueMart-Plugin funktioniert weiter, ohne dass auf Joomla-Seite etwas geändert werden muss."
+  "product.works_text_2": "Öffnen Sie <em>Extensions → Manage → Install</em> und laden Sie das Paket hoch. Legen Sie dann unter <em>VirtueMart → Shop → Payment Methods</em> eine Zahlungsart an und wählen Sie dafür PaymentHood."
 }

@@ -7,19 +7,5 @@
   "product.requires": "WHMCS 8.0 veya üzeri; PHP 8.0 veya üzeri",
   "product.refunds": "Tutarın tamamı, WHMCS'de faturadaki Refund ile. Sağlayıcının iade yapamadığı durumlarda PaymentHood ödemeyi iade edildi olarak işaretler ve faturaya, müşteriye geri ödemeyi sizin yapmanız gerektiğini belirten bir not düşülür.",
   "product.native": "Yönetim panelinde her siparişte bir View in PaymentHood düğmesi, bir PaymentHood işlemler raporu ve sağlayıcıyı, ödemenin durumunu ve varsa iadeyi gösteren fatura notları. Bir ödeme sürerken fatura diğer ödeme geçitlerinizi ve Apply Credit seçeneğini gizler; böylece asla iki kez ödenmez.",
-  "product.works_text_2": "Paketin klasörlerini WHMCS kök dizininize yükleyin, ardından <em>Apps &amp; Integrations</em> bölümüne gidin, PaymentHood'u bulun ve etkinleştirin.",
-  "faqs.1.q": "PaymentHood WHMCS aboneliklerini / otomatik ödemeleri destekliyor mu?",
-  "faqs.1.a": "Evet. Müşteri, anlaşmaları destekleyen bir ödeme yöntemi (PayPal, Stripe veya Authorize.net gibi) kullandığında PaymentHood doğrudan sağlayıcıda bir abonelik anlaşması oluşturur. WHMCS'nin oluşturduğu sonraki yenileme faturaları otomatik olarak tahsil edilir. Müşterinin hiçbir şey yapması gerekmez.",
-  "faqs.2.q": "Hangi WHMCS sürümleri destekleniyor?",
-  "faqs.2.a": "PaymentHood, WHMCS 8.0 veya üzerini gerektirir. Resmi WHMCS ödeme geçidi geri çağrı API'sini kullandığından uyumluluk sürüm yükseltmelerinde de korunur.",
-  "faqs.3.q": "PaymentHood hesabına ihtiyacım var mı?",
-  "faqs.3.a": "Evet, modülü kullanmak için ücretsiz bir PaymentHood hesabı gerekir. Ödeme geçidini WHMCS'de etkinleştirdiğinizde, e-posta adresinizle ya da Google veya Apple hesabınızla kaydolmanız için PaymentHood'a yönlendirilirsiniz. İşlem 30 saniyeden kısa sürer; sandbox ve canlı uygulamalarınız otomatik olarak oluşturulur.",
-  "faqs.4.q": "Modülü yeniden kurmadan ödeme sağlayıcısını değiştirebilir miyim?",
-  "faqs.4.a": "Kesinlikle. Hangi sağlayıcıyı kullanırsanız kullanın modül aynı kalır. Etkin sağlayıcıyı PaymentHood konsolunda değiştirirsiniz; WHMCS de hiçbir yeniden yapılandırma gerekmeden ödemeleri otomatik olarak yeni sağlayıcı üzerinden yönlendirir.",
-  "faqs.5.q": "Modül ücretsiz mi? Herhangi bir işlem ücreti var mı?",
-  "faqs.5.a": "WHMCS modülü ücretsiz ve açık kaynaktır (MIT lisansı); tüm ödeme özellikleri de öyle. PaymentHood hiçbir hacimde yüzde veya işlem başına ücret almaz. Yalnızca seçtiğiniz ödeme sağlayıcısının belirlediği işlem komisyonlarını ödersiniz. İsteğe bağlı <a href=\"/pricing/\" class=\"txt-blue-100\">Premium planı</a>, ödeme sayfasına white-label markalama ekler.",
-  "faqs.6.q": "Bir abonelik ödemesi başarısız olursa ne olur?",
-  "faqs.6.a": "PaymentHood başarısız ödemeyi standart geri çağrı ile WHMCS'ye bildirir. WHMCS de, diğer tüm ödeme geçitlerinde olduğu gibi, kendi yeniden deneme ve askıya alma kurallarını uygular. Bu kuralları WHMCS'de Automation Settings bölümünden yapılandırabilirsiniz.",
-  "faqs.7.q": "Kurulum kılavuzunu nerede bulabilirim?",
-  "faqs.7.a": "Adım adım kurulum kılavuzunun tamamı <a href=\"/integrations/whmcs/installation/\" class=\"txt-blue-100\">WHMCS Kurulum Kılavuzu</a> sayfasındadır. Her adım için ekran görüntüleri içerir; indirme, yükleme, etkinleştirme, kayıt ve canlıya geçiş adımlarını kapsar."
+  "product.works_text_2": "Paketin klasörlerini WHMCS kök dizininize yükleyin, ardından <em>Apps &amp; Integrations</em> bölümüne gidin, PaymentHood'u bulun ve etkinleştirin."
 }
