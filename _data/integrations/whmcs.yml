@@ -1,20 +1,18 @@
 # Structured data for the /integrations/whmcs/ pages.
 # `software` drives the SoftwareApplication JSON-LD (via _includes/software-application.html);
 # `product` drives the whole product page via _includes/integration-product.html -
-# supports_subscriptions: true switches on the subscription card, billing copy and
-# the one-time-vs-subscription comparison table (all tokenised template defaults);
-# `faqs` drives the accordion + FAQPage JSON-LD (via _includes/faq.html). Answers may
-# contain inline HTML (a/em/strong/br/ul/ol/li are allowed in FAQ rich results).
+# supports_subscriptions: true switches on the renewal copy and the fact table's
+# renewals row, which names the providers whose `renewals` is true.
 software:
   name: PaymentHood WHMCS Module
-  # Source of truth is the git tag in PaymentHood.Plugins.WHMCS (latest: v1.2.3) and
+  # Source of truth is the git tag in PaymentHood.Plugins.WHMCS (latest: v1.4.0) and
   # the `features` list in modules/gateways/paymenthood/whmcs.json. The WHMCS
   # Marketplace listing must match these; it drifted to 8.0+/1.2.3 while this file
   # still said 7.0+/1.2.0. Re-read both before changing anything here.
   operating_system: WHMCS 8.0+
-  version: "1.2.3"
+  version: "1.4.0"
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/latest/download/paymenthood-whmcs.zip
-  release_notes: https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/tag/v1.2.3
+  release_notes: https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/tag/v1.4.0
 
 product:
   platform: WHMCS
@@ -32,4 +30,5 @@ product:
   marketplace_url: https://marketplace.whmcs.com/product/8379-paymenthood
   marketplace_name: WHMCS Marketplace
 
-# faqs: copy in _data/i18n/en/integration_whmcs.json (faqs.N.a, faqs.N.q)
+# The plugin's own facts (product.requires, product.native, and product.refunds or
+# product.works_text_2 where the shared sentence is not true of it): _data/i18n/en/integration_whmcs.json

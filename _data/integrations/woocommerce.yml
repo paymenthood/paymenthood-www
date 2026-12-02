@@ -1,7 +1,5 @@
 # Structured data for the /integrations/woocommerce/ pages.
 # `software` drives the SoftwareApplication JSON-LD (via _includes/software-application.html);
-# `faqs` drives the accordion + FAQPage JSON-LD (via _includes/faq.html). Answers may
-# contain inline HTML (a/em/strong/br/ul/ol/li are allowed in FAQ rich results).
 # `product` drives the whole product page via _includes/integration-product.html -
 # one shared template renders every integration from this data. See any other
 # integrations/<slug>.yml for the same shape.
@@ -30,4 +28,5 @@ product:
   install_path: 'Plugins → Add New → Upload Plugin'
   marketplace_url: https://wordpress.org/plugins/paymenthood/
   marketplace_name: WordPress.org
-# faqs: copy in _data/i18n/en/integration_woocommerce.json (faqs.N.a, faqs.N.q)
+# The plugin's own facts (product.requires, product.native, and product.refunds or
+# product.works_text_2 where the shared sentence is not true of it): _data/i18n/en/integration_woocommerce.json

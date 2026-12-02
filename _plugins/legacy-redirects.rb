@@ -52,11 +52,11 @@ module PhLegacyRedirects
     "/blog/woocommerce-multiple-payment-gateways-one-plugin/" => "/integrations/woocommerce/",  # integrations/woocommerce/index.html
     "/contact-us.html" => "/contact-us/",  # contact-us.html
     "/features.html" => "/",  # index.html
-    "/integrations/j2commerce/amazon-pay/" => "/integrations/j2commerce/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
-    "/integrations/phoca-cart/amazon-pay/" => "/integrations/phoca-cart/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
-    "/integrations/virtuemart/amazon-pay/" => "/integrations/virtuemart/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
-    "/integrations/whmcs/amazon-pay/" => "/integrations/whmcs/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
-    "/integrations/woocommerce/amazon-pay/" => "/integrations/woocommerce/#provider-amazon-payment-services",  # _includes/provider-links-grid.html
+    "/integrations/j2commerce/amazon-pay/" => "/providers/amazon-payment-services/",  # providers/amazon-payment-services/index.html
+    "/integrations/phoca-cart/amazon-pay/" => "/providers/amazon-payment-services/",  # providers/amazon-payment-services/index.html
+    "/integrations/virtuemart/amazon-pay/" => "/providers/amazon-payment-services/",  # providers/amazon-payment-services/index.html
+    "/integrations/whmcs/amazon-pay/" => "/providers/amazon-payment-services/",  # providers/amazon-payment-services/index.html
+    "/integrations/woocommerce/amazon-pay/" => "/providers/amazon-payment-services/",  # providers/amazon-payment-services/index.html
     "/j2commerce/" => "/integrations/j2commerce/",  # integrations/j2commerce/index.html
     "/j2commerce/installation/" => "/integrations/j2commerce/installation/",  # integrations/j2commerce/installation/index.html
     "/phoca-cart/" => "/integrations/phoca-cart/",  # integrations/phoca-cart/index.html
@@ -103,13 +103,13 @@ module PhLegacyRedirects
         languages.each { |lang| emit(site, taken, "/#{lang}#{from}", "/#{lang}#{to}", lang) }
       end
 
-      # The /integrations/<platform>/<provider>/ pages, retired on 2026-11-30 for the provider grid
-      # of each platform page (_includes/provider-links-grid.html): every pair a provider's
-      # `platforms` names, in every language, lands on that provider's card.
+      # The /integrations/<platform>/<provider>/ pages, retired on 2026-11-30: every pair a
+      # provider's `platforms` names, in every language, lands on the provider's own page, which
+      # names the platforms it works on and links each one's install guide.
       (site.data["providers"] || {}).each_value do |prov|
         (prov["platforms"] || []).each do |plat|
           from = "/integrations/#{plat}/#{prov["slug"]}/"
-          to = "/integrations/#{plat}/#provider-#{prov["slug"]}"
+          to = "/providers/#{prov["slug"]}/"
           emit(site, taken, from, to, "en")
           languages.each { |lang| emit(site, taken, "/#{lang}#{from}", "/#{lang}#{to}", lang) }
         end
@@ -146,18 +146,16 @@ module PhLegacyRedirects
       data["permalink"] = url
       data["sitemap"] = false # jekyll-sitemap must not advertise a redirect stub
       data["layout"] = nil
-      # The script keeps the visitor's #fragment (a meta refresh drops it); the refresh covers
-      # no-JS. A target with a fragment of its own keeps that one, and the canonical never has one.
-      keep_hash = target.include?("#") ? "" : " + location.hash"
+      # The script keeps the #fragment (a meta refresh drops it); the refresh covers no-JS.
       self.content = <<~HTML
         <!doctype html>
         <html lang="#{lang}">
           <head>
             <meta charset="utf-8" />
             <title>Redirecting&hellip;</title>
-            <link rel="canonical" href="#{absolute(site, target.split("#").first)}" />
+            <link rel="canonical" href="#{absolute(site, target)}" />
             <meta name="robots" content="noindex" />
-            <script>location.replace(#{target.to_json}#{keep_hash})</script>
+            <script>location.replace(#{target.to_json} + location.hash)</script>
             <meta http-equiv="refresh" content="0; url=#{target}" />
           </head>
           <body>
