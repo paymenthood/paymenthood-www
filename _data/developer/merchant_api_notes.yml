@@ -145,7 +145,7 @@ operations:
       customerPanelPaymentMethodVerificationType: How a bank account added in the panel is verified.
       addElectronicCheckWithoutVerification: Accepted; it changes nothing.
       connectBankAccount: Whether the panel offers to connect a bank account.
-      unauthorizedRedirectUrl: Accepted; it changes nothing.
+      unauthorizedRedirectUrl: Where the panel sends the customer back to your site; without it, the address the app's fraud policy sets for the panel.
   Customers_GetCustomerPaymentMethods:
     summary: List a customer's payment methods
     description: The customer's saved payment methods, with the gateways each can be charged through (<code>providerProfiles</code>).
