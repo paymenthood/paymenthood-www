@@ -1,6 +1,9 @@
 {
   "meta_title": "WooCommerce पेमेंट गेटवे प्लगइन",
   "meta_description": "WooCommerce के साथ अपने WordPress स्टोर पर वन-टाइम पेमेंट स्वीकार करें।",
+  "product.requires": "WordPress 6.0 या उससे नया, WooCommerce 8.0 या उससे नया, PHP 8.0 या उससे नया",
+  "product.refunds": "पूरी रकम, ऑर्डर पर Refund बटन से। जहां प्रोवाइडर रिफ़ंड नहीं कर सकता, वहां PaymentHood पेमेंट को रिफ़ंड हुआ मार्क कर देता है, और ऑर्डर के नोट में लिखा होता है कि ग्राहक को पैसा आपको खुद लौटाना है।",
+  "product.native": "क्लासिक और ब्लॉक चेकआउट, और HPOS ऑर्डर स्टोरेज। ग्राहक के भुगतान करते समय ऑर्डर होल्ड पर रहता है, फिर उस पर उसकी PaymentHood पेमेंट ID और प्रोवाइडर का शुल्क दिखता है।",
   "faqs.1.q": "प्लगइन WooCommerce के किन वर्ज़न के साथ काम करता है?",
   "faqs.1.a": "WooCommerce के लिए PaymentHood को WordPress 6.0+ पर WooCommerce 8.0 या उससे ऊपर और PHP 8.0+ चाहिए। इसे WooCommerce 10.8 तक टेस्ट किया गया है।",
   "faqs.2.q": "क्या PaymentHood, WooCommerce Subscriptions को सपोर्ट करता है?",

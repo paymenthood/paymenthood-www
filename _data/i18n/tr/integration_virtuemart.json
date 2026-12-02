@@ -1,6 +1,9 @@
 {
   "meta_title": "VirtueMart Ödeme Geçidi Eklentisi",
   "meta_description": "VirtueMart ile Joomla mağazanızda tek seferlik ödemeler alın.",
+  "product.requires": "Joomla 4 veya 5, VirtueMart 4, PHP 8.0 veya üzeri",
+  "product.native": "Her ödeme yöntemi için her ödeme durumunun siparişe hangi durumu vereceğini siz seçersiniz; yeni sürümleri ise Joomla'nın güncelleyicisi kurar.",
+  "product.works_text_2": "<em>Extensions → Manage → Install</em> bölümüne gidin ve paketi yükleyin, ardından <em>VirtueMart → Shop → Payment Methods</em> altında bir ödeme yöntemi ekleyin ve bunun için PaymentHood'u seçin.",
   "faqs.1.q": "Eklenti hangi Joomla ve VirtueMart sürümlerini destekliyor?",
   "faqs.1.a": "VirtueMart için PaymentHood, Joomla 4.0 veya üzeri ve desteklenen bir VirtueMart 4 sürümüyle çalışır. En son kararlı Joomla ve VirtueMart sürümlerinde test edilir.",
   "faqs.2.q": "PaymentHood abonelikleri veya tekrarlayan faturalandırmayı destekliyor mu?",

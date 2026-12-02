@@ -15,7 +15,7 @@
   "faqs.1.q": "Hangi ülkelerden Stripe hesabı açılabilir?",
   "faqs.1.a": "Stripe, belirli bir ülke listesinden işletme kabul eder; bu liste, Stripe'ın kart kabul edebildiği yerlerin listesinden çok daha kısadır. Varsaymak yerine şirketinizin kurulduğu ülkeyi Stripe'ın güncel listesiyle karşılaştırın.",
   "faqs.2.q": "Stripe'ı doğrudan entegre etmek yerine neden PaymentHood üzerinden yönlendirmeli?",
-  "faqs.2.a": "Stripe sonsuza kadar tek sağlayıcınız olacaksa doğrudan entegrasyon makuldür. PaymentHood, ikinci bir sağlayıcıya ihtiyaç duyduğunuz anda değerini gösterir: Stripe'ın ulaşmadığı yerel bir Afrika veya MENA sağlayıcısı ya da Stripe'ın reddettiği durumlar için bir yedek. Çünkü bu, ikinci bir ödeme sayfası geliştirmek yerine konsolda yapılan bir değişikliğe dönüşür.",
+  "faqs.2.a": "Stripe sonsuza kadar tek sağlayıcınız olacaksa doğrudan entegrasyon makuldür. PaymentHood, ikinci bir sağlayıcıya ihtiyaç duyduğunuz anda değerini gösterir: Stripe'ın ulaşmadığı yerel bir Afrika veya MENA sağlayıcısı ya da Stripe'ın reddettiği müşteriler için başka bir ödeme yolu. Çünkü bu, ikinci bir ödeme sayfası geliştirmek yerine konsolda yapılan bir değişikliğe dönüşür.",
   "faqs.3.q": "PaymentHood, Stripe'ın yerel ödeme yöntemlerini destekliyor mu?",
   "faqs.3.a": "Hayır. PaymentHood'un Stripe bağlantısı yalnızca kart kabul eder. Apple Pay ve Google Pay de kart olarak alınır: PaymentHood'un ödeme sayfasında tek dokunuşla ve Stripe'ın ödeme sayfasında. Stripe hesabınızda açık olsalar bile SEPA Direct Debit, iDEAL, Klarna veya Link gibi Stripe'ın diğer yöntemleri bu bağlantı üzerinden sunulmaz. İstisna Alipay'dir: aynı Stripe hesabı üzerinde ayrı bir sağlayıcı olarak çalışır.",
   "faqs.4.q": "Stripe hesabımla Alipay kabul edebilir miyim?",

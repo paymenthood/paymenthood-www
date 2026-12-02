@@ -1,6 +1,9 @@
 {
   "meta_title": "Plugin de gateway de pagamento para WooCommerce",
   "meta_description": "Receba pagamentos únicos na sua loja WordPress com o WooCommerce.",
+  "product.requires": "WordPress 6.0 ou superior, WooCommerce 8.0 ou superior, PHP 8.0 ou superior",
+  "product.refunds": "O valor total, pelo botão de reembolso no pedido. Quando o provedor não consegue reembolsar, o PaymentHood marca o pagamento como reembolsado, e uma nota no pedido avisa que a devolução do dinheiro ao cliente cabe a você.",
+  "product.native": "Checkout clássico e em blocos, e armazenamento de pedidos HPOS. O pedido fica aguardando enquanto o cliente paga e depois mostra o ID do pagamento no PaymentHood e a taxa do provedor.",
   "faqs.1.q": "Quais versões do WooCommerce o plugin suporta?",
   "faqs.1.a": "O PaymentHood para WooCommerce exige o WooCommerce 8.0 ou superior no WordPress 6.0+, com PHP 8.0+. Ele foi testado até o WooCommerce 10.8.",
   "faqs.2.q": "O PaymentHood suporta o WooCommerce Subscriptions?",

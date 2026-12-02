@@ -34,6 +34,6 @@
   "faqs.5.q": "Quel prestataire de paiement choisir ?",
   "faqs.5.a": "Partez de l'endroit où se trouvent réellement vos clients plutôt que d'une grille tarifaire. Le prestataire qui règle dans la devise de vos clients et prend en charge les moyens qu'ils utilisent déjà l'emportera généralement sur un prestataire moins cher avec lequel ils ne peuvent pas payer. Comme changer plus tard ne coûte rien, le premier choix compte bien moins qu'avec une intégration directe.",
   "faqs.6.q": "Quelle est la différence entre une passerelle de paiement et l'orchestration des paiements ?",
-  "faqs.6.a": "Une passerelle de paiement achemine une transaction de votre page de paiement jusqu'à une banque. L'orchestration des paiements se situe au-dessus de plusieurs passerelles et décide laquelle chaque transaction doit utiliser, en gérant le routage, le basculement et le rapprochement sur l'ensemble. Il vous faut toujours au moins une passerelle ; l'orchestration est ce qui vous évite de tout reconstruire quand vous ajoutez la deuxième.",
+  "faqs.6.a": "Une passerelle de paiement achemine une transaction de votre page de paiement jusqu'à une banque. L'orchestration des paiements se situe au-dessus de plusieurs passerelles et décide laquelle chaque transaction doit utiliser, en gérant le routage, la vérification et le rapprochement sur l'ensemble. Il vous faut toujours au moins une passerelle ; l'orchestration est ce qui vous évite de tout reconstruire quand vous ajoutez la deuxième.",
   "faq_eyebrow": "FAQ sur les prestataires"
 }

@@ -1,6 +1,9 @@
 {
   "meta_title": "إضافة بوابة الدفع الإلكتروني لـ WooCommerce",
   "meta_description": "اقبل المدفوعات لمرة واحدة عبر الإنترنت في متجرك على WordPress باستخدام WooCommerce.",
+  "product.requires": "WordPress 6.0 أو أحدث، وWooCommerce 8.0 أو أحدث، وPHP 8.0 أو أحدث",
+  "product.refunds": "المبلغ كاملًا، من زر Refund في الطلب. وحيث لا يستطيع مزوّد الدفع تنفيذ الاسترداد، تعلّم PaymentHood الدفعة مستردّة، وتُضاف إلى الطلب ملاحظة بأن عليك ردّ المبلغ إلى العميل بنفسك.",
+  "product.native": "صفحة الدفع الكلاسيكية وصفحة الدفع المبنية بالكتل، وتخزين الطلبات HPOS. ينتظر الطلب بحالة On hold أثناء دفع العميل، ثم يعرض معرّف دفعة PaymentHood ورسوم مزوّد الدفع.",
   "faqs.1.q": "ما إصدارات WooCommerce التي تدعمها الإضافة؟",
   "faqs.1.a": "تتطلب إضافة PaymentHood لـ WooCommerce الإصدار WooCommerce 8.0 أو أحدث على WordPress 6.0+، مع PHP 8.0+. وهي مختبَرة حتى WooCommerce 10.8.",
   "faqs.2.q": "هل تدعم PaymentHood إضافة WooCommerce Subscriptions؟",

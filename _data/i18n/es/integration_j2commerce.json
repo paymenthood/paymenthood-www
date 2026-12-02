@@ -1,6 +1,8 @@
 {
   "meta_title": "Plugin de pasarela de pago para J2Commerce",
   "meta_description": "Acepta pagos únicos en tu tienda Joomla con J2Commerce.",
+  "product.requires": "Joomla 4, 5 o 6, J2Commerce 6, PHP 8.1 o superior",
+  "product.native": "Limita el método de pago a una zona geográfica y a un subtotal mínimo o máximo, y elige el estado del pedido que corresponde a cada estado del pago.",
   "faqs.1.q": "¿Qué versiones de Joomla y J2Commerce admite el plugin?",
   "faqs.1.a": "PaymentHood para J2Commerce funciona con Joomla 4.0 o superior y una versión compatible de J2Commerce. Se prueba con las últimas versiones estables de Joomla y J2Commerce.",
   "faqs.2.q": "¿PaymentHood admite suscripciones o facturación recurrente?",

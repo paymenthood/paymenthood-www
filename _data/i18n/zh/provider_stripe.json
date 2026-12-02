@@ -15,7 +15,7 @@
   "faqs.1.q": "哪些国家可以注册 Stripe 账户？",
   "faqs.1.a": "Stripe 只接受指定国家列表中的企业入驻，这份列表远短于 Stripe 可接受银行卡的地区列表。请将您的注册成立国家与 Stripe 的最新列表核对，而不要想当然。",
   "faqs.2.q": "为什么通过 PaymentHood 路由 Stripe，而不是直接集成？",
-  "faqs.2.a": "如果 Stripe 将永远是您唯一的支付服务商，直接集成是合理的。一旦您需要第二家，例如 Stripe 覆盖不到的非洲或中东和北非本地支付服务商，或在 Stripe 拒绝交易时的备用服务商，PaymentHood 就显出价值，因为这只需在控制台中更改，而不必再开发一次结账流程。",
+  "faqs.2.a": "如果 Stripe 将永远是您唯一的支付服务商，直接集成是合理的。一旦您需要第二家，例如 Stripe 覆盖不到的非洲或中东和北非本地支付服务商，或为被 Stripe 拒绝的客户提供另一种付款途径，PaymentHood 就显出价值，因为这只需在控制台中更改，而不必再开发一次结账流程。",
   "faqs.3.q": "PaymentHood 支持 Stripe 的本地支付方式吗？",
   "faqs.3.a": "不支持。PaymentHood 的 Stripe 连接仅处理银行卡。Apple Pay 和 Google Pay 作为银行卡处理：在 PaymentHood 结账页面上一键支付，以及在 Stripe 的结账页面上支付。Stripe 的其他支付方式，例如 SEPA Direct Debit、iDEAL、Klarna 或 Link，即使您的 Stripe 账户已开启，也不会通过它提供。Alipay 是例外：它在同一个 Stripe 账户上作为一个独立的支付服务商运行。",
   "faqs.4.q": "我可以用我的 Stripe 账户接受 Alipay 吗？",

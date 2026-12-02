@@ -1,6 +1,9 @@
 {
   "meta_title": "Plugin de pasarela de pago para WooCommerce",
   "meta_description": "Acepta pagos únicos en tu tienda WordPress con WooCommerce.",
+  "product.requires": "WordPress 6.0 o superior, WooCommerce 8.0 o superior, PHP 8.0 o superior",
+  "product.refunds": "El importe completo, desde el botón de reembolso del pedido. Si el proveedor no puede reembolsar, PaymentHood marca el pago como reembolsado y una nota en el pedido indica que te toca devolver el dinero al cliente.",
+  "product.native": "Página de pago clásica y por bloques, y almacenamiento de pedidos HPOS. El pedido queda en espera mientras el cliente paga y después muestra su ID de pago de PaymentHood y la comisión del proveedor.",
   "faqs.1.q": "¿Qué versiones de WooCommerce admite el plugin?",
   "faqs.1.a": "PaymentHood para WooCommerce requiere WooCommerce 8.0 o superior en WordPress 6.0+, con PHP 8.0+. Se ha probado hasta WooCommerce 10.8.",
   "faqs.2.q": "¿PaymentHood admite WooCommerce Subscriptions?",

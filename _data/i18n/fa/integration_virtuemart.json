@@ -1,6 +1,9 @@
 {
   "meta_title": "افزونه درگاه پرداخت VirtueMart",
   "meta_description": "پرداخت‌های یک‌باره را از طریق VirtueMart در فروشگاه Joomla خود دریافت کنید.",
+  "product.requires": "Joomla 4 یا 5، VirtueMart 4، PHP 8.0 یا جدیدتر",
+  "product.native": "برای هر روش پرداخت تعیین می‌کنید هر وضعیت پرداخت، سفارش را به کدام وضعیت ببرد، و به‌روزرسان Joomla نسخه‌های جدید را نصب می‌کند.",
+  "product.works_text_2": "به <em>Extensions → Manage → Install</em> بروید و بسته را بارگذاری کنید، سپس در <em>VirtueMart → Shop → Payment Methods</em> یک روش پرداخت اضافه کنید و PaymentHood را برای آن انتخاب کنید.",
   "faqs.1.q": "افزونه از کدام نسخه‌های Joomla و VirtueMart پشتیبانی می‌کند؟",
   "faqs.1.a": "PaymentHood برای VirtueMart روی Joomla 4.0 یا بالاتر و با یکی از نسخه‌های پشتیبانی‌شده VirtueMart 4 اجرا می‌شود. این افزونه با آخرین نسخه‌های پایدار Joomla و VirtueMart آزمایش شده است.",
   "faqs.2.q": "آیا PaymentHood از اشتراک یا صورتحساب دوره‌ای پشتیبانی می‌کند؟",

@@ -1,6 +1,9 @@
 {
   "meta_title": "VirtueMart 支付网关插件",
   "meta_description": "通过 VirtueMart 在您的 Joomla 商店中在线收取一次性付款。",
+  "product.requires": "Joomla 4 或 5，VirtueMart 4，PHP 8.0 或更高版本",
+  "product.native": "您可以为每种支付方式选择每种支付状态对应的订单状态，新版本由 Joomla 的更新程序安装。",
+  "product.works_text_2": "进入 <em>Extensions → Manage → Install</em> 并上传安装包，然后在 <em>VirtueMart → Shop → Payment Methods</em> 下添加一种支付方式，并为其选择 PaymentHood。",
   "faqs.1.q": "该插件支持哪些 Joomla 和 VirtueMart 版本？",
   "faqs.1.a": "PaymentHood for VirtueMart 可在 Joomla 4.0 及以上版本、搭配受支持的 VirtueMart 4 版本运行，并已针对最新稳定版 Joomla 和 VirtueMart 进行测试。",
   "faqs.2.q": "PaymentHood 是否支持订阅或周期性计费？",

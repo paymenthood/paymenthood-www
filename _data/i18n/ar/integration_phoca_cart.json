@@ -2,6 +2,8 @@
   "meta_title": "إضافة بوابة الدفع الإلكتروني لـ Phoca Cart",
   "meta_description": "اقبل المدفوعات لمرة واحدة عبر الإنترنت في متجرك على Joomla من خلال Phoca Cart.",
   "product.hero_title_html": "بوابة الدفع<br>المصمَّمة <span class=\"txt-blue-50\">لمتاجر Joomla</span>",
+  "product.requires": "Joomla 4 أو 5، وPhoca Cart 4، وPHP 8.1 أو أحدث",
+  "product.native": "تمر تغييرات الحالة عبر آلية Phoca Cart نفسها، فيرسل رسائل البريد الإلكتروني كما يفعل مع أي دفعة، وتختار أنت حالة الطلب التي تعيّنها كل حالة دفع.",
   "faqs.1.q": "ما إصدارات Joomla وPhoca Cart التي تدعمها الإضافة؟",
   "faqs.1.a": "تتطلب إضافة PaymentHood لـ Phoca Cart الإصدار Joomla 4.0 أو أحدث، وإصدارًا مستقرًا حديثًا من Phoca Cart. وهي مختبَرة على Joomla 4 وJoomla 5 مع متطلبات PHP 8.x المقابلة لكل منهما.",
   "faqs.2.q": "هل تدعم PaymentHood المدفوعات المتكررة أو مدفوعات الاشتراكات؟",

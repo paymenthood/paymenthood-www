@@ -2,6 +2,8 @@
   "meta_title": "Phoca Cart Ödeme Geçidi Eklentisi",
   "meta_description": "Phoca Cart ile Joomla mağazanızda tek seferlik ödemeler alın.",
   "product.hero_title_html": "<span class=\"txt-blue-50\">Joomla Mağazaları</span> İçin<br>Tasarlanmış Ödeme Geçidi",
+  "product.requires": "Joomla 4 veya 5, Phoca Cart 4, PHP 8.1 veya üzeri",
+  "product.native": "Durum değişiklikleri Phoca Cart'ın kendi mekanizmasından geçer; böylece Phoca Cart e-postalarını her ödemede olduğu gibi gönderir. Her ödeme durumunun siparişe hangi durumu vereceğini de siz seçersiniz.",
   "faqs.1.q": "Eklenti hangi Joomla ve Phoca Cart sürümlerini destekliyor?",
   "faqs.1.a": "Phoca Cart için PaymentHood, Joomla 4.0 veya üzeri ve Phoca Cart'ın yakın tarihli kararlı bir sürümünü gerektirir. Joomla 4 ve Joomla 5'te, bunlara karşılık gelen PHP 8.x gereksinimleriyle test edilir.",
   "faqs.2.q": "PaymentHood tekrarlayan veya abonelik ödemelerini destekliyor mu?",

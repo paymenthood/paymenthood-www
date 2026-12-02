@@ -1,6 +1,9 @@
 {
   "meta_title": "Plugin gateway di pagamento per WooCommerce",
   "meta_description": "Accetta pagamenti una tantum sul tuo negozio online WordPress con WooCommerce.",
+  "product.requires": "WordPress 6.0 o successivo, WooCommerce 8.0 o successivo, PHP 8.0 o successivo",
+  "product.refunds": "L'importo intero, dal pulsante di rimborso dell'ordine. Se il provider non può rimborsare, PaymentHood segna il pagamento come rimborsato e una nota sull'ordine indica che il rimborso al cliente spetta a te.",
+  "product.native": "Checkout classico e a blocchi, e archiviazione degli ordini HPOS. Un ordine resta in sospeso mentre il cliente paga, poi mostra il suo ID di pagamento PaymentHood e la commissione del provider.",
   "faqs.1.q": "Quali versioni di WooCommerce supporta il plugin?",
   "faqs.1.a": "PaymentHood per WooCommerce richiede WooCommerce 8.0 o successivo su WordPress 6.0+, con PHP 8.0+. È testato fino a WooCommerce 10.8.",
   "faqs.2.q": "PaymentHood supporta WooCommerce Subscriptions?",

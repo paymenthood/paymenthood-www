@@ -2,6 +2,8 @@
   "meta_title": "Phoca Cart 支付网关插件",
   "meta_description": "通过 Phoca Cart 在您的 Joomla 商店中在线收取一次性付款。",
   "product.hero_title_html": "专为 <span class=\"txt-blue-50\">Joomla 商店</span><br>打造的支付网关",
+  "product.requires": "Joomla 4 或 5，Phoca Cart 4，PHP 8.1 或更高版本",
+  "product.native": "状态变更通过 Phoca Cart 自身的机制完成，因此它会像处理任何付款一样发送邮件；每种支付状态对应哪个订单状态，由您选择。",
   "faqs.1.q": "该插件支持哪些 Joomla 和 Phoca Cart 版本？",
   "faqs.1.a": "PaymentHood for Phoca Cart 需要 Joomla 4.0 及以上版本和较新的 Phoca Cart 稳定版，并已在 Joomla 4 和 Joomla 5 及其对应的 PHP 8.x 要求下进行测试。",
   "faqs.2.q": "PaymentHood 是否支持周期性付款或订阅付款？",

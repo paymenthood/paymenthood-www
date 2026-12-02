@@ -46,7 +46,14 @@
 {%- assign noun = p.noun | default: tc.integration_noun -%}
 {%- assign noun_cap = noun | capitalize -%}
 {%- assign audience = p.audience | default: tip.audience | default: tip_en.audience -%}
-{%- assign ph_audience = audience | capitalize -%}
+{%- comment %} The checkout title capitalizes the audience where it is English (title case) or opens the title;
+  elsewhere a capital would land mid-sentence ("ваши Покупатели") {% endcomment -%}
+{%- assign ph_checkout_title = tip.checkout_title | default: tip_en.checkout_title -%}
+{%- assign ph_title_head = ph_checkout_title | slice: 0, 10 -%}
+{%- assign ph_audience = audience -%}
+{%- if ph_lang == 'en' or tip.checkout_title == blank or ph_title_head == '[audience]' -%}
+  {%- assign ph_audience = audience | capitalize -%}
+{%- endif -%}
 {%- assign ecosystem = p.ecosystem | default: p.platform -%}
 {%- assign compat_name = p.compat_name | default: p.platform -%}
 {%- capture d_store %}{{ tip.page_text | default: tip_en.page_text | replace: '[ecosystem]', ecosystem }}{% endcapture -%}
@@ -151,7 +158,7 @@
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8 text-center">
                 <p class="section-eyebrow animated" data-animate="fadeInUp" data-delay=".1">{{ tip.checkout_preview_eyebrow | default: tip_en.checkout_preview_eyebrow }}</p>
-                <h2 class="txt-blue-600 fw-bold animated" data-animate="fadeInUp" data-delay=".15">{{ tip.checkout_title | default: tip_en.checkout_title | replace: '[audience]', ph_audience }}</h2>
+                <h2 class="txt-blue-600 fw-bold animated" data-animate="fadeInUp" data-delay=".15">{{ ph_checkout_title | replace: '[audience]', ph_audience }}</h2>
                 <p class="txt-blue-400 mw-narrow animated" data-animate="fadeInUp" data-delay=".2">{{ tip.checkout_preview_desc | default: tip_en.checkout_preview_desc | replace: '[platform]', p.platform | replace: '[audience]', audience | replace: '[noun]', noun }}</p>
             </div>
         </div>

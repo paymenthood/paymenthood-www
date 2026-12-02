@@ -1,6 +1,9 @@
 {
   "meta_title": "إضافة بوابة الدفع الإلكتروني لـ VirtueMart",
   "meta_description": "اقبل المدفوعات لمرة واحدة عبر الإنترنت في متجرك على Joomla من خلال VirtueMart.",
+  "product.requires": "Joomla 4 أو 5، وVirtueMart 4، وPHP 8.0 أو أحدث",
+  "product.native": "لكل طريقة دفع، تختار حالة الطلب التي تعيّنها كل حالة دفع، ويثبّت محدِّث Joomla الإصدارات الجديدة.",
+  "product.works_text_2": "انتقل إلى <em>Extensions → Manage → Install</em> وارفع الحزمة، ثم أضف طريقة دفع ضمن <em>VirtueMart → Shop → Payment Methods</em> واختر لها PaymentHood.",
   "faqs.1.q": "ما إصدارات Joomla وVirtueMart التي تدعمها الإضافة؟",
   "faqs.1.a": "تعمل إضافة PaymentHood لـ VirtueMart على Joomla 4.0 أو أحدث مع إصدار مدعوم من VirtueMart 4، وهي مختبَرة على أحدث الإصدارات المستقرة من Joomla وVirtueMart.",
   "faqs.2.q": "هل تدعم PaymentHood الاشتراكات أو الفوترة المتكررة؟",

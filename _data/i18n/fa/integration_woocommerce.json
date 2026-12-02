@@ -1,6 +1,9 @@
 {
   "meta_title": "افزونه درگاه پرداخت WooCommerce",
   "meta_description": "پرداخت‌های یک‌باره را با WooCommerce در فروشگاه WordPress خود دریافت کنید.",
+  "product.requires": "WordPress 6.0 یا جدیدتر، WooCommerce 8.0 یا جدیدتر، PHP 8.0 یا جدیدتر",
+  "product.refunds": "کل مبلغ، با دکمه Refund روی سفارش. اگر ارائه‌دهنده پرداخت نتواند وجه را مسترد کند، PaymentHood پرداخت را مستردشده علامت می‌زند و در یادداشت سفارش ثبت می‌شود که بازگرداندن پول به مشتری بر عهده خود شماست.",
+  "product.native": "صفحه پرداخت کلاسیک و بلوکی، و ذخیره‌سازی سفارش HPOS. سفارش تا وقتی مشتری پرداخت می‌کند در وضعیت On hold منتظر می‌ماند و سپس شناسه پرداخت PaymentHood و کارمزد ارائه‌دهنده پرداخت را نشان می‌دهد.",
   "faqs.1.q": "افزونه از کدام نسخه‌های WooCommerce پشتیبانی می‌کند؟",
   "faqs.1.a": "PaymentHood برای WooCommerce به WooCommerce 8.0 یا بالاتر روی WordPress 6.0+ و PHP 8.0+ نیاز دارد. این افزونه تا WooCommerce 10.8 آزمایش شده است.",
   "faqs.2.q": "آیا PaymentHood از WooCommerce Subscriptions پشتیبانی می‌کند؟",

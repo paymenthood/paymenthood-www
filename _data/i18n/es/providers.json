@@ -34,6 +34,6 @@
   "faqs.5.q": "¿Qué proveedor de pagos debería elegir?",
   "faqs.5.a": "Parte de dónde están realmente tus clientes, no de una tabla de comisiones. El proveedor que liquida en la moneda de tus clientes y admite los métodos que ya utilizan suele ganar a uno más barato con el que no pueden pagar. Como cambiar más adelante no cuesta nada, la primera elección importa mucho menos que con una integración directa.",
   "faqs.6.q": "¿Qué diferencia hay entre una pasarela de pago y la orquestación de pagos?",
-  "faqs.6.a": "Una pasarela de pago lleva una transacción desde tu página de pago hasta un banco. La orquestación de pagos se sitúa por encima de varias pasarelas y decide cuál debe usar cada transacción, y se encarga del enrutamiento, el failover y la conciliación en todas ellas. Sigues necesitando al menos una pasarela; la orquestación es lo que evita que tengas que rehacerlo todo al añadir la segunda.",
+  "faqs.6.a": "Una pasarela de pago lleva una transacción desde tu página de pago hasta un banco. La orquestación de pagos se sitúa por encima de varias pasarelas y decide cuál debe usar cada transacción, y se encarga del enrutamiento, la verificación y la conciliación en todas ellas. Sigues necesitando al menos una pasarela; la orquestación es lo que evita que tengas que rehacerlo todo al añadir la segunda.",
   "faq_eyebrow": "Preguntas frecuentes sobre proveedores"
 }
