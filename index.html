@@ -14,16 +14,12 @@ nav_active: home
     <main id="main-content" class="overflow-hidden">
 
         {%- comment %}
-          Hero slider. Slide 1 is the original hero and stays in the document flow
-          untouched: it is the LCP element (see the preloads and critical CSS in
-          header.html). Slide 2 is laid over it, so the hero's height never changes.
-          Logic: assets/js/hero-slider.js. Styles: _sass/theme/_hero-slider.scss.
-          The controls are [hidden] until the script has run, so without JavaScript
-          the page is exactly the original hero.
+          Hero. The page's LCP element: see the preloads and critical CSS in header.html. Its
+          spacing is _sass/theme/_home-hero.scss. It was a slider until 2026-12-01, whose second
+          slide showed the CSA STAR self-assessment, which the footer and the Trust Center keep.
         {% endcomment -%}
         <!-- Banner -->
-        <div class="header-banner bg-blue-200" id="heroSlider" role="region" aria-roledescription="{{ t.hero_slider_roledesc }}" aria-label="{{ t.hero_slider_aria }}">
-        <div class="hero-slide is-active" id="heroSlide1" role="group" aria-roledescription="{{ t.hero_slide1_roledesc }}" aria-label="{{ t.hero_slide1_aria }}">
+        <div class="header-banner bg-blue-200" id="homeHero">
             <div class="banner">
                 <div class="banner-wrap">
                     <div class="container">
@@ -63,7 +59,7 @@ nav_active: home
                                             <em class="ti ti-arrow-right ps-2" aria-hidden="true"></em>
                                         </a>
                                     </div>
-                                    <div class="cpn-btns hero-attach d-none d-sm-block animated" data-animate="fadeInUp" data-delay="0.5">
+                                    <div class="cpn-btns d-none d-sm-block animated" data-animate="fadeInUp" data-delay="0.5">
                                         <a href="{{ ph_base }}/integrations/" class="vh-btn btn-md btn-brand-equal btn-blue-100 no-change" aria-label="{{ t.hero_slide1_aria_3 }}">
                                             <em class="ti ti-layout-grid2" aria-hidden="true"></em>
                                             <span class="ms-1">{{ t.hero_slide1_label_2 }}</span>
@@ -77,100 +73,6 @@ nav_active: home
                 </div>
             </div>
             <div id="homeBannerMask" class="nk-ovm mask-d mask-contain-bottom shape-x"></div>
-        </div>
-
-        <!-- Slide 2: security. CSA STAR Level 1 is a published SELF-assessment, not a
-             certification or an audit (see _data/ssrm.yml "limits"). The wording below must
-             never say certified, audited or attested. -->
-        <div class="hero-slide hero-slide-security" id="heroSlide2" role="group" aria-roledescription="{{ t.hero_slide2_roledesc }}" aria-label="{{ t.hero_slide2_aria }}">
-            <div class="banner">
-                <div class="banner-wrap">
-                    <div class="container">
-                        <div class="row align-items-center justify-content-center justify-content-lg-between">
-                            <div class="col-xl-6 col-lg-7 col-sm-10 col-mb-10 text-center text-lg-start">
-                                <div class="banner-caption cpn tc-light">
-                                    <p class="hero-cert-mini d-lg-none">
-                                        <span class="hero-cert-mini-chip">
-                                            <picture>
-                                                <source srcset="{{ '/assets/images/logos/csa-star-level1.webp' | relative_url }}" type="image/webp">
-                                                <img src="{{ '/assets/images/logos/csa-star-level1.png' | relative_url }}" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" alt="">
-                                            </picture>
-                                        </span>
-                                        <span>{{ t.hero_slide2_label }}</span>
-                                    </p>
-                                    <p class="hero-eyebrow">
-                                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                                        {{ t.hero_slide2_eyebrow }}
-                                    </p>
-                                    <div class="cpn-head">
-                                        <h2 class="title title-lg">{{ t.hero_slide2_title }}</h2>
-                                    </div>
-                                    <div class="cpn-text cpn-text-s3 mb-0">
-                                        <p class="lead lead-s3">{{ t.hero_slide2_text }}</p>
-                                    </div>
-                                    <div class="cpn-action d-flex flex-wrap gap-3 align-items-center justify-content-center justify-content-lg-start">
-                                        <div class="cpn-btns">
-                                            <a href="https://cloudsecurityalliance.org/star/registry/omegahood-llc/services/paymenthood" class="vh-btn btn-md btn-blue-100 no-change" target="_blank" rel="noopener">
-                                                <span>{{ t.hero_slide2_label_2 }}</span><span class="visually-hidden"> {{ t.hero_slide2_label_3 }}</span>
-                                                <em class="ti ti-arrow-top-right ps-2" aria-hidden="true"></em>
-                                            </a>
-                                        </div>
-                                        <div class="cpn-btns">
-                                            <a href="{{ ph_base }}/trust-center/" class="vh-btn btn-md btn-blue-100 no-change">
-                                                <span>{{ t.hero_slide2_label_4 }}</span>
-                                                <em class="ti ti-arrow-right ps-2" aria-hidden="true"></em>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-5 d-none d-lg-block position-relative">
-                                <svg class="hero-shield" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                                <div class="hero-cert-card">
-                                    <div class="hero-cert-head">
-                                        <span class="hero-cert-chip">
-                                            <picture>
-                                                <source srcset="{{ '/assets/images/logos/csa-star-level1.webp' | relative_url }}" type="image/webp">
-                                                <img src="{{ '/assets/images/logos/csa-star-level1.png' | relative_url }}" width="160" height="160" loading="lazy" decoding="async" fetchpriority="low" alt="">
-                                            </picture>
-                                        </span>
-                                        <div>
-                                            <p class="hero-cert-name">{{ t.hero_slide2_text_2 }}</p>
-                                            <p class="hero-cert-level">{{ t.hero_slide2_text_3 }}</p>
-                                        </div>
-                                    </div>
-                                    <ul class="hero-cert-list">
-                                        <li>
-                                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg>
-                                            <span>{{ t.hero_slide2_label_5 }}</span>
-                                        </li>
-                                        <li>
-                                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg>
-                                            <span>{{ t.hero_slide2_label_6 }}</span>
-                                        </li>
-                                        <li>
-                                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg>
-                                            <span>{{ t.hero_slide2_label_7 }}</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="nk-ovm mask-d mask-contain-bottom shape-x hero-security-mask"></div>
-        </div>
-
-        <!-- One set of controls for BOTH slides, outside them so it never fades or goes inert with a
-             slide. hero-slider.js places it beside slide 1's "View All" button and it stays there. -->
-        <div class="hero-ctrl" data-hero-controls hidden>
-            {% include hero-controls.html %}
-        </div>
-
-        <div class="hero-rail" data-hero-controls hidden>
-            {% include hero-controls.html %}
-        </div>
         </div>
 
 
@@ -216,11 +118,10 @@ nav_active: home
           onto the curve at the foot of the banner, so anything placed above it
           gets 80px of slider dropped on top. The badge landed on the logos.
 
-          Only the first column is a certification. PaymentHood holds one, and a
-          three-across grid of a single card reads as "is that all?", so the two
-          beside it are other things that are true and independently checkable
-          rather than padding dressed up as credentials. If a second real
-          certification ever lands, it replaces one of them.
+          Three things a merchant can hold us to: we never hold their money, card data never reaches
+          their server, and reported issues have a published process. Each links to the page that
+          shows it. The CSA STAR self-assessment was the first column until 2026-12-01; it stays in
+          the footer and the Trust Center, where the security reviewers who know it look.
 
           No data-animate here. The bar has to be in the first frame: anything
           that waits for a scroll trigger is missed by the visitor who scrolls
@@ -242,13 +143,12 @@ nav_active: home
                 <ul class="row g-4 align-items-center list-unstyled mb-0">
                     <li class="col-lg-4 col-md-6">
                         <div class="d-flex align-items-center gap-3">
-                            <picture>
-                                <source srcset="{{ '/assets/images/logos/csa-star-level1.webp' | relative_url }}" type="image/webp">
-                                <img src="{{ '/assets/images/logos/csa-star-level1.png' | relative_url }}" width="52" height="52" decoding="async" alt="" class="flex-shrink-0">
-                            </picture>
+                            <span class="rounded-circle bg-blue-100 bg-opacity-10 d-flex align-items-center justify-content-center flex-shrink-0 txt-blue-100" style="width: 52px; height: 52px;">
+                                <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg>
+                            </span>
                             <div>
                                 <p class="mb-0 fw-semibold txt-blue-600">{{ t.section_text }}</p>
-                                <a href="https://cloudsecurityalliance.org/star/registry/omegahood-llc/services/paymenthood" class="small txt-blue-100 text-decoration-none" target="_blank" rel="noopener">{{ t.section_link }}</a>
+                                <a href="{{ ph_base }}/docs/match-payouts/" class="small txt-blue-100 text-decoration-none">{{ t.section_link }}</a>
                             </div>
                         </div>
                     </li>
@@ -842,9 +742,5 @@ nav_active: home
             ctas.forEach(function (el) { io.observe(el); });
         })();
     </script>
-
-    <!-- Chat email gate -->
-
-    <script defer src="{{ '/assets/js/hero-slider.js' | relative_url }}"></script>
 
     {% include footer.html %}
