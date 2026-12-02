@@ -1,6 +1,6 @@
 // _product-hero.scss — product-page hero block: #main-content banner fix,
 // dark gradient hero, hero badge / lead / stat pills, visual card + logo box,
-// CTA button rows, hero payment-type boxes, provider mini pills. Rendered by
+// CTA button rows. Rendered by
 // the shared product template _includes/integration-product.html on every
 // integrations/<slug>/ page (the hero/logo pieces also appear on install pages).
 
@@ -164,66 +164,3 @@
     }
 }
 
-.payment-type-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 20px;
-}
-.payment-type-item {
-    background: rgba(255,255,255,.1);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 12px;
-    padding: 16px;
-    text-align: center;
-}
-.payment-type-box {
-    background: rgba(255,255,255,.1);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 12px;
-    padding: 18px;
-    text-align: center;
-    margin-top: 20px;
-}
-.ptype-icon { font-size: 1.8rem; margin-bottom: 8px; }
-.ptype-label {
-    font-size: .75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: calc(.05em * var(--ph-tracking));
-    color: rgba(255,255,255,.7);
-}
-.ptype-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #fff;
-    margin-top: 4px;
-}
-
-.provider-mini-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 20px;
-}
-.provider-mini-pill {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(255,255,255,.12);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 8px;
-    padding: 4px 12px;
-    font-size: .75rem;
-    color: rgba(255,255,255,.85);
-    font-weight: 500;
-}
-a.provider-mini-pill--more {
-    text-decoration: none;
-    transition: background .2s, border-color .2s;
-
-    &:hover {
-        background: rgba(255,255,255,.22);
-        border-color: rgba(255,255,255,.45);
-        color: #fff;
-    }
-}

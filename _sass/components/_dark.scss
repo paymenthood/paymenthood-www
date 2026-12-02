@@ -10,18 +10,15 @@
   :where(html[data-theme="dark"]) {
 
     // ---- cards and panels: white becomes the card surface -----------------------------------
-    // Not a logo plate (.provider-fact-logo): logos are drawn for a white ground, and a dark one
-    // (Kuda's wordmark) vanished on the card surface.
+    // Never a logo plate: logos are drawn for a white ground, and a dark one (Kuda's wordmark)
+    // vanished on the card surface.
     .fact-table,
-    .stats-bar,
     .feat-card,
-    .ptype-card,
     .why-card,
     .faq-question,
     .faq-answer,
     .install-hero,
     .method-card,
-    .provider-fact,
     a.how-step,
     .chip {
       background: var(--gray-100);
@@ -38,12 +35,10 @@
     // uses it lightened toward white. color-mix keeps the hue, and a browser without it keeps
     // the original value (these declarations are simply ignored).
     .section-eyebrow,
-    .stat-number,
     .page-nav a:hover,
     .page-nav a:focus-visible,
     .page-nav a.active,
     .chip--code,
-    .provider-fact-renews,
     .method-icon,
     .source-note a {
       color: color-mix(in srgb, var(--pp-accent-text, var(--pp-accent, var(--blue-200))) 52%, #fff);
@@ -104,24 +99,6 @@
       background: rgba(217, 158, 11, .18);
       border-color: rgba(217, 158, 11, .4);
       color: #f2d98d;
-    }
-  }
-
-  // ---- legacy inline <style> blocks ------------------------------------------------------------
-  // integrations/whmcs/index.html carries its own .compare-table rules in a <style> in the page,
-  // which comes after this stylesheet, so a plain tie would lose to it. These use the real
-  // html[data-theme] prefix for the extra specificity.
-  html[data-theme="dark"] {
-    .compare-table thead th {
-      background: rgb(var(--blue-200-rgb));
-    }
-
-    .compare-table tbody tr:nth-child(odd) {
-      background: var(--gray-100);
-    }
-
-    .check-no {
-      color: #ff8a8a;
     }
   }
 }

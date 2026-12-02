@@ -1,7 +1,5 @@
 # Structured data for the /integrations/virtuemart/ pages.
 # `software` drives the SoftwareApplication JSON-LD (via _includes/software-application.html);
-# `faqs` drives the accordion + FAQPage JSON-LD (via _includes/faq.html). Answers may
-# contain inline HTML (a/em/strong/br/ul/ol/li are allowed in FAQ rich results).
 software:
   name: PaymentHood VirtueMart Plugin
   operating_system: Joomla 4.0+
@@ -20,5 +18,6 @@ product:
   marketplace_url: https://extensions.joomla.org/extension/e-commerce/payment-gateway/paymenthood-payment-gateway-for-virtuemart/
   marketplace_name: Joomla Extensions Directory
 
-# faqs: copy in _data/i18n/en/integration_virtuemart.json (faqs.N.a, faqs.N.q)
+# The plugin's own facts (product.requires, product.native, and product.refunds or
+# product.works_text_2 where the shared sentence is not true of it): _data/i18n/en/integration_virtuemart.json
 
