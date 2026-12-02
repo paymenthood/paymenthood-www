@@ -12,7 +12,7 @@
 # is how a hand-written prompt goes in: pasted unchanged, not assembled.
 #
 # EVERY CONTRACT DETAIL traced to the documentation of then and was checked against the
-# live OpenAPI (now https://api.paymenthood.com/openapi/v1.json) on 2026-10-20. Where they
+# live OpenAPI (now https://merchant-api.paymenthood.com/openapi/v1.json) on 2026-10-20. Where they
 # disagreed the prompts are written to be correct under both: registerAutoPayment is optional
 # in the docs and required in the spec, and returnUrl and showPayRecurringInCheckout are
 # required in the docs and not marked so in the spec, so the prompts always send all three.
@@ -34,7 +34,7 @@ docs:
   - url: https://www.paymenthood.com/developer/payments/
   - url: https://www.paymenthood.com/developer/webhooks/signing/
   - url: https://www.paymenthood.com/developer/webhooks/verification-samples/
-  - url: https://api.paymenthood.com/
+  - url: https://merchant-api.paymenthood.com/
 
 # faqs: copy in _data/i18n/en/integrations_ai_builders.json (faqs.N.a, faqs.N.q)
 
@@ -46,7 +46,7 @@ contract:
   opening_agent: |
     Add PaymentHood checkout to this repository, using its existing stack and conventions. PaymentHood is a hosted checkout: the server creates a payment, the customer pays on a PaymentHood page, and PaymentHood reports the result to the server by webhook. Card details never touch this code.
 
-    Read these first: https://www.paymenthood.com/developer/quickstart/, https://www.paymenthood.com/developer/payments/ and https://www.paymenthood.com/developer/webhooks/signing/. The OpenAPI spec at https://api.paymenthood.com/openapi/v1.json is the contract if anything disagrees.
+    Read these first: https://www.paymenthood.com/developer/quickstart/, https://www.paymenthood.com/developer/payments/ and https://www.paymenthood.com/developer/webhooks/signing/. The OpenAPI spec at https://merchant-api.paymenthood.com/openapi/v1.json is the contract if anything disagrees.
   build: |
     BUILD
     1. create-checkout (server): for the signed-in user's order, read the price from my database (never from the browser), create the payment, and return the redirectUrl. The browser then redirects to it.
@@ -65,7 +65,7 @@ contract:
     - Sandbox and live are separate PaymentHood apps with separate credentials. Start with sandbox.
   create: |
     CREATE THE PAYMENT
-    POST https://api.paymenthood.com/api/apps/{APP_ID}/payments/hosted-page
+    POST https://merchant-api.paymenthood.com/api/apps/{APP_ID}/payments/hosted-page
     Headers: Authorization: Bearer {API_KEY} and Content-Type: application/json
     Send all of these every time, including the ones that look optional:
     {
@@ -91,7 +91,7 @@ contract:
     4. expected = base64 of HMAC-SHA256 with that key over the string webhook-id + "." + webhook-timestamp + "." + rawBody.
     5. webhook-signature holds one or more entries separated by spaces, each like v1,<base64>. Accept if any v1 entry equals expected, compared in constant time. Treat a malformed header as a failed check, never as an exception. On failure answer 401 and stop.
     6. Only now parse the JSON.
-    7. GET https://api.paymenthood.com/api/apps/{APP_ID}/payments/referenceId:{referenceId} with the same bearer header, and set the order from paymentState in that response, never from the webhook body.
+    7. GET https://merchant-api.paymenthood.com/api/apps/{APP_ID}/payments/referenceId:{referenceId} with the same bearer header, and set the order from paymentState in that response, never from the webhook body.
     8. Answer 200 once the order is updated. Keep all of this to a few seconds, because serverless functions can be stopped the moment the response is sent. If the read-back or the update fails, answer 500 so PaymentHood retries.
     The endpoint must not require a login, session or token from the caller. PaymentHood has none; the signature is the authentication.
   states: |
@@ -100,7 +100,7 @@ contract:
     - Webhooks are retried and can arrive out of order. The handler must be safe to run twice and must never move an order backwards, for example from paid to pending.
     - A declined card is not an HTTP error: the API answers 200 with paymentState Failed. Branch on paymentState, not on the status code.
     - The return URL is not proof of payment. The customer can close the tab, refresh it, or replay it.
-    - Refunds, only if I ask later: POST https://api.paymenthood.com/api/apps/{APP_ID}/payments/{paymentId}/refund with the numeric paymentId, not the referenceId, and wait for Refunded.
+    - Refunds, only if I ask later: POST https://merchant-api.paymenthood.com/api/apps/{APP_ID}/payments/{paymentId}/refund with the numeric paymentId, not the referenceId, and wait for Refunded.
   self_check: |
     SELF-CHECK
     With secret whsec_TLuI2PYn+dZhuxsBf/1DBQD6OJIf6boLr4Lp/zk9GC0=, webhook-id msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60, webhook-timestamp 1795000000 and body {"payment":{"paymentId":1001,"paymentState":"Captured","paymentStateId":7,"referenceId":"order-1001","eventType":"paymentStateChanged"}}, the correct webhook-signature is v1,g7GANUj/PrHMbSfm45O4E4dUFa+Pt5fv9oMSnS/2DW0=. Use this as a test; its timestamp is in the past, so skip the 300-second check for it.
