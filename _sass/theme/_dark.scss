@@ -280,6 +280,15 @@
     color: #fff;
   }
 
+  // ---- the hero's curve ----------------------------------------------------------
+  // The curve at the foot of the home hero is a picture of the page below it, white; dark draws
+  // it in the page's dark (--bs-body-bg). The prefix outranks the copy of the light rule inlined
+  // in header.html's critical CSS, which comes after this file.
+  html[data-theme="dark"] #homeBannerMask:before,
+  html[data-theme="dark"] .hero-security-mask:before {
+    background-image: url('../images/home/banner-mask-small-dark.svg');
+  }
+
   @media (max-width: 1199.98px) {
     :where(html[data-theme="dark"]) {
 

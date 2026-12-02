@@ -3,7 +3,7 @@
  * The first paint is handled by the inline script in header.html, which reads the saved mode
  * (localStorage "ph_theme": light or dark; absent means Default) or a ?ph_theme= preview, and sets
  * data-theme-pref (the mode) and data-theme (the theme on screen) on <html>. Default is the page's
- * own theme, data-ph-default-theme: light on every page. This file keeps them in step:
+ * own theme, data-ph-default-theme: the system's setting on every page. This file keeps them in step:
  *   - saves a choice made in the menu (Default removes the key);
  *   - under Default on a page whose default is "system", follows the operating system live;
  *   - follows a choice made in another tab, and reads it again on a page restored by Back or

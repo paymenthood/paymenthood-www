@@ -13,7 +13,7 @@
 {%- capture ph_href_lang %}href="{{ ph_base }}/{% endcapture -%}
 {%- assign tc = site.data.i18n[ph_lang].chrome | default: site.data.i18n.en.chrome -%}
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang }}" dir="{{ ph_dir }}" class="js" data-theme="light" data-ph-default-theme="light">
+<html lang="{{ page.lang | default: site.lang }}" dir="{{ ph_dir }}" class="js" data-theme="light" data-ph-default-theme="system">
 
 <head>
     {%- comment -%}
@@ -39,10 +39,9 @@
     {%- comment -%}
       Colour theme, resolved BEFORE the first paint, as VpnHood.www's: the visitor's mode is Default,
       Light or Dark (localStorage ph_theme: light or dark; nothing stored is Default), and the theme
-      on screen is html[data-theme]. Default is the page's own theme, data-ph-default-theme: light on
-      every page, so no page follows the system setting and none flashes dark (VpnHood's rule, owner
-      2026-11-07: a site's pages never mix the two; owner 2026-11-27: "the default is white"). A page
-      whose default were "system" would follow it, live, through assets/js/theme-switch.js. Preview
+      on screen is html[data-theme]. Default is the page's own theme, data-ph-default-theme: the system's
+      setting on every page, followed live through assets/js/theme-switch.js (owner, 2026-12-01: "The
+      default theme (dark/bright) follow the system"; a site's pages never mix the two). Preview
       a mode without storing it with ?ph_theme=default|light|dark. The markup ships light, so a page
       without JavaScript is light. Keep this tiny and inline; it is render-critical.
     {%- endcomment -%}
