@@ -22,9 +22,10 @@
   box-shadow: 0 0 20px 0 rgba(18, 24, 58, 0.08);
 }
 
-// no element carries .is-dark, so this always applies once the header is stuck
+// no element carries .is-dark, so this always applies once the header is stuck. White, as the
+// page under it is: a grey bar read as dull. The dark theme sets its own (_dark.scss).
 .has-fixed:not(.is-dark) .header-main {
-  background: var(--gray-200);
+  background: var(--header-fixed-bg, #fff);
 }
 
 .has-fixed.is-shrink .header-main {
