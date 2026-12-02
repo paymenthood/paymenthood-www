@@ -1,6 +1,9 @@
 {
   "meta_title": "Плагин платежного шлюза для VirtueMart",
   "meta_description": "Принимайте разовые платежи в своем магазине на Joomla через VirtueMart.",
+  "product.requires": "Joomla 4 или 5, VirtueMart 4, PHP 8.0 или новее",
+  "product.native": "Для каждого способа оплаты вы выбираете, какой статус получает заказ при каждом состоянии платежа, а новые версии устанавливает встроенный механизм обновлений Joomla.",
+  "product.works_text_2": "Перейдите в <em>Extensions → Manage → Install</em> и загрузите пакет, затем добавьте способ оплаты в <em>VirtueMart → Shop → Payment Methods</em> и выберите для него PaymentHood.",
   "faqs.1.q": "Какие версии Joomla и VirtueMart поддерживает плагин?",
   "faqs.1.a": "PaymentHood для VirtueMart работает на Joomla 4.0 и выше с поддерживаемой версией VirtueMart 4. Плагин тестируется на последних стабильных версиях Joomla и VirtueMart.",
   "faqs.2.q": "Поддерживает ли PaymentHood подписки и рекуррентный биллинг?",

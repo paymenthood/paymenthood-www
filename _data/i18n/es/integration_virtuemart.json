@@ -1,6 +1,9 @@
 {
   "meta_title": "Plugin de pasarela de pago para VirtueMart",
   "meta_description": "Acepta pagos únicos en tu tienda Joomla con VirtueMart.",
+  "product.requires": "Joomla 4 o 5, VirtueMart 4, PHP 8.0 o superior",
+  "product.native": "En cada método de pago eliges el estado del pedido que corresponde a cada estado del pago, y el actualizador de Joomla instala las nuevas versiones.",
+  "product.works_text_2": "Ve a <em>Extensions → Manage → Install</em> y sube el paquete; después, añade un método de pago en <em>VirtueMart → Shop → Payment Methods</em> y asígnale PaymentHood.",
   "faqs.1.q": "¿Qué versiones de Joomla y VirtueMart admite el plugin?",
   "faqs.1.a": "PaymentHood para VirtueMart funciona con Joomla 4.0 o superior y una versión compatible de VirtueMart 4. Se prueba con las últimas versiones estables de Joomla y VirtueMart.",
   "faqs.2.q": "¿PaymentHood admite suscripciones o facturación recurrente?",

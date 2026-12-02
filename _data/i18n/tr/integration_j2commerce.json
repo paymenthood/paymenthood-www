@@ -1,6 +1,8 @@
 {
   "meta_title": "J2Commerce Ödeme Geçidi Eklentisi",
   "meta_description": "J2Commerce ile Joomla mağazanızda tek seferlik ödemeler alın.",
+  "product.requires": "Joomla 4, 5 veya 6, J2Commerce 6, PHP 8.1 veya üzeri",
+  "product.native": "Ödeme yöntemini bir coğrafi bölgeyle ve en düşük ya da en yüksek ara toplamla sınırlayın; her ödeme durumunun siparişe hangi durumu vereceğini seçin.",
   "faqs.1.q": "Eklenti hangi Joomla ve J2Commerce sürümlerini destekliyor?",
   "faqs.1.a": "J2Commerce için PaymentHood, Joomla 4.0 veya üzeri ve desteklenen bir J2Commerce sürümüyle çalışır. En son kararlı Joomla ve J2Commerce sürümlerinde test edilir.",
   "faqs.2.q": "PaymentHood abonelikleri veya tekrarlayan faturalandırmayı destekliyor mu?",

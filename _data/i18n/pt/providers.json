@@ -34,6 +34,6 @@
   "faqs.5.q": "Que fornecedor de pagamentos devo escolher?",
   "faqs.5.a": "Parta de onde os seus clientes realmente estão e não de uma tabela de taxas. O fornecedor que liquida na moeda dos seus clientes e suporta os métodos que eles já usam costuma ganhar a um mais barato com o qual não conseguem pagar. Como mudar mais tarde não custa nada, a primeira escolha importa muito menos do que numa integração direta.",
   "faqs.6.q": "Qual é a diferença entre um gateway de pagamento e a orquestração de pagamentos?",
-  "faqs.6.a": "Um gateway de pagamento leva uma transação do seu checkout até um banco. A orquestração de pagamentos fica acima de vários gateways e decide qual deve ser usado em cada transação, tratando do encaminhamento, do failover e da reconciliação em todos eles. Continua a precisar de pelo menos um gateway; a orquestração é o que evita reconstruir tudo quando adiciona o segundo.",
+  "faqs.6.a": "Um gateway de pagamento leva uma transação do seu checkout até um banco. A orquestração de pagamentos fica acima de vários gateways e decide qual deve ser usado em cada transação, tratando do encaminhamento, da verificação e da reconciliação em todos eles. Continua a precisar de pelo menos um gateway; a orquestração é o que evita reconstruir tudo quando adiciona o segundo.",
   "faq_eyebrow": "Perguntas frequentes sobre fornecedores"
 }

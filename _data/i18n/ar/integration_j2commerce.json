@@ -1,6 +1,8 @@
 {
   "meta_title": "إضافة بوابة الدفع الإلكتروني لـ J2Commerce",
   "meta_description": "اقبل المدفوعات لمرة واحدة عبر الإنترنت في متجرك على Joomla من خلال J2Commerce.",
+  "product.requires": "Joomla 4 أو 5 أو 6، وJ2Commerce 6، وPHP 8.1 أو أحدث",
+  "product.native": "قيّد طريقة الدفع بمنطقة جغرافية وبحد أدنى أو أقصى للمجموع الفرعي، واختر حالة الطلب التي تعيّنها كل حالة دفع.",
   "faqs.1.q": "ما إصدارات Joomla وJ2Commerce التي تدعمها الإضافة؟",
   "faqs.1.a": "تعمل إضافة PaymentHood لـ J2Commerce على Joomla 4.0 أو أحدث مع إصدار مدعوم من J2Commerce، وهي مختبَرة على أحدث الإصدارات المستقرة من Joomla وJ2Commerce.",
   "faqs.2.q": "هل تدعم PaymentHood الاشتراكات أو الفوترة المتكررة؟",

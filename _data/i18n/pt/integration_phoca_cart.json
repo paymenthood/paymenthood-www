@@ -2,6 +2,8 @@
   "meta_title": "Plugin de gateway de pagamento para Phoca Cart",
   "meta_description": "Aceite pagamentos únicos na sua loja Joomla através do Phoca Cart.",
   "product.hero_title_html": "O gateway de pagamento<br>criado para <span class=\"txt-blue-50\">lojas Joomla</span>",
+  "product.requires": "Joomla 4 ou 5, Phoca Cart 4, PHP 8.1 ou superior",
+  "product.native": "As alterações de estado passam pelo mecanismo do próprio Phoca Cart, que assim envia os seus emails como em qualquer outro pagamento; o estado da encomenda que corresponde a cada estado do pagamento é escolhido por si.",
   "faqs.1.q": "Que versões do Joomla e do Phoca Cart são suportadas pelo plugin?",
   "faqs.1.a": "O PaymentHood para Phoca Cart requer o Joomla 4.0 ou superior e uma versão estável recente do Phoca Cart. É testado com o Joomla 4 e o Joomla 5, com os respetivos requisitos de PHP 8.x.",
   "faqs.2.q": "O PaymentHood suporta pagamentos recorrentes ou subscrições?",

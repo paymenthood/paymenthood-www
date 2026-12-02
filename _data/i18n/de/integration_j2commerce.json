@@ -1,6 +1,8 @@
 {
   "meta_title": "Payment-Gateway-Plugin für J2Commerce",
   "meta_description": "Akzeptieren Sie Einmalzahlungen in Ihrem Joomla-Shop über J2Commerce.",
+  "product.requires": "Joomla 4, 5 oder 6, J2Commerce 6, PHP 8.1 oder neuer",
+  "product.native": "Beschränken Sie die Zahlungsart auf eine Geozone und auf eine Mindest- oder Höchstzwischensumme und legen Sie fest, welchen Bestellstatus jeder Zahlungszustand setzt.",
   "faqs.1.q": "Welche Joomla- und J2Commerce-Versionen unterstützt das Plugin?",
   "faqs.1.a": "PaymentHood für J2Commerce läuft unter Joomla 4.0 oder höher mit einer unterstützten J2Commerce-Version. Getestet wird es mit den neuesten stabilen Versionen von Joomla und J2Commerce.",
   "faqs.2.q": "Unterstützt PaymentHood Abonnements oder wiederkehrende Rechnungsstellung?",

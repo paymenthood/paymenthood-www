@@ -3,19 +3,8 @@
   "items": {
     "meta_title": "VirtueMart Payment Gateway Plugin",
     "meta_description": "Accept one-time payments on your Joomla store through VirtueMart.",
-    "faqs.1.q": "Which Joomla and VirtueMart versions does the plugin support?",
-    "faqs.1.a": "PaymentHood for VirtueMart runs on Joomla 4.0 or higher with a supported VirtueMart 4 release. It is tested against the latest stable Joomla and VirtueMart versions.",
-    "faqs.2.q": "Does PaymentHood support subscriptions or recurring billing?",
-    "faqs.2.a": "Not at this time. The current version supports one-time checkout payments only. Subscription / recurring billing support is planned for a future release.",
-    "faqs.3.q": "How do I get a PaymentHood API key?",
-    "faqs.3.a": "Create a free PaymentHood account, add your chosen payment provider in the dashboard, and generate an API key. Then paste that key into the VirtueMart payment method settings page.",
-    "faqs.4.q": "Can I test payments before going live?",
-    "faqs.4.a": "Yes. The plugin includes a sandbox mode toggle. When enabled, all transactions are routed through your payment provider's sandbox environment so you can verify the full checkout flow without processing real payments.",
-    "faqs.5.q": "How is the plugin installed on Joomla?",
-    "faqs.5.a": "It installs like any Joomla extension. Download the package, go to <em>Extensions → Manage → Install</em>, upload the file, then enable the PaymentHood payment plugin. It then appears as a payment method inside VirtueMart.",
-    "faqs.6.q": "Is there a cost to use the plugin?",
-    "faqs.6.a": "No. The PaymentHood VirtueMart plugin is free to download and use. You pay only the transaction fees charged by your chosen payment provider. PaymentHood takes no percentage and no per-transaction cut at any volume. An optional <a href=\"/pricing/\" class=\"txt-blue-100\">Premium plan</a> adds white-label checkout branding.",
-    "faqs.7.q": "Can I switch payment providers without reinstalling the plugin?",
-    "faqs.7.a": "Yes. Provider switching happens in your PaymentHood dashboard; just activate a different provider there. Your VirtueMart plugin continues working without any changes on the Joomla side."
+    "product.requires": "Joomla 4 or 5, VirtueMart 4, PHP 8.0 or later",
+    "product.native": "For each payment method, you choose the order status each payment state sets, and Joomla's updater installs new versions.",
+    "product.works_text_2": "Go to <em>Extensions → Manage → Install</em> and upload the package, then add a payment method under <em>VirtueMart → Shop → Payment Methods</em> and choose PaymentHood for it."
   }
 }

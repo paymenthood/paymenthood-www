@@ -34,6 +34,6 @@
   "faqs.5.q": "Welchen Zahlungsanbieter sollte ich wählen?",
   "faqs.5.a": "Gehen Sie davon aus, wo Ihre Kunden tatsächlich sind, nicht von einer Gebührentabelle. Der Anbieter, der in der Währung Ihrer Kunden abrechnet und die Zahlungsarten unterstützt, die sie bereits nutzen, schlägt meist einen günstigeren, mit dem sie nicht bezahlen können. Da ein späterer Wechsel nichts kostet, ist die erste Wahl weit weniger wichtig als bei einer direkten Integration.",
   "faqs.6.q": "Was ist der Unterschied zwischen einem Payment-Gateway und Payment-Orchestrierung?",
-  "faqs.6.a": "Ein Payment-Gateway bringt eine Transaktion von Ihrem Checkout zu einer Bank. Payment-Orchestrierung sitzt über mehreren Gateways und entscheidet, welches jede Transaktion nutzen soll, und übernimmt Routing, Failover und Abgleich über alle hinweg. Sie brauchen weiterhin mindestens ein Gateway; die Orchestrierung sorgt dafür, dass Sie nicht neu entwickeln müssen, wenn das zweite hinzukommt.",
+  "faqs.6.a": "Ein Payment-Gateway bringt eine Transaktion von Ihrem Checkout zu einer Bank. Payment-Orchestrierung sitzt über mehreren Gateways und entscheidet, welches jede Transaktion nutzen soll, und übernimmt Routing, Prüfung und Abgleich über alle hinweg. Sie brauchen weiterhin mindestens ein Gateway; die Orchestrierung sorgt dafür, dass Sie nicht neu entwickeln müssen, wenn das zweite hinzukommt.",
   "faq_eyebrow": "FAQ zu den Anbietern"
 }
