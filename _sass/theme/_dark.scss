@@ -46,8 +46,10 @@
     --blue-600: #eef2ff;   // strong headings
 
     // Light surfaces become dark ones: --gray-100 is the card surface, --blue-30 a
-    // tint that sits on it (hover, icon chips), --gray-200 borders and the stuck header.
+    // tint that sits on it (hover, icon chips), --gray-200 borders and the stuck header
+    // (white in light, _header.scss).
     --bs-code-color: #ff9ccb;
+    --header-fixed-bg: var(--gray-200);
 
     --blue-30: #1b2658;
     --blue-30-rgb: 27, 38, 88;
