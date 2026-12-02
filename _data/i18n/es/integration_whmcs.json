@@ -7,19 +7,5 @@
   "product.requires": "WHMCS 8.0 o superior, con PHP 8.0 o superior",
   "product.refunds": "El importe completo, al reembolsar la factura en WHMCS. Si el proveedor no puede reembolsar, PaymentHood marca el pago como reembolsado y una nota en la factura indica que te toca devolver el dinero al cliente.",
   "product.native": "Un botón «View in PaymentHood» en cada pedido del panel de administración, un informe de transacciones de PaymentHood y notas en la factura con el proveedor, el estado del pago y cualquier reembolso. Mientras hay un pago en curso, la factura oculta tus demás pasarelas y «Apply Credit», para que nunca se pague dos veces.",
-  "product.works_text_2": "Sube las carpetas del paquete a la raíz de tu WHMCS; después, ve a <em>Apps &amp; Integrations</em>, busca PaymentHood y actívalo.",
-  "faqs.1.q": "¿PaymentHood admite suscripciones y pagos automáticos en WHMCS?",
-  "faqs.1.a": "Sí. Cuando un cliente usa un método de pago que admite acuerdos (como PayPal, Stripe o Authorize.net), PaymentHood crea un acuerdo de suscripción directamente en el proveedor. Las siguientes facturas de renovación que genera WHMCS se cobran automáticamente, sin que el cliente tenga que hacer nada.",
-  "faqs.2.q": "¿Qué versiones de WHMCS son compatibles?",
-  "faqs.2.a": "PaymentHood requiere WHMCS 8.0 o posterior. Usa la API oficial de notificaciones de pasarela de WHMCS, por lo que la compatibilidad se mantiene entre actualizaciones.",
-  "faqs.3.q": "¿Necesito una cuenta de PaymentHood?",
-  "faqs.3.a": "Sí, se necesita una cuenta gratuita de PaymentHood para usar el módulo. Al activar la pasarela en WHMCS, se te redirige a PaymentHood para que te registres con tu correo electrónico o con tu cuenta de Google o Apple. El proceso tarda menos de 30 segundos y tus aplicaciones sandbox y de producción se crean automáticamente.",
-  "faqs.4.q": "¿Puedo cambiar de proveedor de pagos sin reinstalar el módulo?",
-  "faqs.4.a": "Por supuesto. El módulo es el mismo, uses el proveedor que uses. Cambias el proveedor activo en la consola de PaymentHood y WHMCS enruta automáticamente los pagos por el nuevo proveedor, sin reconfigurar nada.",
-  "faqs.5.q": "¿El módulo es gratuito? ¿Hay comisiones por transacción?",
-  "faqs.5.a": "El módulo para WHMCS es gratuito y de código abierto (licencia MIT), igual que todas las funciones de pago. PaymentHood no cobra ningún porcentaje ni comisión por transacción, sea cual sea el volumen. Solo pagas las comisiones de procesamiento que fije el proveedor de pagos que elijas. Un <a href=\"/pricing/\" class=\"txt-blue-100\">plan Premium</a> opcional añade la página de pago de marca blanca.",
-  "faqs.6.q": "¿Qué ocurre si falla un pago de suscripción?",
-  "faqs.6.a": "PaymentHood comunica el pago fallido a WHMCS mediante la notificación estándar. A continuación, WHMCS aplica sus propias reglas de reintento y suspensión, exactamente igual que con cualquier otra pasarela. Puedes configurar esas reglas en Automation Settings de WHMCS.",
-  "faqs.7.q": "¿Dónde encuentro la guía de instalación?",
-  "faqs.7.a": "La guía de instalación completa, paso a paso, está en la página <a href=\"/integrations/whmcs/installation/\" class=\"txt-blue-100\">Guía de instalación de WHMCS</a>. Incluye capturas de pantalla de cada paso y cubre la descarga, la subida, la activación, el registro y el paso a producción."
+  "product.works_text_2": "Sube las carpetas del paquete a la raíz de tu WHMCS; después, ve a <em>Apps &amp; Integrations</em>, busca PaymentHood y actívalo."
 }

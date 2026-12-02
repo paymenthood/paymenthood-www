@@ -3,19 +3,5 @@
   "meta_description": "Akzeptieren Sie Einmalzahlungen in Ihrem WordPress-Shop mit WooCommerce.",
   "product.requires": "WordPress 6.0 oder neuer, WooCommerce 8.0 oder neuer, PHP 8.0 oder neuer",
   "product.refunds": "Der volle Betrag, über die Schaltfläche zum Erstatten in der Bestellung. Kann der Anbieter nicht erstatten, markiert PaymentHood die Zahlung als erstattet, und eine Notiz an der Bestellung hält fest, dass Sie dem Kunden das Geld selbst zurückzahlen.",
-  "product.native": "Klassischer und blockbasierter Checkout sowie HPOS-Bestellspeicherung. Eine Bestellung steht in Wartestellung, solange der Kunde bezahlt, und zeigt danach ihre PaymentHood-Zahlungs-ID und die Gebühr des Anbieters.",
-  "faqs.1.q": "Welche WooCommerce-Versionen unterstützt das Plugin?",
-  "faqs.1.a": "PaymentHood für WooCommerce erfordert WooCommerce 8.0 oder höher unter WordPress 6.0+ mit PHP 8.0+. Getestet ist es bis WooCommerce 10.8.",
-  "faqs.2.q": "Unterstützt PaymentHood WooCommerce Subscriptions?",
-  "faqs.2.a": "Derzeit nicht. Die aktuelle Version unterstützt ausschließlich Einmalzahlungen im Checkout. Unterstützung für Abonnements und wiederkehrende Rechnungsstellung ist für eine künftige Version geplant.",
-  "faqs.3.q": "Wie erhalte ich einen PaymentHood-API-Schlüssel?",
-  "faqs.3.a": "Erstellen Sie ein kostenloses PaymentHood-Konto, fügen Sie im Dashboard den gewünschten Zahlungsanbieter hinzu und generieren Sie einen API-Schlüssel. Fügen Sie diesen Schlüssel anschließend auf der Einstellungsseite des WooCommerce-Plugins ein.",
-  "faqs.4.q": "Kann ich Zahlungen testen, bevor ich live gehe?",
-  "faqs.4.a": "Ja. Das Plugin hat einen Schalter für den Sandbox-Modus. Ist er aktiviert, laufen alle Transaktionen über die Sandbox-Umgebung Ihres Zahlungsanbieters, sodass Sie den gesamten Checkout-Ablauf prüfen können, ohne echte Zahlungen abzuwickeln.",
-  "faqs.5.q": "Funktioniert das Plugin mit dem blockbasierten WooCommerce-Checkout?",
-  "faqs.5.a": "Ja. PaymentHood registriert sich als standardmäßiges WooCommerce-Payment-Gateway und ist sowohl mit dem klassischen Checkout als auch mit dem neueren blockbasierten Checkout kompatibel.",
-  "faqs.6.q": "Kostet die Nutzung des Plugins etwas?",
-  "faqs.6.a": "Nein. Das PaymentHood-Plugin für WooCommerce lässt sich kostenlos herunterladen und nutzen. Sie zahlen nur die Transaktionsgebühren Ihres gewählten Zahlungsanbieters. PaymentHood erhebt weder einen Prozentsatz noch eine Gebühr pro Transaktion – unabhängig vom Volumen. Der optionale <a href=\"/pricing/\" class=\"txt-blue-100\">Premium-Tarif</a> ergänzt White-Label-Branding für den Checkout.",
-  "faqs.7.q": "Kann ich den Zahlungsanbieter wechseln, ohne das Plugin neu zu installieren?",
-  "faqs.7.a": "Ja. Der Anbieterwechsel erfolgt in Ihrem PaymentHood-Dashboard: Aktivieren Sie dort einfach einen anderen Anbieter. Ihr WooCommerce-Plugin funktioniert weiter, ohne dass auf WordPress-Seite etwas geändert werden muss."
+  "product.native": "Klassischer und blockbasierter Checkout sowie HPOS-Bestellspeicherung. Eine Bestellung steht in Wartestellung, solange der Kunde bezahlt, und zeigt danach ihre PaymentHood-Zahlungs-ID und die Gebühr des Anbieters."
 }

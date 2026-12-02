@@ -7,19 +7,5 @@
   "product.requires": "WHMCS 8.0 oder neuer, unter PHP 8.0 oder neuer",
   "product.refunds": "Der volle Betrag, über den Tab „Refund“ der Rechnung in WHMCS. Kann der Anbieter nicht erstatten, markiert PaymentHood die Zahlung als erstattet, und eine Notiz auf der Rechnung hält fest, dass Sie dem Kunden das Geld selbst zurückzahlen.",
   "product.native": "Eine Schaltfläche „View in PaymentHood“ an jeder Bestellung im Admin-Bereich, ein Bericht über die PaymentHood-Transaktionen und Rechnungsnotizen mit dem Anbieter, dem Zahlungsstatus und etwaigen Rückerstattungen. Solange eine Zahlung läuft, blendet die Rechnung Ihre anderen Gateways und „Apply Credit“ aus, damit sie nie doppelt bezahlt wird.",
-  "product.works_text_2": "Laden Sie die Ordner des Pakets in das Stammverzeichnis Ihrer WHMCS-Installation hoch, öffnen Sie dann <em>Apps &amp; Integrations</em>, suchen Sie PaymentHood und aktivieren Sie es.",
-  "faqs.1.q": "Unterstützt PaymentHood WHMCS-Abonnements bzw. automatische Zahlungen?",
-  "faqs.1.a": "Ja. Nutzt ein Kunde eine Zahlungsart, die Vereinbarungen unterstützt (etwa PayPal, Stripe oder Authorize.net), legt PaymentHood direkt beim Anbieter eine Abonnementvereinbarung an. Die folgenden von WHMCS erstellten Verlängerungsrechnungen werden automatisch belastet. Der Kunde muss nichts tun.",
-  "faqs.2.q": "Welche WHMCS-Versionen werden unterstützt?",
-  "faqs.2.a": "PaymentHood erfordert WHMCS 8.0 oder neuer. Es nutzt die offizielle Gateway-Callback-API von WHMCS, sodass die Kompatibilität über Upgrades hinweg erhalten bleibt.",
-  "faqs.3.q": "Brauche ich ein PaymentHood-Konto?",
-  "faqs.3.a": "Ja, für die Nutzung des Moduls ist ein kostenloses PaymentHood-Konto erforderlich. Wenn Sie das Gateway in WHMCS aktivieren, werden Sie zu PaymentHood weitergeleitet und registrieren sich dort mit Ihrer E-Mail-Adresse oder Ihrem Google- oder Apple-Konto. Das dauert weniger als 30 Sekunden, und Ihre Sandbox- und Live-Apps werden automatisch angelegt.",
-  "faqs.4.q": "Kann ich den Zahlungsanbieter wechseln, ohne das Modul neu zu installieren?",
-  "faqs.4.a": "Auf jeden Fall. Das Modul bleibt dasselbe, ganz gleich, welchen Anbieter Sie nutzen. Sie ändern den aktiven Anbieter im PaymentHood-Dashboard, und WHMCS leitet Zahlungen automatisch an den neuen Anbieter – ohne Neukonfiguration.",
-  "faqs.5.q": "Ist das Modul kostenlos? Fallen Transaktionsgebühren an?",
-  "faqs.5.a": "Das WHMCS-Modul ist kostenlos und Open Source (MIT-Lizenz), ebenso jede Zahlungsfunktion. PaymentHood erhebt weder einen Prozentsatz noch eine Gebühr pro Transaktion – unabhängig vom Volumen. Sie zahlen nur die Bearbeitungsgebühren Ihres gewählten Zahlungsanbieters. Der optionale <a href=\"/pricing/\" class=\"txt-blue-100\">Premium-Tarif</a> ergänzt White-Label-Branding für den Checkout.",
-  "faqs.6.q": "Was passiert, wenn eine Abonnementzahlung fehlschlägt?",
-  "faqs.6.a": "PaymentHood meldet die fehlgeschlagene Zahlung über den Standard-Callback an WHMCS zurück. WHMCS wendet dann seine eigenen Regeln für erneute Versuche und Sperrungen an, genau wie bei jedem anderen Gateway. Diese Regeln konfigurieren Sie in WHMCS unter Automation Settings.",
-  "faqs.7.q": "Wo finde ich die Installationsanleitung?",
-  "faqs.7.a": "Die vollständige Schritt-für-Schritt-Anleitung finden Sie auf der Seite <a href=\"/integrations/whmcs/installation/\" class=\"txt-blue-100\">WHMCS-Installationsanleitung</a>. Sie enthält Screenshots zu jedem Schritt und behandelt Download, Upload, Aktivierung, Registrierung und den Livegang."
+  "product.works_text_2": "Laden Sie die Ordner des Pakets in das Stammverzeichnis Ihrer WHMCS-Installation hoch, öffnen Sie dann <em>Apps &amp; Integrations</em>, suchen Sie PaymentHood und aktivieren Sie es."
 }

@@ -7,19 +7,5 @@
   "product.requires": "WHMCS 8.0 ou version ultérieure, avec PHP 8.0 ou version ultérieure",
   "product.refunds": "Le montant total, depuis l'onglet « Refund » de la facture dans WHMCS. Si le prestataire ne peut pas rembourser, PaymentHood marque le paiement comme remboursé, et une note sur la facture précise que c'est à vous de rembourser le client.",
   "product.native": "Un bouton « View in PaymentHood » sur chaque commande dans l'administration, un rapport des transactions PaymentHood et des notes de facture indiquant le prestataire, l'état du paiement et tout remboursement. Tant qu'un paiement est en cours, la facture masque vos autres passerelles ainsi que « Apply Credit », pour qu'elle ne soit jamais payée deux fois.",
-  "product.works_text_2": "Téléversez les dossiers du paquet à la racine de votre WHMCS, puis allez dans <em>Apps &amp; Integrations</em>, trouvez PaymentHood et activez-le.",
-  "faqs.1.q": "PaymentHood prend-il en charge les abonnements et les paiements automatiques WHMCS ?",
-  "faqs.1.a": "Oui. Lorsqu'un client utilise un moyen de paiement qui prend en charge les accords (comme PayPal, Stripe ou Authorize.net), PaymentHood crée un accord d'abonnement directement chez le prestataire. Les factures de renouvellement générées ensuite par WHMCS sont débitées automatiquement, sans aucune action du client.",
-  "faqs.2.q": "Quelles versions de WHMCS sont prises en charge ?",
-  "faqs.2.a": "PaymentHood nécessite WHMCS 8.0 ou version ultérieure. Il utilise l'API officielle de callback des passerelles WHMCS, ce qui préserve la compatibilité d'une mise à jour à l'autre.",
-  "faqs.3.q": "Ai-je besoin d'un compte PaymentHood ?",
-  "faqs.3.a": "Oui, un compte PaymentHood gratuit est nécessaire pour utiliser le module. Lorsque vous activez la passerelle dans WHMCS, vous êtes redirigé vers PaymentHood pour vous inscrire avec votre adresse e-mail ou votre compte Google ou Apple. L'opération prend moins de 30 secondes, et vos applications sandbox et production sont créées automatiquement.",
-  "faqs.4.q": "Puis-je changer de prestataire de paiement sans réinstaller le module ?",
-  "faqs.4.a": "Tout à fait. Le module reste le même, quel que soit le prestataire utilisé. Vous changez de prestataire actif dans le tableau de bord PaymentHood, et WHMCS route automatiquement les paiements via le nouveau prestataire, sans aucune reconfiguration.",
-  "faqs.5.q": "Le module est-il gratuit ? Y a-t-il des frais de transaction ?",
-  "faqs.5.a": "Le module WHMCS est gratuit et open source (licence MIT), tout comme chaque fonctionnalité de paiement. PaymentHood ne prélève aucun pourcentage ni aucuns frais par transaction, quel que soit le volume. Vous payez uniquement les frais de traitement fixés par le prestataire de paiement de votre choix. L'<a href=\"/pricing/\" class=\"txt-blue-100\">offre Premium</a>, facultative, ajoute une page de paiement en marque blanche à vos couleurs.",
-  "faqs.6.q": "Que se passe-t-il si un paiement d'abonnement échoue ?",
-  "faqs.6.a": "PaymentHood signale l'échec du paiement à WHMCS via le callback standard. WHMCS applique alors ses propres règles de nouvelle tentative et de suspension, exactement comme avec n'importe quelle autre passerelle. Vous pouvez configurer ces règles dans les Automation Settings de WHMCS.",
-  "faqs.7.q": "Où trouver le guide d'installation ?",
-  "faqs.7.a": "Le guide d'installation complet, étape par étape, est disponible sur la page <a href=\"/integrations/whmcs/installation/\" class=\"txt-blue-100\">Guide d'installation WHMCS</a>. Il comprend des captures d'écran pour chaque étape et couvre le téléchargement, le téléversement, l'activation, l'inscription et le passage en production."
+  "product.works_text_2": "Téléversez les dossiers du paquet à la racine de votre WHMCS, puis allez dans <em>Apps &amp; Integrations</em>, trouvez PaymentHood et activez-le."
 }

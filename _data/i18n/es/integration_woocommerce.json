@@ -3,19 +3,5 @@
   "meta_description": "Acepta pagos únicos en tu tienda WordPress con WooCommerce.",
   "product.requires": "WordPress 6.0 o superior, WooCommerce 8.0 o superior, PHP 8.0 o superior",
   "product.refunds": "El importe completo, desde el botón de reembolso del pedido. Si el proveedor no puede reembolsar, PaymentHood marca el pago como reembolsado y una nota en el pedido indica que te toca devolver el dinero al cliente.",
-  "product.native": "Página de pago clásica y por bloques, y almacenamiento de pedidos HPOS. El pedido queda en espera mientras el cliente paga y después muestra su ID de pago de PaymentHood y la comisión del proveedor.",
-  "faqs.1.q": "¿Qué versiones de WooCommerce admite el plugin?",
-  "faqs.1.a": "PaymentHood para WooCommerce requiere WooCommerce 8.0 o superior en WordPress 6.0+, con PHP 8.0+. Se ha probado hasta WooCommerce 10.8.",
-  "faqs.2.q": "¿PaymentHood admite WooCommerce Subscriptions?",
-  "faqs.2.a": "Por ahora no. La versión actual solo admite pagos únicos en el proceso de pago. La compatibilidad con suscripciones y facturación recurrente está prevista para una versión futura.",
-  "faqs.3.q": "¿Cómo obtengo una clave de API de PaymentHood?",
-  "faqs.3.a": "Crea una cuenta gratuita de PaymentHood, añade el proveedor de pagos que elijas en la consola y genera una clave de API. Después, pega esa clave en la página de ajustes del plugin de WooCommerce.",
-  "faqs.4.q": "¿Puedo probar los pagos antes de pasar a producción?",
-  "faqs.4.a": "Sí. El plugin incluye un interruptor de modo sandbox. Cuando está activado, todas las transacciones se enrutan por el entorno sandbox de tu proveedor de pagos, para que puedas verificar todo el proceso de pago sin procesar pagos reales.",
-  "faqs.5.q": "¿Funciona el plugin con la página de pago por bloques de WooCommerce?",
-  "faqs.5.a": "Sí. PaymentHood se registra como una pasarela de pago estándar de WooCommerce y es compatible tanto con la página de pago clásica como con la nueva página de pago basada en bloques.",
-  "faqs.6.q": "¿Tiene algún coste usar el plugin?",
-  "faqs.6.a": "No. El plugin de PaymentHood para WooCommerce se descarga y se usa gratis. Solo pagas las comisiones por transacción que cobra el proveedor de pagos que elijas. PaymentHood no cobra ningún porcentaje ni comisión por transacción, sea cual sea el volumen. Un <a href=\"/pricing/\" class=\"txt-blue-100\">plan Premium</a> opcional añade la página de pago de marca blanca.",
-  "faqs.7.q": "¿Puedo cambiar de proveedor de pagos sin reinstalar el plugin?",
-  "faqs.7.a": "Sí. El cambio de proveedor se hace en tu consola de PaymentHood: basta con activar otro proveedor allí. Tu plugin de WooCommerce sigue funcionando sin ningún cambio en WordPress."
+  "product.native": "Página de pago clásica y por bloques, y almacenamiento de pedidos HPOS. El pedido queda en espera mientras el cliente paga y después muestra su ID de pago de PaymentHood y la comisión del proveedor."
 }

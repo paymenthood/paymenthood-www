@@ -3,19 +3,5 @@
   "meta_description": "WooCommerce ile WordPress mağazanızda tek seferlik ödemeler alın.",
   "product.requires": "WordPress 6.0 veya üzeri, WooCommerce 8.0 veya üzeri, PHP 8.0 veya üzeri",
   "product.refunds": "Tutarın tamamı, siparişteki Refund düğmesiyle. Sağlayıcının iade yapamadığı durumlarda PaymentHood ödemeyi iade edildi olarak işaretler ve siparişe, müşteriye geri ödemeyi sizin yapmanız gerektiğini belirten bir not düşülür.",
-  "product.native": "Klasik ve blok tabanlı ödeme sayfası ile HPOS sipariş depolaması. Müşteri öderken sipariş On hold durumunda bekler, ardından PaymentHood ödeme kimliğini ve sağlayıcının ücretini gösterir.",
-  "faqs.1.q": "Eklenti hangi WooCommerce sürümlerini destekliyor?",
-  "faqs.1.a": "WooCommerce için PaymentHood; WordPress 6.0+ üzerinde WooCommerce 8.0 veya üzerini ve PHP 8.0+ gerektirir. WooCommerce 10.8'e kadar test edilmiştir.",
-  "faqs.2.q": "PaymentHood, WooCommerce Subscriptions'ı destekliyor mu?",
-  "faqs.2.a": "Şu an için hayır. Mevcut sürüm yalnızca ödeme sayfasında alınan tek seferlik ödemeleri destekler. Abonelik / tekrarlayan faturalandırma desteği gelecekteki bir sürüm için planlanmaktadır.",
-  "faqs.3.q": "PaymentHood API anahtarını nasıl alırım?",
-  "faqs.3.a": "Ücretsiz bir PaymentHood hesabı oluşturun, seçtiğiniz ödeme sağlayıcısını konsola ekleyin ve bir API anahtarı oluşturun. Ardından bu anahtarı WooCommerce eklentisinin ayarlar sayfasına yapıştırın.",
-  "faqs.4.q": "Canlıya geçmeden önce ödemeleri test edebilir miyim?",
-  "faqs.4.a": "Evet. Eklentide bir sandbox modu anahtarı bulunur. Etkinleştirildiğinde tüm işlemler ödeme sağlayıcınızın sandbox ortamı üzerinden yönlendirilir; böylece gerçek ödeme işlemeden ödeme akışının tamamını doğrulayabilirsiniz.",
-  "faqs.5.q": "Eklenti WooCommerce Block Checkout ile çalışıyor mu?",
-  "faqs.5.a": "Evet. PaymentHood standart bir WooCommerce ödeme geçidi olarak kaydedilir ve hem Classic Checkout hem de daha yeni blok tabanlı Checkout deneyimiyle uyumludur.",
-  "faqs.6.q": "Eklentiyi kullanmanın bir maliyeti var mı?",
-  "faqs.6.a": "Hayır. PaymentHood WooCommerce eklentisini indirmek ve kullanmak ücretsizdir. Yalnızca seçtiğiniz ödeme sağlayıcısının aldığı işlem ücretlerini ödersiniz. PaymentHood hiçbir hacimde yüzde veya işlem başına pay almaz. İsteğe bağlı <a href=\"/pricing/\" class=\"txt-blue-100\">Premium planı</a>, ödeme sayfasına white-label markalama ekler.",
-  "faqs.7.q": "Eklentiyi yeniden kurmadan ödeme sağlayıcısını değiştirebilir miyim?",
-  "faqs.7.a": "Evet. Sağlayıcı değişikliği PaymentHood konsolunuzda yapılır; orada farklı bir sağlayıcıyı etkinleştirmeniz yeterlidir. WooCommerce eklentiniz, WordPress tarafında hiçbir değişiklik gerektirmeden çalışmaya devam eder."
+  "product.native": "Klasik ve blok tabanlı ödeme sayfası ile HPOS sipariş depolaması. Müşteri öderken sipariş On hold durumunda bekler, ardından PaymentHood ödeme kimliğini ve sağlayıcının ücretini gösterir."
 }

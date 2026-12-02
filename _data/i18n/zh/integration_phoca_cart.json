@@ -3,19 +3,5 @@
   "meta_description": "通过 Phoca Cart 在您的 Joomla 商店中在线收取一次性付款。",
   "product.hero_title_html": "专为 <span class=\"txt-blue-50\">Joomla 商店</span><br>打造的支付网关",
   "product.requires": "Joomla 4 或 5，Phoca Cart 4，PHP 8.1 或更高版本",
-  "product.native": "状态变更通过 Phoca Cart 自身的机制完成，因此它会像处理任何付款一样发送邮件；每种支付状态对应哪个订单状态，由您选择。",
-  "faqs.1.q": "该插件支持哪些 Joomla 和 Phoca Cart 版本？",
-  "faqs.1.a": "PaymentHood for Phoca Cart 需要 Joomla 4.0 及以上版本和较新的 Phoca Cart 稳定版，并已在 Joomla 4 和 Joomla 5 及其对应的 PHP 8.x 要求下进行测试。",
-  "faqs.2.q": "PaymentHood 是否支持周期性付款或订阅付款？",
-  "faqs.2.a": "目前不支持。当前版本仅支持一次性结账付款。周期性计费和订阅功能计划在未来版本中推出。",
-  "faqs.3.q": "如何获取 PaymentHood API 密钥？",
-  "faqs.3.a": "免费创建 PaymentHood 账户，在控制台中连接您选择的支付服务商，然后生成 API 密钥。将该密钥粘贴到 Joomla 后台的 PaymentHood 插件设置中。",
-  "faqs.4.q": "正式上线前可以测试支付吗？",
-  "faqs.4.a": "可以。插件提供沙箱模式开关。启用后，所有交易都会通过您的支付服务商的测试环境进行，您无需处理真实付款即可验证完整的结账流程。",
-  "faqs.5.q": "该插件会影响 Phoca Cart 的订单和账单系统吗？",
-  "faqs.5.a": "不会。该插件仅作为支付桥梁。所有标准的 Phoca Cart 功能（订单状态更新、PDF 账单、电子邮件通知和库存管理）都会完全按照您的配置继续运行。",
-  "faqs.6.q": "使用该插件需要付费吗？",
-  "faqs.6.a": "不需要。PaymentHood Phoca Cart 插件可免费下载和使用。您只需支付所选支付服务商收取的交易手续费。无论交易量多大，PaymentHood 都不抽取任何百分比，也不按笔分成。可选的<a href=\"/pricing/\" class=\"txt-blue-100\">高级版套餐</a>可提供白标结账品牌定制。",
-  "faqs.7.q": "可以在不重新安装插件的情况下切换支付服务商吗？",
-  "faqs.7.a": "可以。服务商切换完全在您的 PaymentHood 控制台中完成。只需在那里启用另一家服务商，Joomla 插件和 Phoca Cart 配置均保持不变。"
+  "product.native": "状态变更通过 Phoca Cart 自身的机制完成，因此它会像处理任何付款一样发送邮件；每种支付状态对应哪个订单状态，由您选择。"
 }
