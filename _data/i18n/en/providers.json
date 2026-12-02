@@ -34,6 +34,6 @@
   "faqs.5.q": "Which payment provider should I choose?",
   "faqs.5.a": "Start from where your customers actually are rather than from a fee table. The provider that settles in your customers' currency and supports the methods they already use will usually beat a cheaper one they cannot pay with. Because switching later costs nothing, the first choice matters far less than it does with a direct integration.",
   "faqs.6.q": "What is the difference between a payment gateway and payment orchestration?",
-  "faqs.6.a": "A payment gateway moves one transaction from your checkout to a bank. Payment orchestration sits above several gateways and decides which one each transaction should use, handling routing, failover and reconciliation across all of them. You still need at least one gateway; orchestration is what stops you rebuilding when you add the second.",
+  "faqs.6.a": "A payment gateway moves one transaction from your checkout to a bank. Payment orchestration sits above several gateways and decides which one each transaction should use, handling routing, verification and reconciliation across all of them. You still need at least one gateway; orchestration is what stops you rebuilding when you add the second.",
   "faq_eyebrow": "Provider FAQ"
 }

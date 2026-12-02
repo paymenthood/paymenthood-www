@@ -75,7 +75,6 @@
   "checklist_text_7": "切实可行的做法是完整过一遍，把每一项标记为是、否或暂不相关，并克制住在这一遍中修复任何东西的冲动。重要的是由此得到的第 3 节和第 4 节中的“否”清单，它几乎总是很短，而且几乎总包含本周就值得去做的事。这些工作为什么存在，背后的道理见<a href=\"/payment-infrastructure/\">支付基础设施必须承担的工作</a>。",
   "checklist_title_11": "深入了解技术栈的每个部分",
   "checklist_text_8": "上面每一节都有一个对应页面，讲解背后的道理，而不仅仅是检查项：",
-  "checklist_item_53": "<a href=\"/payment-infrastructure/failover/\">支付故障转移</a>——检测不健康的支付服务商、改路由，以及重试为何必须保留其身份。",
   "checklist_item_54": "<a href=\"/payment-infrastructure/orchestration-vs-single-gateway/\">支付编排与单一网关对比</a>——您现在是否需要这些，以及坦诚来看有哪些替代方案。",
   "checklist_item_55": "<a href=\"/payment-infrastructure/global-payments/\">接受全球支付</a>——把支付方式、币种和结算当作三个独立的问题。",
   "checklist_item_56": "<a href=\"/integrations/hosting/\">面向主机和网络服务企业的支付</a>——当收入主要来自无人值守的续费时，会有哪些不同。",

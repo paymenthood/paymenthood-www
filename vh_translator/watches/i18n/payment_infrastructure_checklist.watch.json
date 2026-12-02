@@ -77,7 +77,6 @@
     "checklist_text_7": "The practical way through it is a single pass, marking each item yes, no, or not yet relevant, and resisting the urge to fix anything during that pass. What matters is the resulting list of \"no\" answers in sections 3 and 4, which is almost always short and almost always contains something worth doing this week. The reasoning behind why these jobs exist at all is in <a href=\"/payment-infrastructure/\">what payment infrastructure has to do</a>.",
     "checklist_title_11": "Explore each part of the stack",
     "checklist_text_8": "Each section above has a page behind it that explains the reasoning rather than just the check:",
-    "checklist_item_53": "<a href=\"/payment-infrastructure/failover/\">Payment failover</a> — detecting an unhealthy provider, rerouting, and why the retry must keep its identity.",
     "checklist_item_54": "<a href=\"/payment-infrastructure/orchestration-vs-single-gateway/\">Orchestration versus a single gateway</a> — whether you need any of this yet, and what the honest alternatives are.",
     "checklist_item_55": "<a href=\"/payment-infrastructure/global-payments/\">Accepting global payments</a> — method, currency and settlement as three separate problems.",
     "checklist_item_56": "<a href=\"/integrations/hosting/\">Payments for hosting and web companies</a> — what changes when revenue is mostly unattended renewals.",
