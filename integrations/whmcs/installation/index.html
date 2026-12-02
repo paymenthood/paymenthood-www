@@ -42,7 +42,7 @@ nav_active: integrations
                     </div>
                     <div class="mt-4 d-flex align-items-center gap-3 animated" data-animate="fadeInUp" data-delay=".5">
                         <span class="badge bg-white text-dark px-3 py-2">
-                            {{ t.hero_section_label_2 }}
+                            {{ t.hero_section_label_2 | replace: '[version]', site.data.integrations.whmcs.software.version }}
                         </span>
                         <span class="badge bg-white text-dark px-3 py-2">
                             <i class="fas fa-star text-warning" aria-hidden="true"></i> {{ t.hero_section_label_3 }}
@@ -102,7 +102,7 @@ nav_active: integrations
                             <li>{{ t.installation_guide_item_3 }}</li>
                         </ol>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/whmcs/select-paymenthood-gateway.png' | relative_url }}" alt="{{ t.installation_guide_alt }}" loading="lazy" width="900" height="1001">
+                            <img src="{{ '/assets/images/whmcs/whmcs-apps-card.png' | relative_url }}" alt="{{ t.installation_guide_alt }}" loading="lazy" width="1800" height="2044">
                         </div>
                     </div>
 
@@ -112,7 +112,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_4 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_7 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway.png' | relative_url }}" alt="{{ t.installation_guide_alt_2 }}" loading="lazy" width="1661" height="635">
+                            <img src="{{ '/assets/images/whmcs/whmcs-addon-access.png' | relative_url }}" alt="{{ t.installation_guide_alt_2 }}" loading="lazy" width="2156" height="734">
                         </div>
                     </div>
 
@@ -133,7 +133,7 @@ nav_active: integrations
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_6 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_10 }}</p>
                         <div class="screenshot-container">
-                            <img src="{{ '/assets/images/whmcs/activated-paymenthood-gateway-by-console.png' | relative_url }}" alt="{{ t.installation_guide_alt_3 }}" loading="lazy" width="1641" height="727">
+                            <img src="{{ '/assets/images/whmcs/whmcs-connected.png' | relative_url }}" alt="{{ t.installation_guide_alt_3 }}" loading="lazy" width="2164" height="656">
                         </div>
                         <div class="success-box">
                             <i class="fas fa-check-circle me-2" aria-hidden="true"></i>
