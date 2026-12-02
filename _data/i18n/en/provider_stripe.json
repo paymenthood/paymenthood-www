@@ -15,7 +15,7 @@
   "faqs.1.q": "Which countries can register a Stripe account?",
   "faqs.1.a": "Stripe onboards businesses from a defined list of countries, which is much shorter than the list of places Stripe can accept a card from. Check your own country of incorporation against Stripe's current list rather than assuming.",
   "faqs.2.q": "Why route Stripe through PaymentHood instead of integrating it directly?",
-  "faqs.2.a": "If Stripe will be your only provider forever, a direct integration is reasonable. PaymentHood earns its place the moment you need a second one — a local African or MENA provider Stripe does not reach, or a fallback for when Stripe declines — because that becomes a dashboard change instead of a second checkout build.",
+  "faqs.2.a": "If Stripe will be your only provider forever, a direct integration is reasonable. PaymentHood earns its place the moment you need a second one — a local African or MENA provider Stripe does not reach, or another way to pay for customers Stripe declines — because that becomes a dashboard change instead of a second checkout build.",
   "faqs.3.q": "Does PaymentHood support Stripe's local payment methods?",
   "faqs.3.a": "No. PaymentHood's Stripe connection takes cards only. Apple Pay and Google Pay are taken as cards: in one tap on PaymentHood's checkout page, and on Stripe's checkout page. Stripe's other methods, such as SEPA Direct Debit, iDEAL, Klarna or Link, are not offered through it, even when your Stripe account has them turned on. Alipay is the exception: it runs on the same Stripe account as a provider of its own.",
   "faqs.4.q": "Can I accept Alipay with my Stripe account?",

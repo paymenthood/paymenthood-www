@@ -29,7 +29,7 @@ module PhLegacyRedirects
     "/blog/how-to-improve-your-payment-approval-rate/" => "/payment-infrastructure/global-payments/",  # payment-infrastructure/global-payments/index.html
     "/blog/local-payment-methods-why-cards-lose-sales/" => "/payment-infrastructure/global-payments/",  # payment-infrastructure/global-payments/index.html
     "/blog/payment-account-hold-rolling-reserve/" => "/docs/payouts-on-hold/",  # docs/payouts-on-hold/index.html
-    "/blog/payment-gateway-downtime-failover/" => "/payment-infrastructure/failover/",  # payment-infrastructure/failover/index.html
+    "/blog/payment-gateway-downtime-failover/" => "/payment-infrastructure/",  # payment-infrastructure/index.html
     "/blog/payment-integration/" => "/docs/pci-compliance/",  # docs/pci-compliance/index.html
     "/blog/payment-method-not-available-for-your-currency/" => "/docs/not-at-checkout/",  # docs/not-at-checkout/index.html
     "/blog/payment-provider-not-supported/" => "/providers/",  # providers/index.html
@@ -119,6 +119,13 @@ module PhLegacyRedirects
       # account's owner may ask which they are, as VpnHood.www's): every language lands on its Trust Center.
       emit(site, taken, "/sub-processors/", "/trust-center/", "en")
       languages.each { |lang| emit(site, taken, "/#{lang}/sub-processors/", "/#{lang}/trust-center/", lang) }
+
+      # The payment failover page, removed on 2026-12-01 with every claim of automatic failover, which PaymentHood
+      # does not do: every language lands on its payment infrastructure guide, which still explains failover as a job.
+      emit(site, taken, "/payment-infrastructure/failover/", "/payment-infrastructure/", "en")
+      languages.each do |lang|
+        emit(site, taken, "/#{lang}/payment-infrastructure/failover/", "/#{lang}/payment-infrastructure/", lang)
+      end
     end
 
     private

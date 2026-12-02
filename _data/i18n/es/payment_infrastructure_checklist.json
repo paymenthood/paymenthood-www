@@ -75,7 +75,6 @@
   "checklist_text_7": "La forma práctica de recorrerla es una sola pasada, marcando cada punto con sí, no o todavía no relevante, y resistiendo la tentación de arreglar nada durante esa pasada. Lo que importa es la lista resultante de respuestas «no» en las secciones 3 y 4, que casi siempre es corta y casi siempre contiene algo que merece la pena hacer esta semana. El razonamiento de por qué existen estas tareas está en <a href=\"/payment-infrastructure/\">lo que debe hacer la infraestructura de pagos</a>.",
   "checklist_title_11": "Explora cada parte del sistema",
   "checklist_text_8": "Detrás de cada sección anterior hay una página que explica el razonamiento y no solo la comprobación:",
-  "checklist_item_53": "<a href=\"/payment-infrastructure/failover/\">Failover de pagos</a>: detectar un proveedor no disponible, redirigir los pagos y por qué el reintento debe conservar su identidad.",
   "checklist_item_54": "<a href=\"/payment-infrastructure/orchestration-vs-single-gateway/\">Orquestación frente a una sola pasarela</a>: si necesitas algo de esto ya y cuáles son las alternativas honestas.",
   "checklist_item_55": "<a href=\"/payment-infrastructure/global-payments/\">Aceptar pagos internacionales</a>: el método, la moneda y la liquidación como tres problemas distintos.",
   "checklist_item_56": "<a href=\"/integrations/hosting/\">Pagos para empresas de hosting y servicios web</a>: qué cambia cuando los ingresos son sobre todo renovaciones sin supervisión.",

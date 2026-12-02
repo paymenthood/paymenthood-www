@@ -8,9 +8,10 @@ sitemap: false
 # PaymentHood
 
 > Payment orchestration platform. One unified API across {{ site.provider_floor }} payment
-> providers, with health-aware routing, automatic failover, idempotent charge creation,
-> server-side payment verification, webhook signature validation and cross-provider
-> reconciliation. Free plugins for WooCommerce, WHMCS, VirtueMart, Phoca Cart and J2Commerce.
+> providers, with routing, idempotent charge creation, server-side payment verification,
+> webhook signature validation and cross-provider reconciliation. Each provider a merchant
+> runs is its own option at checkout; PaymentHood does not move a payment to another
+> provider on its own. Free plugins for WooCommerce, WHMCS, VirtueMart, Phoca Cart and J2Commerce.
 > PaymentHood charges no percentage and no per-transaction fee; merchants pay their chosen
 > provider directly and funds never pass through PaymentHood.
 
@@ -19,9 +20,8 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documenta
 ## Product
 
 - [Home]({{ site.url }}/): What PaymentHood does and who it is for.
-- [Payment orchestration]({{ site.url }}/payment-orchestration/): How the orchestration layer works — routing, failover, idempotency, verification, reconciliation.
+- [Payment orchestration]({{ site.url }}/payment-orchestration/): How the orchestration layer works — routing, idempotency, verification, reconciliation.
 - [Payment infrastructure for SaaS]({{ site.url }}/payment-infrastructure/): What the payment layer of a product has to do, and where it ends and billing begins.
-- [Payment failover]({{ site.url }}/payment-infrastructure/failover/): The architecture of failover — error classification, rerouting, and duplicate prevention.
 - [Orchestration vs a single gateway]({{ site.url }}/payment-infrastructure/orchestration-vs-single-gateway/): When one provider stops being enough, and the four honest alternatives.
 - [Accepting global payments]({{ site.url }}/payment-infrastructure/global-payments/): Local methods by market, and the difference between presentment, processing and settlement currency.
 - [Payment integration launch checklist]({{ site.url }}/payment-infrastructure/checklist/): Engineering checks before a payment integration goes to production.
