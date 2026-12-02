@@ -30,7 +30,7 @@ provider_floor: "40+"
 
 # Console sign-up destination. The integration plugins are useless without an
 # account, so this is the primary CTA on every product page.
-signup_url: https://console.paymenthood.com/auth/signup
+signup_url: https://console.paymenthood.com/signup
 
 # Social Media & SEO (consumed by jekyll-seo-tag)
 logo: /assets/images/logos/logo2x.webp
