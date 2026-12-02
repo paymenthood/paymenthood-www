@@ -32,7 +32,7 @@ description: Build PaymentHood into your own shop or app with the merchant API, 
           <p>Setting the app up is done in the console, at <code>console.paymenthood.com</code>: its gateways (a provider account and its settings, which the API calls a payment profile), its fraud policies, its team and its webhook address. The <a href="/integrations/">plugins for WooCommerce, WHMCS, VirtueMart, Phoca Cart and J2Commerce</a> are clients of this same API.</p>
 
           <h2 id="apps-and-keys">Apps and keys</h2>
-          <p>In the console you make an <strong>app</strong> with two sides, which the API treats as two apps: a <strong>sandbox app</strong> and a <strong>live app</strong> (the API calls the pair a <strong>license</strong>). Each has its own id, keys, gateways, customers, payments and webhook signing secret. Every path of the API names the app, <code>/api/apps/{appId}/...</code>, and every request carries a key of that app:</p>
+          <p>In the console you make a <strong>project</strong>, and a project has two apps: a <strong>sandbox app</strong> and a <strong>live app</strong>. Each app has its own id, keys, gateways, customers, payments and webhook signing secret. Every path of the API names the app, <code>/api/apps/{appId}/...</code>, and every request carries a key of that app:</p>
 <pre class="code-block" tabindex="0"><code>Authorization: Bearer &lt;the app's key&gt;</code></pre>
           <p>A shop's key belongs to a bot with the <strong>Bot</strong> role. It may create, read, capture, cancel and refund payments, and read and change customers and their saved methods. Of the app's settings it may change only the app's webhook address and the Authorization header its webhooks carry, and it may not change a customer's fraud settings (blocking a customer, choosing their fraud policy): those are a person's, in the console, and a key is refused them with <code>403</code>. A key is not refreshed: it works until it is reset or its bot is removed.</p>
 
@@ -40,22 +40,22 @@ description: Build PaymentHood into your own shop or app with the merchant API, 
           <p>Open the app in the console, then <strong>Team</strong> and <strong>New API key</strong>. Name it, choose the <strong>Bot</strong> role, and copy the value the console shows, <code>Bearer</code> and the key. It is shown once. If the app asks its people for two-factor codes, the console asks for one first.</p>
 
           <h3 id="connect">Keys and secrets by connecting a store</h3>
-          <p>A store's software can get its keys the way the plugins do: the store's admin connects it to one of their apps, and the store gets a key and the webhook signing secret of both its sides in one step.</p>
+          <p>A store's software can get its keys the way the plugins do: the store's admin connects it to one of their projects, and the store gets a key and the webhook signing secret of both its apps in one step.</p>
           <ol>
             <li>The store makes a secret, the code verifier, and keeps it. Its challenge is the SHA-256 of the verifier in base64url, without padding (43 characters).</li>
             <li>The store sends its admin's browser to <code>https://console.paymenthood.com/connect?returnUrl=…&amp;codeChallenge=…</code>. The return address is the store's own, over <code>https</code>.</li>
-            <li>The admin signs in, sees the store's address, chooses one of their apps (or makes one) and confirms. The browser comes back to the return address with <code>licenseId</code> (the app chosen, as the API names it) and <code>authorizationCode</code> added, or with <code>error=access_denied</code> when the admin cancelled.</li>
+            <li>The admin signs in, sees the store's address, chooses one of their projects (or makes one) and confirms. The browser comes back to the return address with <code>projectId</code> and <code>authorizationCode</code> added, or with <code>error=access_denied</code> when the admin cancelled.</li>
             <li>Within a minute, the store's server sends the code and the verifier:</li>
           </ol>
-<pre class="code-block" tabindex="0"><code>POST https://appapi.paymenthood.com/api/licenses/{licenseId}/connections
+<pre class="code-block" tabindex="0"><code>POST https://appapi.paymenthood.com/api/projects/{projectId}/connections
 Authorization: Bearer {authorizationCode}
 Content-Type: application/json
 
 { "codeVerifier": "the verifier the store kept" }</code></pre>
-          <p>The answer is the license, the app chosen, and its two sides:</p>
+          <p>The answer is the project and its two apps:</p>
 <pre class="code-block" tabindex="0"><code>{
-  "licenseId": "…",
-  "licenseName": "…",
+  "projectId": "…",
+  "projectName": "…",
   "apps": [
     { "isSandbox": true,  "appId": "…", "authorizationCode": "the app's key", "webhookSigningSecret": "whsec_…" },
     { "isSandbox": false, "appId": "…", "authorizationCode": "the app's key", "webhookSigningSecret": "whsec_…" }
