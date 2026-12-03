@@ -5,14 +5,14 @@
 # renewals row, which names the providers whose `renewals` is true.
 software:
   name: PaymentHood WHMCS Module
-  # Source of truth is the git tag in PaymentHood.Plugins.WHMCS (latest: v1.4.1) and
+  # Source of truth is the git tag in PaymentHood.Plugins.WHMCS (latest: v1.5.2) and
   # the `features` list in modules/gateways/paymenthood/whmcs.json. The WHMCS
   # Marketplace listing must match these; it drifted to 8.0+/1.2.3 while this file
   # still said 7.0+/1.2.0. Re-read both before changing anything here.
   operating_system: WHMCS 8.0+
   version: "1.5.2"
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/latest/download/paymenthood-whmcs.zip
-  release_notes: https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/tag/v1.4.1
+  release_notes: https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/tag/v1.5.2
 
 product:
   platform: WHMCS
