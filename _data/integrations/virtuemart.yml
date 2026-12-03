@@ -3,7 +3,7 @@
 software:
   name: PaymentHood VirtueMart Plugin
   operating_system: Joomla 4.0+
-  version: "2.1.1"
+  version: "2.2.0"
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.VirtueMart/releases/latest/download/paymenthood-virtuemart.zip
 
 # The Joomla update server, /updates/joomla/plg_vmpayment_paymenthood.xml, the address the plugin's manifest names in
@@ -14,7 +14,7 @@ joomla_update:
   folder: vmpayment
   element: paymenthood
   targetplatform: '(4|5)\.[0-9]+'
-  sha256: ae454215886f05a3d4aa9f5a6cd13d1866830cc7bd6d71910ef2d452d55511ba
+  sha256: 827c5a6123fcca9c93e146e57d499504ee926749f9d6b6c07a34e72197b35bc7
 
 # `product` drives the whole product page via _includes/integration-product.html.
 product:

@@ -3,7 +3,7 @@
 software:
   name: PaymentHood J2Commerce Plugin
   operating_system: Joomla 4.0+
-  version: "1.1.1"
+  version: "1.2.0"
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.J2Commerce/releases/latest/download/paymenthood-j2commerece.zip
 
 # The Joomla update server, /updates/joomla/plg_j2commerce_payment_paymenthood.xml, the address the plugin's manifest names in
@@ -14,7 +14,7 @@ joomla_update:
   folder: j2commerce
   element: payment_paymenthood
   targetplatform: '(4|5|6)\.[0-9]+'
-  sha256: 0d6a27d21bf14ad5cb409b66e1099b9bb4386d37b90c68844684fc58c1951f37
+  sha256: d9eff4c1b05ee27ccb2d4e9ee5aa7c3e24f53a22abfbc7ab517c476aeecc554e
 
 # `product` drives the whole product page via _includes/integration-product.html.
 product:
