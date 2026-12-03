@@ -9,6 +9,9 @@
     border-radius: 12px;
     overflow: hidden;
     margin-bottom: 12px;
+
+    // the section's bottom padding is the gap below the last one (gaps never stack, _sections.scss)
+    &:last-child { margin-bottom: 0; }
 }
 // A real <button> (inside the h3) so the accordion is keyboard operable; the
 // reset strips the UA button chrome so it still reads as a heading row.

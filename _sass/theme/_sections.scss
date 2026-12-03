@@ -74,6 +74,29 @@
   }
 }
 
+// ---- gaps never stack (as on VpnHood.www) ----
+// Each gap on a page is one padding, never two added together. Two touching sections that read as one surface share
+// one gap: the first adds no bottom padding, so the gap is the second one's top padding, the space a section has
+// under a band or under the banner, and a jump to the second one (the provider pages' and the Trust Center's section
+// navs) still lands with that space above its title. One surface is two sections on the page's own background, or two
+// bands of one colour. A band carries a bg-* class, or draws its own background: .ai-docs on /integrations/ai-builders/,
+// and a section with a decorative overlay (.nk-ovm: the home page's first section is a pale band). A section with .pt-0
+// already shares the gap of the one before it (/pricing/), and the FAQ include leaves its script between its band and
+// the next section. .section clips what overflows it, so nothing at the end of the first one may draw below its box.
+.section:not([class*="bg-"], .ai-docs):not(:has(> .nk-ovm)):has(+ .section:not([class*="bg-"], .ai-docs, .pt-0)),
+.section.bg-light:has(+ .section.bg-light, + script + .section.bg-light),
+.section.bg-blue-30:has(+ .section.bg-blue-30, + script + .section.bg-blue-30),
+// The two pale tints are one colour to the eye in the light theme (#f8f9fa and #f6fafd), not in the dark one.
+:where(html:not([data-theme="dark"])) .section.bg-light:has(+ .section.bg-blue-30, + script + .section.bg-blue-30),
+:where(html:not([data-theme="dark"])) .section.bg-blue-30:has(+ .section.bg-light, + script + .section.bg-light) {
+  padding-bottom: 0;
+}
+
+// A section head that ends its section (no content after it) adds no gap of its own: the section's padding is it.
+.section .container > .section-head:last-child {
+  padding-bottom: 0;
+}
+
 // ---- spacing utility override ----
 [class*="section"].pdb-0 {
   padding-bottom: 0 !important;
