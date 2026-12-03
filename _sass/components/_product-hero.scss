@@ -16,14 +16,8 @@
 //   --pp-blob-rgb    hero decorative blob tint as r,g,b
 
 // ── Product hero ─────────────────────────────────────────────── //
-// The blue page banner (#pageHeader, style.css) ends in a 50px bottom
-// margin; on product/install pages the dark hero is the first block in
-// #main-content, so that margin shows as a stray white gap. The negative
-// margin collapses with it so the hero sits flush under the banner.
-#main-content {
-    margin-top: -50px;
-}
-
+// The first block in #main-content, flush under the blue page banner
+// (#pageHeader), which has no bottom margin (_overrides.scss).
 .product-hero {
     // The top layer fades from the #pageHeader banner blue into the
     // themed diagonal below it, so the hero reads as a continuation of

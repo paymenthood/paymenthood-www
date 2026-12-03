@@ -7,12 +7,14 @@
 
 // ---- secondary-page banner (#pageHeader) ----
 
+// No bottom margin: the first block under the banner owns the space below it with its own top padding, so the two
+// never add up (gaps never stack, _sections.scss). Its 50px margin used to show as a white strip above the legal
+// pages' grey and the Trust Center's section nav, and components.css pulled #main-content up by as much elsewhere.
 #pageHeader {
   min-height: 311px;
   height: auto;
   padding: 180px 0px 90px;
   color: white;
-  margin-bottom: 50px;
   background: var(--blue-200) url('../images/shape-x.webp') no-repeat center top;
   background-size: cover;
 

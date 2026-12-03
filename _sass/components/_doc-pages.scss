@@ -182,6 +182,14 @@
       outline-offset: 2px;
     }
   }
+
+  // The text's last block adds no space below it: the page's bottom padding (py-5) is the gap above the footer (gaps
+  // never stack, _sections.scss). A list's last item and a table inside its scrolling box carry margins of their own.
+  > :last-child,
+  > :last-child > li:last-child,
+  > .table-responsive:last-child > .table {
+    margin-bottom: 0;
+  }
 }
 
 .doc-lead {
