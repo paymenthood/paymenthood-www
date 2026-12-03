@@ -26,10 +26,10 @@ description: How a PaymentHood payment moves, its states, and capture, cancel, r
             <table class="table">
               <thead><tr><th scope="col">Request</th><th scope="col">What it makes</th></tr></thead>
               <tbody>
-                <tr><td><a href="/developer/api/#op-Payments_CreatePayment"><code>POST /payments</code></a></td><td>A payment for the hosted payment page. A <code>referenceId</code> the app already has answers that payment and makes nothing, so the request is safe to send again.</td></tr>
-                <tr><td><a href="/developer/api/#op-Payments_CreateByHostedPage"><code>POST /payments/hosted-page</code></a></td><td>The same, with the gateways and the checkout's methods it offers chosen by you. A <code>referenceId</code> already used is refused.</td></tr>
-                <tr><td><a href="/developer/api/#op-Payments_CreateByProviderHostedPage"><code>POST /payments/provider-hosted-page</code></a></td><td>A payment paid at one gateway's own page, past PaymentHood's checkout.</td></tr>
-                <tr><td><a href="/developer/api/#op-Payments_CreateByAutoPayment"><code>POST /payments/auto-payment</code></a></td><td>A charge of a customer's saved payment method, with nobody present.</td></tr>
+                <tr><td><a href="/developer/api/v1/payments/#op-Payments_CreatePayment"><code>POST /payments</code></a></td><td>A payment for the hosted payment page. A <code>referenceId</code> the app already has answers that payment and makes nothing, so the request is safe to send again.</td></tr>
+                <tr><td><a href="/developer/api/v1/payments/#op-Payments_CreateByHostedPage"><code>POST /payments/hosted-page</code></a></td><td>The same, with the gateways and the checkout's methods it offers chosen by you. A <code>referenceId</code> already used is refused.</td></tr>
+                <tr><td><a href="/developer/api/v1/payments/#op-Payments_CreateByProviderHostedPage"><code>POST /payments/provider-hosted-page</code></a></td><td>A payment paid at one gateway's own page, past PaymentHood's checkout.</td></tr>
+                <tr><td><a href="/developer/api/v1/payments/#op-Payments_CreateByAutoPayment"><code>POST /payments/auto-payment</code></a></td><td>A charge of a customer's saved payment method, with nobody present.</td></tr>
               </tbody>
             </table>
           </div>
@@ -69,18 +69,18 @@ description: How a PaymentHood payment moves, its states, and capture, cancel, r
           <p>Two more webhooks tell of a change that leaves the state as it is: <code>refundUpdated</code>, when a payment's refunds change (a partial refund made at the provider, a refund the provider failed), and <code>disputeUpdated</code>, when its dispute moves on. The payment's <code>payInfo</code> has the refunds (<code>refundInfo</code>) and the dispute (<code>disputeInfo</code>).</p>
 
           <h2 id="capture">Capture</h2>
-          <p>A payment made with <code>autoCapture</code> false stops at <code>Authorized</code>, and a webhook says so. <a href="/developer/api/#op-Payments_Capture"><code>POST /payments/{paymentId}/capture</code></a> then takes the whole amount. Only an <code>Authorized</code> payment is captured. An authorization not captured within 12 hours is cancelled by PaymentHood. Not every provider holds money before it takes it: a gateway that only sells takes the money at once, whatever <code>autoCapture</code> says.</p>
+          <p>A payment made with <code>autoCapture</code> false stops at <code>Authorized</code>, and a webhook says so. <a href="/developer/api/v1/payments/#op-Payments_Capture"><code>POST /payments/{paymentId}/capture</code></a> then takes the whole amount. Only an <code>Authorized</code> payment is captured. An authorization not captured within 12 hours is cancelled by PaymentHood. Not every provider holds money before it takes it: a gateway that only sells takes the money at once, whatever <code>autoCapture</code> says.</p>
 
           <h2 id="cancel">Cancel</h2>
-          <p><a href="/developer/api/#op-Payments_Cancel"><code>POST /payments/{paymentId}/cancel</code></a> stops a payment that is not settled. One not paid at the provider closes as <code>Failed</code> at once; where the provider holds an authorization, PaymentHood voids it first. A payment its provider is still working on is left as it is: read it again later. A settled payment can't be cancelled; refund a paid one.</p>
+          <p><a href="/developer/api/v1/payments/#op-Payments_Cancel"><code>POST /payments/{paymentId}/cancel</code></a> stops a payment that is not settled. One not paid at the provider closes as <code>Failed</code> at once; where the provider holds an authorization, PaymentHood voids it first. A payment its provider is still working on is left as it is: read it again later. A settled payment can't be cancelled; refund a paid one.</p>
 
           <h2 id="refund">Refund</h2>
-          <p><a href="/developer/api/#op-Payments_Refund"><code>POST /payments/{paymentId}/refund</code></a> refunds the whole of a paid payment through its provider. The payment is <code>Refunding</code> until the provider shows the refund, then <code>Refunded</code>, and a webhook tells of that. A refund the provider refuses or fails gives the payment back its paid state, and you are told by webhook.</p>
+          <p><a href="/developer/api/v1/payments/#op-Payments_Refund"><code>POST /payments/{paymentId}/refund</code></a> refunds the whole of a paid payment through its provider. The payment is <code>Refunding</code> until the provider shows the refund, then <code>Refunded</code>, and a webhook tells of that. A refund the provider refuses or fails gives the payment back its paid state, and you are told by webhook.</p>
           <p>A refund is refused for a payment that is not paid, for one whose provider can't refund through PaymentHood, and once the app has made as many refunds that day as its daily cap, set in the console. When a provider never shows a refund, the payment goes back to its paid state after an hour, and no refund of it is sent again until a person settles it at the provider: a refund the provider was only slow to show would be paid twice.</p>
           <p>A refund of part of a payment is made at the provider. When the provider tells PaymentHood of it, the payment keeps its state and PaymentHood posts <code>refundUpdated</code>; a full refund made there makes the payment <code>Refunded</code>.</p>
 
           <h2 id="recheck">Recheck</h2>
-          <p>A payer may say they paid a payment that is <code>Failed</code>. <a href="/developer/api/#op-Payments_Recheck"><code>POST /payments/{paymentId}/recheck</code></a> asks its provider again, where the provider can be asked. If the provider shows it captured, the payment becomes <code>CapturedHold</code>, held for a person, and a webhook says so; otherwise the request is refused and the payment stays <code>Failed</code>.</p>
+          <p>A payer may say they paid a payment that is <code>Failed</code>. <a href="/developer/api/v1/payments/#op-Payments_Recheck"><code>POST /payments/{paymentId}/recheck</code></a> asks its provider again, where the provider can be asked. If the provider shows it captured, the payment becomes <code>CapturedHold</code>, held for a person, and a webhook says so; otherwise the request is refused and the payment stays <code>Failed</code>.</p>
 
           <h2 id="unhold">Releasing a held payment</h2>
           <p>A <code>CapturedHold</code> payment is released by a person on the app's team, in the console, after seeing why it was held. It becomes <code>Captured</code>, and a webhook says so. A shop's key can't release one.</p>
@@ -89,12 +89,12 @@ description: How a PaymentHood payment moves, its states, and capture, cancel, r
           <p>A customer is your <code>customerId</code>. A payment makes its customer when the app has none with that id, and otherwise updates the name, email and mobile number it sends. A customer may save payment methods, each charged through the gateway it was saved with:</p>
           <ul>
             <li><strong>At the checkout.</strong> Where the payer's provider can keep a card for later payments, the checkout offers to save it. A hosted-page request with <code>showPayRecurringInCheckout</code> false turns the offer off.</li>
-            <li><strong>In the customer's panel.</strong> <a href="/developer/api/#op-Customers_GetCustomerPanelLink"><code>GET /customers/{customerId}/panel-link</code></a> gives a link to PaymentHood's page where the customer adds and removes methods and chooses their default. The link expires soon after it's made: make it when the customer asks for it.</li>
+            <li><strong>In the customer's panel.</strong> <a href="/developer/api/v1/customers/#op-Customers_GetCustomerPanelLink"><code>GET /customers/{customerId}/panel-link</code></a> gives a link to PaymentHood's page where the customer adds and removes methods and chooses their default. The link expires soon after it's made: make it when the customer asks for it.</li>
           </ul>
           <p>The API lists a customer's methods (<code>GET /customers/{customerId}/payment-methods</code>), makes one the default of its type, and removes one. Leave <code>registerAutoPayment</code> false when you create a payment: a method is saved at the checkout's offer or in the panel.</p>
 
           <h2 id="auto-payments">Auto-payments</h2>
-          <p><a href="/developer/api/#op-Payments_CreateByAutoPayment"><code>POST /payments/auto-payment</code></a> charges a saved method with nobody present, such as a subscription's next invoice. The method charged is the first the request names:</p>
+          <p><a href="/developer/api/v1/payments/#op-Payments_CreateByAutoPayment"><code>POST /payments/auto-payment</code></a> charges a saved method with nobody present, such as a subscription's next invoice. The method charged is the first the request names:</p>
           <ol>
             <li><code>paymentMethodProviderProfileId</code>: a method's registration with one gateway, from the method's <code>providerProfiles</code>;</li>
             <li><code>paymentMethodId</code>: the method, through its active registration;</li>
