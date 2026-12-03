@@ -71,7 +71,7 @@
   "faqs.4.q": "Why does the prompt insist on checking the signature and reading the payment back?",
   "faqs.4.a": "A webhook is an unauthenticated request from the internet until its signature is verified, and its body only says which payment changed. The state you act on has to come from reading the payment back from the API. The <a href=\"/developer/webhooks/signing/\" target=\"_blank\" rel=\"noopener\">webhook signing guide<span class=\"visually-hidden\"> (opens in new tab)</span></a> has the algorithm and a test vector.",
   "faqs.5.q": "Should I start in sandbox or live?",
-  "faqs.5.a": "Sandbox. It is a separate app with its own App ID, API key and provider setup, and no live money moves. Undelivered sandbox webhooks stop retrying after 15 minutes, while live ones keep retrying for some 28 hours. Repeat the steps with your live app's credentials once the test passes.",
+  "faqs.5.a": "Sandbox. It is a separate app with its own App ID, API key and provider setup, and no live money moves. Undelivered sandbox webhooks stop retrying after 15 minutes, while live ones keep retrying for 10 days. Repeat the steps with your live app's credentials once the test passes.",
   "faqs.6.q": "Can I use this on Wix, Framer, Webflow or Squarespace?",
   "faqs.6.a": "Not with a prompt. Those products host the site and give you little or no place to run your own server code, which this integration needs. If your store runs on WooCommerce, WHMCS, VirtueMart, Phoca Cart or J2Commerce, the <a href=\"/integrations/\">free plugins</a> do the same job without any code.",
   "faqs.7.q": "Does PaymentHood charge extra for this?",

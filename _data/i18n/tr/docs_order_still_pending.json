@@ -12,7 +12,7 @@
   "find3_title": "Webhook'u kontrol edin",
   "find3_text": "<strong>Webhook</strong> kartında <strong>Webhook sent time</strong> boşsa ve <strong>Retry count</strong> 0'dan büyükse mağazanız webhook'u kabul etmemiştir.",
   "find4_title": "Yeniden gönderin",
-  "find4_text": "Canlı uygulamanın webhook'u yaklaşık 28 saat içinde 8 kez, sandbox uygulamasınınki ise 15 dakika boyunca denenir. Denemeler sona erdiğinde kartta <strong>Send webhooks again</strong> görünür: önce nedeni düzeltin, sonra bunu kullanın.",
+  "find4_text": "Canlı bir uygulamanın webhook'u 10 gün, sandbox uygulamasınınki ise 15 dakika boyunca yeniden denenir; bir gün boyunca iletilemeyen iletiler için proje sahiplerine e-posta gönderilir. Yeniden denemeler tükendiğinde kart üzerinde <strong>Send webhooks again</strong> seçeneği belirir; mağaza etkinliklerindeki <strong>Send all now</strong> seçeneği ise başarısız olan tüm webhook'ları tek seferde tekrar gönderir: önce sorunun kaynağını giderin, ardından bu işlemi çalıştırın.",
   "hold": "<strong>CapturedHold</strong> durumundaki bir ödeme ödenmiştir, ancak PaymentHood onu kontrol etmeniz için bekletir: tutarı veya para birimi siparişinkinden farklıdır, dolandırıcılık politikanız kartı veya ödemeyi yapanı reddeder ya da ödeme kapandıktan sonra gelmiştir. Mağazanızdaki sipariş, siz <strong>Unhold</strong> ya da <strong>Refund</strong> seçeneğini seçene kadar bekler.",
   "why_title": "Bir mağaza webhook'u neden reddeder?",
   "why_1": "Cloudflare veya Wordfence gibi bir güvenlik duvarı ya da güvenlik eklentisi PaymentHood'un isteklerini engelliyor. Bu isteklerin mağazanızın webhook adresine ulaşmasına izin verin.",

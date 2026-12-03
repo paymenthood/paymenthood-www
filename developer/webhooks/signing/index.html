@@ -107,7 +107,10 @@ webhook-signature: v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=
           <h2 id="delivery">Delivery and retries</h2>
           <ul>
             <li>Answer with a <code>2xx</code> status within 15 seconds; what your answer's body says is not read. Do the slow work after answering, or keep it short.</li>
-            <li>Any other status, no answer within 15 seconds, or a connection that fails, and PaymentHood tries again after at least 5 seconds, 5 minutes, 30 minutes, 2 hours, 5 hours, 10 hours and 10 hours: eight attempts over some 28 hours. Then the event is given up; a person can send it again from the shop's <strong>Events</strong> on the Shops page, and the shop's key with <code>POST …/event-subscription/deliveries/{messageId}/retry</code>.</li>
+            <li>Any other status, no answer within 15 seconds, or a connection that fails, and PaymentHood tries again after at least 5 seconds, 5 minutes, 30 minutes, 2 hours, 5 hours, 10 hours and 10 hours, then twice a day, for 10 days. Then the event fails; a person can send it again from the shop's <strong>Events</strong> on the Shops page, and the shop's key with <code>POST …/event-subscription/deliveries/{messageId}/retry</code>.</li>
+            <li>When your site is back after being down, <strong>Send all now</strong> on the shop's <strong>Events</strong> sends its failed events again and its waiting ones at once; the shop's key does the same with <code>POST …/event-subscription/deliveries/send-now</code>.</li>
+            <li>Once an event has failed for a day, the project's owners get a mail that names it. Each failing event is named once, and a shop gets at most one such mail a day.</li>
+            <li>An event and its attempts are kept 90 days after it was delivered or failed.</li>
             <li><code>410 Gone</code> gives the event up at once.</li>
             <li>A redirect is not followed: it counts as a failed attempt.</li>
             <li>Events go by <code>https</code> to public addresses only, never to a private network or to the machine that sends them.</li>
@@ -122,6 +125,7 @@ webhook-signature: v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=
             <li>Verify the signature and the time, with the secret of the right app. Refuse an event that fails, with <code>401</code>.</li>
             <li>Skip a <code>webhook-id</code> you have handled, and answer <code>200</code> to a <code>type</code> other than <code>payment.updated</code>.</li>
             <li>Read the payment back from the API by <code>data.paymentId</code>, and update your order from what you read. Never move an order backwards, from paid to unpaid, because of an event.</li>
+            <li>Ship only when <code>readyForFulfillment</code> is <code>true</code>. Your first read after missed events can show several steps at once: a payment captured and refunded in full before your store recorded it did not go through, so cancel the order and ship nothing; one refunded in part, disputed or held for review waits for a person.</li>
             <li>Answer <code>200</code>. If the read or your update fails, answer <code>500</code>, and the event comes again.</li>
           </ol>
 

@@ -12,7 +12,7 @@
   "find3_title": "Comprueba su webhook",
   "find3_text": "En la tarjeta <strong>Webhook</strong>, un <strong>Webhook sent time</strong> vacío con un <strong>Retry count</strong> mayor que 0 significa que tu tienda no lo ha aceptado.",
   "find4_title": "Vuelve a enviarlo",
-  "find4_text": "El webhook de una aplicación de producción se intenta enviar 8 veces a lo largo de unas 28 horas; el de una aplicación sandbox, durante 15 minutos. Cuando deja de intentarlo, aparece <strong>Send webhooks again</strong> en la tarjeta: primero corrige la causa y después úsalo.",
+  "find4_text": "El webhook de una aplicación de producción se reintenta durante 10 días y el de una aplicación sandbox durante 15 minutos; los propietarios del proyecto reciben un correo si falla durante un día. Si se agotan los reintentos, aparece <strong>Send webhooks again</strong> en la tarjeta, y <strong>Send all now</strong> en los eventos de la tienda reenvía todos los fallidos a la vez: soluciona la causa primero y luego úsalo.",
   "hold": "Un pago en <strong>CapturedHold</strong> está pagado, pero PaymentHood lo retiene para que lo revises: su importe o su moneda no coinciden con los del pedido, tu política de fraude rechaza la tarjeta o al pagador, o llegó después de que el pago se hubiera cerrado. El pedido de tu tienda espera hasta que elijas <strong>Unhold</strong> o <strong>Refund</strong>.",
   "why_title": "Por qué una tienda rechaza un webhook",
   "why_1": "Un firewall o un plugin de seguridad, como Cloudflare o Wordfence, bloquea las solicitudes de PaymentHood. Deja que lleguen a la dirección de webhook de tu tienda.",
