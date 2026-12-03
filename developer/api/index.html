@@ -1,16 +1,27 @@
 ---
 layout: none
 title: Merchant API reference
-description: Every operation of PaymentHood's merchant API for shops, with its parameters, its body and its answer, and every type they use.
+description: Every endpoint of PaymentHood's merchant API for shops, by version and resource, each with its own page of parameters, bodies, answers and types.
 ---
 {%- comment -%}
   English only, as every developer page (/developer/index.html says why). The operations and types are
   _data/developer/merchant_api.json, written from PaymentHood's OpenAPI document by scripts/developer-api.mjs (the
   README says when to run it); the words are _data/developer/merchant_api_notes.yml. Neither is written here.
+  This page lists every endpoint; each resource has a page of its own, /developer/api/<version>/<resource>/, made by
+  _plugins/developer-api-pages.rb from _data/developer/api_pages.yml (owner, 2026-12-02: one page with every
+  operation and type was too long). The script below sends a link of that one page (#op-..., #type-...) on to the
+  page that now shows it.
 {%- endcomment -%}
 {%- assign api = site.data.developer.merchant_api -%}
 {%- assign notes = site.data.developer.merchant_api_notes -%}
 {% include header-secondary.html %}
+<script>
+  (function () {
+    var pages = {{ site.data.developer.api_forward | jsonify }};
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (Object.prototype.hasOwnProperty.call(pages, id)) location.replace(pages[id] + '#' + id);
+  })();
+</script>
 <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/developer.css' | relative_url }}">
 
@@ -23,102 +34,30 @@ description: Every operation of PaymentHood's merchant API for shops, with its p
         </div>
         <article class="col-lg-9 doc-article">
 
-          <p class="doc-lead">The merchant API is at <code>https://api.paymenthood.com</code>. Every request carries a key of the app its path names, <code>Authorization: Bearer &lt;key&gt;</code>; bodies and answers are JSON, with fields in camelCase.</p>
+          <p class="doc-lead">The merchant API is at <code>https://api.paymenthood.com</code>. Every request carries a shop's key, <code>Authorization: Bearer ph_live_…</code> (<code>ph_sandbox_…</code> in a sandbox app), made on the console's Shops page or by a store's connect; bodies and answers are JSON, with fields in camelCase.</p>
           <p>This reference is made from the API's own OpenAPI document ({{ api.title }} {{ api.version }}, OpenAPI {{ api.openapi }}), which the API also serves at <code>https://api.paymenthood.com/openapi/v1.json</code>. A field marked <em>required</em> must be sent; a field that may be <em>null</em> may also be left out. <a href="/developer/#errors">Errors</a> and <a href="/developer/#apps-and-keys">keys</a> are on the overview.</p>
 
-          {%- for group in api.groups %}
-          <h2 id="{{ group.name | downcase }}">{{ group.name }}</h2>
-          <ul class="dev-toc">
-            {%- for op in group.operations %}{% assign op_note = notes.operations[op.id] %}
-            <li><a href="#op-{{ op.id }}">{{ op_note.summary | default: op.id }}</a></li>
-            {%- endfor %}
-          </ul>
+          <p>Each resource has a page of its own: its operations, each with its parameters, body and answer, then every type they use. The paths below leave out their version's start, given above each list.</p>
 
-          {%- for op in group.operations %}
-          {%- assign op_note = notes.operations[op.id] %}
-          {%- assign method_class = op.method | downcase %}
-          <div class="dev-op">
-            <h3 id="op-{{ op.id }}">{{ op_note.summary | default: op.id }}</h3>
-            <p class="dev-endpoint"><span class="dev-method dev-method--{{ method_class }}">{{ op.method }}</span> <code>{{ op.path }}</code></p>
-            {%- if op_note.description %}
-            <p>{{ op_note.description }}</p>
-            {%- endif %}
-
-            {%- if op.params.size > 0 %}
-            <h4>Parameters</h4>
-            <div class="table-responsive">
-              <table class="table">
-                <thead><tr><th scope="col">Name</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
-                <tbody>
-                  {%- for p in op.params %}
-                  {%- assign p_note = nil %}
-                  {%- if op_note.params %}{% assign p_note = op_note.params[p.name] %}{% endif %}
-                  {%- unless p_note %}{% assign p_note = notes.params[p.name] %}{% endunless %}
-                  <tr>
-                    <td><code>{{ p.name }}</code>{% if p.required %} <span class="dev-flag">required</span>{% endif %}</td>
-                    <td>{{ p.in }}</td>
-                    <td>{% if p.ref %}<a href="#type-{{ p.ref }}"><code>{{ p.type }}</code></a>{% else %}<code>{{ p.type }}</code>{% endif %}{% if p.default %} <span class="dev-flag">default {{ p.default }}</span>{% endif %}</td>
-                    <td>{{ p_note }}</td>
-                  </tr>
-                  {%- endfor %}
-                </tbody>
-              </table>
-            </div>
-            {%- endif %}
-
-            {%- if op.body %}
-            <h4>Body</h4>
-            <p>{% if op.body.ref %}<a href="#type-{{ op.body.ref }}"><code>{{ op.body.type }}</code></a>{% else %}<code>{{ op.body.type }}</code>{% endif %}{% if op.body.required %} <span class="dev-flag">required</span>{% endif %}</p>
-            {%- endif %}
-
-            <h4>Answer</h4>
-            <ul>
-              {%- for r in op.responses %}
-              <li><code>{{ r.status }}</code>{% if r.type %}: {% if r.ref %}<a href="#type-{{ r.ref }}"><code>{{ r.type }}</code></a>{% else %}<code>{{ r.type }}</code>{% endif %}{% else %}, with no body{% endif %}</li>
-              {%- endfor %}
-            </ul>
-          </div>
-          {%- endfor %}
-          {%- endfor %}
-
-          <h2 id="types">Types</h2>
-          <ul class="dev-toc">
-            {%- for type in api.types %}
-            <li><a href="#type-{{ type.name }}"><code>{{ type.name }}</code></a></li>
-            {%- endfor %}
-          </ul>
-
-          {%- for type in api.types %}
-          {%- assign type_note = notes.types[type.name] %}
-          <h3 id="type-{{ type.name }}"><code>{{ type.name }}</code></h3>
-          {%- if type_note.description %}
-          <p>{{ type_note.description }}</p>
-          {%- endif %}
-          {%- if type.kind == 'enum' %}
-          <p>One of these strings:</p>
-          <ul class="dev-values">
-            {%- for value in type.values %}
-            <li><code>{{ value }}</code></li>
-            {%- endfor %}
-          </ul>
-          {%- else %}
+          {%- for version in site.data.developer.api_reference %}
+          <h2 id="{{ version.slug }}">{{ version.title }}</h2>
+          <p>Paths start with <code>{{ version.base }}</code>.{% if version.guide %} <a href="{{ version.guide }}">How {{ version.title | downcase }} works</a>.{% endif %}</p>
+          {%- for entry in version.pages %}
+          <h3 id="{{ version.slug }}-{{ entry.slug }}"><a href="{{ entry.url }}">{{ entry.title }}</a></h3>
           <div class="table-responsive">
-            <table class="table">
-              <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+            <table class="table dev-endpoints">
+              <thead><tr><th scope="col">Endpoint</th><th scope="col">What it does</th></tr></thead>
               <tbody>
-                {%- for field in type.fields %}
-                {%- assign field_note = nil %}
-                {%- if type_note.fields %}{% assign field_note = type_note.fields[field.name] %}{% endif %}
+                {%- for op in entry.operations %}
                 <tr>
-                  <td><code>{{ field.name }}</code>{% if field.required %} <span class="dev-flag">required</span>{% endif %}</td>
-                  <td>{% if field.ref %}<a href="#type-{{ field.ref }}"><code>{{ field.type }}</code></a>{% else %}<code>{{ field.type }}</code>{% endif %}{% if field.nullable %} <span class="dev-flag">or null</span>{% endif %}</td>
-                  <td>{{ field_note }}</td>
+                  <td><a class="dev-endpoint-link" href="{{ entry.url }}#op-{{ op.id }}"><span class="dev-method dev-method--{{ op.method | downcase }}">{{ op.method }}</span> <code>{{ op.short_path }}</code></a></td>
+                  <td>{{ op.summary }}</td>
                 </tr>
                 {%- endfor %}
               </tbody>
             </table>
           </div>
-          {%- endif %}
+          {%- endfor %}
           {%- endfor %}
 
           <h2 id="left-out">Left out</h2>

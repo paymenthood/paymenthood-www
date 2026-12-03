@@ -21,6 +21,9 @@ the API's OpenAPI document, which PaymentHood's build writes to
 
 1. `node scripts/developer-api.mjs` (or `node scripts/developer-api.mjs <path to PaymentHood.Merchant.Api.json>` when the
    PaymentHood repository is not beside this one) writes `_data/developer/merchant_api.json` from the released document.
+   `/developer/api/` lists every endpoint; each resource has its own page, `/developer/api/<version>/<resource>/`, made
+   by `_plugins/developer-api-pages.rb` from `_data/developer/api_pages.yml`. An operation of a controller that file
+   does not name stops the build: give the new controller a page there.
 2. It names every operation and type that has no words yet, and every note of an operation that is gone: write them in
    `_data/developer/merchant_api_notes.yml`, from the code, and remove the stale ones.
 3. An operation a shop does not call goes in the script's `leftOutOperations`, with its reason in the notes' `left_out`.

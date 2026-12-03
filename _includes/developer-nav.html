@@ -1,16 +1,45 @@
 {%- comment -%}
   The menu of the developer pages (/developer/), from _data/developer/nav.yml. The current page is named, not linked:
   a link to the page it is on is a dead end (scripts/check-self-links.py). English only, as the pages are.
+  On the API reference's pages (/developer/api/...), its item opens to the reference's versions and their pages
+  (site.data.developer.api_reference, from _plugins/developer-api-pages.rb), and the page being read to its
+  endpoints, so the menu is the reference's table of contents while it is read.
 {%- endcomment -%}
+{%- assign dev_in_api = false -%}
+{%- assign dev_url_head = page.url | slice: 0, 15 -%}
+{%- if dev_url_head == '/developer/api/' %}{% assign dev_in_api = true %}{% endif -%}
 <nav class="doc-nav sticky-lg-top" aria-label="Developer documentation">
     <p class="doc-nav-title">Developers</p>
     <ul>
         {%- for item in site.data.developer.nav %}
-        {%- if page.url == item.url %}
-        <li><span class="doc-nav-current" aria-current="page">{{ item.title }}</span></li>
-        {%- else %}
-        <li><a class="doc-nav-link" href="{{ item.url }}">{{ item.title }}</a></li>
-        {%- endif %}
+        <li>
+            {%- if page.url == item.url %}
+            <span class="doc-nav-current" aria-current="page">{{ item.title }}</span>
+            {%- else %}
+            <a class="doc-nav-link" href="{{ item.url }}">{{ item.title }}</a>
+            {%- endif %}
+            {%- if dev_in_api and item.url == '/developer/api/' %}
+            {%- for version in site.data.developer.api_reference %}
+            <p class="doc-nav-group">{{ version.title }}</p>
+            <ul class="doc-nav-sub">
+                {%- for entry in version.pages %}
+                {%- if page.url == entry.url %}
+                <li>
+                    <span class="doc-nav-current" aria-current="page">{{ entry.title }}</span>
+                    <ul class="doc-nav-ops">
+                        {%- for op in entry.operations %}
+                        <li><a class="doc-nav-link" href="#op-{{ op.id }}"><span class="dev-method dev-method--{{ op.method | downcase }}">{{ op.method }}</span> <span>{{ op.summary }}</span></a></li>
+                        {%- endfor %}
+                    </ul>
+                </li>
+                {%- else %}
+                <li><a class="doc-nav-link" href="{{ entry.url }}">{{ entry.title }}</a></li>
+                {%- endif %}
+                {%- endfor %}
+            </ul>
+            {%- endfor %}
+            {%- endif %}
+        </li>
         {%- endfor %}
     </ul>
 </nav>

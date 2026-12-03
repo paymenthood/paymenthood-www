@@ -37,7 +37,10 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documenta
 - [Payments]({{ site.url }}/developer/payments/): A payment's states, capture, cancel, refund, recheck, saved payment methods and auto-payments.
 - [Webhook signing]({{ site.url }}/developer/webhooks/signing/): The webhook PaymentHood posts, its Standard Webhooks signature, a test vector, and its retries.
 - [Verification samples]({{ site.url }}/developer/webhooks/verification-samples/): Signature checks in PHP, Node.js, Python and C#.
-- [API reference]({{ site.url }}/developer/api/): Every operation and type of the merchant API a shop calls.
+- [API reference]({{ site.url }}/developer/api/): Every endpoint of the merchant API a shop calls, by version and resource.
+{%- for version in site.data.developer.api_reference %}{% for entry in version.pages %}
+  - [{{ entry.title }}, {{ version.title | downcase }}]({{ site.url }}{{ entry.url }}): {% for op in entry.operations %}{{ op.method }} {{ op.short_path }}{% unless forloop.last %}; {% endunless %}{% endfor %}.
+{%- endfor %}{% endfor %}
 
 ## Platform integrations
 
