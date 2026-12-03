@@ -71,7 +71,7 @@
   "faqs.4.q": "为什么提示词坚持要校验签名并回读支付？",
   "faqs.4.a": "在签名验证通过之前，Webhook 只是一个来自互联网的未经认证的请求，而且其请求体只说明哪笔支付发生了变化。您据以操作的状态必须来自通过 API 回读的支付。<a href=\"/developer/webhooks/signing/\" target=\"_blank\" rel=\"noopener\">Webhook 签名指南<span class=\"visually-hidden\">（在新标签页中打开）</span></a>提供了算法和测试向量。",
   "faqs.5.q": "我应该从沙箱还是正式环境开始？",
-  "faqs.5.a": "从沙箱开始。沙箱是一个独立的应用，拥有自己的 App ID、API 密钥和服务商配置，不会产生真实资金流动。未送达的沙箱 Webhook 在 15 分钟后停止重试，而正式环境的 Webhook 会持续重试约 28 小时。测试通过后，使用正式应用的凭据重复上述步骤。",
+  "faqs.5.a": "沙箱。它是一个独立的应用，拥有专属的 App ID、API 密钥和服务商配置，且不涉及真实资金变动。未送达的沙箱 Webhook 会在 15 分钟后停止重试，而正式应用的 Webhook 则会持续重试 10 天。测试通过后，使用正式应用的凭据重复上述步骤即可。",
   "faqs.6.q": "我可以在 Wix、Framer、Webflow 或 Squarespace 上使用吗？",
   "faqs.6.a": "无法通过提示词实现。这些产品托管您的网站，几乎不提供运行您自己服务端代码的地方，而这项集成需要这一点。如果您的商店运行在 WooCommerce、WHMCS、VirtueMart、Phoca Cart 或 J2Commerce 上，<a href=\"/integrations/\">免费插件</a>无需任何代码即可完成同样的工作。",
   "faqs.7.q": "PaymentHood 会为此额外收费吗？",

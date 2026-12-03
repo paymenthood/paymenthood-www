@@ -12,7 +12,7 @@
   "find3_title": "Den Webhook prüfen",
   "find3_text": "Im Bereich <strong>Webhook</strong> bedeutet ein leeres <strong>Webhook sent time</strong> bei einem <strong>Retry count</strong> über 0, dass Ihr Shop ihn nicht angenommen hat.",
   "find4_title": "Erneut senden",
-  "find4_text": "Der Webhook einer Live-App wird 8-mal über etwa 28 Stunden versucht, der einer Sandbox-App 15 Minuten lang. Sobald die Versuche enden, erscheint im Bereich <strong>Send webhooks again</strong>: Beheben Sie zuerst die Ursache und klicken Sie dann darauf.",
+  "find4_text": "Webhooks einer Live-App werden 10 Tage lang wiederholt, bei einer Sandbox-App 15 Minuten lang. Sobald ein Webhook einen Tag lang fehlschlägt, erhalten die Eigentümer des Projekts eine E-Mail. Werden die Zustellversuche eingestellt, erscheint auf der Karte <strong>Send webhooks again</strong>, und über <strong>Send all now</strong> bei den Shop-Ereignissen werden alle fehlgeschlagenen Webhooks auf einmal erneut gesendet: Beheben Sie zuerst die Ursache und nutzen Sie die Funktion erst danach.",
   "hold": "Eine Zahlung in <strong>CapturedHold</strong> ist bezahlt, aber PaymentHood hält sie zurück, damit Sie sie prüfen: Betrag oder Währung weichen von der Bestellung ab, Ihre Betrugsrichtlinie lehnt die Karte oder den Zahler ab, oder die Zahlung ging erst ein, nachdem sie bereits geschlossen war. Die Bestellung in Ihrem Shop wartet, bis Sie <strong>Unhold</strong> oder <strong>Refund</strong> wählen.",
   "why_title": "Warum ein Shop einen Webhook ablehnt",
   "why_1": "Eine Firewall oder ein Sicherheits-Plugin, etwa Cloudflare oder Wordfence, blockiert die Anfragen von PaymentHood. Lassen Sie sie bis zur Webhook-Adresse Ihres Shops durch.",

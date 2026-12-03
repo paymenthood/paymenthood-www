@@ -12,7 +12,7 @@
   "find3_title": "Controlla il suo webhook",
   "find3_text": "Nel riquadro <strong>Webhook</strong>, un <strong>Webhook sent time</strong> vuoto con un <strong>Retry count</strong> superiore a 0 significa che il tuo negozio online non l'ha accettato.",
   "find4_title": "Invialo di nuovo",
-  "find4_text": "Per un'app live, l'invio del webhook viene tentato 8 volte in circa 28 ore; per un'app sandbox, per 15 minuti. Quando i tentativi si esauriscono, nel riquadro compare <strong>Send webhooks again</strong>: prima risolvi la causa, poi usalo.",
+  "find4_text": "Il webhook di un'app live viene ritentato per 10 giorni, quello di un'app sandbox per 15 minuti; i proprietari del progetto ricevono un'email quando un webhook fallisce per un giorno intero. Quando i tentativi si interrompono, sulla scheda compare <strong>Send webhooks again</strong>, mentre <strong>Send all now</strong> negli eventi del negozio invia tutti i webhook non riusciti in una sola volta: risolvi prima la causa del problema, poi usalo.",
   "hold": "Un pagamento in <strong>CapturedHold</strong> è incassato, ma PaymentHood lo trattiene perché tu lo controlli: il suo importo o la sua valuta differiscono da quelli dell'ordine, la tua policy antifrode rifiuta la carta o il pagatore, oppure è arrivato dopo la chiusura del pagamento. L'ordine nel tuo negozio online resta in attesa finché non scegli <strong>Unhold</strong> o <strong>Refund</strong>.",
   "why_title": "Perché un negozio online rifiuta un webhook",
   "why_1": "Un firewall o un plugin di sicurezza, come Cloudflare o Wordfence, blocca le richieste di PaymentHood. Lasciale arrivare all'indirizzo webhook del tuo negozio online.",
