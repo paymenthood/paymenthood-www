@@ -1,5 +1,5 @@
 {
-  "site_description": "企业级支付编排平台，以统一 API 对接 [provider_floor] 家支付服务商。无需改动代码，几分钟即可开始收款。",
+  "site_description": "在一个结账页面中接受来自 [provider_floor] 家支付服务商的银行卡、本地支付方式和加密货币，全部通过商户自己的账户收款。",
   "skip_to_content": "跳至主要内容",
   "logo_alt": "PaymentHood",
   "cta_start_free": "免费开始",
@@ -55,6 +55,6 @@
   "providers_strip_title": "支持的支付服务商与网关",
   "date_format": "[y]年[month][d]日",
   "months": "1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月",
-  "og_image_alt": "PaymentHood 标志及“企业级支付编排平台”字样",
+  "og_image_alt": "PaymentHood 标志及“More ways to pay. One checkout.”字样",
   "cookie_settings": "Cookie 设置"
 }

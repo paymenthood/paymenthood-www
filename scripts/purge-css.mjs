@@ -73,8 +73,8 @@ const results = await new PurgeCSS().purge({
     ],
     // NOTE: previously `deep: [/carousel/,/modal/,/dropdown/,/tooltip/,/popover/,
     // /toast/]` force-kept ~28KB of Bootstrap component CSS this site never uses
-    // (verified: 0 usages in markup — the mega-menu is custom .menu-mega, the
-    // logo strip is custom .linear-slider, not Owl/Bootstrap carousel). Removing
+    // (verified: 0 usages in markup — the mega-menu is custom .menu-mega, and
+    // nothing uses an Owl or Bootstrap carousel). Removing
     // it lets PurgeCSS drop those rules, which is what Lighthouse's "unused CSS"
     // flagged. Re-add a component here only if you actually start using it.
     // Attribute selectors whose value contains a SPACE — e.g.

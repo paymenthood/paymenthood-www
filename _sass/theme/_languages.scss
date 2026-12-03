@@ -170,11 +170,6 @@
     text-align: left;
   }
 
-  // The logo strip is pictures moved by a Web Animation in the direction its script measures.
-  .linear-slider-block {
-    direction: ltr;
-  }
-
   // An arrow points the way the reader goes. The glyph turns, not its box: the box's padding (the
   // gap to the text, already mirrored) stays where it is.
   .ti-arrow-right:before,

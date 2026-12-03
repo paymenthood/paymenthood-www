@@ -76,47 +76,12 @@ nav_active: home
         </div>
 
 
-        <!-- Provider Icons slider -->
-        <section class="section section-m over-lg-up pdb-0">
-            <div class="container">
-                <div class="nk-block block-partners partner-box">
-                    <div class="linear-slider-block">
-                    <div id="screenshotSlider" class="linear-slider-wrapper animated" data-animate="fadeInUp" data-delay=".1">
-                        <div class="linear-slider-items d-flex align-items-center">
-                            <img src="/assets/images/home/providers-icon/paypal.webp" width="117" height="30" alt="{{ t.screenshot_slider_alt }}">
-                            <img src="/assets/images/home/providers-icon/stripe.webp" width="72" height="30" alt="{{ t.screenshot_slider_alt_2 }}">
-                            <img src="/assets/images/home/providers-icon/authorize.webp" width="234" height="27" alt="{{ t.screenshot_slider_alt_3 }}" style="height: 23px;">
-                            <img src="/assets/images/home/providers-icon/adyen.webp" width="93" height="30" alt="{{ t.screenshot_slider_alt_4 }}">
-                            <img src="/assets/images/home/providers-icon/braintree.webp" width="158" height="22" alt="{{ t.screenshot_slider_alt_5 }}">
-                            <img src="/assets/images/home/providers-icon/binance.webp" width="148" height="30" alt="{{ t.screenshot_slider_alt_6 }}">
-                            <img src="/assets/images/home/providers-icon/amazon-payment-services.webp" width="600" height="61" alt="{{ t.screenshot_slider_alt_7 }}" style="height: 23px;">
-                            <img src="/assets/images/home/providers-icon/oxapay.webp" width="64" height="30" alt="{{ t.screenshot_slider_alt_8 }}">
-                            <img src="/assets/images/home/providers-icon/paytabs.webp" width="103" height="30" alt="{{ t.screenshot_slider_alt_9 }}">
-                            <img src="/assets/images/home/providers-icon/tap.webp" width="76" height="30" alt="{{ t.screenshot_slider_alt_10 }}">
-                            <img src="/assets/images/home/providers-icon/bitpay.webp" width="86" height="30" alt="{{ t.screenshot_slider_alt_11 }}">
-                            <img src="/assets/images/home/providers-icon/revolut.webp" width="136" height="30" alt="{{ t.screenshot_slider_alt_12 }}" style="height: 23px;">
-                            <img src="/assets/images/home/providers-icon/sslcommerz.webp" width="434" height="84" alt="{{ t.screenshot_slider_alt_13 }}" style="height: 30px;">
-                        </div>
-                    </div>
-                    <button type="button" class="strip-pause" aria-pressed="false" aria-label="{{ t.strip_pause }}" data-ph-label-play="{{ t.strip_play }}" data-ph-label-pause="{{ t.strip_pause }}" hidden>
-                        <svg class="strip-icon-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>
-                        <svg class="strip-icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
-                    </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         {%- comment %}
-          Trust bar. Sits directly after the provider logos: the banner makes a
-          claim, the logos show who is behind it, and this answers the question
-          that follows both, which is why any of it should be believed. Eight
-          scrolls down in the Trust Center is too late for that.
-
-          It cannot go between the banner and the logos, which was the first
-          attempt. That slider carries .over-lg-up, a -80px margin that lifts it
-          onto the curve at the foot of the banner, so anything placed above it
-          gets 80px of slider dropped on top. The badge landed on the logos.
+          Trust bar, right under the banner: the banner makes a claim, and this answers the question
+          that follows it, which is why any of it should be believed. Eight scrolls down in the Trust
+          Center is too late for that. A moving strip of provider logos sat between the two until
+          2026-12-01; the providers section further down shows the same logos, still, each opening
+          its provider's page.
 
           Three things a merchant can hold us to: we never hold their money, card data never reaches
           their server, and reported issues have a published process. Each links to the page that
@@ -132,13 +97,7 @@ nav_active: home
           load components.css, so the Trust Center's .tc-cert markup cannot be
           reused here.
         {% endcomment -%}
-        {%- comment %}
-          mt-6 (3rem) sits the band in the middle of the gap rather than up
-          against the slider. Measured: 39px of air above it and 105px below,
-          which read as stuck to the logos; the extra 48 evens that out. The
-          105 below belongs to the next section padding and is left alone.
-        {% endcomment -%}
-        <section class="bg-blue-30 py-4 mt-6 border-bottom">
+        <section class="bg-blue-30 py-4 border-bottom">
             <div class="container">
                 <ul class="row g-4 align-items-center list-unstyled mb-0">
                     <li class="col-lg-4 col-md-6">
@@ -191,7 +150,6 @@ nav_active: home
                         <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.payment_hood_providers_eyebrow }}</span>
                         <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.payment_hood_providers_title }}</h2>
                         <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.payment_hood_providers_desc }}</p>
-                        <p class="mt-3 mb-0 animated" data-animate="fadeInUp" data-delay=".35"><a href="{{ ph_base }}/payment-orchestration/" class="txt-blue-200 fw-semibold">{{ t.payment_hood_providers_link }}</a></p>
                     </div>
                     <div class="row align-items-center g-6">
                         <div class="col-xl-6 text-center text-xl-start">
@@ -335,32 +293,6 @@ nav_active: home
             </div>
 
             <div class="nk-ovm shape-y"></div>
-        </section>
-
-        <!-- Payment Verification -->
-        <section class="bg-blue-200 tc-light py-6">
-            <div class="container py-5">
-                <div class="section-head wide-sm text-center">
-                    <span class="animated txt-blue-100 fs-5" data-animate="fadeInUp" data-delay=".1">{{ t.payment_verification_eyebrow }}</span>
-                    <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.payment_verification_title }}</h2>
-                    <p class="animated txt-blue-50" data-animate="fadeInUp" data-delay=".3">{{ t.payment_verification_desc }}</p>
-                </div>
-
-                <div class="d-flex bg-blue-100 bg-opacity-25 rounded-5 py-4 px-6" style="--bs-bg-opacity: .15;">
-                    <div class="row justify-content-around m-xl-4">
-                        <div class="col-lg-8 text-center animated" data-animate="fadeInUp" data-delay=".2">
-                            <div class="d-flex align-items-center justify-content-center gap-3 mb-4">
-                                <div class="rounded-circle bg-blue-100 bg-opacity-10 d-flex align-items-center justify-content-center flex-shrink-0 txt-blue-100" style="width: 61px; height: 61px;">
-                                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 512 512"><path fill="currentColor" d="M264.4 95.01c-35.6-.06-80.2 11.19-124.2 34.09C96.27 152 61.45 182 41.01 211.3c-20.45 29.2-25.98 56.4-15.92 75.8c10.07 19.3 35.53 30.4 71.22 30.4c35.69.1 80.29-11.2 124.19-34c44-22.9 78.8-53 99.2-82.2c20.5-29.2 25.9-56.4 15.9-75.8c-10.1-19.3-35.5-30.49-71.2-30.49m91.9 70.29c-3.5 15.3-11.1 31-21.8 46.3c-22.6 32.3-59.5 63.8-105.7 87.8c-46.2 24.1-93.1 36.2-132.5 36.2c-18.6 0-35.84-2.8-50.37-8.7l10.59 20.4c10.08 19.4 35.47 30.5 71.18 30.5c35.7 0 80.3-11.2 124.2-34.1c44-22.8 78.8-52.9 99.2-82.2c20.4-29.2 26-56.4 15.9-75.7zm28.8 16.8c11.2 26.7 2.2 59.2-19.2 89.7c-18.9 27.1-47.8 53.4-83.6 75.4c11.1 1.2 22.7 1.8 34.5 1.8c49.5 0 94.3-10.6 125.9-27.1c31.7-16.5 49.1-38.1 49.1-59.9s-17.4-43.4-49.1-59.9c-16.1-8.4-35.7-15.3-57.6-20m106.7 124.8c-10.2 11.9-24.2 22.4-40.7 31c-35 18.2-82.2 29.1-134.3 29.1c-21.2 0-41.6-1.8-60.7-5.2c-23.2 11.7-46.5 20.4-68.9 26.1c1.2.7 2.4 1.3 3.7 2c31.6 16.5 76.4 27.1 125.9 27.1s94.3-10.6 125.9-27.1c31.7-16.5 49.1-38.1 49.1-59.9z"/></svg>
-                                </div>
-                                <h3 class="h4">{{ t.payment_verification_heading }}</h3>
-                            </div>
-                            <p class="txt-blue-50">{{ t.payment_verification_text }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="nk-ovm shape-x-2"></div>
         </section>
 
         <!-- Multi-Payment Type & Fraud Detection -->

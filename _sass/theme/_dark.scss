@@ -148,13 +148,6 @@
       background: var(--gray-100);
     }
 
-    // The home logo strip is dark logos on the white page, with no plate of its own.
-    // Logos stay on white in dark mode, like every other logo tile.
-    .partner-box {
-      border-radius: 14px;
-      background: #fff;
-    }
-
     .preloader:before,
     .preloader:after {
       background: var(--bs-body-bg);
