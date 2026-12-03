@@ -89,40 +89,6 @@
 <script defer src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/scripts.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/theme-switch.js' | relative_url }}"></script>
-<script>
-    // The home page's logo strip, as VpnHood.www's sliding strips: a copy of the logos follows the
-    // originals, hidden from screen readers and the keyboard, and the row moves by a Web Animation
-    // on transform alone, off the main thread (the requestAnimationFrame loop it replaced kept a
-    // phone's main thread busy, which hurts INP). It has a pause button, WCAG 2.2.2, and stands
-    // still for a visitor who asks for reduced motion. Geometry is read before the copy: the
-    // pattern repeats every original width plus one flex gap. 180px a second, the old speed.
-    document.addEventListener('DOMContentLoaded', function () {
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.querySelectorAll('.linear-slider-items').forEach(function (row) {
-            if (reduce || !row.animate) return;
-            var gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-            var shift = row.scrollWidth + gap;
-            Array.prototype.slice.call(row.children).forEach(function (item) {
-                var copy = item.cloneNode(true);
-                copy.setAttribute('aria-hidden', 'true');
-                if (copy.tagName === 'IMG') copy.setAttribute('alt', '');
-                row.appendChild(copy);
-            });
-            var motion = row.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-' + shift + 'px)' }],
-                                     { duration: shift / 180 * 1000, iterations: Infinity });
-            var block = row.closest('.linear-slider-block');
-            var button = block && block.querySelector('.strip-pause');
-            if (!button) return;
-            button.hidden = false;
-            button.addEventListener('click', function () {
-                var pause = button.getAttribute('aria-pressed') !== 'true';
-                if (pause) motion.pause(); else motion.play();
-                button.setAttribute('aria-pressed', pause ? 'true' : 'false');
-                button.setAttribute('aria-label', button.getAttribute(pause ? 'data-ph-label-play' : 'data-ph-label-pause'));
-            });
-        });
-    });
-</script>
 {%- comment -%} The build marker: verify-deploy.py compares it between the deployed home page and the live one. {%- endcomment %}
 <!-- build {{ site.time | date: '%s' }} -->
 </body>

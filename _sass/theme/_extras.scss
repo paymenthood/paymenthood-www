@@ -204,27 +204,6 @@
   opacity: 0;
 }
 
-// ---- screenshot slider ----
-.linear-slider-wrapper {
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  margin: 0 auto;
-  mask-image: linear-gradient(90deg, transparent 0, #ffffff 20%, #ffffff 80%, transparent);
-  padding-top: 15px;
-  padding-bottom: 15px;
-}
-
-#screenshotSlider > .linear-slider-items {
-  gap: 5rem;
-
-  // The logos carry intrinsic width/height attributes so the browser can
-  // reserve space (no layout shift). Several also set an inline height, so
-  // width must stay proportional — otherwise the width attribute is taken
-  // verbatim and squashes them.
-  img { width: auto; }
-}
-
 // ---- provider logo mosaic (home "Payment Providers" section) ----
 // Replaces the old illustration: the real provider logos are the proof, so
 // they double as the section's artwork. Lives here (not components.scss)

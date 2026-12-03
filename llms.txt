@@ -7,8 +7,9 @@ sitemap: false
 ---
 # PaymentHood
 
-> Payment orchestration platform. One unified API across {{ site.provider_floor }} payment
-> providers, with routing, idempotent charge creation, server-side payment verification,
+> More ways to pay in one checkout: a merchant connects their own accounts at {{ site.provider_floor }}
+> payment providers (cards, wallets, local methods and crypto) behind one hosted checkout and one
+> API, with idempotent charge creation, server-side payment verification,
 > webhook signature validation and cross-provider reconciliation. Each provider a merchant
 > runs is its own option at checkout; PaymentHood does not move a payment to another
 > provider on its own. Free plugins for WooCommerce, WHMCS, VirtueMart, Phoca Cart and J2Commerce.

@@ -26,6 +26,11 @@
   }
 }
 
+// The slogan breaks into balanced lines, so a narrow column never leaves one word alone ("pay.").
+#homeHero h1 {
+  text-wrap: balance;
+}
+
 @media (min-width: 576px) {
   #homeHero .banner:before {
     min-height: 71px;
@@ -35,6 +40,12 @@
 @media (min-width: 992px) {
   #homeHero .banner:before {
     min-height: 80px;
+  }
+
+  // The whole column, not the theme's 90% of it: "More ways to pay" (504px at 64px) fits on its own
+  // line in 540px, where 486px broke it into "More ways / to pay".
+  #homeHero .banner-caption {
+    max-width: 100%;
   }
 }
 
