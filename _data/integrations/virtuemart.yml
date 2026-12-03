@@ -23,7 +23,7 @@ product:
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.VirtueMart/releases/latest/download/paymenthood-virtuemart.zip
   repo: PaymentHood.Plugins.VirtueMart
   logo: { src: /assets/images/virtuemart/virtuemart-logo.png, width: 300, height: 120 }
-  checkout_image: /assets/images/virtuemart/checkout.png
+  checkout_image: /assets/images/virtuemart/virtuemart-checkout.png
   ecosystem: Joomla                        # named in the default install steps
   install_path: 'Extensions → Manage → Install'
   marketplace_url: https://extensions.joomla.org/extension/e-commerce/payment-gateway/paymenthood-payment-gateway-for-virtuemart/
