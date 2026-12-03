@@ -18,22 +18,6 @@
                                     </a>
                                 </li>
                             </ul>
-                            {%- comment -%}
-                              CSA STAR badge. The official artwork is a blue ring, and the
-                              footer is --blue-200, so the ring measures 1.15:1 against it and
-                              disappears - leaving the white lettering floating with no badge.
-                              The white chip is what makes it read; the badge is drawn for
-                              light backgrounds. Do not drop .footer-cert-chip.
-                            {%- endcomment -%}
-                            <a href="https://cloudsecurityalliance.org/star/registry/omegahood-llc/services/paymenthood" target="_blank" rel="noopener" class="footer-cert mt-3 text-decoration-none text-reset">
-                                <span class="footer-cert-chip">
-                                    <picture>
-                                        <source srcset="{{ '/assets/images/logos/csa-star-level1.webp' | relative_url }}" type="image/webp">
-                                        <img src="{{ '/assets/images/logos/csa-star-level1.png' | relative_url }}" width="160" height="160" loading="lazy" decoding="async" alt="">
-                                    </picture>
-                                </span>
-                                <small class="fw-semibold">{{ tc.footer_csa }}<span class="visually-hidden"> {{ tc.new_tab }}</span></small>
-                            </a>
                         </div>
                     </div>
                 </div>

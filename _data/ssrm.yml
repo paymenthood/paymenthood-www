@@ -1,29 +1,27 @@
 # Shared Security Responsibility Model — /trust-center/shared-responsibility/
 #
-# Derived from the CAIQ v4.0.3 self-assessment. If this file and the CAIQ ever
-# disagree, the CAIQ is the source and this is stale.
+# Drawn from the CAIQ v4.0.3 self-assessment filed in 2026-08, whose CSA STAR listing
+# was withdrawn on 2026-12-03 (owner): a reviewer's questionnaire is answered
+# privately now, against this model.
 #
 # Deliberately absent: per-domain answered/unanswered counts. They change every
 # time a control is closed, and a stale scorecard on a public page is worse than
-# no scorecard. Ownership is durable; tallies are not. The full answers live on
-# the CSA STAR Registry, which is where a reviewer should read them.
+# no scorecard. Ownership is durable; tallies are not.
 #
 # Nothing here may state a control that section A or B of the internal claims
 # register does not support.
 
+# The page names no hosting provider (owner, 2026-12-03), so the servers, and with them Datacenter Security, are
+# PaymentHood's here.
 parties:
   # name, owns, role: copy in _data/i18n/en/trust_center_shared_responsibility.json (parties.N.<field>)
-  - id: azure
-    icon: cloud
-
   - id: paymenthood
     icon: shield
 
   - id: merchant
     icon: user
 
-# Primary owner per CCM v4 domain. "Inherited" means the control is satisfied by
-# Azure and PaymentHood does not implement it independently.
+# Primary owner per CCM v4 domain.
 domains:
   # name: copy in _data/i18n/en/trust_center_shared_responsibility.json (domains.N.<field>)
   - code: A&A
@@ -37,7 +35,7 @@ domains:
   - code: CEK
     owner: paymenthood
   - code: DCS
-    owner: azure
+    owner: paymenthood
   - code: DSP
     owner: shared
   - code: GRC
@@ -80,5 +78,5 @@ merchant_duties:
   - icon: database
 
 # Stated plainly so nobody discovers it halfway through a vendor review. Every
-# line here is a "No" in the CAIQ; keep the two in step.
+# line here must stay true; a questionnaire answered privately says the same.
 # limits: copy in _data/i18n/en/trust_center_shared_responsibility.json (limits.N.body, limits.N.title)
