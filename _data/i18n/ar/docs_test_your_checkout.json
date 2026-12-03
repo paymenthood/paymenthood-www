@@ -6,6 +6,8 @@
   "art_alt": "صفحة دفع في بيئة الاختبار جُرّبت بثلاث طرق: دفع ناجح، ورفض، واسترداد",
   "prepare_title": "قبل أن تبدأ",
   "prepare_text": "في لوحة التحكم، افتح تطبيق <strong>Sandbox</strong> في مشروعك. فيه بالفعل بوابة دفع اسمها <strong>Test Provider</strong>، بالدولار الأمريكي. ويقبل مزوّد Test أيضًا EUR وGBP وAUD وCAD وAED وCHF وDKK وNOK وPLN وSEK وCZK وHUF وMXN وNZD وRON: ولاستخدام إحداها، أضف بوابة دفع لمزوّد Test بتلك العملة (<strong>Gateways</strong>، ثم <strong>Add</strong>). ولأي عملة أخرى، أضف مزوّد الدفع الخاص بك بمفاتيح بيئة الاختبار لديه. ويستخدم المتجر المتصل حديثًا تطبيق الاختبار إلى أن تعطّل إعداد بيئة الاختبار فيه.",
+  "local_title": "متجر على حاسوبك الخاص",
+  "local_text": "يرسل PaymentHood إلى متجرك أحداث الدفع، ويعيد إليه الدافعين، على عنوان <strong>https</strong> عام فقط، لذا لا يظهر PaymentHood في صفحة الدفع لمتجر يعمل على <strong>localhost</strong> أو على عنوان شبكة خاصة. لاختبار متجر كهذا، امنحه عنوانًا عامًا عبر نفق، مثل النفق السريع المجاني من Cloudflare: شغّل <code>cloudflared tunnel --url http://localhost:8080</code> مستخدمًا منفذ متجرك، وافتح متجرك عبر عنوان <strong>https</strong> الذي يطبعه الأمر. اجعل هذا العنوان عنوان متجرك، أو احتفظ في WooCommerce بعنوانك المحلي وأضف عنوان https إلى <code>wp-config.php</code> باسم <code>PAYMENTHOOD_PUBLIC_BASE_URL</code>. ثم اربط الإضافة. يحصل النفق السريع على عنوان جديد في كل مرة يبدأ فيها: أعد ربط الإضافة بعد كل إعادة تشغيل.",
   "checks_title": "أربعة فحوص في بيئة الاختبار",
   "check1_title": "دفعة تتم بنجاح",
   "check1_text": "أنشئ طلبًا واختر <strong>Test Provider</strong>، ثم <strong>Approve Payment</strong>. يجب أن يعرض متجرك الطلب على أنه مدفوع، وأن تظهر الدفعة في <strong>Payments</strong> بلوحة التحكم بحالة <strong>Captured</strong>.",
