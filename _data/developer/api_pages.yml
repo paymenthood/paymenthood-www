@@ -27,13 +27,3 @@
     - slug: app
       title: App
       tags: [AppsV2]
-- slug: v1
-  title: Version 1
-  base: /api/apps/{appId}
-  pages:
-    - slug: payments
-      title: Payments
-      tags: [Payments]
-    - slug: customers
-      title: Customers
-      tags: [Customers, External]

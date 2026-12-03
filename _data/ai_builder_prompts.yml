@@ -11,15 +11,16 @@
 # A builder that has a `prompt:` of its own uses that as written and skips the assembly. That
 # is how a hand-written prompt goes in: pasted unchanged, not assembled.
 #
-# EVERY CONTRACT DETAIL traced to the documentation of then and was checked against the
-# live OpenAPI (now https://merchant-api.paymenthood.com/openapi/v1.json) on 2026-10-20. Where they
-# disagreed the prompts are written to be correct under both: registerAutoPayment is optional
-# in the docs and required in the spec, and returnUrl and showPayRecurringInCheckout are
-# required in the docs and not marked so in the spec, so the prompts always send all three.
-# Re-check against the spec whenever the contract text changes.
+# EVERY CONTRACT DETAIL is the merchant API version 2's, the only one, checked on 2026-12-02
+# against its developer page (/developer/v2/) and the reference data made from its OpenAPI
+# document (_data/developer/merchant_api.json; the API serves the document at
+# https://merchant-api.paymenthood.com/openapi/v1.json, "v1" being the document's name, not the
+# API's version). Version 2 refuses a field it does not know, so the prompts send only its own.
+# Re-check against them whenever the contract text changes.
 #
-# The self-check hex is HMAC-SHA256 of the documented worked example, computed independently
-# in Python and in Node and found to agree. If the example in the docs changes, recompute it.
+# The self-check signature is the signing page's test vector (/developer/webhooks/signing/#test-vector),
+# made by GrayMint.Webhooks' own signing code and computed independently in Python and in Node,
+# all three agreeing. If the vector on that page changes, recompute it.
 #
 # NOTE: the per-tool adapters come from each vendor's own docs where they could be read and
 # from third-party guides where they could not (see `basis`). None of these prompts has been
@@ -46,70 +47,72 @@ contract:
   opening_agent: |
     Add PaymentHood checkout to this repository, using its existing stack and conventions. PaymentHood is a hosted checkout: the server creates a payment, the customer pays on a PaymentHood page, and PaymentHood reports the result to the server by webhook. Card details never touch this code.
 
-    Read these first: https://www.paymenthood.com/developer/quickstart/, https://www.paymenthood.com/developer/payments/ and https://www.paymenthood.com/developer/webhooks/signing/. The OpenAPI spec at https://merchant-api.paymenthood.com/openapi/v1.json is the contract if anything disagrees.
+    Read these first: https://www.paymenthood.com/developer/quickstart/, https://www.paymenthood.com/developer/v2/, https://www.paymenthood.com/developer/payments/ and https://www.paymenthood.com/developer/webhooks/signing/. The OpenAPI spec at https://merchant-api.paymenthood.com/openapi/v1.json (the merchant API version 2; "v1" is only the document's name) is the contract if anything disagrees.
   build: |
     BUILD
-    1. create-checkout (server): for the signed-in user's order, read the price from my database (never from the browser), create the payment, and return the redirectUrl. The browser then redirects to it.
-    2. paymenthood-webhook (server, public): receives PaymentHood's notifications and updates the order.
+    1. create-checkout (server): for the signed-in user's order, read the price from my database (never from the browser), create the payment, make its checkout session, and return the session's url. The browser then redirects to it.
+    2. paymenthood-webhook (server, public): receives PaymentHood's events and updates the order.
     3. A return page at /checkout/return. It shows "Confirming your payment" and re-reads the order from my own database until it is paid, failed, or about a minute has passed. It never marks anything paid itself.
-    4. An orders table: id (uuid), user id, amount, currency, status (pending, paid, failed, refunded), paymenthood_payment_id, updated_at.
+    4. An orders table: id (uuid), user id, amount, currency, status (pending, paid, failed, refunded), paymenthood_payment_id (text), updated_at.
   secrets_app: |
     SECRETS
     - Three server-only secrets: PAYMENTHOOD_APP_ID, PAYMENTHOOD_API_KEY, PAYMENTHOOD_WEBHOOK_SECRET. Never put them in frontend code, in a VITE_ or NEXT_PUBLIC_ variable, in the repository, or in a log line. Do not ask me to paste them into this chat: tell me which are missing and let me add them through the platform's secure secrets form.
-    - Where I get them: the App ID and API key are in the PaymentHood Console (https://console.paymenthood.com) for my app. The webhook secret is the app's signing secret, whsec_ and base64; https://www.paymenthood.com/developer/webhooks/signing/#secret says where it comes from.
+    - Where I get them, in my app in the PaymentHood Console (https://console.paymenthood.com): the App ID is on its settings page; the API key is a shop's key from its Shops page (the shop's Keys button, then New key), ph_sandbox_... in a sandbox app and ph_live_... in a live one; the webhook secret is that shop's signing secret, whsec_ and base64, from the same page (New signing secret). https://www.paymenthood.com/developer/webhooks/signing/#secret says more.
     - Sandbox and live are separate PaymentHood apps with separate credentials. Start with sandbox.
   secrets_agent: |
     SECRETS
     - Three server-only secrets: PAYMENTHOOD_APP_ID, PAYMENTHOOD_API_KEY, PAYMENTHOOD_WEBHOOK_SECRET. Read them from environment variables. Add them to .env.example with empty values, make sure .env is git-ignored, and never print them or put them in client code.
-    - Where I get them: the App ID and API key are in the PaymentHood Console (https://console.paymenthood.com) for my app. The webhook secret is the app's signing secret, whsec_ and base64; https://www.paymenthood.com/developer/webhooks/signing/#secret says where it comes from.
+    - Where I get them, in my app in the PaymentHood Console (https://console.paymenthood.com): the App ID is on its settings page; the API key is a shop's key from its Shops page (the shop's Keys button, then New key), ph_sandbox_... in a sandbox app and ph_live_... in a live one; the webhook secret is that shop's signing secret, whsec_ and base64, from the same page (New signing secret). https://www.paymenthood.com/developer/webhooks/signing/#secret says more.
     - Sandbox and live are separate PaymentHood apps with separate credentials. Start with sandbox.
   create: |
     CREATE THE PAYMENT
-    POST https://merchant-api.paymenthood.com/api/apps/{APP_ID}/payments/hosted-page
+    POST https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments
     Headers: Authorization: Bearer {API_KEY} and Content-Type: application/json
-    Send all of these every time, including the ones that look optional:
+    Send exactly these fields; the API refuses a field it does not know (400):
     {
       "referenceId": "<my order uuid, saved on the order before this call>",
-      "amount": 20.00,
-      "currency": "USD",
-      "returnUrl": "https://<my deployed domain>/checkout/return?order=<order id>",
-      "autoCapture": true,
-      "showPayRecurringInCheckout": false,
-      "registerAutoPayment": false,
-      "webhookUrl": "<my deployed paymenthood-webhook URL>",
-      "customerOrder": { "customer": { "customerId": "<my user id>" } }
+      "amount": { "value": "20.00", "currency": "USD" },
+      "customer": { "customerId": "<my user id>" },
+      "returnUrl": "https://<my deployed domain>/checkout/return?order=<order id>"
     }
-    - amount is a decimal in MAJOR units: 20.00 means twenty dollars. Do not convert to cents or multiply by 100, which is the Stripe habit and would charge 100 times too much.
-    - Success is 201 Created. Redirect the browser to the redirectUrl in the response.
-    - referenceId is the idempotency key and is unique per app. If the call answers 400 with "TypeName": "DuplicateReferenceIdException", the payment already exists: read it back (see the webhook steps) instead of creating a second one. If its paymentState is still Created and it has a redirectUrl, send the customer there.
+    - amount.value is a decimal STRING in MAJOR units: "20.00" means twenty dollars. Do not convert to cents or multiply by 100, which is the Stripe habit and would charge 100 times too much, and do not send a number.
+    - Success is 201 Created with the payment. Save its paymentId, a string, on the order.
+    - referenceId is the idempotency key and is unique per shop. The same request sent again answers 200 with the payment it made, so a retry is safe. The same referenceId with another amount, currency or customer answers 409 with "code": "referenceConflict": never send an order's referenceId with a changed amount.
+    - A refusal is application/problem+json: branch on its status and code; its detail is for the logs.
+    THEN SEND THE CUSTOMER TO PAY
+    POST https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments/{paymentId}/checkout-sessions with the same headers and the body {}
+    - Success is 201 Created. Redirect the browser to the url in the response, PaymentHood's checkout page for the payment.
+    - A session lasts a day. A payment still created or pending takes a new one each time the customer comes back to pay; a paid or ended one answers 409 with "code": "paymentNotOpen": read the payment back (see the webhook steps) and set the order from it instead.
   webhook: |
     WEBHOOK (do these steps in this order)
-    PaymentHood POSTs {"payment":{"paymentId":90210,"paymentState":"Captured","paymentStateId":7,"referenceId":"...","eventType":"paymentStateChanged"}} and nothing else, so the body is only a hint that something changed.
+    PaymentHood POSTs a CloudEvent, {"specversion":"1.0","id":"...","source":"/v2/apps/<app id>","type":"payment.updated","subject":"payments/<paymentId>","time":"...","datacontenttype":"application/json","data":{"paymentId":"<paymentId>","revision":"..."}}, and nothing else, so the body only says which payment changed.
     1. Read the raw body as text before any JSON parsing. A re-serialised body never verifies.
     2. Read the headers webhook-id, webhook-timestamp (Unix seconds) and webhook-signature. Reject if webhook-timestamp is more than 300 seconds from the current Unix time.
     3. key = the base64 after "whsec_" in PAYMENTHOOD_WEBHOOK_SECRET, decoded to bytes. Do not use the secret's text itself as the key.
     4. expected = base64 of HMAC-SHA256 with that key over the string webhook-id + "." + webhook-timestamp + "." + rawBody.
     5. webhook-signature holds one or more entries separated by spaces, each like v1,<base64>. Accept if any v1 entry equals expected, compared in constant time. Treat a malformed header as a failed check, never as an exception. On failure answer 401 and stop.
-    6. Only now parse the JSON.
-    7. GET https://merchant-api.paymenthood.com/api/apps/{APP_ID}/payments/referenceId:{referenceId} with the same bearer header, and set the order from paymentState in that response, never from the webhook body.
+    6. Only now parse the JSON. If its type is not payment.updated (PaymentHood also sends test events), answer 200 and stop.
+    7. GET https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments/{data.paymentId} with the same bearer header. Find the order by the payment's referenceId, and set it from that response, never from the event body.
     8. Answer 200 once the order is updated. Keep all of this to a few seconds, because serverless functions can be stopped the moment the response is sent. If the read-back or the update fails, answer 500 so PaymentHood retries.
-    The endpoint must not require a login, session or token from the caller. PaymentHood has none; the signature is the authentication.
+    The endpoint must not require a login, session or token from the caller. PaymentHood sends none; the signature is the authentication.
+    PaymentHood posts only to my shop's events address, which I set in the PaymentHood Console (the Shops page, the shop's Events button); it is not sent with the payment.
   states: |
     ORDER STATES
-    - Mark an order paid only when the read-back paymentState is Captured. Failed means the order failed, and the reason is in lastError. Mark refunded only on Refunded.
-    - Webhooks are retried and can arrive out of order. The handler must be safe to run twice and must never move an order backwards, for example from paid to pending.
-    - A declined card is not an HTTP error: the API answers 200 with paymentState Failed. Branch on paymentState, not on the status code.
+    - Mark an order paid only when the read-back payment's readyForFulfillment is true (its status is then captured). Mark it refunded once the payment's refundedAmount equals its capturedAmount. A status of failed, canceled or expired means it ended unpaid, the reason in failureReason: mark the order failed.
+    - Anything else (created, pending, authorized, or captured but held for review or disputed) is not ready: change nothing and wait for the next event.
+    - Events are retried and can arrive out of order. The handler must be safe to run twice and must never move an order backwards, for example from paid to pending.
+    - A declined card is not an HTTP error: the payment reads back with status failed. Branch on the payment's status, not on the HTTP status code.
     - The return URL is not proof of payment. The customer can close the tab, refresh it, or replay it.
-    - Refunds, only if I ask later: POST https://merchant-api.paymenthood.com/api/apps/{APP_ID}/payments/{paymentId}/refund with the numeric paymentId, not the referenceId, and wait for Refunded.
+    - Refunds, only if I ask later: POST https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments/{paymentId}/refunds with {"referenceId": "<a new uuid for this refund>"}, by the payment's paymentId, not its referenceId. The key needs its shop's Refund payments scope, which I turn on in the Console (403 otherwise). The answer is the refund, succeeded or pending (201), or awaitingApproval (202) until a person approves it in the Console; mark the order refunded from the payment read back, as above.
   self_check: |
     SELF-CHECK
-    With secret whsec_TLuI2PYn+dZhuxsBf/1DBQD6OJIf6boLr4Lp/zk9GC0=, webhook-id msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60, webhook-timestamp 1795000000 and body {"payment":{"paymentId":1001,"paymentState":"Captured","paymentStateId":7,"referenceId":"order-1001","eventType":"paymentStateChanged"}}, the correct webhook-signature is v1,g7GANUj/PrHMbSfm45O4E4dUFa+Pt5fv9oMSnS/2DW0=. Use this as a test; its timestamp is in the past, so skip the 300-second check for it.
+    With secret whsec_TLuI2PYn+dZhuxsBf/1DBQD6OJIf6boLr4Lp/zk9GC0=, webhook-id msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60, webhook-timestamp 1795000000 and body {"specversion":"1.0","id":"5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11","source":"/v2/apps/3f6c1f0e-8a52-4d2b-9a3e-5b1c7d9e2f40_sandbox","type":"payment.updated","subject":"payments/06ABQ3Z1M8K2XRWD","time":"2026-11-18T11:06:39.6829715Z","datacontenttype":"application/json","data":{"paymentId":"06ABQ3Z1M8K2XRWD","revision":"639305967996812340"}}, the correct webhook-signature is v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=. Use this as a test; its timestamp is in the past, so skip the 300-second check for it.
   finish_app: |
     WHEN YOU ARE DONE
-    List the secrets I still need to add, and give me the one URL PaymentHood will call, so I can test on the deployed app.
+    List the secrets I still need to add, and give me the one URL PaymentHood will call, so I can set it as my shop's events address in the PaymentHood Console (the Shops page, the shop's Events button) and test on the deployed app.
   finish_agent: |
     WHEN YOU ARE DONE
-    Summarise what you changed, which secrets I still need to set, and the one URL PaymentHood will call.
+    Summarise what you changed, which secrets I still need to set, and the one URL PaymentHood will call, which I set as my shop's events address in the PaymentHood Console (the Shops page, the shop's Events button).
 
 builders:
   # also, basis, fits, gotchas, kind, unverified: copy in _data/i18n/en/integrations_ai_builders.json (builders.N.<field>)
@@ -171,7 +174,7 @@ builders:
       PLATFORM NOTES (Replit)
       - This is a real server (Express, or Flask or FastAPI). Put the three secrets in Replit Secrets and read them from environment variables. Secrets added while developing do not carry over to the published app, so add all three again in the publishing settings.
       - For the webhook route with Express, use express.raw({ type: "application/json" }) on that route only, so the body stays as bytes. With Flask use request.get_data(). Do not put express.json() in front of it.
-      - Use the published URL (replit.app or my custom domain) for webhookUrl and returnUrl. The development URL changes and is not stable enough for webhooks.
+      - Use the published URL (replit.app or my custom domain) for returnUrl and for the events address. The development URL changes and is not stable enough for webhooks.
       - Store orders in the project's database.
   - slug: base44
     name: "Base44"
@@ -201,5 +204,5 @@ builders:
     adapter: |
       PLATFORM NOTES
       - Follow the stack, folder layout and error-handling style already in this repository.
-      - Write tests for: (1) the known-answer signature below, (2) a stale timestamp is rejected, (3) a tampered body is rejected, (4) a Failed event arriving after Captured does not move the order back, (5) an amount of 20.00 reaches the API as 20.00 and not 2000.
+      - Write tests for: (1) the known-answer signature below, (2) a stale timestamp is rejected, (3) a tampered body is rejected, (4) a read-back that shows the payment not yet captured, after the order was marked paid, does not move the order back, (5) an amount of 20.00 reaches the API as the string "20.00" and not 2000.
       - Check your verification code against PaymentHood's own receivers (Node, PHP, Python and C#) at https://www.paymenthood.com/developer/webhooks/verification-samples/ rather than inventing a scheme.

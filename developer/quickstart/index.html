@@ -27,62 +27,71 @@ description: From a new PaymentHood account to a first paid sandbox payment thro
           <p>A new sandbox app has one gateway, <strong>Test Provider</strong>, which takes US dollars. Its payment page has an Approve and a Decline button, so this first payment needs no provider account.</p>
 
           <h2 id="key"><span class="dev-step" aria-hidden="true">2</span>A key</h2>
-          <p>In the sandbox app, open <strong>Team</strong> and <strong>New API key</strong>. Name it, choose the <strong>Bot</strong> role, and copy the value the console shows once. Keep it on your server, never in a page or an app a buyer can read. Below, the app's id is <code>$APP_ID</code> and the key <code>$API_KEY</code>.</p>
+          <p>In the sandbox app, open <strong>Shops</strong>, the <strong>Keys</strong> button of the <strong>Default</strong> shop, and <strong>New key</strong>. Copy the key the console shows once, <code>ph_sandbox_…</code>. Keep it on your server, never in a page or an app a buyer can read. Below, the app's id is <code>$APP_ID</code> and the key <code>$API_KEY</code>.</p>
 
           <h2 id="create"><span class="dev-step" aria-hidden="true">3</span>Create a payment</h2>
           <p>Your server creates the payment, with its own reference for the order and the amount read from its own records, never from the buyer's browser:</p>
-<pre class="code-block" tabindex="0"><code>curl -X POST "https://api.paymenthood.com/api/apps/$APP_ID/payments" \
+<pre class="code-block" tabindex="0"><code>curl -X POST "https://merchant-api.paymenthood.com/v2/apps/$APP_ID/payments" \
   -H "Authorization: Bearer $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "referenceId": "order-1001",
-    "amount": 20.00,
-    "currency": "USD",
-    "autoCapture": true,
-    "registerAutoPayment": false,
-    "returnUrl": "https://shop.example.com/orders/1001",
-    "customerOrder": {
-      "customer": { "customerId": "customer-42", "email": "buyer@example.com" }
-    }
+    "amount": { "value": "20.00", "currency": "USD" },
+    "captureMode": "automatic",
+    "customer": { "customerId": "customer-42", "email": "buyer@example.com" },
+    "order": { "id": "1001", "description": "Order 1001" },
+    "returnUrl": "https://shop.example.com/orders/1001"
   }'</code></pre>
           <ul>
-            <li><code>amount</code> is in the currency's major unit: <code>20.00</code> is twenty dollars, not cents.</li>
-            <li><code>referenceId</code> is yours, at most 40 characters and unique in the app. Sending the same request again creates nothing: it answers with the payment that reference already has, so a retried request never makes a second payment.</li>
-            <li><code>autoCapture</code> true takes the money as soon as the payer's payment is authorized.</li>
+            <li><code>amount</code> is a decimal string in the currency's major unit: <code>"20.00"</code> is twenty dollars, not cents.</li>
+            <li><code>referenceId</code> is yours, 1 to 40 characters and unique in your shop. Sending the same request again creates nothing: it answers with the payment that reference already has (<code>200</code>), so a retried request never makes a second payment. The same reference with another amount is refused (<code>409</code>).</li>
+            <li><code>captureMode</code> <code>automatic</code>, the default, takes the money as soon as the payer's payment is authorized.</li>
             <li><code>returnUrl</code> is where the checkout sends the payer when they are done, an <code>https</code> address.</li>
-            <li><code>customerId</code> is your id for the buyer; PaymentHood makes the customer on its first payment.</li>
+            <li><code>customer.customerId</code> is your id for the buyer; PaymentHood makes the customer on its first payment.</li>
           </ul>
           <p>The answer is <code>201</code> with the payment:</p>
 <pre class="code-block" tabindex="0"><code>{
-  "appId": "…",
-  "paymentId": 1001,
-  "paymentState": "Created",
-  "paymentStateId": 1,
-  "amount": 20.00,
+  "paymentId": "06ABQ3Z1M8K2XRWD",
   "referenceId": "order-1001",
-  "currency": "USD",
-  "autoCapture": true,
-  "redirectUrl": "https://…/pay?appId=…&amp;paymentKey=…",
+  "status": "created",
+  "amount": { "value": "20.00", "currency": "USD" },
+  "captureMode": "automatic",
+  "customer": { "customerId": "customer-42" },
+  "readyForFulfillment": false,
   …
 }</code></pre>
-          <p>Keep <code>paymentId</code> with your order.</p>
+          <p>Keep <code>paymentId</code> with your order; below it is <code>$PAYMENT_ID</code>.</p>
 
           <h2 id="pay"><span class="dev-step" aria-hidden="true">4</span>Pay</h2>
-          <p>Send the buyer's browser to <code>redirectUrl</code>, PaymentHood's hosted payment page. Open it yourself now: choose the Test Provider, then <strong>Approve Payment</strong> on its page. The checkout shows the result, with the way back to your <code>returnUrl</code>.</p>
+          <p>Making a payment calls no provider: its payer pays through a checkout session, a link to the payment's checkout page.</p>
+<pre class="code-block" tabindex="0"><code>curl -X POST "https://merchant-api.paymenthood.com/v2/apps/$APP_ID/payments/$PAYMENT_ID/checkout-sessions" \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'</code></pre>
+          <p>The answer is <code>201</code> with the session's <code>url</code>, which works for a day. Send the buyer's browser to it, PaymentHood's hosted payment page. Open it yourself now: choose the Test Provider, then <strong>Approve Payment</strong> on its page. The checkout shows the result, with the way back to your <code>returnUrl</code>.</p>
           <p>Coming back to the return address proves nothing: anyone can open it. The next step is what tells you the payment is paid.</p>
 
           <h2 id="read"><span class="dev-step" aria-hidden="true">5</span>Read the payment back</h2>
-<pre class="code-block" tabindex="0"><code>curl "https://api.paymenthood.com/api/apps/$APP_ID/payments/1001" \
+<pre class="code-block" tabindex="0"><code>curl "https://merchant-api.paymenthood.com/v2/apps/$APP_ID/payments/$PAYMENT_ID" \
   -H "Authorization: Bearer $API_KEY"</code></pre>
-          <p>Its <code>paymentState</code> is now <code>Captured</code>: the money is taken. By your reference, <code>GET /api/apps/$APP_ID/payments/referenceId:order-1001</code> answers the same. Mark the order paid on <code>Captured</code> only; <a href="/developer/payments/#states">a payment's states</a> says what the others mean. A payment you leave unpaid closes as <code>Failed</code> 15 minutes after its last change.</p>
+          <p>Its <code>status</code> is now <code>captured</code> and its <code>readyForFulfillment</code> true: the money is taken. By your reference, <code>GET /v2/apps/$APP_ID/payments?referenceId=order-1001</code> lists it. Mark the order paid on <code>readyForFulfillment</code> only; <a href="/developer/payments/#states">a payment's status</a> says what the others mean. A payment you leave unpaid expires 15 minutes after its last change.</p>
 
-          <h2 id="webhook"><span class="dev-step" aria-hidden="true">6</span>Hear of it by webhook</h2>
-          <p>Your server should not have to ask. Add <code>"webhookUrl": "https://shop.example.com/paymenthood/webhook"</code> to the payment, or set the app's webhook address on its settings page in the console, and PaymentHood posts to it when the payment is captured, fails, is refunded or disputed:</p>
-<pre class="code-block" tabindex="0"><code>{"payment":{"paymentId":1001,"paymentState":"Captured","paymentStateId":7,"referenceId":"order-1001","eventType":"paymentStateChanged"}}</code></pre>
-          <p>Your receiver checks the signature with the app's signing secret, reads the payment back as in step 5, updates the order from what it reads, and answers <code>200</code>. The address must be public and <code>https</code>: PaymentHood delivers to no other. <a href="/developer/webhooks/signing/">Webhook signing</a> has the headers, the algorithm and where the secret comes from, and <a href="/developer/webhooks/verification-samples/">the samples</a> have the check in four languages.</p>
+          <h2 id="webhook"><span class="dev-step" aria-hidden="true">6</span>Hear of it by event</h2>
+          <p>Your server should not have to ask. In the console's <strong>Shops</strong> page, the shop's <strong>Events</strong> button sets its events address, such as <code>https://shop.example.com/paymenthood/events</code>, and <strong>Send a test event</strong> tries it; your server can set it too, with its key, as <a href="/developer/v2/#events">Version 2</a> shows. PaymentHood then posts to it at each change of your shop's payments, a CloudEvent with the payment's id:</p>
+<pre class="code-block" tabindex="0"><code>{
+  "specversion": "1.0",
+  "id": "5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11",
+  "source": "/v2/apps/{appId}",
+  "type": "payment.updated",
+  "subject": "payments/06ABQ3Z1M8K2XRWD",
+  "time": "2026-11-18T11:06:39.6829715Z",
+  "datacontenttype": "application/json",
+  "data": { "paymentId": "06ABQ3Z1M8K2XRWD", "revision": "639305967996812340" }
+}</code></pre>
+          <p>The shop's <strong>New signing secret</strong> button, on the same page, makes the shop a new signing secret and shows it once, <code>whsec_…</code>. Your receiver checks each event's signature with it, reads the payment back as in step 5, updates the order from what it reads, and answers <code>200</code>. The address must be public and <code>https</code>: PaymentHood delivers to no other. <a href="/developer/webhooks/signing/">Webhook signing</a> has the headers, the algorithm and where the secret comes from, and <a href="/developer/webhooks/verification-samples/">the samples</a> have the check in four languages.</p>
 
           <h2 id="live">Going live</h2>
-          <p>Add your providers' live accounts as gateways of the live app in the console, make a key of the live app, and use the live app's id and key. Nothing else changes: the address, the requests and the webhooks are the same.</p>
+          <p>Add your providers' live accounts as gateways of the live app in the console, make a key of a shop of the live app, <code>ph_live_…</code>, set that shop's events address, make its signing secret, and use the live app's id and key. Nothing else changes: the address, the requests and the events are the same.</p>
 
         </article>
       </div>

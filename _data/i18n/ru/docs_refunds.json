@@ -6,7 +6,7 @@
   "art_alt": "Деньги возвращаются из магазина на карту плательщика",
   "how_title": "Как сделать возврат",
   "how1_title": "Из магазина",
-  "how1_text": "В WooCommerce оформите возврат по заказу на полную сумму: меньшая сумма будет отклонена. В WHMCS оформите возврат по счету и тоже укажите полную сумму: какую бы сумму вы ни ввели, PaymentHood вернет весь платеж. В VirtueMart, Phoca Cart и J2Commerce нет кнопки возврата: используйте консоль.",
+  "how1_text": "В WooCommerce или WHMCS оформите возврат по заказу или счету на полную сумму: меньшая сумма будет отклонена. Ваш магазин сможет оформлять возвраты только после того, как на странице <strong>Shops</strong> в консоли для него будет включена настройка <strong>Refund payments</strong>. В VirtueMart, Phoca Cart и J2Commerce нет кнопки возврата: используйте консоль.",
   "how2_title": "Или из консоли",
   "how2_text": "Откройте <strong>Payments</strong>, затем платеж и нажмите <strong>Refund</strong>. Приложение может запросить код двухфакторной аутентификации.",
   "how3_title": "Дождитесь провайдера",
@@ -14,10 +14,10 @@
   "trouble_title": "Если возврат не проходит",
   "trouble_1": "<strong>Провайдер отказал.</strong> Платеж возвращается в <strong>Captured</strong>, а причина указана в <strong>Last error</strong>.",
   "trouble_2": "<strong>Провайдер не подтвердил возврат в течение часа.</strong> Платеж возвращается в оплаченное состояние, в его последней ошибке сказано, что результат неизвестен, а кнопка <strong>Refund</strong> скрыта. Найдите возврат в личном кабинете провайдера; когда он там появится, нажмите <strong>Mark as refund</strong>.",
-  "trouble_3": "<strong>Провайдер не поддерживает возвраты через PaymentHood:</strong> Adyen, Amazon Payment Services, BitPay, CCBill, Fincra, Interswitch, J.P. Morgan, Klasha, Kuda, OxaPay, SnapScan и 2Checkout. Сделайте возврат в личном кабинете провайдера, затем нажмите <strong>Mark as refund</strong>. WooCommerce и WHMCS отмечают возврат за вас и пишут в примечании к заказу, что деньги вам ещё предстоит отправить.",
+  "trouble_3": "<strong>Провайдер не поддерживает возвраты через PaymentHood:</strong> Adyen, Amazon Payment Services, BitPay, CCBill, Fincra, Interswitch, J.P. Morgan, Klasha, Kuda, OxaPay, SnapScan и 2Checkout. Сделайте возврат в личном кабинете провайдера, затем нажмите <strong>Mark as refund</strong>: заказ в магазине обновится следом. Если оформить возврат такого платежа в WooCommerce или WHMCS, они сообщат об этом.",
   "trouble_4": "<strong>P2Flux:</strong> отправьте USDC обратно из своего кошелька, затем нажмите <strong>Mark as refund</strong>. Не возвращайте платеж P2Flux через <strong>Refund</strong> или из магазина: он останется в <strong>Refunding</strong>, и отметить его будет уже нельзя.",
   "know_title": "Полезно знать",
-  "know_1": "<strong>App settings</strong>, <strong>Refund settings</strong>, <strong>Max refund count (daily)</strong> ограничивает число возвратов за 24 часа — это защита от ошибки или украденного ключа. Пока вы не зададите лимит, ограничения нет.",
+  "know_1": "Возвраты из вашего магазина проходят сразу, если укладываются в лимиты <strong>Refunds a day</strong> и <strong>Amounts a day</strong>, заданные для него на странице <strong>Shops</strong>; возврат сверх этих лимитов ждет в разделе <strong>Refunds waiting for approval</strong> на той же странице, пока его не одобрят вручную; если лимиты не заданы, одобрения ждет каждый возврат. В консоли <strong>App settings</strong>, <strong>Refund settings</strong>, <strong>Max refund count (daily)</strong> ограничивает число возвратов в день для приложения в целом — это защита от ошибки.",
   "know_2": "Плательщик получает обратно то, что заплатил, в той же валюте. Если провайдер конвертировал платеж для вашей выплаты, сумма, списанная с вашего баланса, может немного отличаться.",
   "know_3": "Когда деньги появятся в выписке плательщика, решает его банк; часто это происходит через несколько дней."
 }

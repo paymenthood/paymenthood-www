@@ -5,7 +5,7 @@
   "product.noun": "módulo",
   "product.hero_title_html": "La pasarela de pago<br>que tu <span class=\"txt-blue-50\">WHMCS</span> merece",
   "product.requires": "WHMCS 8.0 o superior, con PHP 8.0 o superior",
-  "product.refunds": "El importe completo, al reembolsar la factura en WHMCS. Si el proveedor no puede reembolsar, PaymentHood marca el pago como reembolsado y una nota en la factura indica que te toca devolver el dinero al cliente.",
+  "product.refunds": "El importe completo, al reembolsar la factura en WHMCS, una vez activada la opción <strong>Refund payments</strong> para la tienda correspondiente en PaymentHood. Dentro de los límites diarios de reembolso de esa tienda, el reembolso se hace al momento; por encima de ellos, espera tu aprobación en la página <strong>Shops</strong>, y la factura lo refleja. Si el proveedor no puede reembolsar, haz el reembolso en su panel y usa <strong>Mark as refund</strong> en la consola.",
   "product.native": "Un botón «View in PaymentHood» en cada pedido del panel de administración, un informe de transacciones de PaymentHood y notas en la factura con el proveedor, el estado del pago y cualquier reembolso. Mientras hay un pago en curso, la factura oculta tus demás pasarelas y «Apply Credit», para que nunca se pague dos veces.",
   "product.works_text_2": "Sube las carpetas del paquete a la raíz de tu WHMCS; después, ve a <em>Apps &amp; Integrations</em>, busca PaymentHood y actívalo."
 }

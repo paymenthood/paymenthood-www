@@ -7,7 +7,7 @@
     "product.noun": "module",
     "product.hero_title_html": "The Payment Gateway<br>Your <span class=\"txt-blue-50\">WHMCS</span> Deserves",
     "product.requires": "WHMCS 8.0 or later, on PHP 8.0 or later",
-    "product.refunds": "The full amount, from Refund on the invoice in WHMCS. Where the provider can't refund, PaymentHood marks the payment refunded, and the invoice notes that you repay the client yourself.",
+    "product.refunds": "The full amount, from Refund on the invoice in WHMCS, once <strong>Refund payments</strong> is on for the store's shop in PaymentHood. Within the shop's daily refund limits it goes at once; above them it waits for your approval on the <strong>Shops</strong> page, and the invoice follows. Where the provider can't refund, refund there and use <strong>Mark as refund</strong> in the console.",
     "product.native": "A View in PaymentHood button on each order in the admin, a PaymentHood transactions report, and invoice notes with the provider, the payment's state and any refund. While a payment is under way, the invoice hides your other gateways and Apply Credit, so it is never paid twice.",
     "product.works_text_2": "Upload the package's folders to your WHMCS root, then go to <em>Apps &amp; Integrations</em>, find PaymentHood and activate it."
   }

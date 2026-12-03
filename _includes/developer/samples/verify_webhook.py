@@ -1,6 +1,6 @@
 # Verifies a webhook from PaymentHood (Standard Webhooks): webhook-signature holds one or more
 # "v1,<base64>" entries, each the HMAC-SHA256 of "<webhook-id>.<webhook-timestamp>.<body>" made with
-# the app's signing secret. Python 3, no packages.
+# the shop's signing secret, from the console's Shops page. Python 3, no packages.
 import base64
 import hashlib
 import hmac

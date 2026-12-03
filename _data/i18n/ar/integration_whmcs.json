@@ -5,7 +5,7 @@
   "product.noun": "وحدة",
   "product.hero_title_html": "بوابة الدفع<br>التي يستحقها <span class=\"txt-blue-50\">WHMCS</span> لديك",
   "product.requires": "WHMCS 8.0 أو أحدث، يعمل على PHP 8.0 أو أحدث",
-  "product.refunds": "المبلغ كاملًا، من Refund على الفاتورة في WHMCS. وحيث لا يستطيع مزوّد الدفع تنفيذ الاسترداد، تعلّم PaymentHood الدفعة مستردّة، وتُضاف إلى الفاتورة ملاحظة بأن عليك ردّ المبلغ إلى العميل بنفسك.",
+  "product.refunds": "المبلغ كاملًا، من Refund على الفاتورة في WHMCS، متى كان <strong>Refund payments</strong> مفعّلًا لمتجرك في PaymentHood. ويُنفَّذ الاسترداد فورًا ضمن حدود الاسترداد اليومية للمتجر؛ وما يتجاوزها ينتظر موافقتك في صفحة <strong>Shops</strong>، وتتحدّث الفاتورة تبعًا لذلك. وحيث لا يستطيع مزوّد الدفع تنفيذ الاسترداد، نفّذه لديه واستخدم <strong>Mark as refund</strong> في لوحة التحكم.",
   "product.native": "زر View in PaymentHood على كل طلب في لوحة الإدارة، وتقرير لمعاملات PaymentHood، وملاحظات على الفاتورة تذكر مزوّد الدفع وحالة الدفعة وأي استرداد. وأثناء سير الدفعة، تُخفي الفاتورة بوابات الدفع الأخرى لديك وApply Credit، فلا تُدفع مرتين أبدًا.",
   "product.works_text_2": "ارفع مجلدات الحزمة إلى المجلد الجذر لـ WHMCS، ثم انتقل إلى <em>Apps &amp; Integrations</em>، وابحث عن PaymentHood وفعّلها."
 }

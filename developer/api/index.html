@@ -34,8 +34,8 @@ description: Every endpoint of PaymentHood's merchant API for shops, by version 
         </div>
         <article class="col-lg-9 doc-article">
 
-          <p class="doc-lead">The merchant API is at <code>https://api.paymenthood.com</code>. Every request carries a shop's key, <code>Authorization: Bearer ph_live_…</code> (<code>ph_sandbox_…</code> in a sandbox app), made on the console's Shops page or by a store's connect; bodies and answers are JSON, with fields in camelCase.</p>
-          <p>This reference is made from the API's own OpenAPI document ({{ api.title }} {{ api.version }}, OpenAPI {{ api.openapi }}), which the API also serves at <code>https://api.paymenthood.com/openapi/v1.json</code>. A field marked <em>required</em> must be sent; a field that may be <em>null</em> may also be left out. <a href="/developer/#errors">Errors</a> and <a href="/developer/#apps-and-keys">keys</a> are on the overview.</p>
+          <p class="doc-lead">The merchant API is at <code>https://merchant-api.paymenthood.com</code>. Every request carries a shop's key, <code>Authorization: Bearer ph_live_…</code> (<code>ph_sandbox_…</code> in a sandbox app), made on the console's Shops page or by a store's connect; bodies and answers are JSON, with fields in camelCase.</p>
+          <p>This reference is made from the API's own OpenAPI document ({{ api.title }} {{ api.version }}, OpenAPI {{ api.openapi }}), which the API also serves at <code>https://merchant-api.paymenthood.com/openapi/v1.json</code>. A field marked <em>required</em> must be sent; a field that may be <em>null</em> may also be left out. <a href="/developer/#errors">Errors</a> and <a href="/developer/#apps-and-keys">keys</a> are on the overview.</p>
 
           <p>Each resource has a page of its own: its operations, each with its parameters, body and answer, then every type they use. The paths below leave out their version's start, given above each list.</p>
 
@@ -60,6 +60,7 @@ description: Every endpoint of PaymentHood's merchant API for shops, by version 
           {%- endfor %}
           {%- endfor %}
 
+          {%- if api.left_out.size > 0 %}
           <h2 id="left-out">Left out</h2>
           <p>The OpenAPI document has {{ api.left_out.size }} more operations, which a shop does not call:</p>
           <div class="table-responsive">
@@ -75,6 +76,7 @@ description: Every endpoint of PaymentHood's merchant API for shops, by version 
               </tbody>
             </table>
           </div>
+          {%- endif %}
 
         </article>
       </div>

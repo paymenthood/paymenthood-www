@@ -1,6 +1,6 @@
 // Verifies a webhook from PaymentHood (Standard Webhooks): webhook-signature holds one or more
 // "v1,<base64>" entries, each the HMAC-SHA256 of "<webhook-id>.<webhook-timestamp>.<body>" made with
-// the app's signing secret. Node.js, no packages.
+// the shop's signing secret, from the console's Shops page. Node.js, no packages.
 const crypto = require('node:crypto');
 
 // how far the webhook's time may be from this server's clock, either way

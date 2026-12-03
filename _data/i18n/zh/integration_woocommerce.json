@@ -2,6 +2,6 @@
   "meta_title": "WooCommerce 支付网关插件",
   "meta_description": "通过 WooCommerce 在您的 WordPress 商店中在线收取一次性付款。",
   "product.requires": "WordPress 6.0 或更高版本，WooCommerce 8.0 或更高版本，PHP 8.0 或更高版本",
-  "product.refunds": "全额退款，通过订单上的 Refund 按钮。如果服务商无法退款，PaymentHood 会将该支付标记为已退款，订单备注会说明需由您自行向客户退还款项。",
+  "product.refunds": "全额退款，通过订单上的 Refund 按钮，前提是已在 PaymentHood 中为该商店开启 <strong>Refund payments</strong>。在商店的每日退款限额以内，退款会立即执行；超出限额时，退款会在 <strong>Shops</strong> 页面等待您批准，订单也会随之更新。如果服务商无法退款，请在服务商处退款，并在控制台中使用 <strong>Mark as refund</strong>。",
   "product.native": "支持经典结账和区块结账，以及 HPOS 订单存储。客户付款期间，订单处于 On hold 状态，之后会显示其 PaymentHood 支付 ID 和服务商手续费。"
 }

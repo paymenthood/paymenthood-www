@@ -5,7 +5,7 @@
   "product.noun": "module",
   "product.hero_title_html": "La passerelle de paiement<br>que mérite votre <span class=\"txt-blue-50\">WHMCS</span>",
   "product.requires": "WHMCS 8.0 ou version ultérieure, avec PHP 8.0 ou version ultérieure",
-  "product.refunds": "Le montant total, depuis l'onglet « Refund » de la facture dans WHMCS. Si le prestataire ne peut pas rembourser, PaymentHood marque le paiement comme remboursé, et une note sur la facture précise que c'est à vous de rembourser le client.",
+  "product.refunds": "Le montant total, depuis l'onglet « Refund » de la facture dans WHMCS, une fois l'option <strong>Refund payments</strong> activée pour la boutique correspondante dans PaymentHood. Dans les limites quotidiennes de remboursement de cette boutique, le remboursement est effectué immédiatement ; au-delà, il attend votre approbation sur la page <strong>Shops</strong>, et la facture suit. Si le prestataire ne peut pas rembourser, remboursez directement chez lui, puis utilisez <strong>Mark as refund</strong> dans la console.",
   "product.native": "Un bouton « View in PaymentHood » sur chaque commande dans l'administration, un rapport des transactions PaymentHood et des notes de facture indiquant le prestataire, l'état du paiement et tout remboursement. Tant qu'un paiement est en cours, la facture masque vos autres passerelles ainsi que « Apply Credit », pour qu'elle ne soit jamais payée deux fois.",
   "product.works_text_2": "Téléversez les dossiers du paquet à la racine de votre WHMCS, puis allez dans <em>Apps &amp; Integrations</em>, trouvez PaymentHood et activez-le."
 }

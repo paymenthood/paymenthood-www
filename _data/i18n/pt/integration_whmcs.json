@@ -5,7 +5,7 @@
   "product.noun": "módulo",
   "product.hero_title_html": "O gateway de pagamento<br>que o seu <span class=\"txt-blue-50\">WHMCS</span> merece",
   "product.requires": "WHMCS 8.0 ou superior, com PHP 8.0 ou superior",
-  "product.refunds": "O montante total, ao reembolsar a fatura no WHMCS. Quando o fornecedor não consegue reembolsar, o PaymentHood marca o pagamento como reembolsado, e uma nota na fatura indica que cabe a si devolver o dinheiro ao cliente.",
+  "product.refunds": "O montante total, ao reembolsar a fatura no WHMCS, quando a opção <strong>Refund payments</strong> estiver ativada para a loja no PaymentHood. Dentro dos limites diários de reembolso da loja, o reembolso é feito de imediato; acima deles, aguarda a sua aprovação na página <strong>Shops</strong>, e a fatura é atualizada em conformidade. Quando o fornecedor não consegue reembolsar, reembolse no próprio fornecedor e use <strong>Mark as refund</strong> na consola.",
   "product.native": "Um botão «View in PaymentHood» em cada encomenda na administração, um relatório de transações do PaymentHood e notas na fatura com o fornecedor, o estado do pagamento e qualquer reembolso. Enquanto um pagamento está em curso, a fatura oculta os seus outros gateways e o «Apply Credit», para nunca ser paga duas vezes.",
   "product.works_text_2": "Carregue as pastas do pacote para a raiz do seu WHMCS; depois, aceda a <em>Apps &amp; Integrations</em>, procure o PaymentHood e ative-o."
 }

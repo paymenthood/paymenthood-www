@@ -1,13 +1,13 @@
 <?php
 // Verifies a webhook from PaymentHood (Standard Webhooks): webhook-signature holds one or more
 // "v1,<base64>" entries, each the HMAC-SHA256 of "<webhook-id>.<webhook-timestamp>.<body>" made with
-// the app's signing secret. PHP 8, no packages.
+// the shop's signing secret, from the console's Shops page. PHP 8, no packages.
 
 // How far the webhook's time may be from this server's clock, either way, in seconds.
 const PAYMENTHOOD_TOLERANCE_SECONDS = 300;
 
 /**
- * @param string      $secret     The app's signing secret, whsec_...
+ * @param string      $secret     The shop's signing secret, whsec_..., from the console's Shops page.
  * @param string|null $id         The webhook-id header: $_SERVER['HTTP_WEBHOOK_ID'].
  * @param string|null $timestamp  The webhook-timestamp header: $_SERVER['HTTP_WEBHOOK_TIMESTAMP'].
  * @param string|null $signatures The webhook-signature header: $_SERVER['HTTP_WEBHOOK_SIGNATURE'].

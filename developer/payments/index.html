@@ -1,12 +1,13 @@
 ---
 layout: none
 title: Payments
-description: How a PaymentHood payment moves, its states, and capture, cancel, refund, recheck, saved payment methods and auto-payments.
+description: How a PaymentHood payment moves, its statuses, and capture, cancel, refunds, reconcile, saved payment methods and their charges.
 ---
 {%- comment -%}
   English only, as every developer page (/developer/index.html says why). Every statement was read from PaymentHood's
-  code: the states and their moves from PaymentStateRules, the times from AppSettings with production's values, the
-  actions from PaymentService and PaymentProviderService. Change one only against the code.
+  code: the statuses from PaymentV2Converter, the actions from PaymentsV2Service, CheckoutSessionsV2Service and
+  RefundsV2Service over PaymentService and PaymentProviderService, the times from AppSettings with production's values
+  and PaymentProcessWorker. Change one only against the code.
 {%- endcomment -%}
 {% include header-secondary.html %}
 <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
@@ -21,110 +22,107 @@ description: How a PaymentHood payment moves, its states, and capture, cancel, r
         </div>
         <article class="col-lg-9 doc-article">
 
-          <h2 id="create">Four ways to make a payment</h2>
+          <h2 id="create">Making a payment</h2>
           <div class="table-responsive">
             <table class="table">
               <thead><tr><th scope="col">Request</th><th scope="col">What it makes</th></tr></thead>
               <tbody>
-                <tr><td><a href="/developer/api/v1/payments/#op-Payments_CreatePayment"><code>POST /payments</code></a></td><td>A payment for the hosted payment page. A <code>referenceId</code> the app already has answers that payment and makes nothing, so the request is safe to send again.</td></tr>
-                <tr><td><a href="/developer/api/v1/payments/#op-Payments_CreateByHostedPage"><code>POST /payments/hosted-page</code></a></td><td>The same, with the gateways and the checkout's methods it offers chosen by you. A <code>referenceId</code> already used is refused.</td></tr>
-                <tr><td><a href="/developer/api/v1/payments/#op-Payments_CreateByProviderHostedPage"><code>POST /payments/provider-hosted-page</code></a></td><td>A payment paid at one gateway's own page, past PaymentHood's checkout.</td></tr>
-                <tr><td><a href="/developer/api/v1/payments/#op-Payments_CreateByAutoPayment"><code>POST /payments/auto-payment</code></a></td><td>A charge of a customer's saved payment method, with nobody present.</td></tr>
+                <tr><td><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a></td><td>A payment for the hosted payment page. The same <code>referenceId</code> with the same input answers the payment it made (<code>200</code>) and makes nothing, so the request is safe to send again; with other input it is refused (<code>409</code>, <code>referenceConflict</code>).</td></tr>
+                <tr><td><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a> with <code>profileIds</code></td><td>The same, paid only through the gateways you name, by the ids <code>GET /payment-profiles?currency=USD</code> lists.</td></tr>
+                <tr><td><a href="/developer/api/v2/checkout-sessions/#op-CheckoutSessionsV2_Create"><code>POST /payments/{paymentId}/checkout-sessions</code></a></td><td>The payer's link to the payment's checkout page. Making a payment calls no provider: its payer pays through this link.</td></tr>
+                <tr><td><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a> with <code>savedPaymentMethod</code></td><td>A charge of a customer's saved payment method, now, with nobody present.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Every path starts with <code>/api/apps/{appId}</code>. A payment is in one currency, which one of the app's active gateways must take, and its amount is in the currency's major unit with at most two decimals. The app's fraud policy screens its customer when it is made: a customer the policy refuses gets a payment that is <code>Failed</code> at once, with the reason in <code>lastError</code>.</p>
+          <p>Every path starts with <code>/v2/apps/{appId}</code>. A payment is in one currency, which one of the app's active gateways must take (<code>400</code>, <code>invalidPaymentProfile</code>, where none does), and its amount is a decimal string in the currency's major unit, as <code>{ "value": "20.00", "currency": "USD" }</code>. The app's fraud policy screens its customer when it is made: a customer the policy refuses gets a payment that has ended at once, unpaid, with the reason in <code>failureReason</code>.</p>
 
           <h2 id="checkout">The payer's way through the checkout</h2>
           <ol>
-            <li>Your server creates the payment and sends the payer to its <code>redirectUrl</code>, PaymentHood's hosted payment page.</li>
+            <li>Your server creates the payment and a checkout session for it, and sends the payer's browser to the session's <code>url</code>, which opens PaymentHood's hosted payment page.</li>
             <li>The page offers the methods the payment's gateways and the app's fraud policy allow. The payer chooses one and pays, at the provider's own page or in the provider's form on PaymentHood's page.</li>
             <li>The payer comes back to the checkout, which shows the result and sends them to your <code>returnUrl</code>, with nothing added to it.</li>
-            <li>PaymentHood moves the payment by whatever tells it first: the payer's return, the provider's notice, or its own reading of every payment not settled yet. Each move it posts as a webhook to your server.</li>
+            <li>PaymentHood moves the payment by whatever tells it first: the payer's return, the provider's notice, or its own reading of every payment still on its way. Each change it posts to your shop's events address as a <code>payment.updated</code> event.</li>
           </ol>
-          <p>The fraud policy also checks each visit to the page: where it comes from, and the payer's email and phone. A visit it refuses leaves the payment open, with the reason in <code>firewallError</code>, so the payer can pay from another network; a refusal of the payer's email or phone fails the payment.</p>
+          <p>A session lasts a day unless its <code>expireTime</code> says otherwise (5 minutes to 30 days), and never past the payment's own expiry; after it, its link says it has expired, and the payment stays as it was. A payment that is <code>created</code> or <code>pending</code> takes a new session; a paid or ended one is refused (<code>409</code>, <code>paymentNotOpen</code>). The link is a secret of the payer's: send it to them alone.</p>
+          <p>The fraud policy also checks each visit to the page: where it comes from, and the payer's email and phone. A visit it refuses leaves the payment open, so the payer can pay from another network; a refusal of the payer's email or phone ends the payment.</p>
 
-          <h2 id="states">A payment's states</h2>
+          <h2 id="states">A payment's status</h2>
           <div class="table-responsive">
             <table class="table">
-              <thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">Webhook</th></tr></thead>
+              <thead><tr><th scope="col"><code>status</code></th><th scope="col">It means</th></tr></thead>
               <tbody>
-                <tr><td><code>Created</code></td><td>Made; the checkout takes its payer.</td><td></td></tr>
-                <tr><td><code>Approved</code>, <code>Authorizing</code>, <code>SaleInProgress</code></td><td>On its way at the provider.</td><td></td></tr>
-                <tr><td><code>ProviderAuthorizedHold</code></td><td>Authorized, and held by the provider for its own review.</td><td></td></tr>
-                <tr><td><code>Authorized</code></td><td>The money is reserved, not taken. With <code>autoCapture</code> true PaymentHood captures it at once; with false it waits for <a href="#capture">your capture</a>.</td><td>yes, when <code>autoCapture</code> is false</td></tr>
-                <tr><td><code>Capturing</code></td><td>The capture is on its way.</td><td></td></tr>
-                <tr><td><code>Captured</code></td><td><strong>Paid.</strong> The money is taken.</td><td>yes</td></tr>
-                <tr><td><code>CapturedHold</code></td><td>Paid, and held for a person on the app's team to release: the fraud policy refused it after the capture, the provider took another amount or currency than the payment's, or it was paid after it had closed. Released, it is <code>Captured</code>.</td><td>yes</td></tr>
-                <tr><td><code>Cancelling</code></td><td>A cancel is on its way.</td><td></td></tr>
-                <tr><td><code>Failed</code></td><td>Not paid: declined, cancelled, closed unpaid, or refused by the fraud policy. <code>lastError</code> says why.</td><td>yes</td></tr>
-                <tr><td><code>Refunding</code></td><td>A refund is on its way.</td><td></td></tr>
-                <tr><td><code>Refunded</code></td><td>Refunded in full, through PaymentHood or at the provider.</td><td>yes</td></tr>
-                <tr><td><code>Disputed</code></td><td>The payer's bank disputes it. Decided for you, it is <code>Captured</code> again.</td><td>yes</td></tr>
+                <tr><td><code>created</code></td><td>Made; its payer has not paid yet.</td></tr>
+                <tr><td><code>pending</code></td><td>A payment, a capture or a cancel is on its way at the provider; <code>pendingOperation</code> names it: <code>authorize</code>, <code>capture</code> or <code>cancel</code>.</td></tr>
+                <tr><td><code>authorized</code></td><td>The money is held, not taken. With <code>captureMode</code> <code>automatic</code> PaymentHood captures it at once; with <code>manual</code> it waits for <a href="#capture">your capture</a>.</td></tr>
+                <tr><td><code>captured</code></td><td><strong>Paid.</strong> The money is taken. A refund, a dispute and a review hold leave it <code>captured</code>: <code>refundedAmount</code>, <code>dispute</code> and <code>review</code> tell of them.</td></tr>
+                <tr><td><code>failed</code></td><td>Not paid: its provider declined it, or PaymentHood refused it. <code>failureReason</code> says why.</td></tr>
+                <tr><td><code>canceled</code></td><td>Stopped before it was paid, or its authorization voided. <code>failureReason</code> says why.</td></tr>
+                <tr><td><code>expired</code></td><td>Not paid in its time, or an authorization not captured in its time (<a href="#times">Times</a>).</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Two words sum them up. <strong>Paid</strong> is <code>Captured</code> and <code>CapturedHold</code>: only a paid payment is refunded. <strong>Settled</strong> is <code>Captured</code>, <code>CapturedHold</code>, <code>Failed</code>, <code>Disputed</code> and <code>Refunded</code>: PaymentHood no longer reads it from its provider and it can't be cancelled, but a refund, a dispute, a person or the provider's late word still moves it. So a settled state is not always the last: a <code>Failed</code> payment its provider takes after all becomes <code>CapturedHold</code>, a <code>Refunded</code> one whose refund the provider fails is paid again, and a <code>Captured</code> one can be disputed or refunded.</p>
-          <p>For an order: fulfil it on <code>Captured</code>. Treat <code>CapturedHold</code> as paid but not yet yours to fulfil, and wait for <code>Captured</code>. Never move an order back because of a webhook that arrives late; read the payment and follow what it is now.</p>
-          <p>Two more webhooks tell of a change that leaves the state as it is: <code>refundUpdated</code>, when a payment's refunds change (a partial refund made at the provider, a refund the provider failed), and <code>disputeUpdated</code>, when its dispute moves on. The payment's <code>payInfo</code> has the refunds (<code>refundInfo</code>) and the dispute (<code>disputeInfo</code>).</p>
+          <p>For an order: fulfil it on <code>readyForFulfillment</code> alone. It is true for a <code>captured</code> payment that no review hold, refund (of a part too), open or lost dispute, or unknown outcome touches. A payment held for review shows <code>review.status</code> <code>held</code> and its reasons: the fraud policy refused it after the capture, the provider took another amount or currency than the payment's, or it was paid after it had ended. It waits for <a href="#unhold">a release</a>.</p>
+          <p>A status is not always the last: a payment that ended unpaid but that its provider takes after all becomes <code>captured</code>, held for review, and a <code>captured</code> one can be refunded or disputed. Never move an order back because of an event that arrives late; read the payment and follow what it is now.</p>
+          <p>Each change of a payment, its status or anything else a read of it shows, is posted to your shop's events address as a <code>payment.updated</code> event, with the payment's id and its new <code>revision</code>: <a href="/developer/webhooks/signing/">Webhook signing</a> tells the rest.</p>
 
           <h2 id="capture">Capture</h2>
-          <p>A payment made with <code>autoCapture</code> false stops at <code>Authorized</code>, and a webhook says so. <a href="/developer/api/v1/payments/#op-Payments_Capture"><code>POST /payments/{paymentId}/capture</code></a> then takes the whole amount. Only an <code>Authorized</code> payment is captured. An authorization not captured within 12 hours is cancelled by PaymentHood. Not every provider holds money before it takes it: a gateway that only sells takes the money at once, whatever <code>autoCapture</code> says.</p>
+          <p>A payment made with <code>captureMode</code> <code>manual</code> stops at <code>authorized</code>, and an event tells of it. <a href="/developer/api/v2/payments/#op-PaymentsV2_Capture"><code>POST /payments/{paymentId}/capture</code></a> then takes the whole amount. Only an <code>authorized</code> payment is captured; one captured already is answered as it is. An authorization not captured within 12 hours expires: PaymentHood voids it. Not every provider holds money before it takes it: a gateway that only sells takes the money at once, whatever <code>captureMode</code> says.</p>
 
           <h2 id="cancel">Cancel</h2>
-          <p><a href="/developer/api/v1/payments/#op-Payments_Cancel"><code>POST /payments/{paymentId}/cancel</code></a> stops a payment that is not settled. One not paid at the provider closes as <code>Failed</code> at once; where the provider holds an authorization, PaymentHood voids it first. A payment its provider is still working on is left as it is: read it again later. A settled payment can't be cancelled; refund a paid one.</p>
+          <p><a href="/developer/api/v2/payments/#op-PaymentsV2_Cancel"><code>POST /payments/{paymentId}/cancel</code></a> stops a payment that is not paid. One not paid at the provider is <code>canceled</code> at once; where the provider holds an authorization, PaymentHood voids it first. A payment its provider is still working on is left as it is: read it again later. One that has ended is answered as it is. A paid payment can't be canceled (<code>409</code>): refund it.</p>
+          <p>Each action answers the payment, and takes <code>If-Match</code>, the <code>ETag</code> a read answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since.</p>
 
           <h2 id="refund">Refund</h2>
-          <p><a href="/developer/api/v1/payments/#op-Payments_Refund"><code>POST /payments/{paymentId}/refund</code></a> refunds the whole of a paid payment through its provider. The payment is <code>Refunding</code> until the provider shows the refund, then <code>Refunded</code>, and a webhook tells of that. A refund the provider refuses or fails gives the payment back its paid state, and you are told by webhook.</p>
-          <p>A refund is refused for a payment that is not paid, for one whose provider can't refund through PaymentHood, and once the app has made as many refunds that day as its daily cap, set in the console. When a provider never shows a refund, the payment goes back to its paid state after an hour, and no refund of it is sent again until a person settles it at the provider: a refund the provider was only slow to show would be paid twice.</p>
-          <p>A refund of part of a payment is made at the provider. When the provider tells PaymentHood of it, the payment keeps its state and PaymentHood posts <code>refundUpdated</code>; a full refund made there makes the payment <code>Refunded</code>.</p>
+          <p><a href="/developer/api/v2/refunds/#op-RefundsV2_Create"><code>POST /payments/{paymentId}/refunds</code></a> refunds the whole of a captured payment through its provider. It takes your <code>referenceId</code> for the refund, 1 to 40 characters, unique in your shop: sent again, it answers the same refund, which is never sent to the provider twice. The refund is a record of its own, <code>pending</code> until its provider settles it, then <code>succeeded</code>, or <code>failed</code> where its provider refused it or gave it back, with <code>failureReason</code>; <code>GET …/refunds</code> lists a payment's. The payment stays <code>captured</code>: its <code>refundedAmount</code> tells what went back, <code>readyForFulfillment</code> turns false, and an event tells of each change.</p>
+          <p>A shop's key refunds only where its shop's <strong>Refund payments</strong> scope is on, off by default, and within the daily limits a person sets on the shop: one above them is <code>awaitingApproval</code> (<code>202</code>) until a person approves or rejects it in the console. A payment that is not captured, is refunded already, or has a refund waiting or on its way is refused (<code>409</code>). A refund is refused too where its provider can't refund through PaymentHood, and past the app's daily cap of refunds, set in the console. A refund you made at the provider's own dashboard is recorded with <code>"recorded": true</code>: its provider is not called.</p>
+          <p>When a provider never shows a refund, the payment's <code>lastOperationResult</code> is <code>unknown</code> after an hour, and so is the refund's <code>status</code>. No refund of it is sent again until a person checks it at the provider and records it: a refund the provider was only slow to show would be paid twice.</p>
+          <p>A refund of part of a payment is made at the provider. When the provider tells PaymentHood of it, the payment's <code>refundedAmount</code> shows it, and an event tells of it.</p>
 
-          <h2 id="recheck">Recheck</h2>
-          <p>A payer may say they paid a payment that is <code>Failed</code>. <a href="/developer/api/v1/payments/#op-Payments_Recheck"><code>POST /payments/{paymentId}/recheck</code></a> asks its provider again, where the provider can be asked. If the provider shows it captured, the payment becomes <code>CapturedHold</code>, held for a person, and a webhook says so; otherwise the request is refused and the payment stays <code>Failed</code>.</p>
+          <h2 id="reconcile">Reconcile</h2>
+          <p><a href="/developer/api/v2/payments/#op-PaymentsV2_Reconcile"><code>POST /payments/{paymentId}/reconcile</code></a> reads the payment at its provider now and records what its provider says, starting nothing there (no capture, void or retry), and answers the payment as it is then. A payer may say they paid a payment that ended unpaid: where its provider can be asked and shows it captured, the payment becomes <code>captured</code>, held for review, and an event tells of it; otherwise it stays as it was. A payment no gateway took yet is answered as it is.</p>
 
           <h2 id="unhold">Releasing a held payment</h2>
-          <p>A <code>CapturedHold</code> payment is released by a person on the app's team, in the console, after seeing why it was held. It becomes <code>Captured</code>, and a webhook says so. A shop's key can't release one.</p>
+          <p>A payment held for review is released by a person on the app's team, in the console, after seeing why it was held, or by <a href="/developer/api/v2/payments/#op-PaymentsV2_ReleaseHold"><code>POST /payments/{paymentId}/release-hold</code></a> with a key whose shop's <strong>Release a held payment</strong> scope is on, off by default. Released, it is held no more, and an event tells of it. A payment its provider holds for its own review is released at the provider (<code>409</code>, <code>heldByProvider</code>).</p>
 
           <h2 id="customers">Customers and saved payment methods</h2>
-          <p>A customer is your <code>customerId</code>. A payment makes its customer when the app has none with that id, and otherwise updates the name, email and mobile number it sends. A customer may save payment methods, each charged through the gateway it was saved with:</p>
+          <p>A customer is your <code>customerId</code>, in your shop: another shop's customer of the same id is another customer. A payment makes its customer when your shop has none with that id, and otherwise updates the names, email and telephone it sends; <code>PATCH /customers/{customerId}</code> changes one, and makes one with <code>allowMissing=true</code>. A customer may save payment methods, each charged through the gateway it was saved with:</p>
           <ul>
-            <li><strong>At the checkout.</strong> Where the payer's provider can keep a card for later payments, the checkout offers to save it. A hosted-page request with <code>showPayRecurringInCheckout</code> false turns the offer off.</li>
-            <li><strong>In the customer's panel.</strong> <a href="/developer/api/v1/customers/#op-Customers_GetCustomerPanelLink"><code>GET /customers/{customerId}/panel-link</code></a> gives a link to PaymentHood's page where the customer adds and removes methods and chooses their default. The link expires soon after it's made: make it when the customer asks for it.</li>
+            <li><strong>At the checkout.</strong> Where the payer's provider can keep a method for later payments, the checkout offers to save it.</li>
+            <li><strong>On PaymentHood's page for their methods.</strong> <a href="/developer/api/v2/customers/#op-CustomersV2_CreatePaymentMethodSession"><code>POST /customers/{customerId}/payment-method-sessions</code></a> gives a link to PaymentHood's page where the customer adds a method without paying (<code>add</code>) or manages theirs (<code>manage</code>). The link lasts a day unless its <code>expireTime</code> says otherwise: make it when the customer asks for it.</li>
           </ul>
-          <p>The API lists a customer's methods (<code>GET /customers/{customerId}/payment-methods</code>), makes one the default of its type, and removes one. Leave <code>registerAutoPayment</code> false when you create a payment: a method is saved at the checkout's offer or in the panel.</p>
+          <p>The API lists a customer's methods (<code>GET /customers/{customerId}/payment-methods</code>), names one or makes it the default of its kind (<code>PATCH</code>), and removes one (<code>DELETE</code>). A method's mandate is the payer's consent to the charges you start: <code>GET /customers/{customerId}/mandates</code> lists them, and a method whose mandate was revoked is charged no more, while its payer still pays with it at the checkout.</p>
 
-          <h2 id="auto-payments">Auto-payments</h2>
-          <p><a href="/developer/api/v1/payments/#op-Payments_CreateByAutoPayment"><code>POST /payments/auto-payment</code></a> charges a saved method with nobody present, such as a subscription's next invoice. The method charged is the first the request names:</p>
+          <h2 id="saved-method-charges">Charging a saved method</h2>
+          <p><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a> with <code>savedPaymentMethod</code> charges a customer's saved method now, with nobody present, such as a subscription's next invoice. The method charged is:</p>
           <ol>
-            <li><code>paymentMethodProviderProfileId</code>: a method's registration with one gateway, from the method's <code>providerProfiles</code>;</li>
-            <li><code>paymentMethodId</code>: the method, through its active registration;</li>
-            <li><code>paymentMethodType</code>: the customer's default method of that type, with no fallback to another type;</li>
-            <li>none of them: the customer's default method.</li>
+            <li>the one its <code>paymentMethodId</code> names, from the customer's payment methods;</li>
+            <li>with a <code>type</code> instead, <code>card</code> or <code>bankAccount</code>, the customer's default method of that type, with no fallback to another type;</li>
+            <li>with neither, the customer's default method.</li>
           </ol>
-<pre class="code-block" tabindex="0"><code>POST https://api.paymenthood.com/api/apps/{appId}/payments/auto-payment
-Authorization: Bearer {key}
+<pre class="code-block" tabindex="0"><code>POST https://merchant-api.paymenthood.com/v2/apps/{appId}/payments
+Authorization: Bearer ph_live_…
 Content-Type: application/json
 
 {
   "referenceId": "invoice-2001",
-  "amount": 20.00,
-  "autoCapture": true,
-  "customerOrder": { "customer": { "customerId": "customer-42" } }
+  "amount": { "value": "20.00", "currency": "USD" },
+  "customer": { "customerId": "customer-42" },
+  "savedPaymentMethod": {}
 }</code></pre>
-          <p>The currency is the one of the gateway the method was saved through. The answer is the payment once its provider has answered: <code>Captured</code> (or <code>Authorized</code> with <code>autoCapture</code> false), <code>Failed</code> with the reason in <code>lastError</code>, or a state on the way for a provider that takes longer, such as a bank account's; the webhooks tell the rest. A request that can't make a payment at all is refused before one exists: a method that was removed or has no active registration, a customer with no default, a blocked customer.</p>
+          <p>The currency is the one of the gateway the method was saved through; another is refused (<code>409</code>, <code>currencyMismatch</code>) before any payment exists. The answer is the payment once its provider has answered: <code>captured</code> (or <code>authorized</code> with <code>captureMode</code> <code>manual</code>), <code>failed</code> with the reason in <code>failureReason</code>, or <code>pending</code> for a provider that takes longer, such as a bank account's; the events tell the rest. Sent again with its reference, it is answered, never charged twice. It takes no <code>profileIds</code>, <code>returnUrl</code> or <code>expireTime</code>. A request that can't make a payment at all is refused before one exists: a method that was removed, has no active registration or whose mandate was revoked, a customer with no default, a blocked customer.</p>
 
           <h2 id="times">Times</h2>
           <div class="table-responsive">
             <table class="table">
               <thead><tr><th scope="col">A payment that is</th><th scope="col">is, after</th></tr></thead>
               <tbody>
-                <tr><td><code>Created</code> and unpaid</td><td>closed as <code>Failed</code> an hour after its last change in a live app, 15 minutes in a sandbox app, or at its own <code>expirationTime</code> (at most 7 days ahead)</td></tr>
-                <tr><td><code>Authorized</code> and not captured</td><td>cancelled after 12 hours</td></tr>
-                <tr><td><code>Refunding</code> while its provider still shows it paid</td><td>given back its paid state after an hour</td></tr>
+                <tr><td><code>created</code> and unpaid</td><td><code>expired</code> an hour after its last change in a live app, 15 minutes in a sandbox app, or at its own <code>expireTime</code> (at most 7 days ahead)</td></tr>
+                <tr><td><code>authorized</code> and not captured</td><td><code>expired</code> after 12 hours, its authorization voided</td></tr>
+                <tr><td>being refunded while its provider still shows it paid</td><td>left with its refund's outcome <code>unknown</code> after an hour</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Before a payment closes, PaymentHood reads its provider once more, as its payer may have paid at the last moment.</p>
+          <p>Before a payment expires, PaymentHood reads its provider once more, as its payer may have paid at the last moment. A checkout session keeps no payment open: for a link its payer may open later, give the payment an <code>expireTime</code> as far ahead.</p>
 
         </article>
       </div>

@@ -6,7 +6,7 @@
   "art_alt": "De l'argent qui retourne de la boutique vers la carte du payeur",
   "how_title": "Comment rembourser",
   "how1_title": "Depuis votre boutique",
-  "how1_text": "Dans WooCommerce, remboursez la commande pour son montant total : un montant inférieur est refusé. Dans WHMCS, remboursez la facture, en saisissant là aussi le montant total : quel que soit le montant saisi, PaymentHood rembourse la totalité du paiement. VirtueMart, Phoca Cart et J2Commerce n'ont pas de bouton de remboursement : utilisez la console.",
+  "how1_text": "Dans WooCommerce ou WHMCS, remboursez la commande ou la facture pour son montant total : un montant inférieur est refusé. Votre boutique ne peut rembourser qu'une fois l'option <strong>Refund payments</strong> activée pour elle sur la page <strong>Shops</strong> de la console. VirtueMart, Phoca Cart et J2Commerce n'ont pas de bouton de remboursement : utilisez la console.",
   "how2_title": "Ou depuis la console",
   "how2_text": "Ouvrez <strong>Payments</strong>, le paiement, puis <strong>Refund</strong>. Votre application peut demander un code de double authentification.",
   "how3_title": "Attendre le prestataire",
@@ -14,10 +14,10 @@
   "trouble_title": "Quand un remboursement ne passe pas",
   "trouble_1": "<strong>Le prestataire l'a refusé.</strong> Le paiement repasse à l'état <strong>Captured</strong>, et son <strong>Last error</strong> indique pourquoi.",
   "trouble_2": "<strong>Le prestataire ne l'a pas confirmé dans l'heure.</strong> Le paiement revient à son état payé, sa dernière erreur indique que l'issue est inconnue, et <strong>Refund</strong> est masqué. Cherchez le remboursement dans le tableau de bord de votre prestataire ; une fois qu'il y figure, utilisez <strong>Mark as refund</strong>.",
-  "trouble_3": "<strong>Le prestataire ne peut pas rembourser via PaymentHood :</strong> Adyen, Amazon Payment Services, BitPay, CCBill, Fincra, Interswitch, J.P. Morgan, Klasha, Kuda, OxaPay, SnapScan et 2Checkout. Remboursez dans le tableau de bord du prestataire, puis utilisez <strong>Mark as refund</strong>. WooCommerce et WHMCS le marquent pour vous et précisent dans la note de la commande que c'est encore à vous d'envoyer l'argent.",
+  "trouble_3": "<strong>Le prestataire ne peut pas rembourser via PaymentHood :</strong> Adyen, Amazon Payment Services, BitPay, CCBill, Fincra, Interswitch, J.P. Morgan, Klasha, Kuda, OxaPay, SnapScan et 2Checkout. Remboursez dans le tableau de bord du prestataire, puis utilisez <strong>Mark as refund</strong> : la commande de votre boutique suit. WooCommerce et WHMCS vous le signalent lorsque vous y remboursez un tel paiement.",
   "trouble_4": "<strong>P2Flux :</strong> renvoyez les USDC depuis votre portefeuille, puis utilisez <strong>Mark as refund</strong>. Ne remboursez pas un paiement P2Flux avec <strong>Refund</strong> ni depuis votre boutique : il resterait à l'état <strong>Refunding</strong> et ne pourrait plus être marqué.",
   "know_title": "Bon à savoir",
-  "know_1": "<strong>App settings</strong>, <strong>Refund settings</strong>, <strong>Max refund count (daily)</strong> limite le nombre de remboursements possibles en 24 heures, une protection contre une erreur ou une clé volée. Il n'y a aucune limite tant que vous n'en fixez pas.",
+  "know_1": "Les remboursements lancés depuis votre boutique sont exécutés immédiatement tant qu'ils restent dans ses limites <strong>Refunds a day</strong> et <strong>Amounts a day</strong>, fixées sur la page <strong>Shops</strong> ; un remboursement qui les dépasse attend sur cette page, sous <strong>Refunds waiting for approval</strong>, jusqu'à ce qu'une personne l'approuve ; si aucune limite n'est fixée, tous attendent. Dans la console, <strong>App settings</strong>, <strong>Refund settings</strong>, <strong>Max refund count (daily)</strong> limite le nombre de remboursements par jour pour l'ensemble de l'application, une protection contre une erreur.",
   "know_2": "Le payeur récupère ce qu'il a payé, dans la devise de son paiement. Si votre prestataire a converti le montant pour votre versement, ce qui sort de votre solde peut légèrement différer.",
   "know_3": "La banque du payeur décide quand l'argent apparaît sur son relevé, souvent plusieurs jours plus tard."
 }
