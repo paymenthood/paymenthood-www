@@ -1,0 +1,72 @@
+{%- comment -%}
+  A page of the merchant API reference: one resource of one version, /developer/api/<version>/<resource>/, made by
+  _plugins/developer-api-pages.rb, which hands it page.api_version, page.api_page (its operations and types),
+  page.api_previous and page.api_next. English only, as every developer page. The words are
+  _data/developer/merchant_api_notes.yml; an operation is _includes/developer-api-op.html, a type
+  _includes/developer-api-type.html.
+{%- endcomment -%}
+{%- assign version = page.api_version -%}
+{%- assign entry = page.api_page -%}
+{% include header-secondary.html %}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/developer.css' | relative_url }}">
+
+<main id="main-content" class="prose-links">
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3">
+          {% include developer-nav.html %}
+        </div>
+        <article class="col-lg-9 doc-article">
+
+          <p class="dev-crumbs"><a href="/developer/api/">API reference</a> <span aria-hidden="true">›</span> {{ version.title }}{% if version.guide %} <span aria-hidden="true">·</span> <a href="{{ version.guide }}">How {{ version.title | downcase }} works</a>{% endif %}</p>
+          <p class="doc-lead">Every path below starts with <code>https://merchant-api.paymenthood.com{{ version.base }}</code>, and every request carries a shop's key, <code>Authorization: Bearer ph_live_…</code> (<code>ph_sandbox_…</code> in a sandbox app), made on the console's Shops page or by a store's connect. <a href="/developer/#errors">Errors</a> and <a href="/developer/#apps-and-keys">keys</a> are on the overview.</p>
+
+          <div class="table-responsive">
+            <table class="table dev-endpoints">
+              <thead><tr><th scope="col">Endpoint</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                {%- for op in entry.operations %}
+                <tr>
+                  <td><a class="dev-endpoint-link" href="#op-{{ op.id }}"><span class="dev-method dev-method--{{ op.method | downcase }}">{{ op.method }}</span> <code>{{ op.short_path }}</code></a></td>
+                  <td>{{ op.summary }}</td>
+                </tr>
+                {%- endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          {%- for op in entry.operations %}
+          {% include developer-api-op.html op=op %}
+          {%- endfor %}
+
+          <h2 id="types">Types</h2>
+          <p>A field marked <em>required</em> must be sent; a field that may be <em>null</em> may also be left out.</p>
+          <ul class="dev-toc">
+            {%- for type in entry.types %}
+            <li><a href="#type-{{ type.name }}"><code>{{ type.name }}</code></a></li>
+            {%- endfor %}
+          </ul>
+          {%- for type in entry.types %}
+          {% include developer-api-type.html type=type %}
+          {%- endfor %}
+
+          {%- if page.api_previous or page.api_next %}
+          <nav class="dev-pager" aria-label="{{ version.title }} pages">
+            {%- if page.api_previous %}
+            <a class="dev-pager-link" href="{{ page.api_previous.url }}"><span>Previous</span> {{ page.api_previous.title }}</a>
+            {%- endif %}
+            {%- if page.api_next %}
+            <a class="dev-pager-link dev-pager-link--next" href="{{ page.api_next.url }}"><span>Next</span> {{ page.api_next.title }}</a>
+            {%- endif %}
+          </nav>
+          {%- endif %}
+
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}

@@ -1,0 +1,39 @@
+# The merchant API reference's pages, one per resource, at /developer/api/<version slug>/<page slug>/: made by
+# _plugins/developer-api-pages.rb from _data/developer/merchant_api.json, each with its operations in the data's order
+# and every type they use. `tags` are the controllers whose operations a page shows: the part of an operation id
+# before "_" (PaymentsV2_Create is PaymentsV2). An operation that no page claims stops the build; add its controller
+# to a page here. A page with no operation in the data is not made. `base` is the path every operation of the version
+# starts with, left out of the endpoint lists. English only, as every developer page.
+- slug: v2
+  title: Version 2
+  base: /v2/apps/{appId}
+  guide: /developer/v2/
+  pages:
+    - slug: payments
+      title: Payments
+      tags: [PaymentsV2]
+    - slug: refunds
+      title: Refunds
+      tags: [RefundsV2]
+    - slug: checkout-sessions
+      title: Checkout sessions
+      tags: [CheckoutSessionsV2]
+    - slug: customers
+      title: Customers
+      tags: [CustomersV2]
+    - slug: payment-profiles
+      title: Payment profiles
+      tags: [PaymentProfilesV2]
+    - slug: app
+      title: App
+      tags: [AppsV2]
+- slug: v1
+  title: Version 1
+  base: /api/apps/{appId}
+  pages:
+    - slug: payments
+      title: Payments
+      tags: [Payments]
+    - slug: customers
+      title: Customers
+      tags: [Customers, External]

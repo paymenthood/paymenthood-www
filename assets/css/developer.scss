@@ -7,6 +7,31 @@
 // and notes its .info-box and .warning-box; tables are Bootstrap's .table. English only, as the pages are, so
 // nothing here is mirrored for a right-to-left page.
 
+// The blue banner under the site header (#pageHeader, _sass/theme/_overrides.scss), short on the developer pages: a
+// title and a line, not a marketing banner (owner, 2026-12-02). Its top padding keeps the title below the header bar
+// laid over it, whose box ends at 97px from 1200px, 90px from 992px and 81px below.
+#pageHeader {
+  min-height: 0;
+  padding: 122px 24px 30px;
+
+  h1 {
+    margin-bottom: .4rem !important;
+    font-size: 1.75rem !important;
+  }
+
+  > p {
+    width: 100%;
+    max-width: 720px;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  #pageHeader {
+    padding: 108px 20px 26px;
+  }
+}
+
 // a numbered step of the quick start
 .dev-step {
   display: inline-flex;
@@ -30,8 +55,10 @@
   border: 1px solid var(--gray-200);
   border-radius: 16px;
 
-  h3 {
+  // an operation's name, the box's first line
+  > h2:first-child {
     margin-top: 0;
+    font-size: 1.5rem;
   }
 }
 
@@ -104,6 +131,130 @@
   margin-bottom: 1.4rem;
   padding-left: 0;
   list-style: none;
+}
+
+// ── Reference pages (/developer/api/ and a page per resource, _plugins/developer-api-pages.rb) ─────────────────────
+// the line above a resource page's text: the reference, the version, and how that version works
+.doc-article .dev-crumbs {
+  margin-bottom: .6rem;
+  color: var(--blue-400);
+  font-size: .9rem;
+}
+
+// a list of endpoints: the method and the path, one link, beside what it does
+.dev-endpoints {
+  td:first-child {
+    width: 52%;
+  }
+}
+
+// The path is the link's text, underlined as a link in a table is (_doc-pages.scss); the method beside it is not.
+.doc-article .dev-endpoint-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+
+  code {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+  }
+}
+
+// on a phone, what an endpoint does goes under it, not into a squeezed column
+@media (max-width: 575px) {
+  .dev-endpoints {
+    thead {
+      display: none;
+    }
+
+    tr,
+    td,
+    td:first-child {
+      display: block;
+      width: auto;
+    }
+
+    td:first-child {
+      padding-bottom: 2px;
+      border-bottom: 0;
+    }
+
+    td + td {
+      padding-top: 2px;
+    }
+  }
+}
+
+// the previous and the next page of the same version, at the foot of a resource page
+.dev-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.dev-pager-link {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  text-decoration: none;
+
+  span {
+    color: var(--blue-400);
+    font-size: .8rem;
+    font-weight: 400;
+  }
+}
+
+.dev-pager-link--next {
+  margin-left: auto;
+  text-align: right;
+}
+
+// The menu opens, on a reference page, to the versions, their pages and the current page's endpoints: taller than a
+// screen, so beside the text it scrolls by itself under the header.
+.doc-nav .doc-nav-sub {
+  margin: 0 0 6px 10px;
+}
+
+.doc-nav .doc-nav-ops {
+  margin: 4px 0 8px 8px;
+  padding-left: 8px;
+  border-left: 2px solid var(--gray-200);
+
+  .doc-nav-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 8px;
+    font-size: .85rem;
+  }
+
+  .dev-method {
+    flex: none;
+    min-width: 50px;
+    padding: 1px 4px;
+    font-size: .66rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .doc-nav {
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+  }
+}
+
+// Above the text on a phone or a tablet, the menu keeps the pages but not the endpoints, which the page's own table
+// lists just below it.
+@media (max-width: 991px) {
+  .doc-nav .doc-nav-ops {
+    display: none;
+  }
 }
 
 // ── Dark theme ───────────────────────────────────────────────────────────────────────────────
