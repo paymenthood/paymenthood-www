@@ -121,22 +121,11 @@
   z-index: 16;
 }
 
-// ---- logo light/dark variants & sizing ----
-.logo-dark, .is-transparent:not(.has-fixed) .logo-light {
-  display: block;
-}
-
-.logo-light, .is-transparent:not(.has-fixed) .logo-dark {
-  display: none;
-}
-
-.logo img {
+// ---- the title's size ----
+// The title is an inline SVG (_includes/logo-lockup.html, colours in _logo.scss); its height grows to 65px on
+// desktop below, its width follows at 3:1.
+.logo .ph-logo-svg {
   height: 57px;
-  // The markup carries intrinsic width/height attributes (so the browser can
-  // reserve space and avoid layout shift). Height is driven by CSS here and
-  // grows to 65px on desktop below, so width must stay proportional — without
-  // this, the width attribute would be used verbatim and squash the logo.
-  width: auto;
   transition: all .4s;
 }
 
@@ -163,7 +152,7 @@
   .header-banner {
     min-height: 98px;
   }
-  .logo img {
+  .logo .ph-logo-svg {
     height: 65px;
   }
 }
@@ -214,7 +203,7 @@
 // Small phones (<=575px): the full-size 171px logo + CTA + hamburger do not fit
 // the bar. Scale the logo down so the row keeps its labels on one line.
 @media (max-width: 575px) {
-  .logo img {
+  .logo .ph-logo-svg {
     height: 44px;
   }
 
@@ -227,7 +216,7 @@
 // Very narrow phones (<=360px, e.g. iPhone SE): shrink one more step so the
 // logo + CTA + hamburger still share a single row.
 @media (max-width: 360px) {
-  .logo img {
+  .logo .ph-logo-svg {
     height: 36px;
   }
 

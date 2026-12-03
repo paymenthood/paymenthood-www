@@ -172,13 +172,14 @@
     }
 
     // ---- header -----------------------------------------------------------------------------
-    // The stuck header uses --gray-200 (now dark navy), so it needs the white logo.
-    .logo-dark {
-      display: none;
-    }
+    // The stuck header uses --gray-200 (now dark navy), so the title's navy parts, the hood among them, are white;
+    // "Hood!" stays green (_logo.scss).
+    .ph-logo-svg {
+      --ph-logo-ink: #fff;
 
-    .logo-light {
-      display: block;
+      .ph-logo-swoosh {
+        fill: #fff;
+      }
     }
 
     // Desktop dropdowns (the integrations mega menu keeps white tiles for its logos).

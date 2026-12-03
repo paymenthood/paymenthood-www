@@ -398,9 +398,8 @@
                     <div class="header-wrap">
                         <!-- Logo @s -->
                         <div class="header-logo logo animated" data-animate="fadeInDown" data-delay=".6">
-                            <a href="{{ ph_base }}/" class="logo-link">
-                                <img class="logo-dark" src="{{ '/assets/images/logos/logo.webp' | relative_url }}" srcset="{{ '/assets/images/logos/logo2x.webp' | relative_url }} 2x" width="171" height="57" alt="{{ tc.logo_alt }}">
-                                <img class="logo-light" src="{{ '/assets/images/logos/logo-full-white.webp' | relative_url }}" srcset="{{ '/assets/images/logos/logo-full-white2x.webp' | relative_url }} 2x" width="171" height="57" alt="{{ tc.logo_alt }}">
+                            <a href="{{ ph_base }}/" class="logo-link" aria-label="{{ tc.logo_alt }}">
+                                {% include logo-lockup.html id="header" %}
                             </a>
                         </div>
                         {%- comment -%}
