@@ -1,4 +1,4 @@
-*Effective: 2026-12-01.*
+*Effective: 2026-12-03.*
 
 **OmegaHood LLC** ("we", "us", or "our") is the controller of the data described in this policy. This policy applies to **PaymentHood**: the hosted service for accepting payments, with its console at **console.paymenthood.com**, its checkout pages, its APIs and plugins, the **PaymentHood ID** you sign in with at **id.paymenthood.com**, and our website at **www.paymenthood.com**. It is for the people who use them: whoever owns a PaymentHood account, whoever works in an account's team, and whoever visits our website.
 
@@ -10,9 +10,11 @@ We never sell your data, and PaymentHood shows no ads.
 
 - **Your PaymentHood ID** — your email address, the name you give (it is optional), and when the account was made. Your password is never stored as you type it: we keep only a scrambled form of it from which it cannot be read back. When you sign up with your email address, the account is made only once you finish from the link we email you.
 - **Sign-in with Google or Apple** — if you choose to sign in with Google or Apple, they tell us your email address, whether they have confirmed it, your name, and an identifier of your account with them, which we keep so that we recognise you the next time. Apple may give us a private relay address in place of your own, which forwards our emails to you. We get nothing else from those accounts, and never your password there. If they have not confirmed your email address, we email you a link to confirm it before you can sign in.
-- **Your account** — your licenses and the apps in them, the teams you are in and what you are in each, and what you put there: your business's name, your payment providers, your routing and fraud rules, your webhook addresses, and the branding of a Premium checkout. The keys to your payment providers are kept encrypted.
+- **Passkeys** — if you add a passkey to your PaymentHood ID, we keep its public key and identifier, the name you give it, when it was added and last used, a counter your device keeps with it, and what your device said about it when you added it, such as how it connects and whether it is backed up. Its private key never leaves your device, and the fingerprint, face or PIN your device checks never reaches us.
+- **Your account** — your projects and the apps in them, the teams you are in and what you are in each, and what you put there: your business's name, your payment providers, your routing and fraud rules, your webhook addresses, and the branding of a Premium checkout. The keys to your payment providers are kept encrypted.
+- **Two-factor authentication** — if you set up an authenticator app for an app of an account, we keep the secret it shares with us, which of its codes you used last, so that none is used twice, and the wrong codes a sign-in sends, to hold that sign-in back for a while after five in a row. If support resets it for you, we keep a one-time code for your next setup, only in scrambled form.
 - **Someone adds you to a team** — they type your email address, and we keep it so that you get into that account when you sign in with it.
-- **Premium** — the plan of each license that has it, and its payments and invoices.
+- **Premium** — the plan of each project that has it, and its payments and invoices.
 - **Your messages** — what you write to us, and our replies.
 - **Your device and connection** — your IP address and the details of each request, such as the page and the time, are used for a short while to deliver the pages and to protect accounts, for example to slow down or stop repeated sign-in attempts. Our service does not store them with your account.
 
@@ -36,9 +38,9 @@ Our website has no accounts of its own; it collects:
 ## How We Use Your Data
 
 - To create your account, sign you in, and keep you signed in.
-- To run your licenses as you set them: your payments, your payment providers, your checkout and your webhooks.
+- To run your projects as you set them: your payments, your payment providers, your checkout and your webhooks.
 - To let a team work together: the people of an account see who else is in it, and as what.
-- To send you the emails your account needs, such as the link to finish signing up or to choose a new password, and to write to you about your account when we need to. We send no newsletters or advertising from PaymentHood.
+- To send you the emails your account needs, such as the link to finish signing up or to choose a new password, or a notice when a passkey is added to your PaymentHood ID or removed from it, and to write to you about your account when we need to. We send no newsletters or advertising from PaymentHood.
 - To bill Premium.
 - To see how the console and the website are used, and to answer the messages you send us.
 - To protect accounts and the service from abuse.
@@ -53,7 +55,7 @@ Our website has no accounts of its own; it collects:
 
 ## Security
 
-Every page and connection is encrypted. Passwords are kept only in scrambled form, passwords that are too short or too widely used are refused, and the links we email stop working after a short time or once they are used. The keys to your payment providers are encrypted with keys of ours that are not kept with them, each merchant's data is kept apart from every other merchant's, and we never receive card numbers.
+Every page and connection is encrypted. Passwords are kept only in scrambled form, passwords that are too short or too widely used are refused, and the links we email stop working after a short time or once they are used. A passkey works only on the PaymentHood ID's own pages, and adding or removing one is confirmed with your password (or, for an account without one, a sign-in of the last few minutes) and told to you by email. Each two-factor code is taken once. The keys to your payment providers are encrypted with keys of ours that are not kept with them, each merchant's data is kept apart from every other merchant's, and we never receive card numbers.
 
 ## How Long We Keep Data
 
@@ -61,7 +63,7 @@ We keep your account until you ask us to delete it. Deleted data stays in our en
 
 ## Delete Your Account
 
-To delete your account, and your PaymentHood ID with it, write to us from its email address (see **Contact Us** below). If you own licenses, tell us what should become of them.
+To delete your account, and your PaymentHood ID with it, write to us from its email address (see **Contact Us** below). If you own projects, tell us what should become of them.
 
 ## Why We Process Data
 
