@@ -196,7 +196,6 @@ nav_active: security
                 <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.infrastructure_desc }}</p>
             </div>
             <div class="feature-grid animated" data-animate="fadeInUp" data-delay=".4">
-                <div class="feat-card"><div class="feat-card-icon blue">☁️</div><h3 class="h4">{{ t.infrastructure_heading }}</h3><p>{{ t.infrastructure_text }}</p></div>
                 <div class="feat-card"><div class="feat-card-icon green">🔁</div><h3 class="h4">{{ t.infrastructure_heading_2 }}</h3><p>{{ t.infrastructure_text_2 }}</p></div>
                 <div class="feat-card"><div class="feat-card-icon indigo">🧪</div><h3 class="h4">{{ t.infrastructure_heading_3 }}</h3><p>{{ t.infrastructure_text_3 }}</p></div>
             </div>
@@ -226,19 +225,16 @@ nav_active: security
                             <dt class="fact-label">{{ t.compliance_label_3 }}</dt>
                             <dd class="fact-value">{{ t.compliance_value_3 }}</dd>
                         </div>
-                        <div class="fact-row">
-                            <dt class="fact-label">{{ t.compliance_label_4 }}</dt>
-                            <dd class="fact-value">{{ t.compliance_value_4 }}</dd>
-                        </div>
                     </dl>
                     {%- comment -%}
                       Cards come from `certifications` in _data/trust_center.yml — see the
                       note there before adding one. The grid fills left to right as entries
-                      are added; nothing here is per-badge.
+                      are added; nothing here is per-badge, and with none the heading goes too.
                     {%- endcomment -%}
+                    {%- assign ph_tc = site.data.trust_center | i18n_data: 'trust_center' %}
+                    {%- if ph_tc.certifications.size > 0 %}
                     <h3 class="h5 fw-bold txt-blue-600 text-center mt-5 mb-4 animated" data-animate="fadeInUp" data-delay=".5">{{ t.compliance_heading }}</h3>
                     <div class="row g-4 justify-content-center">
-                        {%- assign ph_tc = site.data.trust_center | i18n_data: 'trust_center' %}
                         {%- for cert in ph_tc.certifications %}
                         <div class="col-sm-6 col-lg-4">
                             <div class="tc-cert animated" data-animate="fadeInUp" data-delay=".5">
@@ -259,6 +255,7 @@ nav_active: security
                         </div>
                         {%- endfor %}
                     </div>
+                    {%- endif %}
                     <p class="tc-fineprint animated" data-animate="fadeInUp" data-delay=".6">{% include copy.html s=t.compliance_text %}</p>
                 </div>
             </div>

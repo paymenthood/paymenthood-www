@@ -41,7 +41,7 @@ permalink: /trust-center/shared-responsibility/
         </div>
     </section>
 
-    <!-- 1. The three parties -->
+    <!-- 1. The two parties -->
     <section class="section bg-light" id="parties">
         <div class="container">
             <div class="section-head wide-sm text-center">
@@ -79,7 +79,6 @@ permalink: /trust-center/shared-responsibility/
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <div class="ssrm-legend animated" data-animate="fadeInUp" data-delay=".35">
-                        <span class="ssrm-key ssrm-key--azure">{{ t.ownership_label }}</span>
                         <span class="ssrm-key ssrm-key--paymenthood">{{ t.ownership_label_2 }}</span>
                         <span class="ssrm-key ssrm-key--shared">{{ t.ownership_label_3 }}</span>
                     </div>
@@ -90,8 +89,7 @@ permalink: /trust-center/shared-responsibility/
                             <span class="ssrm-domain-code">{{ d.code }}</span>
                             <span class="ssrm-domain-name">{{ d.name }}</span>
                             <span class="ssrm-domain-owner">
-                                {%- if d.owner == 'azure' -%}{{ t.owner_azure }}
-                                {%- elsif d.owner == 'shared' -%}{{ t.owner_shared }}
+                                {%- if d.owner == 'shared' -%}{{ t.owner_shared }}
                                 {%- else -%}{{ t.owner_paymenthood }}
                                 {%- endif -%}
                             </span>
@@ -99,7 +97,6 @@ permalink: /trust-center/shared-responsibility/
                         {% endfor %}
                     </ul>
 
-                    <p class="tc-fineprint animated" data-animate="fadeInUp" data-delay=".5">{{ t.ownership_text }}</p>
                 </div>
             </div>
         </div>

@@ -16,9 +16,9 @@
 # publicly verifiable — never when it is planned, in progress, or applied for.
 # `url` should point at the issuing body's own listing so a reviewer can confirm
 # it independently; omit it only if the issuer publishes no public record.
-certifications:
-  # description, url_label: copy in _data/i18n/en/trust_center.json (certifications.N.<field>)
-  - name: CSA STAR Level 1
-    logo: /assets/images/logos/csa-star-level1.png
-    logo_webp: /assets/images/logos/csa-star-level1.webp
-    url: https://cloudsecurityalliance.org/star/registry/omegahood-llc/services/paymenthood
+#
+# The CSA STAR Level 1 self-assessment, listed 2026-08-08, was withdrawn on 2026-12-03 (owner): an honest one would
+# publish internal detail, and a company PaymentHood's size answers a security questionnaire privately instead (the
+# compliance text's offer). Don't bring it back without asking.
+# description, url_label: copy in _data/i18n/en/trust_center.json (certifications.N.<field>)
+certifications: []
