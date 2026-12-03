@@ -17,6 +17,7 @@
 @use "theme/blocks";           // nk-block layout, cards/boxes, section heads
 @use "theme/plugin-pages";     // shared styles for integration plugin pages
 @use "theme/header";           // fixed site header & banner
+@use "theme/logo";             // the title in the header and footer: inline SVG text, its faces, its colours
 @use "theme/menu";             // navbar, dropdowns, mobile off-canvas nav
 @use "theme/sections";         // .section spacing system + decorative ovm shapes
 @use "theme/overrides";        // site-specific overrides (page header, home banner…)
@@ -25,6 +26,6 @@
 @use "theme/home-hero";       // home hero: its content kept clear of the header
 @use "theme/ai-banner";      // home banner that points vibe coders at /integrations/ai-builders/
 @use "theme/theme-switch";   // colour theme selector: header button, panel, mobile row
-@use "theme/a11y";          // focus, anchors, link underlines, reduced motion, the strip's pause button
+@use "theme/a11y";          // focus, anchors, link underlines, reduced motion
 @use "theme/languages";     // tracking switch, language selector, right-to-left rules RTLCSS cannot know
 @use "theme/dark";           // dark theme (html[data-theme=dark]); must stay LAST

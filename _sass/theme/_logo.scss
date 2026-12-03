@@ -1,0 +1,66 @@
+// The site's title in the header and the footer (_includes/logo-lockup.html): an inline SVG whose name and line are
+// text. Its two faces are Poppins Bold and Medium cut to the title's letters (about 1 KB each) and embedded here, so
+// the title draws with this stylesheet, never in a fallback font first and never late. Regenerate with:
+//   pyftsubset Poppins-Bold.ttf --text="PaymentHood!" --flavor=woff2 --layout-features=kern --no-hinting
+//   pyftsubset Poppins-Medium.ttf --text="All-in-one Checkout" --flavor=woff2 --layout-features=kern --no-hinting
+// then base64 each into its src below.
+@font-face {
+  font-family: "PaymentHood Logo";
+  src: url("data:font/woff2;base64,d09GMgABAAAAAAOsAA4AAAAABvwAAANYAAMCjwAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwwBmAAbBEICoY0hREBNgIkAzALGgAEIAWBNgcgG0oFUZQOyjKAHwmZmz6apRzaxeHSYpuILTtksVr8My3eI/h+v9+e8+4X4GISIRRCoYlXk0Sk07zhrZDiD53pEOHNf1720/qnsIbOTAEj7QI8rQdv9wwdhfwHBxg4py5aN9DEDXhk43laJD9ptwCLAjweD3g8VgAdsFLoBzve3FFLCGF2dnx9/39KoAJSCCNCYMywCmJ9MyQGaCjQtuHATaXRVW4dkVkHMo0TOeT5Ja/zBlXyORMAe/awuESMMEDtJ6ib3tmXhIMN9hqLxf+WnFKe1YCAXM7HWKSCRIMZygIzVBwDpuhRlpYEiJApV7kajW2bfSZH6TfYNedt27RkzlQIkYVoNY6q5iwAJgG/xB7VXd6rlw0I2yovpdbedJU9sOg5zkxUo37xMUy6ADBuCmxqXgBVUSVt5XgAVbWHZaBDKoWK6IQQoF8GBARVgcgZKRySy5FOhQJllECHDB0ukRwmpcrpVzOtzRd44JkluiGdWwzLZED+Eg49t0P/yihB5c5WA4qqKDjNDQnnR/CF5kq91n6vDHTc2i19bpQNXCmCQATVAFgDgo5DND0xGW2AyWlO74w+TsZTvcTEz+Fg9d79Y1ctV/w+bqBlAN79/IXfN27rbikSMvOqmdHRA8mp+fFX4kEYOZkRmXvkc5Qbmczgi0swbmd8ArejBBPPCf35fKE/jYoFcnlYAJWulcASf4vnCjYL0Qvo9pnzdjFuvXgUmFJJlkS1Yf5lN5KOdiwqulWENUXgEY+8fRWUN4AWRa5tq8SO/ChDBNIphhsOgCbiJnNNHzw9LYnC4Wcy++7ncDjgH6mivQLjVNNPEchsASeOyatMY/DBFLkLC+qMj191OxMd3Y2B7pF+00KJSCQUEwgCsbyPQEIAdVPToVklGRVPgieCB/HBiomK5/aHduC6d29sS+xN4/v0G11sm09mAASa/Pj6XxaSrsv+1RhpvmFwefIODK6b8/6e/N8aOikxEH0Jgt8rHFplEL/N6n/4k2r8ELeK8rWVLF7pPTZAsag4YOXO57WziRV62dT+CVSftNzSuNMpQdqxSlmUocwYmE19Y2xjmQlbLMCA7o+TIkK5ChUKlakmVK5EDhIffgj8sASKIRGOxfe9cz0fZtdcT5QptfYpIgAAAA==") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "PaymentHood Logo";
+  src: url("data:font/woff2;base64,d09GMgABAAAAAAQEAA4AAAAAB3AAAAOxAAMCjwAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwwBmAAfBEICoZ8hUcBNgIkA0ALIgAEIAWBOgcgG6QFUVRQ/gD8LMjJTlM6xSHY1qjEVKcLIda+6uROn4ev8hgP/7+W3vdnQjMlBEVAwuTUJqkDksCyikHoDQhX9ED783rVm8lSlcwkAyJ/YVbw3XWsXXSuQOV/OEC2II8PnFMX/Sjg4oPNLn6RyMSi2cPegDMs+hsw2k+QdMDZbRu2lBXsQ8+nh0ESJdAJkITQRQh0UegEYunyZha4yKFaTQ6cMQOOHuvIrN8LyO09qmjL87QpvqohnUk7gTWYGftlRiOhqmUZ/v6qrbU4XDFMYx74/y5Vbk0ICEhj6dcxTI6EDL1kAr3kTgJ9dJOpNcxki1RRUtMzsWqvSsxUx8ii7VtYq48+uOuOW2664Uo0xSxEVV1R3Tx3GLrjd+I4UItO/6SVhEAuy4vvWZ8NCR5QH+DhUOa9fLr16pUrO7EKY6kvOLt5P1q3FefbiplKRVNraznbPrO8VSlm2tpiuL29fJMB7Sc0VdrI4pd+nTqxh5a7Z222tZXpuGNbO4/QkoqsuXGkoqZMj9rLB++o9sbQ69r9NrblbjWdt4s2dpS8XVJXXwbZ/OxWTdNEb6031x7DlC+UwvXAiiglQKxITW/KU7lb3K98yTKtf8vATvCIuFdbiTlbPdjlUfrlHvbHtgbaBmidGw2xdS+aGvEyRUk+1dKsbThWhvtiC90xjnMjI6ptAXNfr+edbQtVcGjW5iPrXm0uLKzkigQCrriysLlotdtHNms3Ej1VNYNczmHDLyKg2jf7lM7ikhUFrQWLPWdq+NbMmqRbkV2V5W31tvz4+trIxCo+ieEFcC8N9aIKKqexiaisJjmsGOoplSvWVlVD9o0REeMhIaMPLwoZ3omj4qD/5tdvF+fp9dfTH3y/9eryT12DhtHFUd1tSwar6gY5XG3DHAQxUFU/xOHUD2I+IknREJfMKC5JJrE/mXNkSbHPjo8HfIWylidgKb1wOT6Npsfl4z5pUclQHhuHupq1lTUy1IvKqeym+R6UyyKJ7uWVg9dlfBJ07TAM1R+xgLYaV9GQpYuH/tRePdC1+Ft9mX2G1meXXwJaX/Uv+/fp38uG73kOUC+BYJPGGu5kEL+29d8ymm7xtf6V+M0z0j0+6ZcpySghWXTvvBp/m528cWCZL5ZGYj8UQ/zSuPy4b6hAN5d4aOIyRzCnVTUWw0TeIAzC1iddDNJnZpgwnefFahXp24tgZWOjZ4GEW0dNRa+dGYOaVjsTOUqWKaaZbpqFVmGphSsag5YyfDyJEdaqp8sEAAA=") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+// 3:1, the logo files' proportions; each place sets the height (the header's by breakpoint, _header.scss).
+.ph-logo-svg {
+  display: block;
+  width: auto;
+  height: 57px;
+  aspect-ratio: 3 / 1;
+  overflow: visible;
+
+  text {
+    font-family: "PaymentHood Logo", Poppins, Roboto, sans-serif;
+    font-kerning: normal;
+  }
+}
+
+.ph-logo-name {
+  font-weight: 700;
+}
+
+.ph-logo-line {
+  font-weight: 500;
+}
+
+// The colours: navy hood, "Payment" and line, green "Hood!", the swoosh's own navy-to-green gradient (its fill
+// attribute). The white version turns the navy parts and the swoosh white; "Hood!" stays green in every state (owner,
+// 2026-12-03: "Hood! should be green", then the hood navy on light grounds and white on dark ones).
+.ph-logo-hood,
+.ph-logo-pay,
+.ph-logo-line {
+  fill: var(--ph-logo-ink, #15185f);
+}
+
+.ph-logo-hd {
+  fill: #26ae74;
+}
+
+// White over the banner (the header before it sticks) and in the footer; the dark theme's rule is in _dark.scss.
+.is-transparent:not(.has-fixed) .ph-logo-svg,
+.wgs-logo .ph-logo-svg {
+  --ph-logo-ink: #fff;
+
+  .ph-logo-swoosh {
+    fill: #fff;
+  }
+}

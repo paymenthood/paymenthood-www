@@ -1,0 +1,17 @@
+{%- comment -%}
+  The site's title: the hood, "PaymentHood!", "All-in-one Checkout" and the swoosh, as the logo files draw them
+  (assets/images/logos/logo.png, the 600x200 master), but as markup: an inline SVG in the master's own coordinates
+  whose name and line are real text, crisp at every size and screen. Its colours are CSS (_sass/theme/_logo.scss):
+  navy with a green "Hood!", or white with a green "Hood!" over the banner, in the footer and in the dark theme.
+  The text sets Poppins Bold and Medium, cut to these letters and embedded in style.css; the positions come from the
+  font's metrics and the master's letters (the "P" 74.96px, the rest 55.16px with -1.45px spacing; the line 37.7px
+  with 1.98px). English in every language, as a logo; direction="ltr" keeps a right-to-left page from turning it.
+  include.id makes the swoosh's gradient id unique on a page that shows the title twice.
+{%- endcomment -%}
+<svg class="ph-logo-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" dir="ltr" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="ph-logo-grad-{{ include.id }}" x1="181.5" y1="0" x2="563.5" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#15185f"/><stop offset="1" stop-color="#26ae74"/></linearGradient></defs>
+    <path class="ph-logo-hood" transform="translate(10 20) scale(0.291333)" d="M256.25 0 388.4 91.2 512.5 380.7 272.8 549.2 272.8 429.8 388.25 339 358.1 214.7 256.25 138.3 154.4 214.7 124.25 339 239.7 429.8 239.7 549.2 0 380.7 124.1 91.2Z"/>
+    <text class="ph-logo-name" direction="ltr" y="84" font-size="55.16" letter-spacing="-1.45"><tspan class="ph-logo-pay" x="170.58" font-size="74.96">P</tspan><tspan class="ph-logo-pay" x="216.35">ayment</tspan><tspan class="ph-logo-hd">Hood!</tspan></text>
+    <text class="ph-logo-line" direction="ltr" x="174.4" y="138" font-size="37.7" letter-spacing="1.98">All-in-one Checkout</text>
+    <path class="ph-logo-swoosh" fill="url(#ph-logo-grad-{{ include.id }})" d="M181.5 173.04 C308.83 149.74 436.17 150.02 563.5 172.82 L563.5 174.33 C436.17 158.22 308.83 158.59 181.5 174.47Z"/>
+</svg>
