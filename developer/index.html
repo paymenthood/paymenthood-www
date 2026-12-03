@@ -23,45 +23,52 @@ description: Build PaymentHood into your own shop or app with the merchant API, 
 
           <h2 id="merchant-api">What the merchant API is for</h2>
           <p class="doc-lead">Your server talks to one API, PaymentHood's merchant API, and PaymentHood talks to the payment providers you connect in its console.</p>
-          <p>Your server creates a payment and sends the payer to PaymentHood's hosted payment page. There the payer chooses a method and pays at the provider. When the payment changes, PaymentHood posts a signed webhook to your server, and your server reads the payment back to learn where it stands. Your server never handles the payer's card details.</p>
-          <p>The merchant API is at <code>https://api.paymenthood.com</code>. It covers what a shop needs while it sells:</p>
+          <p>Your server creates a payment, makes a checkout session for it, and sends the payer to the session's link, PaymentHood's hosted payment page. There the payer chooses a method and pays at the provider. When the payment changes, PaymentHood posts a signed event to your shop's events address, and your server reads the payment back to learn where it stands. Your server never handles the payer's card details.</p>
+          <p>The merchant API is at <code>https://merchant-api.paymenthood.com</code>. It covers what a shop needs while it sells:</p>
           <ul>
-            <li>payments: create one, read it, capture, cancel, refund it, or ask its provider about it again;</li>
-            <li>customers and the payment methods they saved, and charging a saved method with nobody present (an auto-payment).</li>
+            <li>payments: create one, send its payer to pay, read and list them, capture, cancel, refund, release one held for review, or read one at its provider again;</li>
+            <li>customers, the payment methods they saved and their mandates, and charging a saved method with nobody present, such as a renewal.</li>
           </ul>
-          <p>Setting the app up is done in the console, at <code>console.paymenthood.com</code>: its gateways (a provider account and its settings, which the API calls a payment profile), its fraud policies, its team and its webhook address. The <a href="/integrations/">plugins for WooCommerce, WHMCS, VirtueMart, Phoca Cart and J2Commerce</a> are clients of this same API.</p>
+          <p>Setting the app up is done in the console, at <code>console.paymenthood.com</code>: its gateways (a provider account and its settings, which the API calls a payment profile), its fraud policies, its team, and its shops with their keys and events addresses. The <a href="/integrations/">plugins for WooCommerce, WHMCS, VirtueMart, Phoca Cart and J2Commerce</a> are clients of this same API.</p>
 
           <h2 id="apps-and-keys">Apps and keys</h2>
-          <p>In the console you make a <strong>project</strong>, and a project has two apps: a <strong>sandbox app</strong> and a <strong>live app</strong>. Each app has its own id, keys, gateways, customers, payments and webhook signing secret. Every path of the API names the app, <code>/api/apps/{appId}/...</code>, and every request carries a key of that app:</p>
-<pre class="code-block" tabindex="0"><code>Authorization: Bearer &lt;the app's key&gt;</code></pre>
-          <p>A shop's key belongs to a bot with the <strong>Bot</strong> role. It may create, read, capture, cancel and refund payments, and read and change customers and their saved methods. Of the app's settings it may change only the app's webhook address and the Authorization header its webhooks carry, and it may not change a customer's fraud settings (blocking a customer, choosing their fraud policy): those are a person's, in the console, and a key is refused them with <code>403</code>. A key is not refreshed: it works until it is reset or its bot is removed.</p>
+          <p>In the console you make a <strong>project</strong>, and a project has two apps: a <strong>sandbox app</strong> and a <strong>live app</strong>. Each app has its own id, keys, gateways, customers and payments. Every path of the API names the app, <code>/v2/apps/{appId}/...</code>, and every request carries a key of one of its shops:</p>
+<pre class="code-block" tabindex="0"><code>Authorization: Bearer ph_live_…</code></pre>
+          <h3 id="shops">Shops</h3>
+          <p>An app serves the <strong>shops</strong> of one business: two stores, or a store and its successor. Each shop has its own keys, payments, customers, events address with its header, and signing secret; the gateways, the checkout page, the fraud policies and the team are the app's, for every shop. An app starts with one shop, <strong>Default</strong>, and the console's <strong>Shops</strong> page adds more.</p>
+          <p>A key belongs to one shop. It sees and acts on its own shop's payments and customers alone: another shop's payment or customer answers <code>404</code> to it. A <code>referenceId</code> and a <code>customerId</code> are unique in their shop, so two shops' order 1001 or customer 123 never meet.</p>
+          <p>Within its shop's scopes, below, a key may create, read, capture, cancel and refund payments, release one held for review, and read and change customers and their saved methods. Of the app's settings it may change only its shop's event subscription: the events address and the Authorization header sent there. A customer's fraud settings (blocking a customer, choosing their fraud policy) are a person's, in the console, unless the shop's scopes give them to its keys. A key is refused what it may not do with <code>403</code>. A key is not refreshed: it works until it is revoked or retired.</p>
 
           <h3 id="key-in-the-console">A key from the console</h3>
-          <p>Open the app in the console, then <strong>Team</strong> and <strong>New API key</strong>. Name it, choose the <strong>Bot</strong> role, and copy the value the console shows, <code>Bearer</code> and the key. It is shown once. If the app asks its people for two-factor codes, the console asks for one first.</p>
+          <p>Open the app in the console, then <strong>Shops</strong>, and the <strong>Keys</strong> button of the shop the key is for, and <strong>New key</strong>. Copy the key the console shows: it is shown once, as PaymentHood keeps only its hash. If the app asks its people for two-factor codes, the console asks for one first. A key looks like <code>ph_live_…</code> in a live app and <code>ph_sandbox_…</code> in a sandbox app, and it ends in a checksum, so a mistyped key is refused at once and a secret scanner recognizes a leaked one.</p>
+          <p>A shop keeps two working keys: a new one retires the oldest, so a store moves to a new key with no gap. A key revoked on the same page stops working at its next request. Send a key in the <code>Authorization</code> header only; one in an address is refused. After many wrong keys, an address is refused for a minute, right keys too.</p>
+          <p>The shop's <strong>Edit</strong> dialog sets what its keys may do, its <strong>scopes</strong>: read, make, capture and cancel payments, check one again at its provider, read and change customers, read the gateways, set the webhook and read the app's settings, all on by default; refunds, releasing a held payment and a buyer's fraud settings, off until a person turns them on. A request a key's scopes leave out answers <code>403</code>, whatever its role allows. The same dialog may list the addresses a shop's keys come from, as <code>203.0.113.7</code> or <code>203.0.113.0/24</code>; a key from another address is refused.</p>
+          <p>The <strong>Team</strong> page's API keys are not keys of the merchant API: it refuses them, as it refuses a person's sign-in (<code>403</code>).</p>
 
           <h3 id="connect">Keys and secrets by connecting a store</h3>
-          <p>A store's software can get its keys the way the plugins do: the store's admin connects it to one of their projects, and the store gets a key and the webhook signing secret of both its apps in one step.</p>
+          <p>A store's software can get its keys the way the plugins do: the store's admin connects it to one of their projects and one of its shops, and the store gets a key and the webhook signing secret of that shop in both apps in one step.</p>
           <ol>
             <li>The store makes a secret, the code verifier, and keeps it. Its challenge is the SHA-256 of the verifier in base64url, without padding (43 characters).</li>
-            <li>The store sends its admin's browser to <code>https://console.paymenthood.com/connect?returnUrl=…&amp;codeChallenge=…</code>. The return address is the store's own, over <code>https</code>.</li>
-            <li>The admin signs in, sees the store's address, chooses one of their projects (or makes one) and confirms. The browser comes back to the return address with <code>projectId</code> and <code>authorizationCode</code> added, or with <code>error=access_denied</code> when the admin cancelled.</li>
+            <li>The store sends its admin's browser to <code>https://console.paymenthood.com/connect?returnUrl=…&amp;codeChallenge=…&amp;apiVersion=2</code>. The return address is the store's own, over <code>https</code>; <code>apiVersion=2</code> names the version of the merchant API the store calls, and every connect names it.</li>
+            <li>The admin signs in, sees the store's address, chooses one of their projects (or makes one) and the shop the store is, an existing one or a new one, and confirms. A store that connects again finds its own shop chosen. The browser comes back to the return address with <code>projectId</code> and <code>authorizationCode</code> added, or with <code>error=access_denied</code> when the admin cancelled.</li>
             <li>Within a minute, the store's server sends the code and the verifier:</li>
           </ol>
-<pre class="code-block" tabindex="0"><code>POST https://appapi.paymenthood.com/api/projects/{projectId}/connections
+<pre class="code-block" tabindex="0"><code>POST https://console-api.paymenthood.com/api/projects/{projectId}/connections
 Authorization: Bearer {authorizationCode}
 Content-Type: application/json
 
-{ "codeVerifier": "the verifier the store kept" }</code></pre>
+{ "codeVerifier": "the verifier the store kept", "apiVersion": 2 }</code></pre>
           <p>The answer is the project and its two apps:</p>
 <pre class="code-block" tabindex="0"><code>{
   "projectId": "…",
   "projectName": "…",
   "apps": [
-    { "isSandbox": true,  "appId": "…", "authorizationCode": "the app's key", "webhookSigningSecret": "whsec_…" },
-    { "isSandbox": false, "appId": "…", "authorizationCode": "the app's key", "webhookSigningSecret": "whsec_…" }
+    { "isSandbox": true,  "appId": "…", "shopId": "…", "apiKey": "ph_sandbox_…", "authorizationCode": "ph_sandbox_…", "webhookSigningSecret": "whsec_…" },
+    { "isSandbox": false, "appId": "…", "shopId": "…", "apiKey": "ph_live_…", "authorizationCode": "ph_live_…", "webhookSigningSecret": "whsec_…" }
   ]
 }</code></pre>
-          <p>Each <code>authorizationCode</code> of an app is a new key of that app, sent as <code>Authorization: Bearer</code>. Every connect makes new keys; an app keeps its two newest connection keys, for a store and a copy of it, and older ones stop working. The code works only with the verifier whose challenge it was made for, so a code read on its way through the browser connects no one.</p>
+          <p>Each <code>apiKey</code> is a new key of the shop in that app, as one made on the Shops page, sent as <code>Authorization: Bearer</code>, and <code>shopId</code> names the shop; <code>authorizationCode</code> repeats it. Every connect makes new keys, and a shop keeps its two newest, for a store and a copy of it; older ones stop working, and another shop's keys are never touched. The connect address and the exchange both name <code>apiVersion</code> 2: one that names none, as an outdated plugin's, is refused (<code>400</code>), and the store connects again once its plugin is updated. The code works once, and only with the verifier whose challenge it was made for, so a code read on its way through the browser connects no one.</p>
+          <p>With each app's key, the store then sets its shop's events address in that app, as <a href="/developer/v2/#events">Version 2</a> shows; each event is signed with the <code>webhookSigningSecret</code> of its app.</p>
 
           <h2 id="sandbox-and-live">Sandbox and live</h2>
           <p>Both apps use the same address; the app id and its key decide which one a request is for.</p>
@@ -70,44 +77,49 @@ Content-Type: application/json
               <thead><tr><th scope="col"></th><th scope="col">Sandbox app</th><th scope="col">Live app</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Gateways</th><td>Providers' sandbox accounts. A new sandbox app has a <strong>Test Provider</strong> gateway in USD, whose page has an Approve and a Decline button, so a first payment needs no provider account.</td><td>Your providers' live accounts.</td></tr>
-                <tr><th scope="row">An unpaid payment closes</th><td>15 minutes after its last change</td><td>an hour after its last change</td></tr>
-                <tr><th scope="row">A webhook not delivered is given up</th><td>15 minutes after it was queued</td><td>after its eight attempts, some 28 hours</td></tr>
+                <tr><th scope="row">An unpaid payment expires</th><td>15 minutes after its last change</td><td>an hour after its last change</td></tr>
+                <tr><th scope="row">An event not delivered is given up</th><td>15 minutes after it was queued</td><td>after its eight attempts, some 28 hours</td></tr>
               </tbody>
             </table>
           </div>
-          <p>A payment's own <code>expirationTime</code>, up to 7 days ahead, takes the place of the closing time in both.</p>
+          <p>A payment's own <code>expireTime</code>, up to 7 days ahead, takes the place of that time in both.</p>
 
           <h2 id="errors">Errors</h2>
-          <p>A request PaymentHood takes answers <code>200</code>, or <code>201</code> for one that makes something. One it refuses answers:</p>
+          <p>A request PaymentHood takes answers <code>200</code>, or <code>201</code> for one that makes something (<code>202</code> for a refund that waits for a person's approval, <code>204</code> for a removal). One it refuses answers:</p>
           <div class="table-responsive">
             <table class="table">
               <thead><tr><th scope="col">Status</th><th scope="col">When</th></tr></thead>
               <tbody>
-                <tr><td><code>401</code></td><td>No key, or one that is not valid.</td></tr>
-                <tr><td><code>403</code></td><td>The key may not do this: another app's, or an action that is a person's.</td></tr>
-                <tr><td><code>404</code></td><td>What the path names is not there.</td></tr>
-                <tr><td><code>409</code></td><td>A customer id the app already has.</td></tr>
-                <tr><td><code>400</code></td><td>Any other refusal: a field that is not valid, a payment in a state that does not allow the action, a reference already used.</td></tr>
+                <tr><td><code>400</code></td><td>A request PaymentHood refuses: a body or a parameter that is not valid, a field the API does not know included (<code>invalidRequest</code>), an app whose project is unpaid or closed (<code>appInactive</code>), a currency no gateway of the app takes (<code>invalidPaymentProfile</code>).</td></tr>
+                <tr><td><code>401</code></td><td>No key, or one that is not valid (<code>unauthenticated</code>).</td></tr>
+                <tr><td><code>403</code></td><td>The key may not do this: its shop's scopes leave it out, or it is not a shop's key (<code>forbidden</code>).</td></tr>
+                <tr><td><code>404</code></td><td>What the path names is not there, or is another shop's.</td></tr>
+                <tr><td><code>409</code></td><td>A conflict with what exists: a reference used with other input (<code>referenceConflict</code>), a payment whose status does not take the action, as a captured one canceled.</td></tr>
+                <tr><td><code>412</code></td><td>The payment changed since the read whose <code>ETag</code> was sent as <code>If-Match</code> (<code>revisionMismatch</code>).</td></tr>
+                <tr><td><code>500</code></td><td>A fault of PaymentHood's (<code>internalError</code>), with no detail of its cause: send its <code>traceId</code> to support.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>The body of a refusal names it:</p>
+          <p>The body of a refusal is a problem (RFC 9457), <code>application/problem+json</code>:</p>
 <pre class="code-block" tabindex="0"><code>{
-  "TypeName": "InvalidPaymentStateException",
-  "TypeFullName": "PaymentHood.Services.Exceptions.InvalidPaymentStateException",
-  "Message": "Payment state is: Created",
-  "Data": {},
-  "InnerMessage": null
+  "type": "https://paymenthood.com/developer/v2/#errors",
+  "title": "In conflict with what exists",
+  "status": 409,
+  "detail": "The payment is no more open to pay: it has ended or is paid.",
+  "instance": "/v2/apps/…/payments/06ABQ3Z1M8K2XRWD/checkout-sessions",
+  "code": "paymentNotOpen",
+  "traceId": "00-…"
 }</code></pre>
-          <p>Branch on the status and <code>TypeName</code>; <code>Message</code> is for your logs. A payment the payer's bank declines, or that the app's fraud policy refuses, is not an error: the payment exists, its <code>paymentState</code> is <code>Failed</code> and <code>lastError</code> says why.</p>
+          <p>Branch on <code>status</code> and <code>code</code>; <code>detail</code> is for your logs. A payment the payer's bank declines, or that the app's fraud policy refuses, is not an error: the payment exists, it has ended unpaid, and its <code>failureReason</code> says why.</p>
 
           <h2 id="next">Where to go next</h2>
           <ul>
             <li><a href="/developer/quickstart/">Quick start</a>: from an account to a first paid sandbox payment.</li>
-            <li><a href="/developer/payments/">Payments</a>: a payment's states, capture, cancel, refund, saved methods and auto-payments.</li>
-            <li><a href="/developer/webhooks/signing/">Webhook signing</a>: what PaymentHood posts to your server, and how it is signed.</li>
+            <li><a href="/developer/payments/">Payments</a>: a payment's statuses, its checkout link, capture, cancel, refunds, saved methods and their charges.</li>
+            <li><a href="/developer/v2/">API version 2</a>: a shop's key, payments made once by their reference, the payer's checkout link, and errors as problem details.</li>
+            <li><a href="/developer/webhooks/signing/">Webhook signing</a>: the event PaymentHood posts to your server, and how it is signed.</li>
             <li><a href="/developer/webhooks/verification-samples/">Verification samples</a>: the check in PHP, Node.js, Python and C#.</li>
-            <li><a href="/developer/api/">API reference</a>: every operation and type. The API also serves its OpenAPI document at <code>https://api.paymenthood.com/openapi/v1.json</code>.</li>
+            <li><a href="/developer/api/">API reference</a>: every operation and type. The API also serves its OpenAPI document at <code>https://merchant-api.paymenthood.com/openapi/v1.json</code>, a name of the document's own: it describes version 2.</li>
           </ul>
 
         </article>

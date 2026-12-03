@@ -4,7 +4,7 @@
     "meta_title": "WooCommerce Payment Gateway Plugin",
     "meta_description": "Accept one-time payments on your WordPress store with WooCommerce.",
     "product.requires": "WordPress 6.0 or later, WooCommerce 8.0 or later, PHP 8.0 or later",
-    "product.refunds": "The full amount, from the Refund button on the order. Where the provider can't refund, PaymentHood marks the payment refunded, and the order notes that you repay the customer yourself.",
+    "product.refunds": "The full amount, from the Refund button on the order, once <strong>Refund payments</strong> is on for the store's shop in PaymentHood. Within the shop's daily refund limits it goes at once; above them it waits for your approval on the <strong>Shops</strong> page, and the order follows. Where the provider can't refund, refund there and use <strong>Mark as refund</strong> in the console.",
     "product.native": "Classic and block checkout, and HPOS order storage. An order waits on hold while the customer pays, then shows its PaymentHood payment ID and the provider's fee."
   }
 }

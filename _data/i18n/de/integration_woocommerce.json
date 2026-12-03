@@ -2,6 +2,6 @@
   "meta_title": "Payment-Gateway-Plugin für WooCommerce",
   "meta_description": "Akzeptieren Sie Einmalzahlungen in Ihrem WordPress-Shop mit WooCommerce.",
   "product.requires": "WordPress 6.0 oder neuer, WooCommerce 8.0 oder neuer, PHP 8.0 oder neuer",
-  "product.refunds": "Der volle Betrag, über die Schaltfläche zum Erstatten in der Bestellung. Kann der Anbieter nicht erstatten, markiert PaymentHood die Zahlung als erstattet, und eine Notiz an der Bestellung hält fest, dass Sie dem Kunden das Geld selbst zurückzahlen.",
+  "product.refunds": "Der volle Betrag, über die Schaltfläche zum Erstatten in der Bestellung, sobald <strong>Refund payments</strong> für den zugehörigen Shop in PaymentHood aktiviert ist. Innerhalb der täglichen Erstattungslimits des Shops wird die Rückerstattung sofort ausgeführt; darüber wartet sie auf der Seite <strong>Shops</strong> auf Ihre Freigabe, und die Bestellung zieht nach. Kann der Anbieter nicht erstatten, nehmen Sie die Rückerstattung direkt bei ihm vor und nutzen Sie dann <strong>Mark as refund</strong> in der Konsole.",
   "product.native": "Klassischer und blockbasierter Checkout sowie HPOS-Bestellspeicherung. Eine Bestellung steht in Wartestellung, solange der Kunde bezahlt, und zeigt danach ihre PaymentHood-Zahlungs-ID und die Gebühr des Anbieters."
 }

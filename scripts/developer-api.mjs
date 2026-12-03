@@ -17,13 +17,10 @@ const source = resolve(process.argv[2] ??
 const target = join(root, '_data', 'developer', 'merchant_api.json');
 const notesFile = join(root, '_data', 'developer', 'merchant_api_notes.yml');
 
-// Operations a shop does not call, left out of the reference; the page says why, from the notes' left_out.
-//   Authentication: a person's sign-in with an identity provider's ID token, which the console uses. A shop's key
-//   never expires and is never refreshed, so a shop has no use for any of them.
-//   Payments_Unhold: a person's release of a held payment. It takes the PaymentUnhold permission, which the Bot role
-//   of a shop's key does not have; the console's Unhold button calls it.
-const leftOutTags = new Set(['Authentication']);
-const leftOutOperations = new Set(['Payments_Unhold']);
+// Operations a shop does not call, left out of the reference; the page says why, from the notes' left_out. None
+// since GrayMint.Authorization 6.0.1, with which only the console API serves sign-in (2026-12-03).
+const leftOutTags = new Set();
+const leftOutOperations = new Set();
 
 // The order a reader looks for them in; an operation added later comes after these, in the document's order.
 const order = [
@@ -32,7 +29,11 @@ const order = [
   'Payments_Refund', 'Payments_Recheck',
   'Customers_Create', 'Customers_Get', 'Customers_List', 'Customers_UpdateCustomer', 'Customers_GetCustomerPanelLink',
   'Customers_GetCustomerPaymentMethods', 'Customers_GetCustomerPaymentMethod', 'External_GetCustomerPaymentMethodsEx',
-  'Customers_SetDefaultPaymentMethod', 'Customers_RemovePaymentMethod', 'Customers_RemoveAutoPayment'
+  'Customers_SetDefaultPaymentMethod', 'Customers_RemovePaymentMethod', 'Customers_RemoveAutoPayment',
+  'PaymentsV2_Create', 'PaymentsV2_Get', 'PaymentsV2_List', 'PaymentsV2_Capture', 'PaymentsV2_Cancel', 'PaymentsV2_ReleaseHold',
+  'PaymentsV2_Reconcile', 'RefundsV2_Create', 'RefundsV2_List', 'RefundsV2_Get', 'CheckoutSessionsV2_Create',
+  'CheckoutSessionsV2_Get',
+  'PaymentProfilesV2_List'
 ];
 
 const doc = JSON.parse(readFileSync(source, 'utf8').replace(/^﻿/, ''));
@@ -82,7 +83,8 @@ for (const [path, item] of Object.entries(doc.paths ?? {})) {
       continue;
     }
 
-    entry.group = path.includes('/customers') ? 'Customers' : 'Payments';
+    // version 2's operations, a shop's key's own contract, in a group of their own
+    entry.group = path.startsWith('/v2/') ? 'Version 2' : path.includes('/customers') ? 'Customers' : 'Payments';
     entry.params = (op.parameters ?? []).map(p => {
       const d = describe(p.schema);
       return {
@@ -126,7 +128,7 @@ writeFileSync(target, JSON.stringify({
   title: doc.info?.title ?? '',
   version: doc.info?.version ?? '',
   openapi: doc.openapi ?? '',
-  groups: ['Payments', 'Customers'].map(name => ({ name, operations: operations.filter(o => o.group === name) })),
+  groups: ['Payments', 'Customers', 'Version 2'].map(name => ({ name, operations: operations.filter(o => o.group === name) })),
   left_out: leftOut,
   types
 }, null, 2) + '\n');

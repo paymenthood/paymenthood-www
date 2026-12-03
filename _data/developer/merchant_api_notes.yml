@@ -14,167 +14,160 @@ params:
   customerId: Your id for the customer, the <code>customerId</code> its payments named.
   paymentMethodId: The saved payment method's id, from the customer's payment methods.
 
-# Why an operation of the document is not in the reference.
-left_out:
-  Authentication_GetCurrentUser: &auth A person's sign-in with an identity provider's ID token, as people sign in to the console. A shop's key is made once and is not refreshed, so a shop calls none of the sign-in operations.
-  Authentication_SignOutAll: *auth
-  Authentication_SignIn: *auth
-  Authentication_SignUp: *auth
-  Authentication_RefreshToken: *auth
-  Payments_Unhold: A person's release of a held payment (<code>CapturedHold</code>), which the console's Unhold button calls. It takes the <code>PaymentUnhold</code> permission, which the Bot role of a shop's key does not have, so a shop's key is refused.
-
 operations:
-  Payments_CreatePayment:
-    summary: Create a payment
+  PaymentsV2_Create:
+    summary: Create a payment (version 2)
     description: >-
-      Creates a payment for PaymentHood's hosted payment page and answers <code>201</code> with it: send the payer to
-      its <code>redirectUrl</code>. The <code>referenceId</code> makes it safe to send again: a request with a
-      <code>referenceId</code> the app already has creates nothing and answers with that payment, whatever its state.
-      The checkout offers what the app's fraud policy allows; to choose the gateways or the checkout's methods
-      yourself, use <a href="#op-Payments_CreateByHostedPage">the hosted-page request</a>.
-  Payments_CreateByHostedPage:
-    summary: Create a payment, with checkout options
+      Creates a payment with a shop's key and answers <code>201</code> with it, its address in <code>Location</code>.
+      Sent again with the same input under its <code>referenceId</code> (amount, currency, customer, capture mode,
+      gateways and order), it creates nothing and answers that payment with <code>200</code>; other input under a used
+      reference is refused, <code>409</code> with the code <code>referenceConflict</code>. A currency no gateway of the app
+      takes is refused, <code>400</code> <code>invalidPaymentProfile</code>, and so is any payment of an inactive app,
+      <code>400</code> <code>appInactive</code>. Your ids are taken exactly as sent. Creating a payment calls no provider: send the payer to a
+      <a href="#op-CheckoutSessionsV2_Create">checkout session</a>. <a href="/developer/v2/">Version 2</a> tells the rest.
+  PaymentsV2_Get:
+    summary: Read a payment (version 2)
     description: >-
-      Creates a payment for the hosted payment page, as <a href="#op-Payments_CreatePayment">Create a payment</a>
-      does, with three more choices: the gateways it offers (<code>paymentProfiles</code>), the checkout's methods
-      (<code>checkoutMethods</code>) and whether the checkout offers to save a card
-      (<code>showPayRecurringInCheckout</code>). A <code>referenceId</code> the app already has is refused with
-      <code>400</code> (<code>DuplicateReferenceIdException</code>): read that payment by its reference instead.
-      Answers <code>201</code> with the whole payment.
-  Payments_CreateByProviderHostedPage:
-    summary: Create a payment at one gateway's own page
-    description: >-
-      Creates a payment and at once makes its payment page at the provider of one gateway,
-      <code>paymentProfileId</code>, past PaymentHood's checkout. The gateway must be one whose provider has a page of
-      its own. Send the payer to the payment's <code>redirectUrl</code>: while the payment is open, PaymentHood's
-      checkout link sends its payer to the page the provider made. <code>intentData</code> carries the provider's own
-      data for its page, for a provider that gives any. A <code>referenceId</code> the app already has is refused, as
-      by the hosted-page request.
-  Payments_CreateByAutoPayment:
-    summary: Charge a saved payment method
-    description: >-
-      Charges a customer's saved payment method with nobody present, and answers with the payment once its provider
-      has answered: <code>Captured</code>, or <code>Authorized</code> when <code>autoCapture</code> is false, or
-      <code>Failed</code> with the reason in <code>lastError</code>, or a state on the way for a provider that takes longer. The method charged is the one the request names,
-      most specific first: <code>paymentMethodProviderProfileId</code>, else <code>paymentMethodId</code>, else the
-      customer's default of <code>paymentMethodType</code>, else the customer's default method. The currency is the
-      one of the gateway the method was saved through. A request that can't make a payment at all (no such method, a
-      removed one, a blocked customer) is refused before any payment exists.
-  Payments_Get:
-    summary: Get a payment
-    description: >-
-      The payment, read from PaymentHood. Read a payment back after every webhook and on the payer's return: its
-      <code>paymentState</code> here, not a webhook's body or a return address, is what you act on.
-  Payments_GetByReferenceId:
-    summary: Get a payment by your reference
-    description: >-
-      The payment whose <code>referenceId</code> is yours, as <a href="#op-Payments_Get">Get a payment</a> answers it.
-      Answers <code>404</code> when the app has none with it.
+      The payment as PaymentHood holds it, with no call to its provider. Its <code>revision</code>, which changes at
+      each change of the payment, is also the answer's <code>ETag</code>. Another shop's payment answers
+      <code>404</code>.
     params:
-      referenceId: Your reference, as the payment was created with it.
-  Payments_Capture:
-    summary: Capture an authorized payment
+      paymentId: The payment's id, a string of 16 characters, from the answer that created it.
+  PaymentsV2_List:
+    summary: List payments (version 2)
     description: >-
-      Takes the money of a payment created with <code>autoCapture</code> false, once it is
-      <code>Authorized</code>: the whole amount. Any other state is refused. The answer is
-      <code>Captured</code> when the provider took it, or <code>CapturedHold</code> when a check after the capture holds
-      it for a person. An authorization not captured within 12 hours is cancelled by PaymentHood.
-  Payments_Cancel:
-    summary: Cancel a payment
-    description: >-
-      Stops a payment that is not settled yet: one not paid yet (<code>Created</code>, <code>Authorized</code>,
-      ...). Where the provider holds an authorization, PaymentHood voids it; the payment ends <code>Failed</code>. A
-      payment its provider is still working on is left as it is, and the answer shows its state. A settled payment
-      (<code>Captured</code>, <code>CapturedHold</code>, <code>Failed</code>, <code>Disputed</code>,
-      <code>Refunded</code>) is refused: refund a paid one instead.
-  Payments_Refund:
-    summary: Refund a payment
-    description: >-
-      Refunds the whole of a paid payment (<code>Captured</code> or <code>CapturedHold</code>) through its provider.
-      The answer is <code>Refunded</code> when the provider completed the refund at once, else <code>Refunding</code>
-      until the provider shows it, and a webhook tells of <code>Refunded</code>. Refused for a payment not paid, one
-      whose earlier refund's outcome is unknown, one whose provider can't refund, and past the app's daily refund cap.
+      Your shop's payments, the most recently changed first, a page at a time; send an answer's
+      <code>nextPageToken</code> as <code>pageToken</code> for the next page. The list ends where an answer has no
+      <code>nextPageToken</code>: a page filtered by <code>failed</code>, <code>canceled</code> or <code>expired</code>
+      may hold fewer payments than its size, and still go on.
     params:
-      description: A note kept with the refund.
-      otpCode: A person's two-factor code, where the app asks its people for one. A shop's key sends none.
-  Payments_Recheck:
-    summary: Ask the provider about a failed payment again
+      referenceId: Payments of this reference, matched exactly.
+      orderId: Payments of this order, matched exactly.
+      customerId: Payments of this customer, your id of them, matched exactly.
+      status: Payments in this status, <code>created</code>, <code>pending</code>, <code>authorized</code>, <code>captured</code>, <code>failed</code>, <code>canceled</code> or <code>expired</code>.
+      updateTimeFrom: Payments changed at this time or later, RFC 3339 with its offset, for a store that missed events.
+      pageSize: Payments a page holds, 1 to 100; 25 when left out.
+      pageToken: The <code>nextPageToken</code> of the page before.
+  PaymentProfilesV2_List:
+    summary: List the gateways for a currency (version 2)
     description: >-
-      Reads a <code>Failed</code> payment from its provider again, for a payer who says they paid. If the provider
-      shows it captured, the payment becomes <code>CapturedHold</code>: paid after it was closed, held for a person to
-      release in the console. Refused for any other state, for a provider that can't be asked again, and when the
-      provider does not show the payment captured.
+      The app's active gateways (payment profiles) that take a payment in the currency, each with what it can do; their
+      <code>profileId</code>s may limit a payment to them.
+    params:
+      currency: The currency's ISO 4217 code, as <code>USD</code>.
+      amount: An amount, a decimal string such as <code>12.50</code>, checked as a payment's would be.
+  PaymentsV2_Capture:
+    summary: Capture a payment (version 2)
+    description: >-
+      Takes the money of an authorized payment of <code>manual</code> capture, and answers the payment. One captured
+      already is answered as it is, with no call to its provider. With <code>If-Match</code>, the <code>ETag</code> a
+      read answered, it is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since.
+  PaymentsV2_Cancel:
+    summary: Cancel a payment (version 2)
+    description: >-
+      Stops a payment not yet paid, or voids its authorization, and answers the payment. One ended already is answered as
+      it is; a captured one is refused (<code>409</code>): refund it. <code>If-Match</code> as for a capture.
+  PaymentsV2_ReleaseHold:
+    summary: Release a held payment (version 2)
+    description: >-
+      Releases a payment PaymentHood held for review. A key may only where its shop's scopes allow it, off by default; a
+      person passes the app's two-factor check where the app asks (<code>otpCode</code>). One not held is answered as it is;
+      one its provider holds is released there (<code>409</code>, <code>heldByProvider</code>).
+    params:
+      otpCode: A person's two-factor code, where the app asks for one.
+  PaymentsV2_Reconcile:
+    summary: Read a payment at its provider now (version 2)
+    description: >-
+      Reads the payment at its provider now and records what its provider says, starting nothing there (no capture,
+      void or retry), and answers it as it is then. A payment no gateway took yet is answered as it is.
+  RefundsV2_Create:
+    summary: Refund a payment (version 2)
+    description: >-
+      Refunds the payment's whole captured amount and answers the refund: <code>201</code>, or <code>202</code> where a
+      shop's key asked above its shop's daily limits and the refund waits for a person's approval in the console. The same
+      <code>referenceId</code> and input answer the refund it made (<code>200</code>), with no second call to the provider;
+      the reference used otherwise is refused (<code>409</code>). A key needs its shop's <strong>Refund payments</strong>
+      scope, off by default; a person passes the app's two-factor check.
+    params:
+      otpCode: A person's two-factor code, where the app asks for one.
+  RefundsV2_List:
+    summary: List a payment's refunds (version 2)
+    description: The payment's refunds, the newest first.
+  RefundsV2_Get:
+    summary: Read a refund (version 2)
+    description: A refund of the payment, by its <code>refundId</code>.
+    params:
+      refundId: The refund's id, from the answer that made it.
+  CheckoutSessionsV2_Create:
+    summary: Make a checkout link (version 2)
+    description: >-
+      Makes the payer's link to pay the payment, for a payment that is <code>created</code> or <code>pending</code>; a
+      paid, ended or expired one is refused, <code>409</code> with the code <code>paymentNotOpen</code>. Answers
+      <code>201</code>. Send the payer's browser to its <code>url</code>, which takes them to the payment's checkout page
+      while the session lasts and says it has expired after; the session's end ends its link alone, never the payment.
+  CheckoutSessionsV2_Get:
+    summary: Read a checkout session (version 2)
+    description: The session, <code>open</code> or <code>expired</code>, with its link.
+    params:
+      sessionId: The session's id, from the answer that made it.
 
-  Customers_Create:
-    summary: Create a customer
+  CustomersV2_Get:
+    summary: Read a customer (version 2)
+    description: A customer of your shop, by your own <code>customerId</code>.
+  CustomersV2_Patch:
+    summary: Make or change a customer (version 2)
     description: >-
-      Makes a customer with your id for them. Optional: a payment makes its customer from its
-      <code>customerOrder</code> when the app has none with that id. An id the app already has is refused with
-      <code>409</code>. A shop's key may not send <code>fraudPolicyId</code>: a customer's fraud settings are a
-      person's, in the console.
-  Customers_Get:
-    summary: Get a customer
-    description: The customer, with its fraud standing (<code>isBlocked</code>, <code>fraudPolicyId</code>).
-  Customers_List:
-    summary: List customers
-    description: The app's customers, a page at a time, filtered by any of the parameters.
+      Changes the customer as a JSON Merge Patch: a field you send is set, one you send <code>null</code> is cleared, one
+      you leave out is kept, and an unknown one is refused (<code>400</code>). With <code>allowMissing=true</code> a
+      missing customer is made (<code>201</code>); without it, refused (<code>404</code>). <code>blocked</code> and
+      <code>fraudPolicyId</code> take your shop's <strong>A buyer's fraud settings</strong> scope, off by default.
     params:
-      searchCriteria: A customer id, an email, the start of a first or last name, or a card or bank account number.
-      isBlocked: Only blocked customers (true), or only the others (false).
-      fraudPolicyId: Only the customers this fraud policy is assigned to.
-      isCheckAccountBalanceActivated: Only the customers whose bank balance check is set up (true), or only the others (false).
-      pageNumber: The page, from 1, the default; -1 lists every customer.
-      pageSize: Customers per page, 101 by default.
-      hitFraudPolicyId: Only the customers this fraud policy caught.
-      hitFraudRuleId: Only the customers this fraud rule caught.
-      hitBeginTime: With a hit filter, only hits at or after this time.
-      hitEndTime: With a hit filter, only hits before this time.
-  Customers_UpdateCustomer:
-    summary: Update a customer
+      allowMissing: True to make the customer where they are missing.
+  CustomersV2_ListPaymentMethods:
+    summary: List a customer's saved methods (version 2)
+    description: The customer's saved payment methods, the newest first, shown safely; a provider's token never leaves PaymentHood.
+    params:
+      profileId: Only the methods this gateway holds.
+  CustomersV2_GetPaymentMethod:
+    summary: Read a saved method (version 2)
+    description: One of the customer's saved methods, by its <code>paymentMethodId</code>.
+  CustomersV2_UpdatePaymentMethod:
+    summary: Rename a saved method, or make it the default (version 2)
     description: >-
-      Changes the fields the request names, each as <code>{ "value": ... }</code>; a field left out keeps its value. A
-      shop's key may change the name, email and mobile number; <code>isBlocked</code>, <code>fraudPolicyId</code> and
-      <code>payPalAcceptedEmail</code> are a person's, and a shop's key is refused with <code>403</code>.
-  Customers_GetCustomerPanelLink:
-    summary: Get a link to the customer's panel
+      Sets or clears the method's <code>nickname</code>, or makes it the customer's default of its kind with
+      <code>"isDefault": true</code>; a default changes by making another method the default.
+  CustomersV2_DeletePaymentMethod:
+    summary: Remove a saved method (version 2)
+    description: Removes the method (<code>204</code>); it is charged no more, and the payments it paid keep it.
+  CustomersV2_ListMandates:
+    summary: List a customer's mandates (version 2)
+    description: The payer's consents to the charges you start, one for each saved method at each gateway, the newest first.
+  CustomersV2_RevokeMandate:
+    summary: Revoke a mandate (version 2)
     description: >-
-      A link to PaymentHood's page where the customer adds, removes and chooses their saved payment methods. The link
-      expires soon after it's made: make it when the customer asks for it. A customer the app does not have yet is made.
+      Revokes the mandate: a saved-method charge refuses it from then on, while the payer still pays with the method at
+      the checkout. Sent again, it is answered as it is.
     params:
-      customerPanelLinkAccessType: Which kinds of method the panel offers to add.
-      customerPanelPaymentMethodVerificationType: How a bank account added in the panel is verified.
-      addElectronicCheckWithoutVerification: Accepted; it changes nothing.
-      connectBankAccount: Whether the panel offers to connect a bank account.
-      unauthorizedRedirectUrl: Where the panel sends the customer back to your site; without it, the address the app's fraud policy sets for the panel.
-  Customers_GetCustomerPaymentMethods:
-    summary: List a customer's payment methods
-    description: The customer's saved payment methods, with the gateways each can be charged through (<code>providerProfiles</code>).
-    params:
-      onlyVerifiedPaymentMethods: Only the methods whose verification is done.
-  Customers_GetCustomerPaymentMethod:
-    summary: Get a customer's payment method
-    description: One of the customer's saved payment methods.
-  External_GetCustomerPaymentMethodsEx:
-    summary: List the methods one gateway can charge
-    description: The customer's saved payment methods that were saved through a gateway of the same kind (card, bank account or provider page) as the gateway <code>profileId</code>.
-    params:
-      profileId: The gateway's id.
-  Customers_SetDefaultPaymentMethod:
-    summary: Make a payment method the default
-    description: >-
-      Makes the method the customer's default of its type (a card, a bank account, ...): an auto-payment that names no
-      method charges it. A method saved at a provider's own page can't be a default.
-  Customers_RemovePaymentMethod:
-    summary: Remove a payment method
-    description: Removes the saved method from the customer. It can no longer be charged.
-  Customers_RemoveAutoPayment:
-    summary: Remove a method's auto-payment through one gateway
-    description: >-
-      Removes one auto-payment registration of a saved method, a <code>paymentMethodProviderProfileId</code> of its
-      <code>providerProfiles</code>: the method stays, and can no longer be charged through that gateway.
-    params:
-      customerAutomaticProfileId: The registration's id, a <code>paymentMethodProviderProfileId</code> of the method's <code>providerProfiles</code>.
+      mandateId: The mandate's id, from the customer's mandates.
 
+  CustomersV2_CreatePaymentMethodSession:
+    summary: Make a link to a payer's saved methods (version 2)
+    description: >-
+      Makes the payer's link to PaymentHood's page for their saved methods (<code>201</code>): to add one without paying
+      and come back (<code>add</code>), or to manage theirs (<code>manage</code>, the default). Send the payer's browser to
+      its <code>url</code> while the session lasts; after, the link says it has expired.
+  CustomersV2_GetPaymentMethodSession:
+    summary: Read a payment-method session (version 2)
+    description: The session, <code>open</code> or <code>expired</code>, with its link.
+    params:
+      sessionId: The session's id, from the answer that made it.
+
+  AppsV2_Get:
+    summary: Read the app and your key (version 2)
+    description: >-
+      The app, whether it takes payments (<code>isActive</code>, false while its project is unpaid or closed), sandbox
+      or live, its project's end and whether it is set up, and your key's own shop and scopes. Check it before you offer
+      PaymentHood at your checkout.
 types:
   CreatePaymentRequest:
     description: A payment to create.
@@ -406,3 +399,203 @@ types:
     description: Which kinds of method the customer's panel offers.
   AutoPayPaymentMethodType:
     description: The type of method an auto-payment charges by default.
+  Money:
+    description: An amount of money (version 2).
+    fields:
+      value: The amount, a decimal string in the currency's major unit, as <code>12.50</code>, with no more decimals than the currency has (two for each currency PaymentHood takes); above zero in a request.
+      currency: The currency's ISO 4217 code, in capitals, as <code>USD</code>.
+  PaymentCreateRequestV2:
+    description: A payment to create (version 2).
+    fields:
+      referenceId: Your reference for the payment, 1 to 40 characters, unique in your shop, taken exactly as sent. It makes the request safe to send again.
+      amount: The amount to take.
+      captureMode: <code>automatic</code>, the default, to take the money as soon as the payment is authorized; <code>manual</code> to capture it yourself.
+      customer: The customer, by your own id of them.
+      order: Your order the payment is for. A changed amount is a new payment, with a new reference and the same order.
+      profileIds: The gateways the payer may pay through, by their <code>profileId</code>; every gateway that takes the currency when left out.
+      returnUrl: Where the checkout sends the payer back when they are done.
+      expireTime: When the payment ends if it is not paid, RFC 3339 with its offset.
+      savedPaymentMethod: "Charges the payment now to the customer's saved method, in place of a checkout: a renewal."
+  PaymentCustomerV2:
+    description: A payment's customer (version 2), as schema.org's Person.
+    fields:
+      customerId: "Your id of the customer, unique in your shop, taken exactly as sent: their account's id, never an e-mail."
+      givenName: Their given name.
+      familyName: Their family name.
+      email: Their e-mail address.
+      telephone: Their telephone number in E.164, as <code>+14155550123</code>.
+  PaymentOrderV2:
+    description: Your order a payment is for (version 2).
+    fields:
+      id: Your id of the order, taken exactly as sent; several payments of one order share it.
+      description: What the payer is shown.
+  PaymentV2:
+    description: A payment (version 2).
+    fields:
+      paymentId: The payment's id, 16 characters.
+      referenceId: Your reference, as you sent it.
+      status: The money's lifecycle, <code>created</code>, <code>pending</code>, <code>authorized</code>, <code>captured</code>, <code>failed</code>, <code>canceled</code> or <code>expired</code>; <a href="/developer/v2/#status">Version 2</a> tells each.
+      amount: The amount asked for.
+      capturedAmount: The amount taken, once the payment is paid.
+      refundedAmount: What was refunded, in part or in whole, where anything was and its provider tells it in the payment's currency.
+      dispute: The payment's latest dispute (chargeback), where it has one.
+      captureMode: <code>automatic</code> or <code>manual</code>.
+      customer: The payment's customer, by your id of them.
+      order: Your order the payment is for.
+      review: Its fraud review, apart from its status.
+      pendingOperation: The operation on its way, where one is, <code>authorize</code>, <code>capture</code>, <code>cancel</code> or <code>refund</code>.
+      lastOperationResult: <code>unknown</code> where a provider's answer was lost on its way, <code>failed</code> for a failed payment; none otherwise.
+      failureReason: Why a failed, canceled or expired payment ended.
+      readyForFulfillment: The one flag to ship on, true for a captured payment that no review hold, refund (of a part too), open or lost dispute or unknown outcome touches.
+      revision: Changes at each change of the payment; also the read's <code>ETag</code>.
+      profileId: The gateway it was paid through, where it was.
+      gateway: The gateway it was paid through and the gateway's own id of it.
+      fees: What it cost you once captured, for your books.
+      createTime: When it was made.
+      updateTime: When it last changed.
+      expireTime: When it ends if it is not paid, where it was given one.
+  PaymentCustomerRefV2:
+    description: A payment's customer, by your id of them.
+    fields:
+      customerId: Your id of the customer.
+  PaymentReviewV2:
+    description: A payment's fraud review.
+    fields:
+      status: <code>notRequired</code>, or <code>held</code> while its money waits for a person's release in the console.
+      reasons: Why it is held.
+  PaymentDisputeV2:
+    description: A payment's latest dispute, as its provider tells it.
+    fields:
+      status: <code>open</code>, <code>won</code>, <code>lost</code> or <code>closed</code>.
+      reason: The dispute's reason, where the provider gives one.
+  PaymentListV2:
+    description: A page of payments, the most recently changed first.
+    fields:
+      payments: The page's payments.
+      nextPageToken: The next page's <code>pageToken</code>; none at the list's end.
+  PaymentProfileV2:
+    description: A gateway that can take a payment (version 2).
+    fields:
+      profileId: The gateway's id.
+      name: Its name in the console.
+      providerType: Its provider, as <code>Stripe</code> or <code>PayPal</code>.
+      currency: The currency it takes.
+      paymentMethodType: The kind of method it takes, where it names one.
+      canSaveMethods: Whether it keeps a payer's method for later charges.
+  CheckoutSessionCreateRequestV2:
+    description: A checkout session to make.
+    fields:
+      expireTime: When its link ends, RFC 3339 with its offset, 5 minutes to 30 days ahead; a day when left out, and never past the payment's own expiry.
+  CheckoutSessionV2:
+    description: A payer's link to pay a payment.
+    fields:
+      sessionId: The session's id.
+      paymentId: The payment it pays.
+      url: The link to send the payer's browser to. It is a secret of the payer's.
+      status: <code>open</code>, or <code>expired</code> once its time ended.
+      createTime: When it was made.
+      expireTime: When its link ends.
+  RefundV2:
+    description: A refund of a payment (version 2), of its whole captured amount.
+    fields:
+      refundId: The refund's id.
+      paymentId: The payment it refunds.
+      referenceId: Your reference for the refund; none for one made before refunds were records.
+      status: <code>pending</code>, <code>awaitingApproval</code>, <code>succeeded</code>, <code>failed</code>, <code>rejected</code> or <code>unknown</code>; <a href="/developer/v2/#refunds">Version 2</a> tells each.
+      amount: The amount refunded.
+      recorded: True for a refund made at the provider's dashboard and recorded here; its provider was not called.
+      reason: Why, as you sent it.
+      failureReason: Why a failed refund failed.
+      createTime: When it was asked for.
+      completeTime: When it succeeded.
+  RefundCreateRequestV2:
+    description: A refund to make (version 2).
+    fields:
+      referenceId: Your reference for the refund, 1 to 40 characters, unique in your shop, taken exactly as sent. It makes the request safe to send again.
+      amount: The payment's whole captured amount, to make sure of it; another is refused.
+      reason: Why, kept with the refund.
+      recorded: True to record a refund you made at the provider's dashboard; its provider is not called.
+  CustomerV2:
+    description: A customer of your shop (version 2), as schema.org's Person.
+    fields:
+      customerId: Your id of the customer, unique in your shop.
+      givenName: Their given name.
+      familyName: Their family name.
+      email: Their e-mail.
+      telephone: Their telephone, in E.164 (as <code>+14155550123</code>).
+      blocked: True where the customer may not pay; every payment of theirs is refused.
+      fraudPolicyId: The fraud policy their payments are checked by.
+      createTime: When the customer was made.
+      updateTime: When the customer last changed.
+  PaymentMethodV2:
+    description: A customer's saved payment method (version 2), shown safely.
+    fields:
+      paymentMethodId: The method's id.
+      type: <code>card</code>, <code>bankAccount</code>, <code>crypto</code> or <code>paypal</code>.
+      display: Its last digits, as every screen shows them.
+      bank: A bank account's bank.
+      accountType: A bank account's kind, <code>checking</code> or <code>savings</code>.
+      nickname: The name you or the payer gave it.
+      isDefault: True for the customer's default of its kind, which a saved-method charge naming no method takes.
+      verified: True once it is verified.
+      profileIds: The gateways that hold it.
+      createTime: When it was saved.
+      updateTime: When it last changed.
+  MandateV2:
+    description: A payer's consent to the charges you start (version 2), for one saved method at one gateway.
+    fields:
+      mandateId: The mandate's id.
+      paymentMethodId: The saved method it is for.
+      profileId: The gateway it is at.
+      status: <code>active</code>, or <code>revoked</code>, after which a saved-method charge refuses it.
+      createTime: When the payer gave it.
+      revokeTime: When it was revoked.
+  SavedPaymentMethodV2:
+    description: The saved method a payment is charged to now (version 2).
+    fields:
+      paymentMethodId: The method to charge; the customer's default when left out.
+      type: <code>card</code> or <code>bankAccount</code>; the customer's default of this kind, where no method is named.
+  PaymentMethodSessionV2:
+    description: A payer's link to their saved methods (version 2).
+    fields:
+      sessionId: The session's id.
+      customerId: The customer it is for.
+      purpose: <code>add</code>, to add a method and come back, or <code>manage</code>.
+      type: <code>card</code> or <code>bankAccount</code>, the kind it adds or shows; either when left out.
+      url: The link to send the payer's browser to. It is a secret of the payer's.
+      status: <code>open</code>, or <code>expired</code> once its time ended.
+      createTime: When it was made.
+      expireTime: When its link ends.
+  PaymentMethodSessionCreateRequestV2:
+    description: A link to a payer's saved methods to make (version 2).
+    fields:
+      purpose: <code>manage</code>, the default, or <code>add</code>, to add a method and come back to <code>returnUrl</code>.
+      type: <code>card</code> or <code>bankAccount</code>, to keep it to one kind.
+      returnUrl: Where the payer comes back to, https; the customer's fraud policy's own when left out.
+      expireTime: When the link ends, 5 minutes to 30 days from now, RFC 3339 with its offset; a day when left out.
+  AppV2:
+    description: The app and the calling key (version 2).
+    fields:
+      appId: The app's id.
+      isSandbox: True for the sandbox app.
+      isActive: True while the app takes payments, its project paid and open.
+      projectEndTime: When the project's paid time ends.
+      isSetupCompleted: True once a gateway is connected and a payment was captured through it.
+      client: Your key's shop and scopes; none for a person.
+  AppClientV2:
+    description: A shop's key, as the app sees it (version 2).
+    fields:
+      shopId: The key's shop.
+      scopes: What the key may do, as the shop grants it.
+  PaymentGatewayV2:
+    description: The gateway a payment was paid through (version 2).
+    fields:
+      type: The gateway's kind, as <code>Stripe</code> or <code>PayPal</code>.
+      transactionId: The gateway's own id of the payment, where it told one.
+  PaymentFeesV2:
+    description: What a captured payment cost you (version 2).
+    fields:
+      appFee: PaymentHood's fee.
+      providerFee: The gateway's fee, an estimate until the gateway tells it.
+      net: What is left for you.
+      isProviderFeeActual: True once the gateway told its fee.

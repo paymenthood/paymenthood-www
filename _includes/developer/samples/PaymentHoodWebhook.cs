@@ -1,6 +1,6 @@
 // Verifies a webhook from PaymentHood (Standard Webhooks): webhook-signature holds one or more
 // "v1,<base64>" entries, each the HMAC-SHA256 of "<webhook-id>.<webhook-timestamp>.<body>" made with
-// the app's signing secret. .NET, no packages.
+// the shop's signing secret, from the console's Shops page. .NET, no packages.
 using System;
 using System.Globalization;
 using System.Linq;
@@ -12,7 +12,7 @@ public static class PaymentHoodWebhook
     // how far the webhook's time may be from this server's clock, either way
     private const long ToleranceSeconds = 5 * 60;
 
-    /// <param name="secret">The app's signing secret, whsec_...</param>
+    /// <param name="secret">The shop's signing secret, whsec_..., from the console's Shops page.</param>
     /// <param name="id">The webhook-id header.</param>
     /// <param name="timestamp">The webhook-timestamp header.</param>
     /// <param name="signatures">The webhook-signature header.</param>

@@ -34,8 +34,9 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documenta
 
 - [Overview]({{ site.url }}/developer/): The merchant API, apps and keys, sandbox and live, and errors.
 - [Quick start]({{ site.url }}/developer/quickstart/): From an account to a first paid sandbox payment through the hosted payment page.
-- [Payments]({{ site.url }}/developer/payments/): A payment's states, capture, cancel, refund, recheck, saved payment methods and auto-payments.
-- [Webhook signing]({{ site.url }}/developer/webhooks/signing/): The webhook PaymentHood posts, its Standard Webhooks signature, a test vector, and its retries.
+- [Payments]({{ site.url }}/developer/payments/): A payment's statuses, its checkout link, capture, cancel, refunds, reconcile, held payments, saved payment methods and their charges.
+- [API version 2]({{ site.url }}/developer/v2/): The merchant API's version 2: a shop's key, payments made once by their reference, the payer's checkout link, events, refunds, customers and saved methods, and errors as problem details.
+- [Webhook signing]({{ site.url }}/developer/webhooks/signing/): The event PaymentHood posts (a CloudEvent), its Standard Webhooks signature, a test vector, and its retries.
 - [Verification samples]({{ site.url }}/developer/webhooks/verification-samples/): Signature checks in PHP, Node.js, Python and C#.
 - [API reference]({{ site.url }}/developer/api/): Every endpoint of the merchant API a shop calls, by version and resource.
 {%- for version in site.data.developer.api_reference %}{% for entry in version.pages %}
