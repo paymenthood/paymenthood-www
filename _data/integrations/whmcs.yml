@@ -10,7 +10,7 @@ software:
   # Marketplace listing must match these; it drifted to 8.0+/1.2.3 while this file
   # still said 7.0+/1.2.0. Re-read both before changing anything here.
   operating_system: WHMCS 8.0+
-  version: "1.5.1"
+  version: "1.5.2"
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/latest/download/paymenthood-whmcs.zip
   release_notes: https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/tag/v1.4.1
 
