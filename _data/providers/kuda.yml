@@ -52,7 +52,6 @@ platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 links:
   website: https://kuda.com/
   docs: https://kuda.com/en-ng/business/open-api/
-  pricing: https://www.kuda.com/en-ng/business/api-pricing/
 
 # faqs: copy in _data/i18n/en/provider_kuda.json (faqs.N.a, faqs.N.q)
 
@@ -73,4 +72,3 @@ verification:
         or completeness claim is present (scripts/check-provider-data.mjs).
   sources:
     - https://kuda.com/en-ng/business/open-api/
-    - https://www.kuda.com/en-ng/business/api-pricing/

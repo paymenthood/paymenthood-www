@@ -66,5 +66,5 @@ verification:
       - Machine-checked on the same date: every URL resolves, and no fee, count
         or completeness claim is present (scripts/check-provider-data.mjs).
   sources:
-    - https://docs.fincra.com/v3.0/docs/supported-currencies-1
+    - https://docs.fincra.com/docs/payin-overview
     - https://fincra.com/payment-apis/
