@@ -8,7 +8,7 @@
   "how1_title": "从您的商店",
   "how1_text": "在 WooCommerce 或 WHMCS 中，请按全额为订单或账单退款：低于全额的金额会被拒绝。只有在控制台的 <strong>Shops</strong> 页面上为该商店开启 <strong>Refund payments</strong> 后，您的商店才能退款。VirtueMart、Phoca Cart 和 J2Commerce 没有退款按钮：请使用控制台。",
   "how2_title": "或从控制台",
-  "how2_text": "打开 <strong>Payments</strong> 和该支付，然后点击 <strong>Refund</strong>。您的应用可能会要求输入双因素验证码。",
+  "how2_text": "打开 <strong>Payments</strong> 和该支付，然后点击 <strong>Refund</strong>。您的应用可能会先要求您在 PaymentHood ID 确认身份。",
   "how3_title": "等待服务商确认",
   "how3_text": "该支付会先显示 <strong>Refunding</strong>，服务商确认后变为 <strong>Refunded</strong>，您商店中的订单也会随之更新。",
   "trouble_title": "退款未成功时",

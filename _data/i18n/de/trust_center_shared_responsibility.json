@@ -56,7 +56,7 @@
   "merchant_duties.1.title": "Der API-Schlüssel, den wir Ihnen ausgeben",
   "merchant_duties.1.body": "Er authentifiziert Anfragen als Ihre Anwendung. Sie sind dafür verantwortlich, den Schlüssel sicher zu verwahren und ihn zu ersetzen, falls er jemals offengelegt wird.",
   "merchant_duties.2.title": "Wen Sie in die Konsole einladen",
-  "merchant_duties.2.body": "Ob Ihr Team einen Zwei-Faktor-Code eingeben muss, legen Sie in der Konsole fest; wir prüfen jede Berechtigung serverseitig bei jeder Anfrage. Wir können nicht wissen, welche Ihrer Mitarbeiter berechtigt sein sollten, eine Rückerstattung zu veranlassen.",
+  "merchant_duties.2.body": "Ob Ihr Team sich bei PaymentHood ID mit einem zweiten Faktor bestätigen muss, legen Sie in der Konsole fest; wir prüfen jede Berechtigung serverseitig bei jeder Anfrage. Wir können nicht wissen, welche Ihrer Mitarbeiter berechtigt sein sollten, eine Rückerstattung zu veranlassen.",
   "merchant_duties.3.title": "Jeder Kanal, über den Sie selbst Kartendaten entgegennehmen",
   "merchant_duties.3.body": "Kartendaten erreichen Ihren Anbieter direkt und laufen nie über PaymentHood. Wenn Sie Zahlungsdaten zusätzlich auf anderem Weg erheben – am Telefon oder über ein selbst gebautes Formular –, müssen Sie diesen Kanal selbst bewerten.",
   "merchant_duties.4.title": "Ihre Beziehungen zu Anbietern",

@@ -56,7 +56,7 @@
   "merchant_duties.1.title": "La clave de API que te emitimos",
   "merchant_duties.1.body": "Sirve para autenticar tu aplicación. La clave que recibes debe custodiarse de forma segura y sustituirse de inmediato si llega a quedar expuesta.",
   "merchant_duties.2.title": "A quién invitas a la consola",
-  "merchant_duties.2.body": "Exigir la autenticación en dos pasos a tu equipo es una opción que configuras en la consola; nosotros validamos cada permiso en el servidor con cada solicitud. Solo tú puedes determinar qué miembros de tu equipo deben tener permisos para emitir un reembolso.",
+  "merchant_duties.2.body": "Exigir a tu equipo que confirme su identidad con un segundo factor en PaymentHood ID es una opción que configuras en la consola; nosotros validamos cada permiso en el servidor con cada solicitud. Solo tú puedes determinar qué miembros de tu equipo deben tener permisos para emitir un reembolso.",
   "merchant_duties.3.title": "Cualquier canal en el que recojas tú mismo datos de tarjeta",
   "merchant_duties.3.body": "Los datos de la tarjeta llegan directamente a tu proveedor y nunca pasan por PaymentHood. Si también recoges datos de pago de otra forma (por teléfono o en un formulario que hayas creado), te corresponde evaluar ese canal.",
   "merchant_duties.4.title": "Tus relaciones con los proveedores",

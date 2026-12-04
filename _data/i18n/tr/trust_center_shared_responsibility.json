@@ -56,7 +56,7 @@
   "merchant_duties.1.title": "Size verdiğimiz API anahtarı",
   "merchant_duties.1.body": "Bu anahtar uygulamanızın kimliğini doğrular. Elinizdeki anahtarı güvenle saklamak ve açığa çıkması durumunda yenilemek sizin sorumluluğunuzdadır.",
   "merchant_duties.2.title": "Konsola kimleri davet ettiğiniz",
-  "merchant_duties.2.body": "Ekibinizin iki adımlı doğrulama (2FA) kodu girmesini zorunlu kılmak konsol üzerinden sizin belirleyeceğiniz bir ayardır; biz her istekte tüm izinleri sunucu tarafında denetleriz. Hangi personelinizin iade yapabilmesi gerektiğini biz bilemeyiz.",
+  "merchant_duties.2.body": "Ekibinizin PaymentHood ID'de ikinci bir faktörle kimliğini doğrulamasını zorunlu kılmak konsol üzerinden sizin belirleyeceğiniz bir ayardır; biz her istekte tüm izinleri sunucu tarafında denetleriz. Hangi personelinizin iade yapabilmesi gerektiğini biz bilemeyiz.",
   "merchant_duties.3.title": "Kart bilgilerini kendiniz aldığınız her kanal",
   "merchant_duties.3.body": "Kart verileri doğrudan sağlayıcınıza ulaşır ve hiçbir zaman PaymentHood'dan geçmez. Ödeme bilgilerini başka bir yolla da topluyorsanız (telefonla veya kendi oluşturduğunuz bir formla) o kanalı değerlendirmek size düşer.",
   "merchant_duties.4.title": "Sağlayıcılarınızla ilişkileriniz",

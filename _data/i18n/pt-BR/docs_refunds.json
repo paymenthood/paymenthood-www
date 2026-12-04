@@ -8,7 +8,7 @@
   "how1_title": "Pela sua loja",
   "how1_text": "No WooCommerce ou no WHMCS, reembolse o pedido ou a fatura com o valor total: um valor menor é recusado. Sua loja só faz reembolsos quando a opção <strong>Refund payments</strong> estiver ativada para ela, na página <strong>Shops</strong> do console. O VirtueMart, o Phoca Cart e o J2Commerce não têm botão de reembolso: use o console.",
   "how2_title": "Ou pelo console",
-  "how2_text": "Abra <strong>Payments</strong>, o pagamento e depois <strong>Refund</strong>. Seu app pode pedir um código de dois fatores.",
+  "how2_text": "Abra <strong>Payments</strong>, o pagamento e depois <strong>Refund</strong>. Seu app pode pedir que você confirme sua identidade no PaymentHood ID antes.",
   "how3_title": "Aguarde o provedor",
   "how3_text": "O pagamento mostra <strong>Refunding</strong> e depois <strong>Refunded</strong>, quando o provedor confirma, e o pedido da sua loja acompanha.",
   "trouble_title": "Quando um reembolso não é concluído",
