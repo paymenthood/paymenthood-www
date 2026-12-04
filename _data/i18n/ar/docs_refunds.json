@@ -8,7 +8,7 @@
   "how1_title": "من متجرك",
   "how1_text": "في WooCommerce أو WHMCS، نفّذ استرداد الطلب أو الفاتورة بالمبلغ الكامل: فالمبلغ الأقل يُرفض. ولا يستطيع متجرك تنفيذ الاسترداد إلا إذا كان <strong>Refund payments</strong> مفعّلًا له في صفحة <strong>Shops</strong> بلوحة التحكم. ولا يوجد زر استرداد في VirtueMart وPhoca Cart وJ2Commerce: استخدم لوحة التحكم.",
   "how2_title": "أو من لوحة التحكم",
-  "how2_text": "افتح <strong>Payments</strong>، ثم الدفعة، ثم <strong>Refund</strong>. وقد يطلب تطبيقك رمز المصادقة الثنائية.",
+  "how2_text": "افتح <strong>Payments</strong>، ثم الدفعة، ثم <strong>Refund</strong>. وقد يطلب منك تطبيقك أولًا تأكيد هويتك في PaymentHood ID.",
   "how3_title": "انتظر مزوّد الدفع",
   "how3_text": "تظهر الدفعة بحالة <strong>Refunding</strong>، ثم <strong>Refunded</strong> بعد أن يؤكد مزوّد الدفع، وتتبعها حالة الطلب في متجرك.",
   "trouble_title": "عندما لا يتم الاسترداد",

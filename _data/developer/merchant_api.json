@@ -20,7 +20,7 @@
           "path": "/v2/apps/{appId}/payments",
           "group": "Version 2",
           "summary": "Create a payment",
-          "description": "Creates a payment with a shop's key and answers <code>201</code> with it, its address in <code>Location</code>. Sent again with the same input under its <code>referenceId</code> (amount, currency, customer, capture mode, gateways and order), it creates nothing and answers that payment with <code>200</code>; other input under a used reference is refused, <code>409</code> with the code <code>referenceConflict</code>. A currency no gateway of the app takes is refused, <code>400</code> <code>invalidPaymentProfile</code>, and so is any payment of an inactive app, <code>400</code> <code>appInactive</code>. Your ids are taken exactly as sent. Creating a payment calls no provider: send the payer to a <a href=\"#op-CheckoutSessionsV2_Create\">checkout session</a>. <a href=\"/developer/v2/\">Version 2</a> tells the rest.",
+          "description": "Creates a payment with a shop's key and answers <code>201</code> with it, its address in <code>Location</code>. Sent again with the same input under its <code>referenceId</code> (amount, currency, customer, capture mode, gateways and order), it creates nothing and answers that payment with <code>200</code>; other input under a used reference is refused, <code>409</code> with the code <code>referenceConflict</code>. A currency no gateway of the app takes is refused, <code>400</code> <code>invalidPaymentProfile</code>, and so is any payment of an inactive app, <code>400</code> <code>appInactive</code>. A manual capture is refused where no gateway of the payment (for a saved method's charge, the method's own) holds the money until the capture, <code>400</code> <code>manualCaptureUnavailable</code>. Your ids are taken exactly as sent. Creating a payment calls no provider: send the payer to a <a href=\"#op-CheckoutSessionsV2_Create\">checkout session</a>. <a href=\"/developer/v2/\">Version 2</a> tells the rest.",
           "params": [
             {
               "name": "appId",
@@ -302,15 +302,6 @@
               "required": true,
               "default": null,
               "description": "The <code>ETag</code> a read of the payment answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since."
-            },
-            {
-              "name": "otpCode",
-              "in": "query",
-              "type": "string",
-              "ref": null,
-              "required": false,
-              "default": null,
-              "description": null
             }
           ],
           "body": null,
@@ -328,7 +319,7 @@
           "path": "/v2/apps/{appId}/payments/{paymentId}/reconcile",
           "group": "Version 2",
           "summary": "Read a payment at its provider now",
-          "description": "Reads the payment at its provider now and records what its provider says, starting nothing there (no capture, void or retry), and answers it as it is then. A payment no gateway took yet is answered as it is.",
+          "description": "Reads the payment at its provider now and records what its provider says, starting nothing there (no capture, void or retry), and answers it as it is then. A payment no gateway took yet is answered as it is. A <code>failed</code>, <code>canceled</code> or <code>expired</code> payment its provider shows paid after it ended is captured and held for review, with the reason (another amount or currency than the payment's too), at any provider; one its provider shows unpaid stays as it ended. PaymentHood reads such a payment again by itself an hour, six hours, a day and three days after it ended.",
           "params": [
             {
               "name": "appId",
@@ -392,15 +383,6 @@
               "required": true,
               "default": null,
               "description": "The payment's id, from the answer that created it or a webhook."
-            },
-            {
-              "name": "otpCode",
-              "in": "query",
-              "type": "string",
-              "ref": null,
-              "required": false,
-              "default": null,
-              "description": null
             }
           ],
           "body": {
@@ -907,7 +889,7 @@
           "path": "/v2/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
           "group": "Version 2",
           "summary": "Remove a saved method",
-          "description": "Removes the method (<code>204</code>); it is charged no more, and the payments it paid keep it.",
+          "description": "Removes the method (<code>204</code>); it is charged no more, and the payments it paid keep it. Where its gateway's provider deletes a saved method (Stripe, Authorize.Net, Revolut, Klarna and PayPal), it is deleted there too, best effort: one the provider refuses, or does not answer for, is removed here all the same.",
           "params": [
             {
               "name": "appId",
@@ -1458,7 +1440,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "<code>automatic</code>, the default, to take the money as soon as the payment is authorized; <code>manual</code> to capture it yourself."
+          "description": "<code>automatic</code>, the default, to take the money as soon as the payment is authorized; <code>manual</code> to capture it yourself. A manual payment is offered only the gateways that hold the money until you capture it (most take it at once), and one none of its gateways can hold is refused, <code>400</code> <code>manualCaptureUnavailable</code>."
         },
         {
           "name": "customer",

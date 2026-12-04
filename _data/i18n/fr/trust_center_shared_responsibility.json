@@ -56,7 +56,7 @@
   "merchant_duties.1.title": "La clé API que nous vous délivrons",
   "merchant_duties.1.body": "Elle authentifie vos requêtes applicatives. Il vous incombe de stocker votre clé en toute sécurité et de la renouveler immédiatement en cas d'exposition.",
   "merchant_duties.2.title": "Les personnes que vous invitez dans la console",
-  "merchant_duties.2.body": "C'est à vous de définir dans la console si votre équipe doit saisir un code de double authentification, et nous vérifions chaque permission côté serveur à chaque requête. Nous ne pouvons pas savoir quels membres de votre équipe devraient pouvoir émettre un remboursement.",
+  "merchant_duties.2.body": "C'est à vous de définir dans la console si votre équipe doit confirmer son identité avec un second facteur sur PaymentHood ID, et nous vérifions chaque permission côté serveur à chaque requête. Nous ne pouvons pas savoir quels membres de votre équipe devraient pouvoir émettre un remboursement.",
   "merchant_duties.3.title": "Tout canal où vous recueillez vous-même des données de carte",
   "merchant_duties.3.body": "Les données de carte parviennent directement à votre prestataire et ne transitent jamais par PaymentHood. Si vous collectez aussi des données de paiement d'une autre manière — par téléphone ou via un formulaire que vous avez créé —, c'est à vous d'évaluer ce canal.",
   "merchant_duties.4.title": "Vos relations avec les prestataires",

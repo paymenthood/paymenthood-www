@@ -8,7 +8,7 @@
   "how1_title": "From your store",
   "how1_text": "In WooCommerce or WHMCS, refund the order or the invoice with the full amount: a smaller one is refused. Your store refunds only once its shop's <strong>Refund payments</strong> is on, on the console's <strong>Shops</strong> page. VirtueMart, Phoca Cart and J2Commerce have no refund button: use the console.",
   "how2_title": "Or from the console",
-  "how2_text": "Open <strong>Payments</strong>, the payment, then <strong>Refund</strong>. Your app may ask for a two-factor code.",
+  "how2_text": "Open <strong>Payments</strong>, the payment, then <strong>Refund</strong>. Your app may ask you to confirm it's you at PaymentHood ID first.",
   "how3_title": "Wait for the provider",
   "how3_text": "The payment shows <strong>Refunding</strong>, then <strong>Refunded</strong> once the provider confirms, and your store's order follows.",
   "trouble_title": "When a refund doesn't go through",

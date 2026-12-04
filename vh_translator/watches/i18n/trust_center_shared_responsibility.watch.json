@@ -58,7 +58,7 @@
     "merchant_duties.1.title": "The API key we issue you",
     "merchant_duties.1.body": "It authenticates as your application. The key you hold is yours to store safely and to replace if it is ever exposed.",
     "merchant_duties.2.title": "Who you invite to the console",
-    "merchant_duties.2.body": "Whether your team must give a two-factor code is yours to set in the console, and we check every permission server-side on every request. We cannot know which of your staff should be able to issue a refund.",
+    "merchant_duties.2.body": "Whether your team must confirm it's them with a second factor at PaymentHood ID is yours to set in the console, and we check every permission server-side on every request. We cannot know which of your staff should be able to issue a refund.",
     "merchant_duties.3.title": "Any channel where you take card details yourself",
     "merchant_duties.3.body": "Card data reaches your provider directly and never passes through PaymentHood. If you also collect payment details some other way — over the phone, or on a form you built — that channel is yours to assess.",
     "merchant_duties.4.title": "Your provider relationships",

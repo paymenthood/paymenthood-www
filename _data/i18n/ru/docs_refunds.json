@@ -8,7 +8,7 @@
   "how1_title": "Из магазина",
   "how1_text": "В WooCommerce или WHMCS оформите возврат по заказу или счету на полную сумму: меньшая сумма будет отклонена. Ваш магазин сможет оформлять возвраты только после того, как на странице <strong>Shops</strong> в консоли для него будет включена настройка <strong>Refund payments</strong>. В VirtueMart, Phoca Cart и J2Commerce нет кнопки возврата: используйте консоль.",
   "how2_title": "Или из консоли",
-  "how2_text": "Откройте <strong>Payments</strong>, затем платеж и нажмите <strong>Refund</strong>. Приложение может запросить код двухфакторной аутентификации.",
+  "how2_text": "Откройте <strong>Payments</strong>, затем платеж и нажмите <strong>Refund</strong>. Приложение может сначала попросить вас подтвердить свою личность в PaymentHood ID.",
   "how3_title": "Дождитесь провайдера",
   "how3_text": "Платеж переходит в <strong>Refunding</strong>, а когда провайдер подтвердит возврат — в <strong>Refunded</strong>; заказ в магазине обновляется следом.",
   "trouble_title": "Если возврат не проходит",

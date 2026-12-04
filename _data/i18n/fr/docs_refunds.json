@@ -8,7 +8,7 @@
   "how1_title": "Depuis votre boutique",
   "how1_text": "Dans WooCommerce ou WHMCS, remboursez la commande ou la facture pour son montant total : un montant inférieur est refusé. Votre boutique ne peut rembourser qu'une fois l'option <strong>Refund payments</strong> activée pour elle sur la page <strong>Shops</strong> de la console. VirtueMart, Phoca Cart et J2Commerce n'ont pas de bouton de remboursement : utilisez la console.",
   "how2_title": "Ou depuis la console",
-  "how2_text": "Ouvrez <strong>Payments</strong>, le paiement, puis <strong>Refund</strong>. Votre application peut demander un code de double authentification.",
+  "how2_text": "Ouvrez <strong>Payments</strong>, le paiement, puis <strong>Refund</strong>. Votre application peut d'abord vous demander de confirmer votre identité sur PaymentHood ID.",
   "how3_title": "Attendre le prestataire",
   "how3_text": "Le paiement affiche <strong>Refunding</strong>, puis <strong>Refunded</strong> une fois que le prestataire confirme, et la commande de votre boutique suit.",
   "trouble_title": "Quand un remboursement ne passe pas",

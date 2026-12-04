@@ -56,7 +56,7 @@
   "merchant_duties.1.title": "A chave de API que emitimos para você",
   "merchant_duties.1.body": "Ela autentica as requisições como seu app. Guardar essa chave com segurança e substituí-la caso ela venha a ser exposta é responsabilidade sua.",
   "merchant_duties.2.title": "Quem você convida para o console",
-  "merchant_duties.2.body": "Exigir a autenticação de dois fatores da sua equipe é uma configuração definida por você no console; nós validamos cada permissão no servidor a cada requisição. Não temos como saber quais colaboradores seus devem poder emitir reembolsos.",
+  "merchant_duties.2.body": "Exigir que sua equipe confirme a identidade com um segundo fator no PaymentHood ID é uma configuração definida por você no console; nós validamos cada permissão no servidor a cada requisição. Não temos como saber quais colaboradores seus devem poder emitir reembolsos.",
   "merchant_duties.3.title": "Qualquer canal em que você mesmo recebe dados do cartão",
   "merchant_duties.3.body": "Os dados do cartão chegam diretamente ao seu provedor e nunca passam pelo PaymentHood. Se você também coleta dados de pagamento de outra forma — por telefone ou em um formulário que você criou —, a avaliação desse canal cabe a você.",
   "merchant_duties.4.title": "Sua relação com os provedores",
