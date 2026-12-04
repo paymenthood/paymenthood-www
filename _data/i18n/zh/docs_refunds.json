@@ -14,7 +14,7 @@
   "trouble_title": "退款未成功时",
   "trouble_1": "<strong>服务商拒绝了退款。</strong>该支付会恢复为 <strong>Captured</strong>，其 <strong>Last error</strong> 会说明原因。",
   "trouble_2": "<strong>服务商在一小时内没有确认。</strong>该支付会恢复为已付款状态，其最近一次错误会显示结果未知，并且 <strong>Refund</strong> 会被隐藏。请在服务商后台中查找这笔退款；找到后，使用 <strong>Mark as refund</strong>。",
-  "trouble_3": "<strong>服务商无法通过 PaymentHood 退款：</strong>Adyen、Amazon Payment Services、BitPay、CCBill、Fincra、Interswitch、J.P. Morgan、Klasha、Kuda、OxaPay、SnapScan 和 2Checkout。请在服务商后台中退款，然后使用 <strong>Mark as refund</strong>：您商店中的订单也会随之更新。如果您在 WooCommerce 或 WHMCS 中为此类支付退款，它们会提示这一点。",
+  "trouble_3": "<strong>服务商无法通过 PaymentHood 退款：</strong>Adyen、Amazon Payment Services、BitPay、CCBill、Fincra、Interswitch、Klasha、Kuda、OxaPay、SnapScan 和 2Checkout。请在服务商后台中退款，然后使用 <strong>Mark as refund</strong>：您商店中的订单也会随之更新。如果您在 WooCommerce 或 WHMCS 中为此类支付退款，它们会提示这一点。",
   "trouble_4": "<strong>P2Flux：</strong>从您的钱包退回 USDC，然后使用 <strong>Mark as refund</strong>。不要用 <strong>Refund</strong> 或从商店为 P2Flux 支付退款：否则它会一直停留在 <strong>Refunding</strong>，并且无法再被标记。",
   "know_title": "注意事项",
   "know_1": "从您商店发起的退款，只要不超出在 <strong>Shops</strong> 页面上为该商店设置的 <strong>Refunds a day</strong> 和 <strong>Amounts a day</strong> 限额，就会立即执行；超出限额的退款会在该页面的 <strong>Refunds waiting for approval</strong> 中等待，直到有人批准；如果未设置任何限额，每笔退款都需等待批准。在控制台中，<strong>App settings</strong>、<strong>Refund settings</strong>、<strong>Max refund count (daily)</strong> 用于限制整个应用每天的退款次数，以防误操作。",
