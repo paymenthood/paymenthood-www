@@ -50,7 +50,7 @@ Content-Type: application/json
             <li><code>customer.customerId</code> is your own id of the customer, unique in your shop; the names, <code>email</code> and <code>telephone</code> (E.164, as <code>+14155550123</code>) are kept with it.</li>
             <li><code>captureMode</code> is <code>automatic</code>, the default, or <code>manual</code>, for a payment you capture yourself; a <code>manual</code> payment is offered only the shop's gateways whose provider can hold money, and where none can, it is refused (<code>400</code>, <code>manualCaptureUnavailable</code>).</li>
             <li><code>profileIds</code> names the gateways the payer may pay through, by the ids <code>GET /v2/apps/{appId}/payment-profiles?currency=USD</code> lists; none, every gateway that takes the currency.</li>
-            <li><code>expireTime</code> ends the payment if it is not paid by then.</li>
+            <li><code>expireTime</code> ends the payment if it is not paid by then, and its provider's page with it, within what each provider takes; without it the page ends with the payment's own time (<a href="/developer/payments/#times">Times</a>).</li>
           </ul>
           <h3 id="saved-method-charge">Charge a saved method</h3>
 <pre class="code-block" tabindex="0"><code>POST /v2/apps/{appId}/payments
