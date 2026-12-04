@@ -6,14 +6,13 @@ description: Every endpoint of PaymentHood's merchant API for shops, by version 
 {%- comment -%}
   English only, as every developer page (/developer/index.html says why). The operations and types are
   _data/developer/merchant_api.json, written from PaymentHood's OpenAPI document by scripts/developer-api.mjs (the
-  README says when to run it); the words are _data/developer/merchant_api_notes.yml. Neither is written here.
+  README says when to run it), with their words, the API's own doc comments. Neither is written here.
   This page lists every endpoint; each resource has a page of its own, /developer/api/<version>/<resource>/, made by
   _plugins/developer-api-pages.rb from _data/developer/api_pages.yml (owner, 2026-12-02: one page with every
   operation and type was too long). The script below sends a link of that one page (#op-..., #type-...) on to the
   page that now shows it.
 {%- endcomment -%}
 {%- assign api = site.data.developer.merchant_api -%}
-{%- assign notes = site.data.developer.merchant_api_notes -%}
 {% include header-secondary.html %}
 <script>
   (function () {
@@ -59,24 +58,6 @@ description: Every endpoint of PaymentHood's merchant API for shops, by version 
           </div>
           {%- endfor %}
           {%- endfor %}
-
-          {%- if api.left_out.size > 0 %}
-          <h2 id="left-out">Left out</h2>
-          <p>The OpenAPI document has {{ api.left_out.size }} more operations, which a shop does not call:</p>
-          <div class="table-responsive">
-            <table class="table">
-              <thead><tr><th scope="col">Operation</th><th scope="col">Why it is left out</th></tr></thead>
-              <tbody>
-                {%- for op in api.left_out %}
-                <tr>
-                  <td><code>{{ op.method }} {{ op.path }}</code></td>
-                  <td>{{ notes.left_out[op.id] }}</td>
-                </tr>
-                {%- endfor %}
-              </tbody>
-            </table>
-          </div>
-          {%- endif %}
 
         </article>
       </div>

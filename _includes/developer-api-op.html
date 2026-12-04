@@ -1,17 +1,15 @@
 {%- comment -%}
   One operation of the merchant API reference, on its resource's page (_includes/developer-api-resource.html): its
   method and whole path, what it does, its parameters, its body and its answers. include.op is an operation of
-  _data/developer/merchant_api.json; its words are _data/developer/merchant_api_notes.yml. Every type it names is on
-  the same page, so the links are anchors.
+  _data/developer/merchant_api.json, its words with it (the API's doc comments, as scripts/developer-api.mjs writes them).
+  Every type it names is on the same page, so the links are anchors.
 {%- endcomment -%}
-{%- assign notes = site.data.developer.merchant_api_notes -%}
 {%- assign op = include.op -%}
-{%- assign op_note = notes.operations[op.id] -%}
 <div class="dev-op">
             <h2 id="op-{{ op.id }}">{{ op.summary }}</h2>
             <p class="dev-endpoint"><span class="dev-method dev-method--{{ op.method | downcase }}">{{ op.method }}</span> <code>{{ op.path }}</code></p>
-            {%- if op_note.description %}
-            <p>{{ op_note.description }}</p>
+            {%- if op.description %}
+            <p>{{ op.description }}</p>
             {%- endif %}
 
             {%- if op.params.size > 0 %}
@@ -21,14 +19,11 @@
                 <thead><tr><th scope="col">Name</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
                 <tbody>
                   {%- for p in op.params %}
-                  {%- assign p_note = nil %}
-                  {%- if op_note.params %}{% assign p_note = op_note.params[p.name] %}{% endif %}
-                  {%- unless p_note %}{% assign p_note = notes.params[p.name] %}{% endunless %}
                   <tr>
                     <td><code>{{ p.name }}</code>{% if p.required %} <span class="dev-flag">required</span>{% endif %}</td>
                     <td>{{ p.in }}</td>
                     <td>{% if p.ref %}<a href="#type-{{ p.ref }}"><code>{{ p.type }}</code></a>{% else %}<code>{{ p.type }}</code>{% endif %}{% if p.default %} <span class="dev-flag">default {{ p.default }}</span>{% endif %}</td>
-                    <td>{{ p_note }}</td>
+                    <td>{{ p.description }}</td>
                   </tr>
                   {%- endfor %}
                 </tbody>
