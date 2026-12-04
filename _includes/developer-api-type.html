@@ -1,14 +1,12 @@
 {%- comment -%}
   One type of the merchant API reference, on the page of each resource that uses it
   (_includes/developer-api-resource.html): its strings, or its fields with their types. include.type is a type of
-  _data/developer/merchant_api.json; its words are _data/developer/merchant_api_notes.yml.
+  _data/developer/merchant_api.json, its words with it (the API's doc comments, as scripts/developer-api.mjs writes them).
 {%- endcomment -%}
-{%- assign notes = site.data.developer.merchant_api_notes -%}
 {%- assign type = include.type -%}
-{%- assign type_note = notes.types[type.name] -%}
 <h3 id="type-{{ type.name }}"><code>{{ type.name }}</code></h3>
-          {%- if type_note.description %}
-          <p>{{ type_note.description }}</p>
+          {%- if type.description %}
+          <p>{{ type.description }}</p>
           {%- endif %}
           {%- if type.kind == 'enum' %}
           <p>One of these strings:</p>
@@ -23,12 +21,10 @@
               <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
               <tbody>
                 {%- for field in type.fields %}
-                {%- assign field_note = nil %}
-                {%- if type_note.fields %}{% assign field_note = type_note.fields[field.name] %}{% endif %}
                 <tr>
                   <td><code>{{ field.name }}</code>{% if field.required %} <span class="dev-flag">required</span>{% endif %}</td>
                   <td>{% if field.ref %}<a href="#type-{{ field.ref }}"><code>{{ field.type }}</code></a>{% else %}<code>{{ field.type }}</code>{% endif %}{% if field.nullable %} <span class="dev-flag">or null</span>{% endif %}</td>
-                  <td>{{ field_note }}</td>
+                  <td>{{ field.description }}</td>
                 </tr>
                 {%- endfor %}
               </tbody>

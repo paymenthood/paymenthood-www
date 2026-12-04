@@ -1,8 +1,8 @@
 {%- comment -%}
   A page of the merchant API reference: one resource of one version, /developer/api/<version>/<resource>/, made by
   _plugins/developer-api-pages.rb, which hands it page.api_version, page.api_page (its operations and types),
-  page.api_previous and page.api_next. English only, as every developer page. The words are
-  _data/developer/merchant_api_notes.yml; an operation is _includes/developer-api-op.html, a type
+  page.api_previous and page.api_next. English only, as every developer page. The words are the API's doc comments, in
+  _data/developer/merchant_api.json with what they describe; an operation is _includes/developer-api-op.html, a type
   _includes/developer-api-type.html.
 {%- endcomment -%}
 {%- assign version = page.api_version -%}

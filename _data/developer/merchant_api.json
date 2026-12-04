@@ -19,6 +19,8 @@
           "method": "POST",
           "path": "/v2/apps/{appId}/payments",
           "group": "Version 2",
+          "summary": "Create a payment",
+          "description": "Creates a payment with a shop's key and answers <code>201</code> with it, its address in <code>Location</code>. Sent again with the same input under its <code>referenceId</code> (amount, currency, customer, capture mode, gateways and order), it creates nothing and answers that payment with <code>200</code>; other input under a used reference is refused, <code>409</code> with the code <code>referenceConflict</code>. A currency no gateway of the app takes is refused, <code>400</code> <code>invalidPaymentProfile</code>, and so is any payment of an inactive app, <code>400</code> <code>appInactive</code>. Your ids are taken exactly as sent. Creating a payment calls no provider: send the payer to a <a href=\"#op-CheckoutSessionsV2_Create\">checkout session</a>. <a href=\"/developer/v2/\">Version 2</a> tells the rest.",
           "params": [
             {
               "name": "appId",
@@ -26,7 +28,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             }
           ],
           "body": {
@@ -54,6 +57,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/payments/{paymentId}",
           "group": "Version 2",
+          "summary": "Read a payment",
+          "description": "The payment as PaymentHood holds it, with no call to its provider. Its <code>revision</code>, which changes at each change of the payment, is also the answer's <code>ETag</code>. Another shop's payment answers <code>404</code>.",
           "params": [
             {
               "name": "appId",
@@ -61,7 +66,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -69,7 +75,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, a string of 16 characters, from the answer that created it."
             }
           ],
           "body": null,
@@ -86,6 +93,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/payments",
           "group": "Version 2",
+          "summary": "List payments",
+          "description": "Your shop's payments, the most recently changed first, a page at a time; send an answer's <code>nextPageToken</code> as <code>pageToken</code> for the next page. The list ends where an answer has no <code>nextPageToken</code>: a page filtered by <code>failed</code>, <code>canceled</code> or <code>expired</code> may hold fewer payments than its size, and still go on.",
           "params": [
             {
               "name": "appId",
@@ -93,7 +102,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "ReferenceId",
@@ -101,7 +111,8 @@
               "type": "string",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": "Payments of this reference, matched exactly."
             },
             {
               "name": "OrderId",
@@ -109,7 +120,8 @@
               "type": "string",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": "Payments of this order, matched exactly."
             },
             {
               "name": "CustomerId",
@@ -117,7 +129,8 @@
               "type": "string",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": "Payments of this customer, your id of them, matched exactly."
             },
             {
               "name": "Status",
@@ -125,7 +138,8 @@
               "type": "string",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": "Payments in this status, <code>created</code>, <code>pending</code>, <code>authorized</code>, <code>captured</code>, <code>failed</code>, <code>canceled</code> or <code>expired</code>."
             },
             {
               "name": "UpdateTimeFrom",
@@ -133,7 +147,8 @@
               "type": "string (date-time)",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": "Payments changed at this time or later, RFC 3339 with its offset, for a store that missed events."
             },
             {
               "name": "PageSize",
@@ -141,7 +156,8 @@
               "type": "integer (int32)",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": "Payments a page holds, 1 to 100; 25 when left out."
             },
             {
               "name": "PageToken",
@@ -149,7 +165,8 @@
               "type": "string",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": "The <code>nextPageToken</code> of the page before."
             }
           ],
           "body": null,
@@ -166,6 +183,8 @@
           "method": "POST",
           "path": "/v2/apps/{appId}/payments/{paymentId}/capture",
           "group": "Version 2",
+          "summary": "Capture a payment",
+          "description": "Takes the money of an authorized payment of <code>manual</code> capture, and answers the payment. One captured already is answered as it is, with no call to its provider. With <code>If-Match</code>, the <code>ETag</code> a read answered, it is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since.",
           "params": [
             {
               "name": "appId",
@@ -173,7 +192,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -181,7 +201,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
             },
             {
               "name": "If-Match",
@@ -189,7 +210,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The <code>ETag</code> a read of the payment answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since."
             }
           ],
           "body": null,
@@ -206,6 +228,8 @@
           "method": "POST",
           "path": "/v2/apps/{appId}/payments/{paymentId}/cancel",
           "group": "Version 2",
+          "summary": "Cancel a payment",
+          "description": "Stops a payment not yet paid, or voids its authorization, and answers the payment. One ended already is answered as it is; a captured one is refused (<code>409</code>): refund it. <code>If-Match</code> as for a capture.",
           "params": [
             {
               "name": "appId",
@@ -213,7 +237,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -221,7 +246,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
             },
             {
               "name": "If-Match",
@@ -229,7 +255,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The <code>ETag</code> a read of the payment answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since."
             }
           ],
           "body": null,
@@ -246,6 +273,8 @@
           "method": "POST",
           "path": "/v2/apps/{appId}/payments/{paymentId}/release-hold",
           "group": "Version 2",
+          "summary": "Release a held payment",
+          "description": "Releases a payment PaymentHood held for review. A shop's key may release one only where its shop's scopes allow it, off by default. One not held is answered as it is; one its provider holds is released there (<code>409</code>, <code>heldByProvider</code>).",
           "params": [
             {
               "name": "appId",
@@ -253,7 +282,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -261,7 +291,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
             },
             {
               "name": "If-Match",
@@ -269,7 +300,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The <code>ETag</code> a read of the payment answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since."
             },
             {
               "name": "otpCode",
@@ -277,7 +309,8 @@
               "type": "string",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": null
             }
           ],
           "body": null,
@@ -294,6 +327,8 @@
           "method": "POST",
           "path": "/v2/apps/{appId}/payments/{paymentId}/reconcile",
           "group": "Version 2",
+          "summary": "Read a payment at its provider now",
+          "description": "Reads the payment at its provider now and records what its provider says, starting nothing there (no capture, void or retry), and answers it as it is then. A payment no gateway took yet is answered as it is.",
           "params": [
             {
               "name": "appId",
@@ -301,7 +336,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -309,7 +345,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
             },
             {
               "name": "If-Match",
@@ -317,7 +354,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The <code>ETag</code> a read of the payment answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since."
             }
           ],
           "body": null,
@@ -334,6 +372,8 @@
           "method": "POST",
           "path": "/v2/apps/{appId}/payments/{paymentId}/refunds",
           "group": "Version 2",
+          "summary": "Refund a payment",
+          "description": "Refunds the payment's whole captured amount and answers the refund: <code>201</code>, or <code>202</code> where a shop's key asked above its shop's daily limits and the refund waits for a person's approval in the console. The same <code>referenceId</code> and input answer the refund it made (<code>200</code>), with no second call to the provider; the reference used otherwise is refused (<code>409</code>). A key needs its shop's <strong>Refund payments</strong> scope, off by default.",
           "params": [
             {
               "name": "appId",
@@ -341,7 +381,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -349,7 +390,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
             },
             {
               "name": "otpCode",
@@ -357,7 +399,8 @@
               "type": "string",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": null
             }
           ],
           "body": {
@@ -390,6 +433,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/payments/{paymentId}/refunds",
           "group": "Version 2",
+          "summary": "List a payment's refunds",
+          "description": "The payment's refunds, the newest first.",
           "params": [
             {
               "name": "appId",
@@ -397,7 +442,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -405,7 +451,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
             }
           ],
           "body": null,
@@ -422,6 +469,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/payments/{paymentId}/refunds/{refundId}",
           "group": "Version 2",
+          "summary": "Read a refund",
+          "description": "A refund of the payment, by its <code>refundId</code>.",
           "params": [
             {
               "name": "appId",
@@ -429,7 +478,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -437,7 +487,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
             },
             {
               "name": "refundId",
@@ -445,7 +496,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The refund's id, from the answer that made it."
             }
           ],
           "body": null,
@@ -462,6 +514,8 @@
           "method": "POST",
           "path": "/v2/apps/{appId}/payments/{paymentId}/checkout-sessions",
           "group": "Version 2",
+          "summary": "Make a checkout link",
+          "description": "Makes the payer's link to pay the payment, for a payment that is <code>created</code> or <code>pending</code>; a paid, ended or expired one is refused, <code>409</code> with the code <code>paymentNotOpen</code>. Answers <code>201</code>. Send the payer's browser to its <code>url</code>, which takes them to the payment's checkout page while the session lasts and says it has expired after; the session's end ends its link alone, never the payment.",
           "params": [
             {
               "name": "appId",
@@ -469,7 +523,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -477,7 +532,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
             }
           ],
           "body": {
@@ -500,6 +556,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/payments/{paymentId}/checkout-sessions/{sessionId}",
           "group": "Version 2",
+          "summary": "Read a checkout session",
+          "description": "The session, <code>open</code> or <code>expired</code>, with its link.",
           "params": [
             {
               "name": "appId",
@@ -507,7 +565,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "paymentId",
@@ -515,7 +574,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
             },
             {
               "name": "sessionId",
@@ -523,7 +583,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The session's id, from the answer that made it."
             }
           ],
           "body": null,
@@ -540,6 +601,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/payment-profiles",
           "group": "Version 2",
+          "summary": "List the gateways for a currency",
+          "description": "The app's active gateways (payment profiles) that take a payment in the currency, each with what it can do; their <code>profileId</code>s may limit a payment to them.",
           "params": [
             {
               "name": "appId",
@@ -547,7 +610,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "currency",
@@ -555,7 +619,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The currency's ISO 4217 code, as <code>USD</code>."
             },
             {
               "name": "amount",
@@ -563,7 +628,8 @@
               "type": "string",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": "An amount, a decimal string such as <code>12.50</code>, checked as a payment's would be."
             }
           ],
           "body": null,
@@ -580,6 +646,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}",
           "group": "Version 2",
+          "summary": "Read the app and your key",
+          "description": "The app, whether it takes payments (<code>isActive</code>, false while its project is unpaid or closed), sandbox or live, its project's end and whether it is set up, and your key's own shop and scopes. Check it before you offer PaymentHood at your checkout.",
           "params": [
             {
               "name": "appId",
@@ -587,7 +655,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             }
           ],
           "body": null,
@@ -604,6 +673,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/customers/{customerId}",
           "group": "Version 2",
+          "summary": "Read a customer",
+          "description": "A customer of your shop, by your own <code>customerId</code>.",
           "params": [
             {
               "name": "appId",
@@ -611,7 +682,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -619,7 +691,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             }
           ],
           "body": null,
@@ -636,6 +709,8 @@
           "method": "PATCH",
           "path": "/v2/apps/{appId}/customers/{customerId}",
           "group": "Version 2",
+          "summary": "Make or change a customer",
+          "description": "Changes the customer as a JSON Merge Patch: a field you send is set, one you send <code>null</code> is cleared, one you leave out is kept, and an unknown one is refused (<code>400</code>). With <code>allowMissing=true</code> a missing customer is made (<code>201</code>); without it, refused (<code>404</code>). <code>blocked</code> and <code>fraudPolicyId</code> take your shop's <strong>A buyer's fraud settings</strong> scope, off by default.",
           "params": [
             {
               "name": "appId",
@@ -643,7 +718,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -651,7 +727,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             },
             {
               "name": "allowMissing",
@@ -659,7 +736,8 @@
               "type": "boolean",
               "ref": null,
               "required": false,
-              "default": "false"
+              "default": "false",
+              "description": "True to make the customer where they are missing."
             }
           ],
           "body": {
@@ -687,6 +765,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/customers/{customerId}/payment-methods",
           "group": "Version 2",
+          "summary": "List a customer's saved methods",
+          "description": "The customer's saved payment methods, the newest first, shown safely; a provider's token never leaves PaymentHood.",
           "params": [
             {
               "name": "appId",
@@ -694,7 +774,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -702,7 +783,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             },
             {
               "name": "profileId",
@@ -710,7 +792,8 @@
               "type": "string",
               "ref": null,
               "required": false,
-              "default": null
+              "default": null,
+              "description": "Only the methods this gateway holds."
             }
           ],
           "body": null,
@@ -727,6 +810,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
           "group": "Version 2",
+          "summary": "Read a saved method",
+          "description": "One of the customer's saved methods, by its <code>paymentMethodId</code>.",
           "params": [
             {
               "name": "appId",
@@ -734,7 +819,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -742,7 +828,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             },
             {
               "name": "paymentMethodId",
@@ -750,7 +837,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The saved payment method's id, from the customer's payment methods."
             }
           ],
           "body": null,
@@ -767,6 +855,8 @@
           "method": "PATCH",
           "path": "/v2/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
           "group": "Version 2",
+          "summary": "Rename a saved method, or make it the default",
+          "description": "Sets or clears the method's <code>nickname</code>, or makes it the customer's default of its kind with <code>&quot;isDefault&quot;: true</code>; a default changes by making another method the default.",
           "params": [
             {
               "name": "appId",
@@ -774,7 +864,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -782,7 +873,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             },
             {
               "name": "paymentMethodId",
@@ -790,7 +882,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The saved payment method's id, from the customer's payment methods."
             }
           ],
           "body": {
@@ -813,6 +906,8 @@
           "method": "DELETE",
           "path": "/v2/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
           "group": "Version 2",
+          "summary": "Remove a saved method",
+          "description": "Removes the method (<code>204</code>); it is charged no more, and the payments it paid keep it.",
           "params": [
             {
               "name": "appId",
@@ -820,7 +915,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -828,7 +924,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             },
             {
               "name": "paymentMethodId",
@@ -836,7 +933,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The saved payment method's id, from the customer's payment methods."
             }
           ],
           "body": null,
@@ -853,6 +951,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/customers/{customerId}/mandates",
           "group": "Version 2",
+          "summary": "List a customer's mandates",
+          "description": "The payer's consents to the charges you start, one for each saved method at each gateway, the newest first.",
           "params": [
             {
               "name": "appId",
@@ -860,7 +960,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -868,7 +969,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             }
           ],
           "body": null,
@@ -885,6 +987,8 @@
           "method": "POST",
           "path": "/v2/apps/{appId}/customers/{customerId}/mandates/{mandateId}/revoke",
           "group": "Version 2",
+          "summary": "Revoke a mandate",
+          "description": "Revokes the mandate: a saved-method charge refuses it from then on, while the payer still pays with the method at the checkout. Sent again, it is answered as it is.",
           "params": [
             {
               "name": "appId",
@@ -892,7 +996,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -900,7 +1005,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             },
             {
               "name": "mandateId",
@@ -908,7 +1014,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The mandate's id, from the customer's mandates."
             }
           ],
           "body": null,
@@ -925,6 +1032,8 @@
           "method": "POST",
           "path": "/v2/apps/{appId}/customers/{customerId}/payment-method-sessions",
           "group": "Version 2",
+          "summary": "Make a link to a payer's saved methods",
+          "description": "Makes the payer's link to PaymentHood's page for their saved methods (<code>201</code>): to add one without paying and come back (<code>add</code>), or to manage theirs (<code>manage</code>, the default). Send the payer's browser to its <code>url</code> while the session lasts; after, the link says it has expired.",
           "params": [
             {
               "name": "appId",
@@ -932,7 +1041,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -940,7 +1050,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             }
           ],
           "body": {
@@ -963,6 +1074,8 @@
           "method": "GET",
           "path": "/v2/apps/{appId}/customers/{customerId}/payment-method-sessions/{sessionId}",
           "group": "Version 2",
+          "summary": "Read a payment-method session",
+          "description": "The session, <code>open</code> or <code>expired</code>, with its link.",
           "params": [
             {
               "name": "appId",
@@ -970,7 +1083,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
             },
             {
               "name": "customerId",
@@ -978,7 +1092,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
             },
             {
               "name": "sessionId",
@@ -986,7 +1101,8 @@
               "type": "string",
               "ref": null,
               "required": true,
-              "default": null
+              "default": null,
+              "description": "The session's id, from the answer that made it."
             }
           ],
           "body": null,
@@ -1001,11 +1117,11 @@
       ]
     }
   ],
-  "left_out": [],
   "types": [
     {
       "name": "AppClientV2",
       "kind": "object",
+      "description": "A shop's key, as the app sees it.",
       "values": [],
       "fields": [
         {
@@ -1013,20 +1129,23 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The key's shop."
         },
         {
           "name": "scopes",
           "type": "string[]",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "What the key may do, as the shop grants it."
         }
       ]
     },
     {
       "name": "AppV2",
       "kind": "object",
+      "description": "The app and the calling key.",
       "values": [],
       "fields": [
         {
@@ -1034,48 +1153,55 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The app's id."
         },
         {
           "name": "isSandbox",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "True for the sandbox app."
         },
         {
           "name": "isActive",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "True while the app takes payments, its project paid and open."
         },
         {
           "name": "projectEndTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "When the project's paid time ends."
         },
         {
           "name": "isSetupCompleted",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "True once a gateway is connected and a payment was captured through it."
         },
         {
           "name": "client",
           "type": "AppClientV2",
           "ref": "AppClientV2",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Your key's shop and scopes."
         }
       ]
     },
     {
       "name": "CheckoutSessionCreateRequestV2",
       "kind": "object",
+      "description": "A checkout session to make.",
       "values": [],
       "fields": [
         {
@@ -1083,13 +1209,15 @@
           "type": "string (date-time)",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "When its link ends, RFC 3339 with its offset, 5 minutes to 30 days ahead; a day when left out, and never past the payment's own expiry."
         }
       ]
     },
     {
       "name": "CheckoutSessionV2",
       "kind": "object",
+      "description": "A payer's link to pay a payment.",
       "values": [],
       "fields": [
         {
@@ -1097,48 +1225,55 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The session's id."
         },
         {
           "name": "paymentId",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The payment it pays."
         },
         {
           "name": "url",
           "type": "string (uri)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The link to send the payer's browser to. It is a secret of the payer's."
         },
         {
           "name": "status",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "<code>open</code>, or <code>expired</code> once its time ended."
         },
         {
           "name": "createTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When it was made."
         },
         {
           "name": "expireTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When its link ends."
         }
       ]
     },
     {
       "name": "CustomerV2",
       "kind": "object",
+      "description": "A customer of your shop, as schema.org's Person.",
       "values": [],
       "fields": [
         {
@@ -1146,69 +1281,79 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Your id of the customer, unique in your shop."
         },
         {
           "name": "givenName",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Their given name."
         },
         {
           "name": "familyName",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Their family name."
         },
         {
           "name": "email",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Their e-mail."
         },
         {
           "name": "telephone",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Their telephone, in E.164 (as <code>+14155550123</code>)."
         },
         {
           "name": "blocked",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "True where the customer may not pay; every payment of theirs is refused."
         },
         {
           "name": "fraudPolicyId",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The fraud policy their payments are checked by."
         },
         {
           "name": "createTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When the customer was made."
         },
         {
           "name": "updateTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When the customer last changed."
         }
       ]
     },
     {
       "name": "MandateV2",
       "kind": "object",
+      "description": "A payer's consent to the charges you start, for one saved method at one gateway.",
       "values": [],
       "fields": [
         {
@@ -1216,48 +1361,55 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The mandate's id."
         },
         {
           "name": "paymentMethodId",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The saved method it is for."
         },
         {
           "name": "profileId",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The gateway it is at."
         },
         {
           "name": "status",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "<code>active</code>, or <code>revoked</code>, after which a saved-method charge refuses it."
         },
         {
           "name": "createTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When the payer gave it."
         },
         {
           "name": "revokeTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "When it was revoked."
         }
       ]
     },
     {
       "name": "Money",
       "kind": "object",
+      "description": "An amount of money.",
       "values": [],
       "fields": [
         {
@@ -1265,20 +1417,23 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The amount, a decimal string in the currency's major unit, as <code>12.50</code>, with no more decimals than the currency has (two for each currency PaymentHood takes); above zero in a request."
         },
         {
           "name": "currency",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The currency's ISO 4217 code, in capitals, as <code>USD</code>."
         }
       ]
     },
     {
       "name": "PaymentCreateRequestV2",
       "kind": "object",
+      "description": "A payment to create.",
       "values": [],
       "fields": [
         {
@@ -1286,69 +1441,79 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Your reference for the payment, 1 to 40 characters, unique in your shop, taken exactly as sent. It makes the request safe to send again."
         },
         {
           "name": "amount",
           "type": "Money",
           "ref": "Money",
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The amount to take."
         },
         {
           "name": "captureMode",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "<code>automatic</code>, the default, to take the money as soon as the payment is authorized; <code>manual</code> to capture it yourself."
         },
         {
           "name": "customer",
           "type": "PaymentCustomerV2",
           "ref": "PaymentCustomerV2",
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The customer, by your own id of them."
         },
         {
           "name": "order",
           "type": "PaymentOrderV2",
           "ref": "PaymentOrderV2",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Your order the payment is for. A changed amount is a new payment, with a new reference and the same order."
         },
         {
           "name": "profileIds",
           "type": "string[]",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The gateways the payer may pay through, by their <code>profileId</code>; every gateway that takes the currency when left out."
         },
         {
           "name": "returnUrl",
           "type": "string (uri)",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Where the checkout sends the payer back when they are done."
         },
         {
           "name": "expireTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "When the payment ends if it is not paid, RFC 3339 with its offset."
         },
         {
           "name": "savedPaymentMethod",
           "type": "SavedPaymentMethodV2",
           "ref": "SavedPaymentMethodV2",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Charges the payment now to the customer's saved method, in place of a checkout: a renewal."
         }
       ]
     },
     {
       "name": "PaymentCustomerRefV2",
       "kind": "object",
+      "description": "A payment's customer, by your id of them.",
       "values": [],
       "fields": [
         {
@@ -1356,13 +1521,15 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Your id of the customer."
         }
       ]
     },
     {
       "name": "PaymentCustomerV2",
       "kind": "object",
+      "description": "A payment's customer, as schema.org's Person.",
       "values": [],
       "fields": [
         {
@@ -1370,41 +1537,47 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Your id of the customer, unique in your shop, taken exactly as sent: their account's id, never an e-mail."
         },
         {
           "name": "givenName",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Their given name."
         },
         {
           "name": "familyName",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Their family name."
         },
         {
           "name": "email",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Their e-mail address."
         },
         {
           "name": "telephone",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Their telephone number in E.164, as <code>+14155550123</code>."
         }
       ]
     },
     {
       "name": "PaymentDisputeV2",
       "kind": "object",
+      "description": "A payment's latest dispute, as its provider tells it.",
       "values": [],
       "fields": [
         {
@@ -1412,20 +1585,23 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "<code>open</code>, <code>won</code>, <code>lost</code> or <code>closed</code>."
         },
         {
           "name": "reason",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The dispute's reason, where the provider gives one."
         }
       ]
     },
     {
       "name": "PaymentFeesV2",
       "kind": "object",
+      "description": "What a captured payment cost you.",
       "values": [],
       "fields": [
         {
@@ -1433,34 +1609,39 @@
           "type": "Money",
           "ref": "Money",
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "PaymentHood's fee."
         },
         {
           "name": "providerFee",
           "type": "Money",
           "ref": "Money",
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The gateway's fee, an estimate until the gateway tells it."
         },
         {
           "name": "net",
           "type": "Money",
           "ref": "Money",
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "What is left for you."
         },
         {
           "name": "isProviderFeeActual",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "True once the gateway told its fee."
         }
       ]
     },
     {
       "name": "PaymentGatewayV2",
       "kind": "object",
+      "description": "The gateway a payment was paid through.",
       "values": [],
       "fields": [
         {
@@ -1468,20 +1649,23 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The gateway's kind, as <code>Stripe</code> or <code>PayPal</code>."
         },
         {
           "name": "transactionId",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The gateway's own id of the payment, where it told one."
         }
       ]
     },
     {
       "name": "PaymentListV2",
       "kind": "object",
+      "description": "A page of payments, the most recently changed first.",
       "values": [],
       "fields": [
         {
@@ -1489,20 +1673,23 @@
           "type": "PaymentV2[]",
           "ref": "PaymentV2",
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The page's payments."
         },
         {
           "name": "nextPageToken",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The next page's <code>pageToken</code>; none at the list's end."
         }
       ]
     },
     {
       "name": "PaymentMethodSessionCreateRequestV2",
       "kind": "object",
+      "description": "A link to a payer's saved methods to make.",
       "values": [],
       "fields": [
         {
@@ -1510,34 +1697,39 @@
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "<code>manage</code>, the default, or <code>add</code>, to add a method and come back to <code>returnUrl</code>."
         },
         {
           "name": "type",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "<code>card</code> or <code>bankAccount</code>, to keep it to one kind."
         },
         {
           "name": "returnUrl",
           "type": "string (uri)",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Where the payer comes back to, https; the customer's fraud policy's own when left out."
         },
         {
           "name": "expireTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "When the link ends, 5 minutes to 30 days from now, RFC 3339 with its offset; a day when left out."
         }
       ]
     },
     {
       "name": "PaymentMethodSessionV2",
       "kind": "object",
+      "description": "A payer's link to their saved methods.",
       "values": [],
       "fields": [
         {
@@ -1545,62 +1737,71 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The session's id."
         },
         {
           "name": "customerId",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The customer it is for."
         },
         {
           "name": "purpose",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "<code>add</code>, to add a method and come back, or <code>manage</code>."
         },
         {
           "name": "type",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "<code>card</code> or <code>bankAccount</code>, the kind it adds or shows; either when left out."
         },
         {
           "name": "url",
           "type": "string (uri)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The link to send the payer's browser to. It is a secret of the payer's."
         },
         {
           "name": "status",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "<code>open</code>, or <code>expired</code> once its time ended."
         },
         {
           "name": "createTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When it was made."
         },
         {
           "name": "expireTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When its link ends."
         }
       ]
     },
     {
       "name": "PaymentMethodV2",
       "kind": "object",
+      "description": "A customer's saved payment method, shown safely.",
       "values": [],
       "fields": [
         {
@@ -1608,83 +1809,95 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The method's id."
         },
         {
           "name": "type",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "<code>card</code>, <code>bankAccount</code>, <code>crypto</code> or <code>paypal</code>."
         },
         {
           "name": "display",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Its last digits, as every screen shows them."
         },
         {
           "name": "bank",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "A bank account's bank."
         },
         {
           "name": "accountType",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "A bank account's kind, <code>checking</code> or <code>savings</code>."
         },
         {
           "name": "nickname",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The name you or the payer gave it."
         },
         {
           "name": "isDefault",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "True for the customer's default of its kind, which a saved-method charge naming no method takes."
         },
         {
           "name": "verified",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "True once it is verified."
         },
         {
           "name": "profileIds",
           "type": "string[]",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The gateways that hold it."
         },
         {
           "name": "createTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When it was saved."
         },
         {
           "name": "updateTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When it last changed."
         }
       ]
     },
     {
       "name": "PaymentOrderV2",
       "kind": "object",
+      "description": "Your order a payment is for.",
       "values": [],
       "fields": [
         {
@@ -1692,20 +1905,23 @@
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Your id of the order, taken exactly as sent; several payments of one order share it."
         },
         {
           "name": "description",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "What the payer is shown."
         }
       ]
     },
     {
       "name": "PaymentProfileV2",
       "kind": "object",
+      "description": "A gateway that can take a payment.",
       "values": [],
       "fields": [
         {
@@ -1713,48 +1929,55 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The gateway's id."
         },
         {
           "name": "name",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Its name in the console."
         },
         {
           "name": "providerType",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Its provider, as <code>Stripe</code> or <code>PayPal</code>."
         },
         {
           "name": "currency",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The currency it takes."
         },
         {
           "name": "paymentMethodType",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The kind of method it takes, where it names one."
         },
         {
           "name": "canSaveMethods",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Whether it keeps a payer's method for later charges."
         }
       ]
     },
     {
       "name": "PaymentReviewV2",
       "kind": "object",
+      "description": "A payment's fraud review.",
       "values": [],
       "fields": [
         {
@@ -1762,20 +1985,23 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "<code>notRequired</code>, or <code>held</code> while its money waits for a person's release in the console."
         },
         {
           "name": "reasons",
           "type": "string[]",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Why it is held."
         }
       ]
     },
     {
       "name": "PaymentV2",
       "kind": "object",
+      "description": "A payment.",
       "values": [],
       "fields": [
         {
@@ -1783,160 +2009,183 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The payment's id, 16 characters."
         },
         {
           "name": "referenceId",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Your reference, as you sent it."
         },
         {
           "name": "status",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The money's lifecycle, <code>created</code>, <code>pending</code>, <code>authorized</code>, <code>captured</code>, <code>failed</code>, <code>canceled</code> or <code>expired</code>; <a href=\"/developer/v2/#status\">Version 2</a> tells each."
         },
         {
           "name": "amount",
           "type": "Money",
           "ref": "Money",
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The amount asked for."
         },
         {
           "name": "capturedAmount",
           "type": "Money",
           "ref": "Money",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The amount taken, once the payment is paid."
         },
         {
           "name": "refundedAmount",
           "type": "Money",
           "ref": "Money",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "What was refunded, in part or in whole, where anything was and its provider tells it in the payment's currency."
         },
         {
           "name": "dispute",
           "type": "PaymentDisputeV2",
           "ref": "PaymentDisputeV2",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The payment's latest dispute (chargeback), where it has one."
         },
         {
           "name": "captureMode",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "<code>automatic</code> or <code>manual</code>."
         },
         {
           "name": "customer",
           "type": "PaymentCustomerRefV2",
           "ref": "PaymentCustomerRefV2",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The payment's customer, by your id of them."
         },
         {
           "name": "order",
           "type": "PaymentOrderV2",
           "ref": "PaymentOrderV2",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Your order the payment is for."
         },
         {
           "name": "review",
           "type": "PaymentReviewV2",
           "ref": "PaymentReviewV2",
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Its fraud review, apart from its status."
         },
         {
           "name": "pendingOperation",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The operation on its way, where one is, <code>authorize</code>, <code>capture</code>, <code>cancel</code> or <code>refund</code>."
         },
         {
           "name": "lastOperationResult",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "<code>unknown</code> where a provider's answer was lost on its way, <code>failed</code> for a failed payment; none otherwise."
         },
         {
           "name": "failureReason",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Why a failed, canceled or expired payment ended."
         },
         {
           "name": "readyForFulfillment",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The one flag to ship on, true for a captured payment that no review hold, refund (of a part too), open or lost dispute or unknown outcome touches."
         },
         {
           "name": "revision",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Changes at each change of the payment; also the read's <code>ETag</code>."
         },
         {
           "name": "profileId",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The gateway it was paid through, where it was."
         },
         {
           "name": "gateway",
           "type": "PaymentGatewayV2",
           "ref": "PaymentGatewayV2",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The gateway it was paid through and the gateway's own id of it."
         },
         {
           "name": "fees",
           "type": "PaymentFeesV2",
           "ref": "PaymentFeesV2",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "What it cost you once captured, for your books."
         },
         {
           "name": "createTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When it was made."
         },
         {
           "name": "updateTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When it last changed."
         },
         {
           "name": "expireTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "When it ends if it is not paid, where it was given one."
         }
       ]
     },
     {
       "name": "RefundCreateRequestV2",
       "kind": "object",
+      "description": "A refund to make.",
       "values": [],
       "fields": [
         {
@@ -1944,34 +2193,39 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "Your reference for the refund, 1 to 40 characters, unique in your shop, taken exactly as sent. It makes the request safe to send again."
         },
         {
           "name": "amount",
           "type": "Money",
           "ref": "Money",
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The payment's whole captured amount, to make sure of it; another is refused."
         },
         {
           "name": "reason",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Why, kept with the refund."
         },
         {
           "name": "recorded",
           "type": "boolean",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "True to record a refund you made at the provider's dashboard; its provider is not called."
         }
       ]
     },
     {
       "name": "RefundV2",
       "kind": "object",
+      "description": "A refund of a payment, of its whole captured amount.",
       "values": [],
       "fields": [
         {
@@ -1979,76 +2233,87 @@
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The refund's id."
         },
         {
           "name": "paymentId",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The payment it refunds."
         },
         {
           "name": "referenceId",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Your reference for the refund; none for one made before refunds were records."
         },
         {
           "name": "status",
           "type": "string",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "<code>pending</code>, <code>awaitingApproval</code>, <code>succeeded</code>, <code>failed</code>, <code>rejected</code> or <code>unknown</code>; <a href=\"/developer/v2/#refunds\">Version 2</a> tells each."
         },
         {
           "name": "amount",
           "type": "Money",
           "ref": "Money",
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "The amount refunded."
         },
         {
           "name": "recorded",
           "type": "boolean",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "True for a refund made at the provider's dashboard and recorded here; its provider was not called."
         },
         {
           "name": "reason",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Why, as you sent it."
         },
         {
           "name": "failureReason",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "Why a failed refund failed."
         },
         {
           "name": "createTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": false,
-          "required": true
+          "required": true,
+          "description": "When it was asked for."
         },
         {
           "name": "completeTime",
           "type": "string (date-time)",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "When it succeeded."
         }
       ]
     },
     {
       "name": "SavedPaymentMethodV2",
       "kind": "object",
+      "description": "The saved method a payment is charged to now.",
       "values": [],
       "fields": [
         {
@@ -2056,14 +2321,16 @@
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "The method to charge; the customer's default when left out."
         },
         {
           "name": "type",
           "type": "string",
           "ref": null,
           "nullable": true,
-          "required": false
+          "required": false,
+          "description": "<code>card</code> or <code>bankAccount</code>; the customer's default of this kind, where no method is named."
         }
       ]
     }

@@ -24,9 +24,12 @@ the API's OpenAPI document, which PaymentHood's build writes to
    `/developer/api/` lists every endpoint; each resource has its own page, `/developer/api/<version>/<resource>/`, made
    by `_plugins/developer-api-pages.rb` from `_data/developer/api_pages.yml`. An operation of a controller that file
    does not name stops the build: give the new controller a page there.
-2. It names every operation and type that has no words yet, and every note of an operation that is gone: write them in
-   `_data/developer/merchant_api_notes.yml`, from the code, and remove the stale ones.
-3. An operation a shop does not call goes in the script's `leftOutOperations`, with its reason in the notes' `left_out`.
-4. Read the guides (quick start, payments, webhook signing) against what changed. The verification samples are in
+2. The reference's words are the API's own doc comments, which the document carries and Scalar and the client show
+   too: what an operation does (its `<summary>` its title, its `<remarks>` the rest), each parameter's `<param>`, and
+   each type's and field's `<summary>`, in PaymentHood's `src/PaymentHood.Merchant.Api/Controllers/V2` and
+   `src/PaymentHood.Services/Dtos/V2`. The script names every operation, parameter, type and field without words: write
+   them there, from the code, never here. A link in them is whole (`https://www.paymenthood.com/developer/...`), and
+   one to `https://www.paymenthood.com/developer/api/#op-<id>` or `#type-<name>` reaches the page that shows it.
+3. Read the guides (quick start, payments, webhook signing) against what changed. The verification samples are in
    `_includes/developer/samples/`, shown as they are; prove a changed one against a signature PaymentHood makes before it
    is published.

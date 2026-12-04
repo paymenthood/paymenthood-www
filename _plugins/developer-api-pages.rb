@@ -12,8 +12,8 @@
 #   site.data["developer"]["api_reference"]  the versions, each with its pages, each with its operations and types
 #   site.data["developer"]["api_forward"]    "op-<id>" and "type-<name>" to the page that shows it, which the index
 #                                            uses to send a link of the one-page reference (#op-..., #type-...) on
-# Every operation gets "short_path", its path without its version's base ("/payments/{paymentId}"; "/" for the base),
-# and "summary", what it does, from the notes.
+# Every operation gets "short_path", its path without its version's base ("/payments/{paymentId}"; "/" for the base);
+# its "summary", what it does, is the API's own, from the data (its id where it has none).
 module PhDeveloperApi
   class Generator < Jekyll::Generator
     safe false
@@ -39,7 +39,7 @@ module PhDeveloperApi
             claimed[op["id"]] = true
             short = op["path"].delete_prefix(version["base"])
             op["short_path"] = short.empty? ? "/" : short
-            op["summary"] = summary(developer, op)
+            op["summary"] ||= op["id"]
           end
           pages << { "slug" => entry["slug"], "title" => entry["title"],
                      "url" => "/developer/api/#{version['slug']}/#{entry['slug']}/",
@@ -79,13 +79,6 @@ module PhDeveloperApi
       op["id"].split("_").first
     end
 
-    # What the operation does, from the notes, without the "(version 2)" they add for the one page all versions shared:
-    # every page and list here is of one version.
-    def summary(developer, op)
-      note = developer.dig("merchant_api_notes", "operations", op["id"]) || {}
-      (note["summary"] || op["id"]).sub(/\s*\(version \d+\)\z/, "")
-    end
-
     # Every type the operations name, in their parameters, bodies and answers, and every type those types' fields name,
     # by name: a reader looks a type up, and a page shows at most a few dozen.
     def used_types(ops, types)
@@ -119,8 +112,9 @@ module PhDeveloperApi
     end
   end
 
-  # The notes link an operation or a type as "#op-<id>" or "#type-<name>", as on the one page the reference was: on a
-  # resource page, such a link to one another page shows is sent to that page.
+  # The API's words link an operation or a type as "#op-<id>" or "#type-<name>" (scripts/developer-api.mjs makes a doc
+  # comment's link to the reference's index such an anchor): on a resource page, such a link to one another page shows is
+  # sent to that page.
   Jekyll::Hooks.register :pages, :post_render do |page|
     next unless page.data["api_page"]
 
