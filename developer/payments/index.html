@@ -57,7 +57,7 @@ description: How a PaymentHood payment moves, its statuses, and capture, cancel,
                 <tr><td><code>captured</code></td><td><strong>Paid.</strong> The money is taken. A refund, a dispute and a review hold leave it <code>captured</code>: <code>refundedAmount</code>, <code>dispute</code> and <code>review</code> tell of them.</td></tr>
                 <tr><td><code>failed</code></td><td>Not paid: its provider declined it, or PaymentHood refused it. <code>failureReason</code> says why.</td></tr>
                 <tr><td><code>canceled</code></td><td>Stopped before it was paid, or its authorization voided. <code>failureReason</code> says why.</td></tr>
-                <tr><td><code>expired</code></td><td>Not paid in its time, or an authorization not captured in its time (<a href="#times">Times</a>).</td></tr>
+                <tr><td><code>expired</code></td><td>Not paid in its time, an authorization not captured in its time, or a payment its provider showed pending a day past its time (<a href="#times">Times</a>).</td></tr>
               </tbody>
             </table>
           </div>
@@ -79,7 +79,7 @@ description: How a PaymentHood payment moves, its statuses, and capture, cancel,
           <p>A refund of part of a payment is made at the provider. When the provider tells PaymentHood of it, the payment's <code>refundedAmount</code> shows it, and an event tells of it.</p>
 
           <h2 id="reconcile">Reconcile</h2>
-          <p><a href="/developer/api/v2/payments/#op-PaymentsV2_Reconcile"><code>POST /payments/{paymentId}/reconcile</code></a> reads the payment at its provider now and records what its provider says, starting nothing there (no capture, void or retry), and answers the payment as it is then. A payer may say they paid a payment that ended unpaid: where its provider can be asked and shows it captured, the payment becomes <code>captured</code>, held for review, and an event tells of it; otherwise it stays as it was. A payment no gateway took yet is answered as it is.</p>
+          <p><a href="/developer/api/v2/payments/#op-PaymentsV2_Reconcile"><code>POST /payments/{paymentId}/reconcile</code></a> reads the payment at its provider now and records what its provider says, starting nothing there (no capture, void or retry), and answers the payment as it is then. A payer may say they paid a payment that ended unpaid: at any provider, one its provider shows paid becomes <code>captured</code>, held for review (<code>review.status</code> <code>held</code>, its reason in <code>review.reasons</code>, an over- or underpaid amount among them), and an event tells of it; otherwise it stays as it was. A payment no gateway took yet is answered as it is.</p>
 
           <h2 id="unhold">Releasing a held payment</h2>
           <p>A payment held for review is released by a person on the app's team, in the console, after seeing why it was held, or by <a href="/developer/api/v2/payments/#op-PaymentsV2_ReleaseHold"><code>POST /payments/{paymentId}/release-hold</code></a> with a key whose shop's <strong>Release a held payment</strong> scope is on, off by default. Released, it is held no more, and an event tells of it. A payment its provider holds for its own review is released at the provider (<code>409</code>, <code>heldByProvider</code>).</p>
@@ -118,11 +118,12 @@ Content-Type: application/json
               <tbody>
                 <tr><td><code>created</code> and unpaid</td><td><code>expired</code> an hour after its last change in a live app, 15 minutes in a sandbox app, or at its own <code>expireTime</code> (at most 7 days ahead)</td></tr>
                 <tr><td><code>authorized</code> and not captured</td><td><code>expired</code> after 12 hours, its authorization voided</td></tr>
+                <tr><td>pending at a provider that only sells</td><td><code>expired</code> a day past the later of going pending and its own time; <code>failureReason</code> says what its provider showed</td></tr>
                 <tr><td>being refunded while its provider still shows it paid</td><td>left with its refund's outcome <code>unknown</code> after an hour</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Before a payment expires, PaymentHood reads its provider once more, as its payer may have paid at the last moment. A checkout session keeps no payment open: for a link its payer may open later, give the payment an <code>expireTime</code> as far ahead.</p>
+          <p>Before a payment expires, PaymentHood reads its provider once more, as its payer may have paid at the last moment. A checkout session keeps no payment open: for a link its payer may open later, give the payment an <code>expireTime</code> as far ahead. A payment that ended unpaid is read again an hour, six hours, a day and three days later (a read its provider can't answer, hourly for up to a week after it ended): one paid after it ended becomes <code>captured</code>, held for review, and an event tells of it, so ship only on <code>readyForFulfillment</code>. A payment whose money was once taken is not read so.</p>
 
         </article>
       </div>
