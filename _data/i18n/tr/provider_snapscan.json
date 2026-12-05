@@ -7,14 +7,14 @@
   "methods.1.label": "QR kod",
   "methods.1.detail": "Müşteri ödeme adımında tarar ve SnapScan uygulamasında onaylar",
   "integration.auth": "Üye işyeri API anahtarı ve SnapCode; PaymentHood'da sunucu tarafında saklanır",
-  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir. PaymentHood bunun imzasını kontrol etmez; bu yüzden içerik yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.webhook": "Yok. SnapScan'e bir bildirim adresi tanımlanmaz; bu nedenle PaymentHood'a bildirim ulaşmaz. PaymentHood, müşteri geri döndüğünde ve kendi planlanmış kontrolleri sırasında her ödemeyi doğrudan SnapScan'in API'sinden sorgular.",
   "integration.verification": "Sipariş teslim edilmeden önce ödeme durumunun SnapScan üye işyeri API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "SnapScan ödemesi online ödeme adımında nasıl çalışır?",
-  "faqs.1.a": "Müşteri SnapScan'i seçer; üye işyeri SnapCode'unuzu, sipariş tutarını ve referansını içeren bir QR kod gösterilir ve müşteri bunu SnapScan uygulamasıyla tarar. PIN veya biyometrik doğrulamayla onaylar ve üye işyeri anında bilgilendirilir. Tutar ve sipariş referansı koda gömülü olduğu için müşteri hiçbir şeyi yeniden yazmaz.",
+  "faqs.1.a": "Müşteri SnapScan'i seçer; üye işyeri SnapCode bilginizi, sipariş tutarını ve referans numarasını içeren bir QR kod görüntülenir ve müşteri bunu SnapScan uygulamasıyla tarar. Ödemeyi PIN veya biyometrik doğrulama ile onaylar; PaymentHood ise müşteri mağazaya döndüğünde ya da bir sonraki planlanmış kontrolde ödeme durumunu SnapScan'den alır. Tutar ve sipariş referansı doğrudan QR kodun içinde yer aldığından, müşterinin hiçbir bilgiyi yeniden girmesi gerekmez.",
   "faqs.2.q": "Müşterinin SnapScan uygulamasına ihtiyacı var mı?",
   "faqs.2.a": "Evet; SnapScan uygulama tabanlı bir cüzdandır, bu yüzden yalnızca uygulamayı yüklemiş müşterilere ulaşır. Kartların ve bankayla ödemenin yerine geçmek yerine onların yanında yer almasının nedeni de tam olarak budur. PaymentHood, üçünü de tek entegrasyondan sunmanızı sağlar.",
   "faqs.3.q": "SnapScan masaüstü ödeme sayfası için uygun mu?",
   "faqs.3.a": "Çalışır; çünkü müşteri ekrandaki kodu telefonuyla tarar. En güçlü olduğu alan mobil ağırlıklı trafik ile ödeme bağlantısının doğrudan müşteriye gönderilebildiği fatura veya bağlantı tabanlı satıştır.",
   "faqs.4.q": "SnapScan ve Zapper'ı birlikte kullanabilir miyim?",
-  "faqs.4.a": "Evet. Kullanıcı tabanları farklı, birbirine rakip QR cüzdanlarıdır ve PaymentHood arkasında ikisini birden sunmanın size ek bir maliyeti yoktur; ikisi de aynı ödeme sayfası entegrasyonu üzerinde konsolda yapılandırılır."
+  "faqs.4.a": "Evet. Farklı kullanıcı kitlelerine hitap eden rakip QR cüzdanlarıdır. Her ikisini de PaymentHood konsolunda birer ödeme geçidi olarak ekleyebilirsiniz: ödeme sayfasında ayrı birer seçenek olarak listelenir ve müşteri dilediğini seçer."
 }

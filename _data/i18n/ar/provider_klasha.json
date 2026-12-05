@@ -18,7 +18,7 @@
   "methods.5.label": "محفظة Klasha",
   "methods.5.detail": "يمكن للعملاء الذين لديهم حساب Klasha الدفع من محفظتهم في Klasha، وهي مدرجة لنيجيريا",
   "integration.auth": "المفتاح العام للتاجر من لوحة تحكم Klasha وبيانات تسجيل الدخول إلى حساب Klasha، اللذان يُستبدلان برمز Bearer، إضافة إلى التاجر الفرعي الذي تُنشأ له روابط الدفع؛ وكلها محفوظة من جهة الخادم في PaymentHood",
-  "integration.webhook": "لا شيء تضبطه في لوحة تحكم Klasha، إذ تعثر PaymentHood على كل دفعة بالاستعلام الدوري من Klasha. لا توثّق Klasha أي توقيع، لذا لا يفعل الإشعار سوى دفع PaymentHood إلى فحص الدفعة، ولا يُعتمد عليه أبدًا لمعرفة حالتها",
+  "integration.webhook": "يُعيَّن مرة واحدة في لوحة تحكم Klasha على العنوان الذي توفره لوحة تحكم PaymentHood لبوابة الدفع. لا توثّق Klasha أي توقيع، لذا فإن الإشعار يحث PaymentHood فقط على مراجعة الدفعة ولا يُعتمد عليه مطلقًا لتحديد حالتها",
   "integration.verification": "بحث من جهة الخادم في معاملات رابط الدفع عبر واجهة Klasha API؛ لا يُحرَّر الطلب إلا عندما تُدرج Klasha معاملة ناجحة لذلك الرابط، وتستعلم PaymentHood دوريًا أيضًا كي لا تضيع الدفعة إذا فات الـ Webhook",
   "faqs.1.q": "ما الدول التي يمكنها استخدام Klasha مع PaymentHood؟",
   "faqs.1.a": "تذكر Klasha نيجيريا وغانا وكينيا وجنوب أفريقيا بين أسواقها، ويتعامل تكامل PaymentHood مع Klasha بعملاتها المحلية. وتذكر Klasha أسواقًا أخرى في <a href=\"https://www.klasha.com/country-coverage\" target=\"_blank\" rel=\"noopener\">صفحة تغطية الدول<span class=\"visually-hidden\"> (يفتح في علامة تبويب جديدة)</span></a> الخاصة بها. تفتح حساب Klasha وتوثّقه بنفسك، ثم تربطه بـ PaymentHood. لا تعيد PaymentHood بيع Klasha ولا تقع في مسار الأموال.",

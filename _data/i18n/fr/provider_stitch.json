@@ -7,7 +7,7 @@
   "methods.1.label": "API bancaires",
   "methods.1.detail": "Paiement par compte bancaire : le client choisit sa banque sur la page de Stitch et autorise le paiement depuis son propre compte",
   "integration.auth": "Identifiant client et secret client OAuth, échangés contre un jeton d'accès, ainsi que le compte bancaire sur lequel les paiements sont versés (nom du compte, banque et numéro de compte), le tout conservé côté serveur dans PaymentHood",
-  "integration.webhook": "Reçu sur une URL PaymentHood qui porte une clé secrète. PaymentHood n'y vérifie aucune signature : le contenu ne fait donc qu'identifier le paiement et ne fait jamais foi quant à son statut",
+  "integration.webhook": "Aucun. Aucune URL de notification n'est configurée dans Stitch, aucune notification de paiement ne parvient donc à PaymentHood : ce dernier vérifie chaque transaction directement via l'API de Stitch au retour de l'acheteur ainsi que lors de ses contrôles planifiés.",
   "integration.verification": "Revérification côté serveur du statut du paiement auprès de Stitch avant l'exécution de la commande",
   "faqs.1.q": "Que fait Stitch qu'une passerelle de cartes classique ne fait pas ?",
   "faqs.1.a": "Stitch se connecte directement aux API des banques sud-africaines : le client peut payer depuis le parcours d'authentification de sa propre banque (Capitec Pay, Absa Pay ou Nedbank Direct EFT) plutôt que de saisir ses coordonnées de carte. En Afrique du Sud, les rails bancaires natifs obtiennent généralement un taux d'autorisation plus élevé que les cartes : c'est la raison pratique de les proposer.",
@@ -16,5 +16,5 @@
   "faqs.3.q": "Stitch prend-il en charge les paiements récurrents ?",
   "faqs.3.a": "Stitch propose les ordres de prélèvement authentifiés DebiCheck pour l'encaissement récurrent, mais la connexion Stitch de PaymentHood ne les utilise pas. Elle prend des paiements uniques par compte bancaire : chaque paiement, facture de renouvellement comprise, est réglé par le client sur la page de Stitch.",
   "faqs.4.q": "Quelles devises Stitch prend-il en charge ?",
-  "faqs.4.a": "Le rand sud-africain (ZAR). Pour les devises transfrontalières, ajoutez un second prestataire dans votre tableau de bord PaymentHood et routez par devise ; l'intégration de votre page de paiement ne change pas."
+  "faqs.4.a": "Le rand sud-africain (ZAR). Pour accepter une autre devise, ajoutez simplement la passerelle d'un prestataire compatible : chaque paiement présente automatiquement les passerelles correspondant à sa devise, sans modifier votre intégration du parcours de paiement."
 }

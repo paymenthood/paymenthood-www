@@ -19,5 +19,5 @@
   "faqs.2.q": "Em que moedas posso cobrar?",
   "faqs.2.a": "O PayPal suporta as principais moedas mundiais, incluindo USD, EUR, GBP, CAD, AUD e JPY, e o PaymentHood aceita pagamentos PayPal em todas elas exceto JPY. As que pode manter e levantar dependem do país de registo da sua conta — consulte a lista do próprio PayPal antes de se comprometer com uma moeda.",
   "faqs.3.q": "Posso usar o PayPal juntamente com um fornecedor local?",
-  "faqs.3.a": "Sim, e é normalmente essa a configuração certa. Encaminhe as encomendas em moeda local para o seu fornecedor local, onde as comissões e as taxas de autorização são melhores, e deixe o PayPal cobrir tudo o resto. No PaymentHood, esse encaminhamento é uma regra no painel, não uma alteração de código."
+  "faqs.3.a": "Sim, e essa é normalmente a configuração ideal. Cada gateway processa uma moeda, pelo que pode atribuir a moeda local ao seu fornecedor local — beneficiando de taxas mais baixas e melhores taxas de aprovação — e deixar as restantes para o PayPal: o pagamento é apresentado com os gateways disponíveis na respetiva moeda. Quando ambos aceitam a mesma moeda, o comprador escolhe a opção pretendida no checkout. Tudo isto é configurado na consola do PaymentHood, sem mexer em código."
 }

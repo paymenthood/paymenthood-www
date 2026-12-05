@@ -20,7 +20,7 @@
   "methods.6.label": "二维码",
   "methods.6.detail": "扫码支付，列于 Flutterwave 的支付通道之中",
   "integration.auth": "客户端 ID 和客户端密钥，用于在 Flutterwave v4 API 上换取短期有效的 Bearer 令牌；另有一个托管结账不使用的加密密钥；均保存在 PaymentHood 服务器端",
-  "integration.webhook": "通过带有密钥的 PaymentHood URL 接收；其载荷仅用于识别付款，从不作为付款状态的依据",
+  "integration.webhook": "无。Flutterwave 未配置通知地址，因此 PaymentHood 不接收支付通知；系统会在付款人返回时及按预设计划轮询时，直接通过 Flutterwave API 查询每笔扣款状态",
   "integration.verification": "在订单标记为已支付之前，通过 Flutterwave API 按交易参考号在服务器端查询扣款",
   "faqs.1.q": "哪些国家可以通过 PaymentHood 使用 Flutterwave？",
   "faqs.1.a": "Flutterwave 支持尼日利亚、加纳、肯尼亚和南非的商户，PaymentHood 的 Flutterwave 连接可处理这些国家的本地币种，Flutterwave 还在其要求页面上列出了更多市场。您需自行开设并验证 Flutterwave 账户，然后将其连接到 PaymentHood。PaymentHood 不转售 Flutterwave，也不介入资金流转。",
@@ -29,7 +29,7 @@
   "faqs.3.q": "银行卡信息会经过我的商店或 PaymentHood 吗？",
   "faqs.3.a": "不会。PaymentHood 将客户转至 Flutterwave 的托管结账页面，银行卡信息在那里输入。您的商店和 PaymentHood 都不会收到卡号；PaymentHood 只获知支付结果，以及 Flutterwave 返回的掩码卡号。",
   "faqs.4.q": "PaymentHood 如何确认 Flutterwave 付款？",
-  "faqs.4.a": "它从不仅凭一个 Webhook 就将订单标记为已支付。Webhook 发送到一个带有密钥的 PaymentHood URL，其内容仅用于找到对应的付款。随后，PaymentHood 通过交易参考号在 Flutterwave 的 API 上查询该笔扣款，只有在 Flutterwave 报告扣款成功时才放行订单。",
+  "faqs.4.a": "仅通过 Flutterwave API 验证：PaymentHood 未向 Flutterwave 提供通知地址，因此不会接收 Webhook。当客户返回时以及系统执行预设检查时，PaymentHood 会根据交易参考号查询该笔扣款，且仅在 Flutterwave 确认成功后才会放行订单履约。",
   "faqs.5.q": "我可以在 PaymentHood 中对 Flutterwave 付款进行退款吗？",
-  "faqs.5.a": "可以。在 PaymentHood 中发起的退款会退还该笔扣款的剩余金额，除非已部分退款，否则即为全额，PaymentHood 会持续跟踪，直到 Flutterwave 报告退款完成。在 Flutterwave 控制面板中进行的全额或部分退款，也会被同步读取回来。"
+  "faqs.5.a": "支持。在 PaymentHood 发起的退款将退还该笔扣款的剩余金额（若此前未进行部分退款，则全额退款），PaymentHood 会持续跟踪直至 Flutterwave 确认退款完成。在 Flutterwave 管理后台直接操作的退款不会自动同步：您可在 PaymentHood 控制台点击 <strong>Mark as refund</strong> 记录，系统会先向 Flutterwave 核实该笔支付。"
 }

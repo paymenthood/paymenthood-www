@@ -10,7 +10,7 @@
   "integration.webhook": "Empfang über eine PaymentHood-URL mit geheimem Schlüssel. Die Signatur einer Zahlungsbenachrichtigung der gehosteten Seite wird mit dem API-Schlüssel der Website geprüft und abgelehnt, wenn sie nicht stimmt; jede Zahlungsbenachrichtigung identifiziert nur die Zahlung, und ihrem Status wird nie vertraut",
   "integration.verification": "Serverseitige erneute Prüfung des Zahlungsstatus vor der Auftragserfüllung",
   "faqs.1.q": "Worin unterscheidet sich Zapper von SnapScan?",
-  "faqs.1.a": "Beide sind südafrikanische QR-Wallets, und aus Sicht des Kunden funktionieren beide gleich: scannen, in der App bestätigen, fertig. Sie unterscheiden sich vor allem in der Zahl der Installationen und in den Händlernetzen, die sie übernommen haben. Da keine von beiden alle Kunden erreicht, bieten die meisten Händler mit QR-Zahlung beide an, was hinter PaymentHood ein Schalter im Dashboard ist statt einer zweiten Integration.",
+  "faqs.1.a": "Beide sind südafrikanische QR-Wallets und funktionieren für Kunden nach demselben Prinzip: scannen, in der App bestätigen, fertig. Die Unterschiede liegen vor allem in der Nutzerbasis und den angebundenen Händlernetzwerken. Da keines der beiden Systeme jeden Kunden abdeckt, unterstützen die meisten Händler mit QR-Zahlungen beide. Über PaymentHood binden Sie dazu einfach ein zweites Payment-Gateway in der Konsole an – ganz ohne zusätzliche Integration.",
   "faqs.2.q": "Brauche ich ein Zapper-Händlerkonto?",
   "faqs.2.a": "Ja. Sie registrieren sich direkt bei Zapper und verbinden die Händler-Zugangsdaten mit PaymentHood. Das Geld wird von Zapper auf Ihr Bankkonto abgerechnet; PaymentHood hält nie Geld von Händlern.",
   "faqs.3.q": "Wo verbessert QR-Zahlung tatsächlich die Conversion?",

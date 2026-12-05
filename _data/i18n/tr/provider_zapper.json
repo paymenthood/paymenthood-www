@@ -10,7 +10,7 @@
   "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir. Barındırılan sayfa bildiriminin imzası sitenin API anahtarıyla kontrol edilir ve tutmazsa reddedilir; her bildirim yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
   "integration.verification": "Sipariş teslim edilmeden önce ödeme durumunun sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "Zapper, SnapScan'den nasıl farklıdır?",
-  "faqs.1.a": "İkisi de Güney Afrika'nın QR cüzdanlarıdır ve müşteri tarafında aynı şekilde çalışır: tarayın, uygulamada onaylayın, bitti. Aralarındaki fark esas olarak kullanıcı tabanında ve onları benimseyen üye işyeri ağlarındadır. Hiçbiri her müşteriye ulaşmadığından, QR kod ile ödeme sunan üye işyerlerinin çoğu ikisini de sunar; PaymentHood arkasında bu ikinci bir entegrasyon değil, konsolda açıp kapatılan bir ayardır.",
+  "faqs.1.a": "Her ikisi de Güney Afrika menşeili QR cüzdanıdır ve müşteri açısından aynı şekilde çalışır: QR kodu tara, uygulamadan onayla ve tamamla. Temel farkları, kullanıcı sayıları ve onları kabul eden üye işyeri ağlarıdır. Hiçbiri tek başına tüm müşterilere ulaşamadığından, QR kod ile ödeme sunan çoğu işletme her ikisini de destekler. PaymentHood ile bunu yapmak, sıfırdan ikinci bir entegrasyon yerine konsol üzerinden ikinci bir ödeme geçidi eklemek kadar kolaydır.",
   "faqs.2.q": "Zapper üye işyeri hesabına ihtiyacım var mı?",
   "faqs.2.a": "Evet. Doğrudan Zapper'a kaydolur ve üye işyeri kimlik bilgilerini PaymentHood'a bağlarsınız. Para Zapper'dan banka hesabınıza aktarılır; PaymentHood üye işyerinin parasını hiçbir zaman tutmaz.",
   "faqs.3.q": "QR kod ile ödeme dönüşüme gerçekte nerede katkı sağlar?",

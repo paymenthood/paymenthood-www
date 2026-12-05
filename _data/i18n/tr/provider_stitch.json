@@ -7,7 +7,7 @@
   "methods.1.label": "Banka API'leri",
   "methods.1.detail": "Bankayla ödeme: müşteri Stitch'in sayfasında bankasını seçer ve ödemeyi kendi hesabından onaylar",
   "integration.auth": "Bir erişim token'ı karşılığında kullanılan OAuth istemci kimliği ve istemci sırrı, ayrıca ödemelerin yatırıldığı banka hesabı (hesap adı, banka ve hesap numarası); tümü PaymentHood'da sunucu tarafında saklanır",
-  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir. PaymentHood bunun imzasını kontrol etmez; bu yüzden içerik yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.webhook": "Yok. Stitch'e herhangi bir bildirim adresi tanımlanmaz, bu nedenle PaymentHood'a bildirim ulaşmaz; müşteri geri döndüğünde ve periyodik kontroller sırasında her ödeme doğrudan Stitch'in API'sinden sorgulanır",
   "integration.verification": "Sipariş teslim edilmeden önce ödeme durumunun Stitch üzerinden sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "Stitch, normal bir kart ödeme geçidinin yapmadığı neyi yapar?",
   "faqs.1.a": "Stitch doğrudan Güney Afrika bankalarının API'lerine bağlanır; böylece müşteri kart bilgisi girmek yerine kendi bankasının kimlik doğrulama akışı içinden (Capitec Pay, Absa Pay veya Nedbank Direct EFT) ödeme yapabilir. Güney Afrika'da bankaların kendi altyapıları genellikle kartlardan daha yüksek oranda onay alır; bunları sunmanın pratik nedeni de budur.",
@@ -16,5 +16,5 @@
   "faqs.3.q": "Stitch tekrarlayan ödemeleri destekliyor mu?",
   "faqs.3.a": "Stitch, tekrarlayan tahsilat için DebiCheck ile doğrulanmış otomatik ödeme talimatları sunar, ancak PaymentHood'un Stitch bağlantısı bunları kullanmaz. Tek seferlik bankayla ödemeler alır: yenileme faturası dahil her ödeme, müşteri tarafından Stitch'in sayfasında yapılır.",
   "faqs.4.q": "Stitch hangi para birimlerini destekliyor?",
-  "faqs.4.a": "Güney Afrika Randı (ZAR). Sınır ötesi para birimleri için PaymentHood konsolunuzda ikinci bir sağlayıcı ekleyip para birimine göre yönlendirin; ödeme sayfası entegrasyonunuz değişmez."
+  "faqs.4.a": "Güney Afrika Randı (ZAR). Farklı bir para birimi için o para birimini destekleyen bir sağlayıcının ödeme geçidini ekleyin: ödemeler doğrudan kendi para birimindeki ödeme geçitlerine yönlendirilir ve ödeme sayfası entegrasyonunuzda hiçbir değişiklik gerekmez."
 }

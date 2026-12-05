@@ -7,14 +7,14 @@
   "methods.1.label": "QR code",
   "methods.1.detail": "Le client scanne le code sur la page de paiement et valide dans l'application SnapScan",
   "integration.auth": "Clé API marchand et SnapCode, conservés côté serveur dans PaymentHood",
-  "integration.webhook": "Reçu sur une URL PaymentHood qui porte une clé secrète. PaymentHood n'y vérifie aucune signature : le contenu ne fait donc qu'identifier le paiement et ne fait jamais foi quant à son statut",
+  "integration.webhook": "Aucun. SnapScan ne reçoit aucune URL de notification, donc aucune notification de paiement ne parvient à PaymentHood ; la plateforme interroge directement l'API de SnapScan lors du retour de l'acheteur ainsi que lors de ses vérifications automatiques planifiées.",
   "integration.verification": "Revérification côté serveur du statut du paiement auprès de l'API marchand SnapScan avant l'exécution de la commande",
   "faqs.1.q": "Comment fonctionne un paiement SnapScan sur une page de paiement en ligne ?",
-  "faqs.1.a": "Le client sélectionne SnapScan, un QR code contenant votre SnapCode marchand ainsi que le montant et la référence de la commande s'affiche, et il le scanne avec l'application SnapScan. Il valide par code PIN ou biométrie, et le marchand est notifié en temps réel. Comme le montant et la référence de la commande sont intégrés au code, le client n'a rien à ressaisir.",
+  "faqs.1.a": "Le client sélectionne SnapScan, un QR code intégrant votre SnapCode marchand, le montant de la commande et sa référence s'affiche, puis il le scanne avec l'application SnapScan. Il valide ensuite le paiement par code PIN ou biométrie. PaymentHood vérifie la transaction auprès de SnapScan dès le retour du client ou lors de la vérification planifiée suivante. Le montant et la référence étant directement encodés dans le QR code, le client n'a rien à saisir manuellement.",
   "faqs.2.q": "Le client a-t-il besoin de l'application SnapScan ?",
   "faqs.2.a": "Oui : SnapScan est un portefeuille sous forme d'application, il ne touche donc que les clients qui l'ont installé. C'est précisément pourquoi il a sa place aux côtés des cartes et du paiement par compte bancaire, sans les remplacer. PaymentHood vous permet de proposer les trois depuis une seule intégration.",
   "faqs.3.q": "SnapScan convient-il à une page de paiement sur ordinateur ?",
   "faqs.3.a": "Cela fonctionne, puisque le client scanne le code affiché à l'écran avec son téléphone. C'est sur un trafic majoritairement mobile et pour la vente par facture ou par lien qu'il est le plus fort, car le lien de paiement peut être envoyé directement au client.",
   "faqs.4.q": "Puis-je utiliser SnapScan et Zapper ensemble ?",
-  "faqs.4.a": "Oui. Ce sont des portefeuilles QR concurrents aux bases d'utilisateurs différentes, et proposer les deux ne vous coûte rien de plus derrière PaymentHood : tous deux se configurent dans le tableau de bord, sur la même intégration de page de paiement."
+  "faqs.4.a": "Oui. Ce sont deux portefeuilles de paiement par QR code distincts qui touchent des utilisateurs différents. Ajoutez simplement les deux passerelles dans la console PaymentHood : chacune apparaîtra comme une option dédiée sur votre page de paiement, laissant le choix au client."
 }

@@ -7,7 +7,7 @@
   "methods.1.label": "API bancarias",
   "methods.1.detail": "Pago a través del banco: el cliente elige su banco en la página de Stitch y autoriza el pago desde su propia cuenta",
   "integration.auth": "ID de cliente y secreto de cliente OAuth, que se intercambian por un token de acceso, más la cuenta bancaria en la que se abonan los pagos (titular, banco y número de cuenta), todo guardado en el servidor de PaymentHood",
-  "integration.webhook": "Se recibe en una URL de PaymentHood que lleva una clave secreta. PaymentHood no comprueba ninguna firma en ella, así que el contenido solo identifica el pago y nunca se da por fiable para su estado",
+  "integration.webhook": "Ninguno. No se configura ninguna dirección de notificación para Stitch, por lo que PaymentHood no recibe notificaciones; consulta directamente cada pago mediante la API de Stitch cuando el comprador regresa y a través de sus propias comprobaciones programadas.",
   "integration.verification": "Nueva comprobación, desde el servidor, del estado del pago en Stitch antes de entregar el pedido",
   "faqs.1.q": "¿Qué hace Stitch que no haga una pasarela de tarjetas normal?",
   "faqs.1.a": "Stitch se conecta directamente a las API de los bancos sudafricanos, de modo que el cliente puede pagar dentro del propio flujo de autenticación de su banco (Capitec Pay, Absa Pay o Nedbank Direct EFT) en lugar de introducir los datos de su tarjeta. En Sudáfrica, los sistemas nativos de los bancos suelen tener una tasa de autorización más alta que las tarjetas, y ese es el motivo práctico para ofrecerlos.",
@@ -16,5 +16,5 @@
   "faqs.3.q": "¿Admite Stitch pagos recurrentes?",
   "faqs.3.a": "Stitch ofrece órdenes de débito autenticadas DebiCheck para cobros recurrentes, pero la conexión de PaymentHood con Stitch no las usa. Acepta pagos únicos a través del banco: cada pago, incluida una factura de renovación, lo paga el cliente en la página de Stitch.",
   "faqs.4.q": "¿Qué monedas admite Stitch?",
-  "faqs.4.a": "Rand sudafricano (ZAR). Para monedas transfronterizas, añade un segundo proveedor en tu consola de PaymentHood y enruta por moneda; la integración de tu página de pago no cambia."
+  "faqs.4.a": "Rand sudafricano (ZAR). Para operar con otra moneda, añade una pasarela de un proveedor compatible: en el proceso de pago se mostrarán automáticamente las opciones disponibles para esa divisa, sin necesidad de modificar la integración de tu página de pago."
 }

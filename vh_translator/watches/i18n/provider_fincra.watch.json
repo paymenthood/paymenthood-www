@@ -18,7 +18,7 @@
     "methods.2.label": "Cards",
     "methods.2.detail": "Card collection where enabled",
     "integration.auth": "Secret API key, public key and business ID, held server-side in PaymentHood",
-    "integration.webhook": "Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it, so the payload only identifies the payment and is never trusted for its status",
+    "integration.webhook": "None. Fincra is given no notification address, so no notice reaches PaymentHood; it reads each payment from Fincra's API when the shopper returns and on its own scheduled checks",
     "integration.verification": "Server-side transaction status re-check against the Fincra API before fulfilment",
     "faqs.1.q": "What problem do virtual named accounts solve?",
     "faqs.1.a": "Your UK or EU customer pays a local account in their own country and currency — no international wire, no correspondent fees, no three-day wait — while you collect in an African market. That is the whole point of the product. PaymentHood's Fincra connection does not issue these accounts: it takes NGN payments on Fincra's checkout page.",

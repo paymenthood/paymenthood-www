@@ -9,12 +9,12 @@
   "methods.2.label": "Carte",
   "methods.2.detail": "Verve, Mastercard e Visa con 3-D Secure",
   "integration.auth": "API key e secret key scambiate con un bearer token, più il contract code con cui viene effettuato ogni pagamento, custoditi lato server in PaymentHood",
-  "integration.webhook": "Ricevuto su un URL di PaymentHood che contiene una chiave segreta; la firma della notifica non viene verificata, quindi il suo payload identifica soltanto il pagamento e non viene mai considerato attendibile per il suo stato",
+  "integration.webhook": "Nessuno. A Monnify non viene fornito alcun indirizzo di notifica, quindi nessuna notifica di pagamento raggiunge PaymentHood: lo stato di ogni transazione viene verificato tramite le API di Monnify al ritorno dell'acquirente e mediante controlli pianificati.",
   "integration.verification": "Nuova verifica lato server dello stato della transazione tramite l'API di Monnify prima dell'evasione dell'ordine",
   "faqs.1.q": "Come funziona il flusso con conto virtuale?",
   "faqs.1.a": "Monnify genera un numero di conto dedicato per quella specifica transazione. Il cliente trasferisce l'importo esatto da qualsiasi app bancaria nigeriana o codice USSD, e il pagamento viene abbinato e confermato automaticamente. Il conto ha vita breve, circa 40 minuti, così un checkout abbandonato non lascia in giro un conto su cui si possa ancora pagare.",
   "faqs.2.q": "Cosa succede se il cliente paga dopo la scadenza del conto?",
-  "faqs.2.a": "PaymentHood prende l'esito dall'API di Monnify. Se Monnify segnala come pagato un pagamento che PaymentHood ha già chiuso come scaduto, il pagamento viene conservato e trattenuto per la tua verifica finché una persona del tuo team non lo rilascia. Un trasferimento inferiore all'importo viene trattenuto allo stesso modo, e uno superiore conta come pagato.",
+  "faqs.2.a": "PaymentHood riceve l'esito direttamente dalle API di Monnify. Se Monnify segnala un pagamento come completato dopo che PaymentHood lo ha già chiuso come scaduto, la transazione viene trattenuta per verifica finché un membro del tuo team non la approva. Lo stesso avviene per i bonifici di importo inferiore o superiore al dovuto.",
   "faqs.3.q": "I clienti possono pagare in contanti?",
   "faqs.3.a": "Il checkout Monnify di PaymentHood offre carta e bonifico bancario; il pagamento in contanti di Monnify presso i punti degli agenti Moniepoint non è tra i suoi metodi."
 }

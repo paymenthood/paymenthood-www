@@ -20,7 +20,7 @@
   "methods.6.label": "QR",
   "methods.6.detail": "Pagamento tramite scansione, tra i canali di pagamento indicati da Flutterwave",
   "integration.auth": "Client ID e client secret scambiati con un bearer token di breve durata sull'API v4 di Flutterwave, e una chiave di crittografia che il checkout ospitato non usa, custoditi lato server in PaymentHood",
-  "integration.webhook": "Ricevuto su un URL di PaymentHood che contiene una chiave segreta; il payload identifica soltanto il pagamento e non viene mai considerato attendibile per il suo stato",
+  "integration.webhook": "Nessuno. A Flutterwave non viene fornito alcun indirizzo di notifica, quindi nessuna notifica di pagamento raggiunge PaymentHood; legge ogni addebito direttamente dall'API di Flutterwave al ritorno dell'acquirente e tramite controlli pianificati automatici",
   "integration.verification": "Ricerca lato server dell'addebito tramite il riferimento della transazione sull'API di Flutterwave prima che un ordine venga segnato come pagato",
   "faqs.1.q": "Quali paesi possono usare Flutterwave con PaymentHood?",
   "faqs.1.a": "Flutterwave supporta esercenti in Nigeria, Ghana, Kenya e Sudafrica, di cui il collegamento Flutterwave di PaymentHood gestisce le valute locali, e indica altri mercati nella propria pagina dei requisiti. Apri e verifichi tu stesso l'account Flutterwave, poi lo colleghi a PaymentHood. PaymentHood non rivende Flutterwave e non si inserisce nel flusso dei fondi.",
@@ -29,7 +29,7 @@
   "faqs.3.q": "I dati della carta passano dal mio negozio online o da PaymentHood?",
   "faqs.3.a": "No. PaymentHood indirizza il cliente alla pagina di checkout ospitata di Flutterwave, e la carta viene inserita lì. Né il tuo negozio online né PaymentHood ricevono il numero di carta; PaymentHood conosce solo l'esito, oltre alle cifre mascherate della carta che Flutterwave comunica.",
   "faqs.4.q": "Come conferma PaymentHood un pagamento Flutterwave?",
-  "faqs.4.a": "Non segna mai un ordine come pagato sulla base del solo webhook. Il webhook arriva su un URL di PaymentHood che contiene una chiave segreta, e il suo contenuto serve solo a trovare il pagamento. PaymentHood poi cerca l'addebito sull'API di Flutterwave tramite il suo riferimento di transazione e rilascia l'ordine solo se Flutterwave lo segnala come riuscito.",
+  "faqs.4.a": "Esclusivamente dall'API di Flutterwave: PaymentHood non fornisce a Flutterwave alcun indirizzo di notifica, quindi non arriva alcun webhook. Al ritorno del cliente e durante i controlli pianificati automatici, PaymentHood verifica l'addebito tramite il riferimento della transazione ed evade l'ordine solo se Flutterwave ne conferma l'esito positivo.",
   "faqs.5.q": "Posso rimborsare un pagamento Flutterwave da PaymentHood?",
-  "faqs.5.a": "Sì. Un rimborso avviato in PaymentHood restituisce ciò che resta dell'addebito, cioè tutto a meno che una parte non sia già stata rimborsata, e PaymentHood lo segue finché Flutterwave non segnala il rimborso come effettuato. Anche un rimborso effettuato nella dashboard di Flutterwave, totale o parziale, viene recepito."
+  "faqs.5.a": "Sì. Un rimborso avviato in PaymentHood restituisce l'importo residuo dell'addebito, per intero a meno che non sia già stato parzialmente rimborsato, e PaymentHood ne monitora lo stato finché Flutterwave non ne conferma l'esecuzione. Un rimborso effettuato dalla dashboard di Flutterwave non viene sincronizzato automaticamente: registralo nella console di PaymentHood con <strong>Mark as refund</strong>, verificando prima lo stato del pagamento su Flutterwave."
 }

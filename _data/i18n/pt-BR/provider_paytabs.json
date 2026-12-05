@@ -22,9 +22,9 @@
   "integration.webhook": "Nenhum callback é usado; o PaymentHood não solicita nenhum ao PayTabs e, em vez disso, lê as transações de cada pagamento na API do PayTabs",
   "integration.verification": "Consulta da transação, no servidor, na API do PayTabs antes de liberar o pedido",
   "faqs.1.q": "PayTabs ou Tap — qual escolher para o Golfo?",
-  "faqs.1.a": "Eles se sobrepõem bastante. O PayTabs vai mais longe no Egito, na Jordânia e no Iraque; o Tap é mais forte no Kuwait e na Arábia Saudita. A resposta honesta é comparar as tarifas cotadas para o seu mercado e volume — e, com o PaymentHood, você pode usar os dois e rotear entre eles.",
+  "faqs.1.a": "Eles têm grande sobreposição. O PayTabs tem maior alcance no Egito, Jordânia e Iraque; a Tap é mais forte no Kuwait e na Arábia Saudita. O ideal é comparar as taxas oferecidas para seu mercado e volume — e, com o PaymentHood, você pode usar ambos: em AED e USD, aceitos por ambos, cada um aparece como opção própria no checkout e o pagador escolhe.",
   "faqs.2.q": "Quais países o PayTabs cobre?",
   "faqs.2.a": "Arábia Saudita, Emirados Árabes Unidos, Egito, Kuwait, Omã, Jordânia e Iraque, cada um na moeda local, além de USD. Pelo PaymentHood, um pagamento com PayTabs é em AED, USD, EUR ou GBP.",
   "faqs.3.q": "Ele suporta parcelamento?",
-  "faqs.3.a": "Sim — valu e aman no Egito e Tabby no Golfo. Eles importam mais na região do que na Europa, e um checkout sem eles terá desempenho inferior em carrinhos de valor mais alto."
+  "faqs.3.a": "O PayTabs oferece valu e aman no Egito e Tabby no Golfo, em sua própria página de pagamento. Pelo PaymentHood, os pagamentos com PayTabs são processados em AED, USD, EUR ou GBP, nunca em libras egípcias. Por isso, consulte o PayTabs para saber quais planos de parcelamento estão disponíveis para seu perfil nessas moedas."
 }

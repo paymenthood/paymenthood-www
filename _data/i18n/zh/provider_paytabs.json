@@ -22,9 +22,9 @@
   "integration.webhook": "不使用回调；PaymentHood 不向 PayTabs 请求任何回调，而是从 PayTabs API 读取每笔付款的交易",
   "integration.verification": "履约前通过 PayTabs API 在服务器端查询交易",
   "faqs.1.q": "PayTabs 还是 Tap：海湾地区该选哪个？",
-  "faqs.1.a": "两者高度重叠。PayTabs 在埃及、约旦和伊拉克的覆盖更深入；Tap 在科威特和沙特阿拉伯最强。坦率的答案是比较您所在市场和交易量下的报价费率，而借助 PaymentHood，您可以同时使用两者并在它们之间路由。",
+  "faqs.1.a": "两者的覆盖范围高度重合。PayTabs 进一步覆盖了埃及、约旦和伊拉克；Tap 在科威特和沙特阿拉伯的表现更为强劲。切实可行的做法是根据您自身的市场与业务量对比报价费率——而且通过 PaymentHood，您可以同时接入这两家服务商：在两者均支持的 AED 和 USD 交易中，它们会在结账页面作为独立选项呈现，供付款人自主选择。",
   "faqs.2.q": "PayTabs 覆盖哪些国家？",
   "faqs.2.a": "沙特阿拉伯、阿联酋、埃及、科威特、阿曼、约旦和伊拉克，各国均支持本币和 USD。通过 PaymentHood，PayTabs 付款以 AED、USD、EUR 或 GBP 计价。",
   "faqs.3.q": "它支持分期付款吗？",
-  "faqs.3.a": "支持。埃及有 valu 和 aman，海湾地区有 Tabby。这些方式在该地区比在欧洲更重要，缺少它们的结账页面在高客单价订单上表现会更差。"
+  "faqs.3.a": "PayTabs 在其托管支付页面上，支持埃及境内的 valu 与 aman，以及海湾地区的 Tabby。通过 PaymentHood 发起的 PayTabs 支付均采用 AED、USD、EUR 或 GBP 币种，不支持埃及镑，因此建议咨询 PayTabs 您的账户在这些币种下支持哪些分期付款方案。"
 }

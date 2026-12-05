@@ -15,5 +15,5 @@
   "faqs.2.q": "Mon compte Braintree accepte-t-il automatiquement plusieurs devises ?",
   "faqs.2.a": "Non. Un compte marchand Braintree est configuré pour sa devise d'origine, et les devises supplémentaires doivent être ajoutées délibérément. Cela piège les marchands qui pensent que le nombre de devises affiché s'applique à eux dès le premier jour.",
   "faqs.3.q": "Braintree ou Stripe ?",
-  "faqs.3.a": "Via PaymentHood, les deux ne prennent que les cartes : la connexion Braintree ne prend ni PayPal ni Venmo, et la connexion Stripe aucun des moyens locaux de Stripe. Dans PaymentHood, PayPal est un prestataire à part entière, tout comme Alipay via Stripe, et derrière PaymentHood, vous n'êtes pas enfermé dans votre choix."
+  "faqs.3.a": "Via PaymentHood, tous deux acceptent les cartes, et Stripe prend également en charge Apple Pay et Google Pay ; aucun ne prend en charge PayPal, Venmo ou les moyens locaux de Stripe. PayPal est un prestataire à part entière dans PaymentHood, tout comme Alipay via Stripe, et avec PaymentHood, vous n'êtes jamais enfermé dans un choix."
 }

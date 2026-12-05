@@ -16,7 +16,7 @@
   "methods.2.label": "Cartes",
   "methods.2.detail": "Encaissement par carte là où il est activé",
   "integration.auth": "Clé API secrète, clé publique et identifiant d'entreprise, conservés côté serveur dans PaymentHood",
-  "integration.webhook": "Reçu sur une URL PaymentHood qui porte une clé secrète. PaymentHood n'y vérifie aucune signature : le contenu ne fait donc qu'identifier le paiement et ne fait jamais foi quant à son statut",
+  "integration.webhook": "Aucun. Aucune URL de notification n'est configurée dans Fincra, PaymentHood ne reçoit donc aucun avis ; la plateforme vérifie chaque transaction directement via l'API de Fincra au retour de l'acheteur, puis lors de ses contrôles programmés.",
   "integration.verification": "Revérification côté serveur du statut de la transaction auprès de l'API Fincra avant l'exécution de la commande",
   "faqs.1.q": "Quel problème les comptes virtuels nominatifs résolvent-ils ?",
   "faqs.1.a": "Votre client au Royaume-Uni ou dans l'UE paie sur un compte local dans son propre pays et sa propre devise (pas de virement international, pas de frais de correspondant, pas de délai de trois jours) tandis que vous encaissez sur un marché africain. C'est tout l'intérêt du produit. La connexion Fincra de PaymentHood n'émet pas ces comptes : elle prend des paiements en NGN sur la page de paiement de Fincra.",

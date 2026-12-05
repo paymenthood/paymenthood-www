@@ -7,14 +7,14 @@
   "methods.1.label": "二维码",
   "methods.1.detail": "客户在结账时扫码，并在 SnapScan 应用中确认",
   "integration.auth": "商户 API 密钥和 SnapCode，保存在 PaymentHood 服务器端",
-  "integration.webhook": "通过带有密钥的 PaymentHood URL 接收。PaymentHood 不校验其签名，因此其载荷仅用于识别付款，从不作为付款状态的依据",
+  "integration.webhook": "无需配置。SnapScan 未设置通知地址，因此不会向 PaymentHood 发送支付通知；PaymentHood 会在买家返回结账页面时以及通过定时检查任务，直接从 SnapScan API 读取每笔支付状态。",
   "integration.verification": "履约前通过 SnapScan 商户 API 在服务器端重新核查付款状态",
   "faqs.1.q": "SnapScan 付款在在线结账时如何运作？",
-  "faqs.1.a": "客户选择 SnapScan 后，页面会显示一个二维码，其中包含您的商户 SnapCode 以及订单金额和参考号，客户用 SnapScan 应用扫码。客户通过 PIN 码或生物识别确认付款，商户会实时收到通知。由于金额和订单参考号已嵌入二维码，客户无需重新输入任何内容。",
+  "faqs.1.a": "客户选择 SnapScan 后，页面将显示包含您商户 SnapCode、订单金额及订单参考号的二维码，客户使用 SnapScan 应用扫码即可。客户通过 PIN 码或生物识别完成付款授权后，PaymentHood 会在其返回页面时或在下一次计划检查中从 SnapScan 读取支付状态。由于金额和订单信息已内嵌于二维码中，客户无需手动输入任何内容。",
   "faqs.2.q": "客户需要安装 SnapScan 应用吗？",
   "faqs.2.a": "需要。SnapScan 是一款基于应用的钱包，因此只能覆盖已安装它的客户。这正是它应与银行卡和银行付款并存、而非取而代之的原因。PaymentHood 让您通过一次集成同时提供这三种方式。",
   "faqs.3.q": "SnapScan 适合桌面端结账吗？",
   "faqs.3.a": "可以使用，因为客户用手机扫描屏幕上的二维码即可。它在移动端流量占比高的场景，以及基于账单或链接的销售中表现最好，在这些场景中支付链接可以直接发送给客户。",
   "faqs.4.q": "我可以同时使用 SnapScan 和 Zapper 吗？",
-  "faqs.4.a": "可以。它们是相互竞争的二维码钱包，用户群各不相同，而在 PaymentHood 中同时提供两者不会产生任何额外成本：两者都在控制台中针对同一个结账集成进行配置。"
+  "faqs.4.a": "支持。两者是拥有不同用户群体的扫码支付钱包。您只需在 PaymentHood 控制台中将它们均添加为网关即可：结账页面会分别显示这两个独立选项，供客户自主选择。"
 }

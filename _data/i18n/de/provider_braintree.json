@@ -15,5 +15,5 @@
   "faqs.2.q": "Akzeptiert mein Braintree-Konto automatisch mehrere Währungen?",
   "faqs.2.a": "Nein. Ein Braintree-Händlerkonto ist für seine Heimatwährung eingerichtet, und weitere Währungen müssen gezielt hinzugefügt werden. Daran scheitern Händler, die annehmen, die beworbene Zahl an Währungen gelte für sie vom ersten Tag an.",
   "faqs.3.q": "Braintree oder Stripe?",
-  "faqs.3.a": "Über PaymentHood nehmen beide nur Karten an: Die Braintree-Anbindung nimmt weder PayPal noch Venmo an und die Stripe-Anbindung keine der lokalen Zahlungsarten von Stripe. PayPal ist in PaymentHood ein eigener Anbieter, ebenso Alipay über Stripe, und hinter PaymentHood sind Sie an diese Entscheidung nicht gebunden."
+  "faqs.3.a": "Über PaymentHood akzeptieren beide Anbieter Kartenzahlungen, bei Stripe auch über Apple Pay und Google Pay. Keiner von beiden unterstützt hierbei PayPal, Venmo oder die lokalen Zahlungsarten von Stripe. PayPal ist in PaymentHood als eigener Zahlungsanbieter angebunden – ebenso wie Alipay über Stripe. Mit PaymentHood bleiben Sie jederzeit flexibel und legen sich nicht dauerhaft fest."
 }

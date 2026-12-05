@@ -90,7 +90,7 @@
     "deep_dive_text_38": "The honest test is not technical. Build it when your routing logic is genuinely unusual, or when payments <em>are</em> the product. Buy it when payments are critical to the business but are not the business — the comparison in <a href=\"/payment-infrastructure/orchestration-vs-single-gateway/\">orchestration versus a single gateway</a> is the same decision framed by cost rather than by capability.",
     "deep_dive_text_39": "One trend raises the stakes on all of it. Software that pays on a user's behalf retries instantly and identically rather than hesitating the way a person does, which turns a tolerable weakness in a payment layer into a visible one.",
     "deep_dive_title_14": "How PaymentHood fits",
-    "deep_dive_text_40": "<a href=\"/\">PaymentHood</a> is the payments half of the boundary above, delivered as one integration. Your product talks to one API — or a <a href=\"/integrations/\">free plugin</a> if you are on WooCommerce, WHMCS or Joomla — and <a href=\"/providers/\">[provider_floor] providers</a> sit behind it, with routing, idempotency, webhook verification and reconciliation handled once rather than once per provider. It does not move a payment to another provider on its own: each provider you run is its own option at checkout. Every provider account stays contracted in your own name and funds settle directly to you; PaymentHood is not a processor, an acquirer or a merchant of record, and takes no percentage and no per-transaction fee at any volume.",
+    "deep_dive_text_40": "<a href=\"/\">PaymentHood</a> is the payments half of the boundary above, delivered as one integration. Your product talks to one API — or a <a href=\"/integrations/\">free plugin</a> if you are on WooCommerce, WHMCS or Joomla — and <a href=\"/providers/\">[provider_floor] providers</a> sit behind it, with idempotency, webhook verification and server-side confirmation handled once rather than once per provider. It does not move a payment to another provider on its own: each provider you run is its own option at checkout. Every provider account stays contracted in your own name and funds settle directly to you; PaymentHood is not a processor, an acquirer or a merchant of record, and takes no percentage and no per-transaction fee at any volume.",
     "deep_dive_text_41": "What it does not do is the other half. No metering, no plans, no proration, no invoices, no dunning, no tax. Keep your billing engine. This layer goes underneath it.",
     "deep_dive_heading": "Put the payment layer somewhere you can change it",
     "deep_dive_text_42": "Create a free account, connect the providers you already use, and take a payment. Your billing stack does not move.",
@@ -107,16 +107,16 @@
     "faqs.5.q": "Do I need to change my checkout code to add a provider?",
     "faqs.5.a": "Not with an orchestration layer in place. Your application talks to one API or one plugin, and which provider handles a given payment becomes configuration. That is the practical difference between adding your fifth provider in an afternoon and scheduling it as a project.",
     "faqs.6.q": "Does PaymentHood hold my money?",
-    "faqs.6.a": "No. PaymentHood is not a processor, an acquirer or a merchant of record. You hold your own account with each provider, funds settle directly from that provider to you, and PaymentHood takes no percentage and no per-transaction fee at any volume.",
+    "faqs.6.a": "No. PaymentHood is not a processor, an acquirer or a merchant of record. You hold your own account with each provider, and funds settle directly from that provider to you.",
     "faqs.7.q": "Do we need all of this before launching?",
     "faqs.7.a": "No, and building it all up front is its own mistake. Confirming payments server-side, verifying webhook signatures and carrying an idempotency key are worth having on day one because each is a defect waiting for traffic rather than a scaling concern. Routing, failover and reconciliation only become real work once a second provider is taking money. Risk controls are the exception to the ordering - they become urgent within days of a cheap plan being findable, whatever your stage.",
     "faqs.8.q": "What is the difference between this and a billing platform?",
     "faqs.8.a": "A billing platform decides what a customer owes: plans, metered usage, proration, invoices, dunning schedules and tax. Payment infrastructure decides how that amount is collected and how you know it arrived. They fail differently - a billing bug invoices the wrong amount, a payments bug loses the sale, takes it twice, or ships something nobody paid for. Most products need both, and confusing them is why payments projects stall.",
     "faqs.9.q": "How do we know which part is causing a problem?",
     "faqs.9.a": "Look at the symptom. Wrong amounts on invoices, incorrect proration or tax figures point at billing. Money arriving late, twice, or not at all - orders stuck between paid and pending, duplicate charges, a market that converts badly - point at the payment layer. The two are rarely the same incident.",
-    "strip_eyebrow": "Route Across",
+    "strip_eyebrow": "Connect",
     "strip_title": "One integration, every provider",
-    "strip_desc": "Global, regional and crypto providers, activated from a dashboard rather than added in code.",
+    "strip_desc": "Global, regional and crypto providers, added in the PaymentHood console rather than in code.",
     "faq_eyebrow": "Infrastructure FAQ"
   }
 }

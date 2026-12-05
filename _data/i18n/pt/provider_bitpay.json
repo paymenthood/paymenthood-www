@@ -17,5 +17,5 @@
   "faqs.2.q": "Quantas criptomoedas aceita a BitPay?",
   "faqs.2.a": "Uma vasta gama no checkout, incluindo as principais stablecoins. Atenção à distinção: a lista daquilo com que um comprador pode pagar é muito mais longa do que a lista daquilo em que pode ser liquidado, e ambas mudam, pelo que a documentação da própria BitPay é a fonte em que deve confiar.",
   "faqs.3.q": "Estou exposto às oscilações do preço das criptomoedas?",
-  "faqs.3.a": "Só se assim o escolher. Estes gateways cotam a fatura na sua moeda de preços e fixam a taxa durante um curto período, liquidando-lhe depois em moeda fiduciária ou em cripto, consoante a sua definição. A liquidação em moeda fiduciária elimina a exposição; a liquidação em cripto mantém-na. Decida isso antes de ativar."
+  "faqs.3.a": "Apenas se assim o desejar. A BitPay apresenta a fatura na sua moeda de fixação de preços e fixa a taxa durante um breve período, liquidando depois o valor em moeda fiduciária ou em criptomoedas, consoante a sua configuração. A liquidação em moeda fiduciária elimina o risco cambial; a liquidação em criptomoedas mantém-no. Defina essa opção antes de a ativar."
 }

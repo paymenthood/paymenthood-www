@@ -9,7 +9,7 @@
   "methods.2.label": "Kartlar",
   "methods.2.detail": "Verve, Mastercard ve Visa",
   "integration.auth": "Bir bearer token karşılığında kullanılan API kimlik bilgileri ve her ödemenin altında yapıldığı sözleşme kodu; PaymentHood'da sunucu tarafında saklanır",
-  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir; bildirimin imzası kontrol edilmez, bu yüzden içeriği yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.webhook": "Yok. Moniepoint'e herhangi bir bildirim adresi iletilmez; bu nedenle PaymentHood'a hiçbir ödeme bildirimi ulaşmaz. PaymentHood, müşteri geri döndüğünde ve kendi planlı kontrolleri sırasında her işlemi doğrudan Moniepoint'in API'sinden sorgular.",
   "integration.verification": "Sipariş teslim edilmeden önce işlem durumunun sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "Moniepoint ile Monnify arasındaki ilişki nedir?",
   "faqs.1.a": "Monnify, Moniepoint'in ödeme geçidi ürünüdür; geliştiricilere yönelik tahsilat API'sidir. Online ödeme entegre ediyorsanız Monnify ile çalışıyorsunuz demektir; Moniepoint ise onu çevreleyen daha geniş bankacılık ve acente işidir.",

@@ -10,10 +10,10 @@
   "methods.2.label": "Web e celular",
   "methods.2.detail": "Usuários do Alipay podem pagar na web ou em um dispositivo móvel",
   "integration.auth": "A chave secreta da própria conta Stripe do lojista, a mesma usada para cartões, guardada no servidor do PaymentHood e nunca exposta à loja",
-  "integration.webhook": "Recebido em uma URL do PaymentHood que contém uma chave secreta; o payload só identifica o pagamento e nunca é considerado confiável quanto ao status",
+  "integration.webhook": "Nenhum. Nenhum endereço é configurado na Stripe para os eventos do Alipay, portanto nenhuma notificação chega ao PaymentHood; ele consulta cada pagamento na Stripe quando o comprador retorna e por meio de verificações agendadas próprias",
   "integration.verification": "Verificação, no servidor, do status do pagamento na Stripe antes de um pedido ser marcado como pago",
   "faqs.1.q": "Preciso de uma conta Stripe para aceitar Alipay pelo PaymentHood?",
-  "faqs.1.a": "Sim. No PaymentHood, o Alipay funciona pela Stripe, não por uma conta Alipay direta. Você adiciona o Alipay como provedor no seu painel do PaymentHood usando sua própria chave secreta da Stripe, a mesma que você usa para cartões, e o Alipay precisa estar ativado nas configurações de formas de pagamento do seu Stripe Dashboard.",
+  "faqs.1.a": "Sim. O Alipay no PaymentHood opera por meio da Stripe, e não por uma conta direta do Alipay. Você adiciona o Alipay como um provedor no seu painel do PaymentHood colando a chave secreta da sua conta Stripe (o recurso Connect with Stripe não contempla o Alipay), e o Alipay precisa estar ativado nas configurações de formas de pagamento do seu Stripe Dashboard.",
   "faqs.2.q": "Quem paga com Alipay?",
   "faqs.2.a": "A Stripe descreve os clientes do Alipay como consumidores chineses, chineses no exterior e turistas chineses. Os clientes veem o valor da compra em CNY.",
   "faqs.3.q": "Em quais moedas posso cobrar?",
@@ -23,7 +23,7 @@
   "faqs.5.q": "Pagamentos com Alipay podem ser contestados?",
   "faqs.5.a": "A Stripe afirma que o Alipay não tem um processo de contestação que possa gerar chargebacks, porque o cliente autentica cada pagamento. Se um cliente relatar um problema ao Alipay, o Alipay pode encaminhá-lo a você para resolver.",
   "faqs.6.q": "Posso reembolsar um pagamento com Alipay?",
-  "faqs.6.a": "Sim. Um reembolso iniciado no PaymentHood devolve o pagamento inteiro, menos o que já tiver sido reembolsado no seu Stripe Dashboard. A Stripe permite reembolsos de Alipay até 90 dias após o pagamento original, e eles são liquidados de forma assíncrona, então o status final chega alguns minutos depois. Um reembolso parcial é possível no seu Stripe Dashboard, não pelo PaymentHood, e o PaymentHood o registra no pagamento, assim como faz com um reembolso total feito lá.",
+  "faqs.6.a": "Sim. Um reembolso iniciado no PaymentHood devolve o valor integral do pagamento, descontando o que já tiver sido reembolsado no seu Stripe Dashboard. A Stripe aceita reembolsos do Alipay até 90 dias após o pagamento original, e a liquidação ocorre de forma assíncrona, portanto o status final é atualizado alguns minutos depois. Reembolsos parciais podem ser feitos no seu Stripe Dashboard, mas não pelo PaymentHood. Um reembolso realizado por lá não é sincronizado de forma automática: registre-o no console do PaymentHood com Mark as refund, que primeiro confere o pagamento na Stripe.",
   "faqs.7.q": "Posso usar o Alipay para assinaturas ou pagamentos salvos?",
   "faqs.7.a": "Não. A conexão do PaymentHood com o Alipay aceita apenas pagamentos únicos: nada é salvo para uma cobrança posterior, então o cliente paga cada fatura, inclusive uma renovação, no Alipay quando ela vence."
 }

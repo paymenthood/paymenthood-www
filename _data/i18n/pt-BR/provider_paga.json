@@ -12,7 +12,7 @@
   "faqs.1.q": "Quem o Paga alcança que um gateway de cartões não alcança?",
   "faqs.1.a": "Clientes sem cartão. O Paga recebe pela carteira, pelo USSD bancário e pela rede de agentes, e a conexão do PaymentHood com o Paga recebe o pagamento da carteira Paga do cliente, o que alcança pessoas que um checkout só com cartões não consegue atender.",
   "faqs.2.q": "Links de pagamento são úteis para uma loja online?",
-  "faqs.2.a": "Mais do que você imagina na Nigéria, onde muitas vendas acontecem pelo WhatsApp e pelo Instagram, não em uma loja virtual. Um link transforma uma conversa em um pedido pago sem página de checkout.",
+  "faqs.2.a": "Mais do que você imagina na Nigéria, onde muitas vendas acontecem pelo WhatsApp e Instagram em vez de uma loja virtual. Os links de pagamento próprios do Paga não passam pelo PaymentHood, mas um link de pagamento gerado no console do PaymentHood pode ser enviado em uma conversa: ele abre a página de checkout do PaymentHood, onde o pagador pode escolher o Paga.",
   "faqs.3.q": "Por que a transferência bancária importa tanto na Nigéria?",
-  "faqs.3.a": "O uso de cartões é menor do que o de transferências, e recusas de cartão são comuns. Um checkout que oferece um número de conta virtual de uso único — o cliente transfere de qualquer app de banco e o pagamento é confirmado em segundos — converte bem melhor do que um que oferece só cartões. É a forma de pagamento local mais importante a ativar."
+  "faqs.3.a": "A penetração de cartões é menor do que o uso de transferências, e recusas de cartão são frequentes. Por isso, um checkout que oferece um número de conta virtual temporário — o cliente faz a transferência de qualquer app bancário e o pagamento é confirmado em segundos — converte muito melhor do que um checkout restrito a cartões. A integração do PaymentHood com o Paga aceita apenas a carteira Paga: para disponibilizar transferência bancária, adicione um gateway em NGN de um provedor compatível."
 }

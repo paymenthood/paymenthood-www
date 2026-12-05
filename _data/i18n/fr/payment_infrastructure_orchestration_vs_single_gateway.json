@@ -73,6 +73,6 @@
   "faqs.4.q": "L'orchestration remplace-t-elle ma passerelle de paiement ?",
   "faqs.4.a": "Non, elle se place au-dessus de vos passerelles et les coordonne. Vous conservez vos comptes et vos tarifs négociés avec chaque prestataire, et l'argent continue de transiter par eux. Ce qui change, c'est que votre application n'est plus câblée à l'un d'eux en particulier.",
   "faqs.5.q": "Une couche d'orchestration ralentira-t-elle ma page de paiement ?",
-  "faqs.5.a": "La décision de routage se mesure en millisecondes et n'est pas ce que perçoivent les clients. Les étapes réellement lentes d'un paiement sont la redirection vers le prestataire et la prise de décision du client lui-même, et la couche n'allonge ni l'une ni l'autre.",
+  "faqs.5.a": "Très peu. PaymentHood ajoute simplement une page de paiement où votre client choisit son moyen de paiement, avant de régler sur place ou d'être redirigé vers la page du prestataire. Les étapes les plus longues d'un parcours d'achat restent le temps de réflexion de l'acheteur et le chargement de la passerelle, qui existent avec ou sans couche d'orchestration.",
   "faq_eyebrow": "FAQ comparative"
 }

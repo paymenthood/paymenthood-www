@@ -19,14 +19,14 @@
   "methods.5.label": "QR",
   "methods.5.detail": "Pagamento por leitura de código no checkout",
   "integration.auth": "Chave secreta, guardada do lado do servidor no PaymentHood — nunca exposta à loja",
-  "integration.webhook": "Assinatura HMAC SHA512 no cabeçalho x-paystack-signature, verificada antes de qualquer encomenda ser marcada como paga",
+  "integration.webhook": "Nenhum. Não é indicado qualquer endereço de notificação à Paystack, pelo que o PaymentHood não recebe notificações; consulta cada pagamento diretamente na API da Paystack quando o comprador regressa e através de verificações agendadas próprias",
   "integration.verification": "Nova verificação, do lado do servidor, da transação na API da Paystack antes do processamento da encomenda",
   "faqs.1.q": "Que países podem usar a Paystack com o PaymentHood?",
   "faqs.1.a": "A Paystack suporta comerciantes registados na Nigéria, no Gana, na África do Sul, no Quénia e na Costa do Marfim. Abre a conta Paystack por conta própria no seu país de registo e depois liga-a ao PaymentHood — o PaymentHood não revende nem se coloca no fluxo de fundos. O PaymentHood não cobra em franco CFA da África Ocidental (XOF), a moeda da Costa do Marfim.",
   "faqs.2.q": "Que moedas suporta a Paystack?",
   "faqs.2.a": "Naira nigeriana (NGN), cedi ganês (GHS), rand sul-africano (ZAR), xelim queniano (KES) e dólar americano (USD). As moedas em que pode efetivamente cobrar dependem do país em que a sua conta Paystack está registada.",
-  "faqs.3.q": "Como são protegidos os webhooks da Paystack?",
-  "faqs.3.a": "A Paystack assina cada webhook com um digest HMAC SHA512 no cabeçalho <em>x-paystack-signature</em>. O PaymentHood verifica essa assinatura e consulta de novo, de forma independente, a API da Paystack para confirmar a transação antes de marcar uma encomenda como paga, pelo que um webhook falsificado ou reenviado não consegue concluir uma encomenda.",
+  "faqs.3.q": "Como é que o PaymentHood confirma um pagamento da Paystack?",
+  "faqs.3.a": "Consultando a Paystack. O PaymentHood não fornece nenhum endereço de webhook à Paystack: verifica cada transação na API da Paystack assim que o pagador regressa e através de verificações periódicas automáticas. A encomenda só é libertada quando a Paystack confirmar o sucesso da transação.",
   "faqs.4.q": "Posso mudar mais tarde da Paystack para outro fornecedor?",
   "faqs.4.a": "Sim. A sua loja comunica com o PaymentHood, não com a Paystack, por isso mudar de fornecedor é uma alteração no painel do PaymentHood. Sem atualização do plugin, sem alterações ao código e sem uma segunda integração de checkout."
 }

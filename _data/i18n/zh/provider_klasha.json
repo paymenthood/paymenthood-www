@@ -18,7 +18,7 @@
   "methods.5.label": "Klasha 钱包",
   "methods.5.detail": "拥有 Klasha 账户的客户可使用其 Klasha 钱包付款，适用于尼日利亚",
   "integration.auth": "Klasha 控制面板中的商户公钥和 Klasha 账户的登录信息（用于换取 Bearer 令牌），以及为其创建支付链接的子商户；均保存在 PaymentHood 服务器端",
-  "integration.webhook": "无需在 Klasha 控制面板中进行任何设置，因为 PaymentHood 通过轮询 Klasha 来查找每笔付款。Klasha 未说明任何签名，因此支付通知只会提示 PaymentHood 查看该付款，从不作为付款状态的依据",
+  "integration.webhook": "只需在 Klasha 控制面板中设置一次，填入 PaymentHood 控制台为该网关生成的地址即可。Klasha 未说明提供签名机制，因此支付通知仅用于提示 PaymentHood 查询对应支付，其自身携带的状态绝不直接采信",
   "integration.verification": "在服务器端通过 Klasha 的 API 查询该支付链接的交易；只有当 Klasha 为该链接列出一笔成功交易时才放行订单，PaymentHood 还会轮询，因此即使漏收 Webhook 也不会丢失付款",
   "faqs.1.q": "哪些国家可以通过 PaymentHood 使用 Klasha？",
   "faqs.1.a": "Klasha 将尼日利亚、加纳、肯尼亚和南非列为其市场，PaymentHood 的 Klasha 连接可处理这些国家的本地币种。Klasha 在其<a href=\"https://www.klasha.com/country-coverage\" target=\"_blank\" rel=\"noopener\">国家覆盖页面<span class=\"visually-hidden\">（在新标签页中打开）</span></a>上列出了更多市场。您需自行开设并验证 Klasha 账户，然后将其连接到 PaymentHood。PaymentHood 不转售 Klasha，也不介入资金流转。",

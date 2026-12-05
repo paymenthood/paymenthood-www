@@ -3,5 +3,5 @@
   "meta_description": "اقبل المدفوعات لمرة واحدة عبر الإنترنت في متجرك على Joomla من خلال VirtueMart.",
   "product.requires": "Joomla 4 أو 5، وVirtueMart 4، وPHP 8.0 أو أحدث",
   "product.native": "لكل طريقة دفع، تختار حالة الطلب التي تعيّنها كل حالة دفع، ويثبّت محدِّث Joomla الإصدارات الجديدة.",
-  "product.works_text_2": "انتقل إلى <em>Extensions → Manage → Install</em> وارفع الحزمة، ثم أضف طريقة دفع ضمن <em>VirtueMart → Shop → Payment Methods</em> واختر لها PaymentHood."
+  "product.works_text_2": "انتقل إلى <em>System ← Install ← Extensions</em> وارفع الحزمة، ثم أضف طريقة دفع من <em>VirtueMart ← Shop ← Payment Methods</em> واختر لها PaymentHood."
 }

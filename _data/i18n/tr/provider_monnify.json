@@ -9,12 +9,12 @@
   "methods.2.label": "Kartlar",
   "methods.2.detail": "3-D Secure ile Verve, Mastercard ve Visa",
   "integration.auth": "Bir bearer token karşılığında kullanılan API anahtarı ve gizli anahtar, ayrıca her ödemenin altında yapıldığı sözleşme kodu; PaymentHood'da sunucu tarafında saklanır",
-  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir; bildirimin imzası kontrol edilmez, bu yüzden içeriği yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.webhook": "Yok. Monnify'a herhangi bir bildirim adresi tanımlanmaz; bu nedenle PaymentHood'a hiçbir ödeme bildirimi ulaşmaz. PaymentHood, alıcı geri döndüğünde ve kendi planlanmış kontrolleri sırasında her işlemi doğrudan Monnify'ın API'sinden okur.",
   "integration.verification": "Sipariş teslim edilmeden önce işlem durumunun Monnify API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "Sanal hesap akışı nasıl çalışır?",
   "faqs.1.a": "Monnify, o işleme özel bir hesap numarası oluşturur. Müşteri tam tutarı herhangi bir Nijerya bankasının uygulamasından veya USSD kodundan gönderir; ödeme otomatik olarak eşleştirilip onaylanır. Hesap kısa ömürlüdür (yaklaşık 40 dakika); böylece terk edilmiş bir ödeme sayfası, ortada ödenebilir bir hesap bırakmaz.",
   "faqs.2.q": "Müşteri, hesabın süresi dolduktan sonra öderse ne olur?",
-  "faqs.2.a": "PaymentHood sonucu Monnify'ın API'sinden alır. PaymentHood bir ödemeyi süresi dolduğu için kapattıktan sonra Monnify o ödemeyi ödenmiş olarak bildirirse, ödeme korunur ve ekibinizden biri serbest bırakana kadar incelemeniz için bekletilir. Tutarın altında kalan bir transfer de aynı şekilde bekletilir; tutarın üzerindeki bir transfer ise ödenmiş sayılır.",
+  "faqs.2.a": "PaymentHood, işlem sonucunu doğrudan Monnify'ın API'sinden alır. Monnify, PaymentHood'un süresi doldu olarak kapattığı bir ödemeyi daha sonra tamamlandı olarak bildirirse işlem korunur ve ekibinizden biri onaylayana kadar incelemeniz için bekletilir. Tutarından eksik veya fazla yapılan havaleler de aynı şekilde beklemeye alınır.",
   "faqs.3.q": "Müşteriler nakit ödeyebilir mi?",
   "faqs.3.a": "PaymentHood'un Monnify ödeme sayfası kart ve banka havalesi sunar; Monnify'ın Moniepoint acente noktalarında nakit ödeme seçeneği bu yöntemler arasında değildir."
 }

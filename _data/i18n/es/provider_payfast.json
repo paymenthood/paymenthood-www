@@ -22,7 +22,7 @@
   "faqs.1.q": "¿Qué es la ITN de Payfast y por qué importa?",
   "faqs.1.a": "ITN significa Instant Transaction Notification: la llamada de servidor a servidor que Payfast envía cuando se completa un pago. Importa porque la redirección del navegador puede manipularse o, simplemente, no llegar a producirse. PaymentHood tampoco se fía de la ITN para dar el pago por bueno: la usa solo para localizar el pago, después lee ese pago en el historial de transacciones de Payfast mediante la API firmada de Payfast, y libera el pedido solo cuando Payfast indica que el dinero se ha recibido.",
   "faqs.2.q": "¿Qué monedas admite Payfast?",
-  "faqs.2.a": "Payfast liquida en rand sudafricano (ZAR). Si necesitas cobrar en otras monedas, enruta esas transacciones a otro proveedor en tu consola de PaymentHood: la misma integración de la página de pago cubre ambos.",
+  "faqs.2.a": "Payfast liquida en rands sudafricanos (ZAR). Para cobrar en otra divisa, solo tienes que añadir una pasarela que la admita: tus clientes verán las opciones disponibles para su moneda en el mismo proceso de pago, sin integraciones adicionales.",
   "faqs.3.q": "¿Necesito mi propia cuenta de Payfast?",
   "faqs.3.a": "Sí. Te registras directamente con Payfast y conectas tus credenciales de comercio a PaymentHood. Los fondos se liquidan de Payfast a tu propia cuenta bancaria; PaymentHood nunca retiene el dinero del comercio.",
   "faqs.4.q": "¿Puedo usar Payfast y otro proveedor sudafricano al mismo tiempo?",

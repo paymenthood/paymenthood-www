@@ -17,7 +17,7 @@
   "methods.4.label": "QR",
   "methods.4.detail": "Ödeme adımında tarayarak ödeme",
   "integration.auth": "Ödeme formunda Interswitch'in barındırılan sayfasına giden üye işyeri kodu ve ödeme kalemi kimliği, ayrıca PaymentHood'da sunucu tarafında saklanan ve yalnızca bir sandbox ödemesini iade etmek için erişim token'ı karşılığında kullanılan istemci kimliği ve sırrı",
-  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir; bildirimin imzası kontrol edilmez, bu yüzden içeriği yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.webhook": "Yok. Interswitch'e herhangi bir bildirim adresi tanımlanmaz; bu nedenle PaymentHood'a hiçbir ödeme bildirimi ulaşmaz. PaymentHood, müşteri geri döndüğünde ve kendi planlanmış kontrollerinde her işlemi doğrudan Interswitch API'sinden sorgular.",
   "integration.verification": "Sipariş teslim edilmeden önce işlemin Interswitch API'sinde sunucu tarafında sorgulanması",
   "faqs.1.q": "Interswitch hangi para biriminde hesaba aktarım yapar?",
   "faqs.1.a": "Ana hesaba aktarım para birimi nairadır; uygun akışlarda çoklu para birimiyle ödeme kabulü ve USD ile hesaba aktarım da sunulur. Hesabınızın para birimi desteğini varsaymak yerine Interswitch ile teyit edin. PaymentHood, Interswitch ödemelerini naira (NGN) cinsinden alır.",

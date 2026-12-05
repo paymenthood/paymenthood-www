@@ -26,5 +26,5 @@
   "faqs.4.q": "PaymentHood bir Tpay ödemesinin yapıldığını nasıl anlar?",
   "faqs.4.a": "Tpay'e sorarak. PaymentHood, Tpay'e bildirim adresi vermez ve Tpay'den ödeme bildirimi almaz: ödemeyi yapan geri döndüğünde ve ardından kendi zamanlanmış kontrollerinde işlemi Tpay'in API'sinden okur; böylece geri dönmeden sayfayı kapatan bir ödemeyi yapan da yine bulunur. Sipariş, Tpay ödemenin kabul edildiğini bildirdiğinde ödenmiş olarak işaretlenir.",
   "faqs.5.q": "Bir Tpay ödemesini PaymentHood'dan iade edebilir miyim?",
-  "faqs.5.a": "Evet. PaymentHood'da başlatılan bir iade, ödemeden geriye kalan tutarı geri öder (bir kısmı Tpay panelinizde zaten iade edilmediyse tamamını) ve PaymentHood, Tpay iadenin tamamlandığını bildirene kadar süreci takip eder. Tpay panelinde yapılan tam veya kısmi bir iade de PaymentHood'a geri okunur."
+  "faqs.5.a": "Evet. PaymentHood üzerinden başlatılan bir iade, daha önce Tpay panelinizde kısmi bir iade yapılmadığı sürece ödemenin kalan tutarının tamamını iade eder; PaymentHood ise Tpay işlemi tamamlandı olarak bildirene kadar süreci takip eder. Doğrudan Tpay panelinde yapılan bir iade ise otomatik olarak okunmaz: Ödemeyi önce Tpay tarafında kontrol eden <strong>Mark as refund</strong> seçeneğiyle bu işlemi PaymentHood konsoluna kaydedebilirsiniz."
 }

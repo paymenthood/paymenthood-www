@@ -22,9 +22,9 @@
   "integration.webhook": "Geri çağrı kullanılmaz; PaymentHood PayTabs'tan geri çağrı istemez ve bunun yerine her ödemenin işlemlerini PayTabs API'sinden okur",
   "integration.verification": "Sipariş teslim edilmeden önce işlemin PayTabs API'sinde sunucu tarafında sorgulanması",
   "faqs.1.q": "PayTabs mi, Tap mi: Körfez için hangisi?",
-  "faqs.1.a": "Büyük ölçüde örtüşürler. PayTabs Mısır, Ürdün ve Irak'ta daha geniş erişime sahiptir; Tap ise Kuveyt ve Suudi Arabistan'da en güçlüdür. Dürüst cevap, kendi pazarınız ve hacminiz için teklif edilen ücretleri karşılaştırmaktır; PaymentHood arkasında ikisini birden çalıştırıp aralarında yönlendirme de yapabilirsiniz.",
+  "faqs.1.a": "Hizmet alanları büyük ölçüde örtüşür. PayTabs; Mısır, Ürdün ve Irak'ta daha geniş bir erişime sahipken Tap ise Kuveyt ve Suudi Arabistan'da daha güçlüdür. En doğru yaklaşım, hedef pazarınız ve işlem hacminiz için sunulan fiyat tekliflerini karşılaştırmaktır. Üstelik PaymentHood altyapısıyla her ikisini birden kullanabilirsiniz: Her iki sağlayıcının da desteklediği AED ve USD işlemlerinde, ödeme sayfasında ayrı birer seçenek olarak sunulur ve tercihi müşteri yapar.",
   "faqs.2.q": "PayTabs hangi ülkeleri kapsıyor?",
   "faqs.2.a": "Suudi Arabistan, BAE, Mısır, Kuveyt, Umman, Ürdün ve Irak; her biri kendi yerel para biriminde ve USD cinsinden. PaymentHood üzerinden bir PayTabs ödemesi AED, USD, EUR veya GBP cinsindendir.",
   "faqs.3.q": "Taksitli ödemeyi destekliyor mu?",
-  "faqs.3.a": "Evet; Mısır'da valu ve aman, Körfez'de Tabby. Bunlar bölgede Avrupa'da olduğundan daha önemlidir; bunları sunmayan bir ödeme sayfası yüksek tutarlı sepetlerde beklenenin altında performans gösterir."
+  "faqs.3.a": "PayTabs, kendi ödeme sayfasında Mısır için valu ve aman, Körfez ülkeleri içinse Tabby seçeneklerini sunar. PaymentHood üzerinden yapılan bir PayTabs ödemesi AED, USD, EUR veya GBP para birimlerinde gerçekleşir; Mısır lirası desteklenmez. Bu nedenle hesabınızın bu para birimlerinde hangi taksit planlarını sunduğunu öğrenmek için PayTabs ile iletişime geçebilirsiniz."
 }

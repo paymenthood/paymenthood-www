@@ -19,5 +19,5 @@
   "faqs.2.q": "Hangi para birimlerinde tahsilat yapabilirim?",
   "faqs.2.a": "PayPal; USD, EUR, GBP, CAD, AUD ve JPY dahil dünyanın başlıca para birimlerini destekler, PaymentHood da PayPal ödemelerini JPY dışında bunların hepsinde alır. Hangilerini tutup çekebileceğiniz hesabınızın kayıtlı olduğu ülkeye bağlıdır; bir para birimine karar vermeden önce PayPal'ın kendi listesine bakın.",
   "faqs.3.q": "PayPal'ı yerel bir sağlayıcıyla birlikte çalıştırabilir miyim?",
-  "faqs.3.a": "Evet; genellikle doğru kurulum da budur. Yerel para birimindeki siparişleri, ücretlerin ve provizyon onay oranlarının daha iyi olduğu yerel sağlayıcınıza yönlendirin, geri kalan her şeyi PayPal karşılasın. PaymentHood'da bu yönlendirme kod değişikliği değil, konsoldaki bir kuraldır."
+  "faqs.3.a": "Evet, genellikle en doğru yapılandırma da budur. Her ödeme geçidi tek bir para birimiyle çalışır; bu nedenle işlem ücretlerinin ve provizyon oranlarının daha avantajlı olduğu yerel para biriminizi yerel sağlayıcınıza, diğer para birimlerini ise PayPal'a yönlendirebilirsiniz: ödemeler kendi para birimini destekleyen ödeme geçitleri üzerinden işlenir. İki sağlayıcının da aynı para birimini desteklediği durumlarda seçimi ödeme sayfasında ödemeyi yapan kişi belirler. Tüm bu ayarlar kod yazmaya gerek kalmadan, doğrudan PaymentHood konsolu üzerinden yapılır."
 }

@@ -9,12 +9,12 @@
   "methods.2.label": "银行卡",
   "methods.2.detail": "Verve、Mastercard 和 Visa，支持 3-D Secure",
   "integration.auth": "用于换取 Bearer 令牌的 API 密钥和私密密钥，以及每笔付款所依据的合约代码，保存在 PaymentHood 服务器端",
-  "integration.webhook": "通过带有密钥的 PaymentHood URL 接收；不校验通知的签名，因此其载荷仅用于识别付款，从不作为付款状态的依据",
+  "integration.webhook": "无。无需向 Monnify 提供通知地址，因此 PaymentHood 不会接收任何支付通知；当买家返回结账流程时以及通过系统预设的定时检查，PaymentHood 会直接从 Monnify 的 API 读取每笔交易状态。",
   "integration.verification": "履约前通过 Monnify API 在服务器端重新核查交易状态",
   "faqs.1.q": "虚拟账户流程如何运作？",
   "faqs.1.a": "Monnify 会为该笔交易生成一个专用账号。客户通过任意尼日利亚银行应用或 USSD 代码转账准确金额，付款即可自动匹配并确认。该账户有效期很短（约 40 分钟），因此被放弃的结账不会留下一个仍可付款的账户。",
   "faqs.2.q": "如果客户在账户过期后才付款，会怎样？",
-  "faqs.2.a": "PaymentHood 以 Monnify API 返回的结果为准。如果在 PaymentHood 已将付款作为过期关闭之后，Monnify 报告该付款已支付，该付款会被保留并暂扣，等待您的团队成员审核放行。转账金额不足时同样会被暂扣，超出金额的则视为已支付。",
+  "faqs.2.a": "PaymentHood 直接从 Monnify 的 API 获取支付结果。如果 PaymentHood 已将某笔支付标记为超时关闭，但 Monnify 随后反馈该笔款项已支付，系统将保留该笔支付并处于待审核状态，直到您的团队成员人工确认为止。转账金额不足或超额的情况也将以同样方式暂扣待审。",
   "faqs.3.q": "客户可以用现金付款吗？",
   "faqs.3.a": "PaymentHood 的 Monnify 结账提供银行卡和银行转账；Monnify 在 Moniepoint 代理点的现金支付不在其支付方式之列。"
 }

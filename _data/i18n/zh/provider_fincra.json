@@ -16,7 +16,7 @@
   "methods.2.label": "银行卡",
   "methods.2.detail": "在已开通的情况下支持银行卡收款",
   "integration.auth": "私密 API 密钥、公钥和企业 ID，保存在 PaymentHood 服务器端",
-  "integration.webhook": "通过带有密钥的 PaymentHood URL 接收。PaymentHood 不校验其签名，因此其载荷仅用于识别付款，从不作为付款状态的依据",
+  "integration.webhook": "无。无需向 Fincra 提供通知地址，因此 PaymentHood 不会接收支付通知；当买家返回结账页面时，以及系统执行定时检查时，均会直接通过 Fincra 的 API 读取每笔支付状态",
   "integration.verification": "履约前通过 Fincra API 在服务器端重新核查交易状态",
   "faqs.1.q": "虚拟实名账户解决什么问题？",
   "faqs.1.a": "您在英国或欧盟的客户以本国币种向其所在国的本地账户付款，无需国际电汇，没有代理行费用，也不用等待三天，而您在非洲市场收款。这正是该产品的核心价值。PaymentHood 的 Fincra 连接不签发这类账户：它在 Fincra 的结账页面上接受 NGN 付款。",

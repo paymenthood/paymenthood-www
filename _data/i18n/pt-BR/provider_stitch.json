@@ -7,7 +7,7 @@
   "methods.1.label": "APIs bancárias",
   "methods.1.detail": "Pagamento pelo banco: o cliente escolhe o banco na página do Stitch e autoriza o pagamento a partir da própria conta",
   "integration.auth": "Client ID e client secret OAuth, trocados por um token de acesso, além da conta bancária em que os pagamentos são recebidos (nome da conta, banco e número da conta), tudo guardado no servidor do PaymentHood",
-  "integration.webhook": "Recebido em uma URL do PaymentHood que contém uma chave secreta. O PaymentHood não verifica nenhuma assinatura nele, então o payload só identifica o pagamento e nunca é considerado confiável quanto ao status",
+  "integration.webhook": "Nenhum. Nenhum endereço de notificação é informado ao Stitch, portanto o PaymentHood não recebe avisos; ele consulta cada pagamento diretamente na API do Stitch quando o comprador retorna e por meio de verificações agendadas próprias",
   "integration.verification": "Nova verificação, no servidor, do status do pagamento junto ao Stitch antes de liberar o pedido",
   "faqs.1.q": "O que o Stitch faz que um gateway de cartões comum não faz?",
   "faqs.1.a": "O Stitch se conecta diretamente às APIs dos bancos sul-africanos, então o cliente pode pagar dentro do fluxo de autenticação do próprio banco — Capitec Pay, Absa Pay ou Nedbank Direct EFT — em vez de digitar os dados do cartão. Os meios nativos dos bancos costumam ter taxa de aprovação maior do que os cartões na África do Sul, que é o motivo prático para oferecê-los.",
@@ -16,5 +16,5 @@
   "faqs.3.q": "O Stitch suporta pagamentos recorrentes?",
   "faqs.3.a": "O Stitch oferece débitos autorizados DebiCheck para recebimentos recorrentes, mas a conexão do PaymentHood com o Stitch não os utiliza. Ela aceita pagamentos únicos pelo banco: todo pagamento, inclusive uma fatura de renovação, é pago pelo cliente na página do Stitch.",
   "faqs.4.q": "Quais moedas o Stitch suporta?",
-  "faqs.4.a": "Rand sul-africano (ZAR). Para moedas internacionais, adicione um segundo provedor no seu painel do PaymentHood e roteie por moeda; sua integração de checkout não muda."
+  "faqs.4.a": "Rand sul-africano (ZAR). Para processar em outra moeda, adicione o gateway de um provedor que ofereça suporte a ela: cada pagamento exibe os gateways disponíveis na respectiva moeda, sem exigir mudanças na integração do seu checkout."
 }

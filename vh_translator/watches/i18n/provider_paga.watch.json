@@ -14,8 +14,8 @@
     "faqs.1.q": "Who does Paga reach that a card gateway does not?",
     "faqs.1.a": "Customers with no card. Paga collects through its wallet, bank USSD and agent network, and PaymentHood's Paga connection takes payment from the customer's Paga wallet, which reaches people a card-only checkout cannot serve.",
     "faqs.2.q": "Are payment links useful for an online store?",
-    "faqs.2.a": "More than you would expect in Nigeria, where a lot of selling happens over WhatsApp and Instagram rather than on a storefront. A link converts a chat into a paid order without a checkout page.",
+    "faqs.2.a": "More than you would expect in Nigeria, where a lot of selling happens over WhatsApp and Instagram rather than on a storefront. Paga's own payment links do not run through PaymentHood, but a payment link made in the PaymentHood console can go into a chat: it opens PaymentHood's checkout page, where the payer can choose Paga.",
     "faqs.3.q": "Why does bank transfer matter so much in Nigeria?",
-    "faqs.3.a": "Card penetration is lower than transfer usage, and card declines are common. A checkout offering a one-time virtual account number — the customer transfers from any bank app and the payment confirms in seconds — will convert materially better than one offering cards alone. It is the single most important local method to enable."
+    "faqs.3.a": "Card penetration is lower than transfer usage, and card declines are common, so a checkout offering a one-time virtual account number — the customer transfers from any bank app and the payment confirms in seconds — converts materially better than one offering cards alone. PaymentHood's Paga connection takes the Paga wallet only: to offer bank transfer, add an NGN gateway of a provider that takes it."
   }
 }
