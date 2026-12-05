@@ -28,6 +28,6 @@
     "tell_text": "Say the payment didn't go through, and suggest another card or payment method. Don't mention a suspicion of fraud.",
     "many_title": "When many payments fail at once",
     "many_1": "From one customer: probably <a href=\"/docs/stop-card-testing/\">card testing</a>.",
-    "many_2": "From everyone, on one gateway: a problem at the provider. Check its status page. If it lasts, switch the gateway off: cards typed on the checkout then go to your other card gateway in that currency, if you have one."
+    "many_2": "From everyone, on one gateway: a problem at the provider, or with the gateway's keys or your account there. PaymentHood mails your app's <strong>Alert emails</strong> (in <strong>App settings</strong>; by default, the person who made the app) when the provider refuses the gateway's keys or can't be asked, and the gateway's page in the console shows what the provider said. Check the provider's status page. If it lasts, switch the gateway off: cards typed on the checkout then go to your other card gateway in that currency, if you have one."
   }
 }

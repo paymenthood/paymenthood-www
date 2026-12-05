@@ -109,7 +109,7 @@ webhook-signature: v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=
             <li>Answer with a <code>2xx</code> status within 15 seconds; what your answer's body says is not read. Do the slow work after answering, or keep it short.</li>
             <li>Any other status, no answer within 15 seconds, or a connection that fails, and PaymentHood tries again after at least 5 seconds, 5 minutes, 30 minutes, 2 hours, 5 hours, 10 hours and 10 hours, then twice a day, for 10 days. Then the event fails; a person can send it again from the shop's <strong>Events</strong> on the Shops page, and the shop's key with <code>POST …/event-subscription/deliveries/{messageId}/retry</code>.</li>
             <li>When your site is back after being down, <strong>Send all now</strong> on the shop's <strong>Events</strong> sends its failed events again and its waiting ones at once; the shop's key does the same with <code>POST …/event-subscription/deliveries/send-now</code>.</li>
-            <li>Once an event has failed for a day, the project's owners get a mail that names it. Each failing event is named once, and a shop gets at most one such mail a day.</li>
+            <li>Once an event has failed for a day, the app's alert emails get a mail that names it: set in the console's <strong>App settings</strong>, <strong>Alerts</strong>; by default, the person who made the app. Each failing event is named once, and a shop gets at most one such mail a day.</li>
             <li>An event and its attempts are kept 90 days after it was delivered or failed.</li>
             <li><code>410 Gone</code> gives the event up at once.</li>
             <li>A redirect is not followed: it counts as a failed attempt.</li>

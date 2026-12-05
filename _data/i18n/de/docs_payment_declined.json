@@ -26,5 +26,5 @@
   "tell_text": "Sagen Sie, dass die Zahlung nicht durchgegangen ist, und schlagen Sie eine andere Karte oder Zahlungsart vor. Erwähnen Sie keinen Betrugsverdacht.",
   "many_title": "Wenn viele Zahlungen auf einmal fehlschlagen",
   "many_1": "Von einem Kunden: wahrscheinlich <a href=\"/docs/stop-card-testing/\">Kartentests</a>.",
-  "many_2": "Von allen, über ein Gateway: ein Problem beim Anbieter. Prüfen Sie seine Statusseite. Hält es an, schalten Sie das Gateway aus: Im Checkout eingegebene Karten gehen dann an Ihr anderes Karten-Gateway in dieser Währung, falls Sie eines haben."
+  "many_2": "Von allen, über ein Gateway: ein Problem beim Anbieter oder mit den Schlüsseln des Gateways oder Ihrem Konto dort. PaymentHood schreibt an die <strong>Alert emails</strong> Ihrer App (in <strong>App settings</strong>; standardmäßig die Person, die die App angelegt hat), wenn der Anbieter die Schlüssel des Gateways ablehnt oder nicht erreichbar ist, und die Seite des Gateways in der Konsole zeigt, was der Anbieter geantwortet hat. Prüfen Sie die Statusseite des Anbieters. Hält es an, schalten Sie das Gateway aus: Im Checkout eingegebene Karten gehen dann an Ihr anderes Karten-Gateway in dieser Währung, falls Sie eines haben."
 }
