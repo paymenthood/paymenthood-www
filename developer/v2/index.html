@@ -102,7 +102,7 @@ Content-Type: application/json
 
           <h2 id="actions">Act on a payment</h2>
           <ul>
-            <li><code>POST /v2/apps/{appId}/payments/{paymentId}/capture</code> takes the money of an authorized payment of <code>manual</code> capture.</li>
+            <li><code>POST /v2/apps/{appId}/payments/{paymentId}/capture</code> takes the money of an authorized payment of <code>manual</code> capture; a payment not authorized is refused (<code>409</code>, code <code>invalidPaymentState</code>).
             <li><code>POST …/cancel</code> stops a payment not yet paid, or voids its authorization; a captured payment is refunded, never canceled (<code>409</code>).</li>
             <li><code>POST …/release-hold</code> releases a payment PaymentHood held for review. A key may only where its shop's <strong>Release a held payment</strong> scope is on, off by default. A payment its provider holds for its own review is released there (<code>409</code>, code <code>heldByProvider</code>).</li>
             <li><code>POST …/reconcile</code> reads the payment at its provider now and records what its provider says, starting nothing there (no capture, void or retry), and answers it as it is then.</li>
