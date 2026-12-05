@@ -22,9 +22,9 @@
   "integration.webhook": "Aucun rappel n'est utilisé ; PaymentHood n'en demande aucun à PayTabs et lit plutôt les transactions de chaque paiement via l'API PayTabs",
   "integration.verification": "Interrogation côté serveur de la transaction auprès de l'API PayTabs avant l'exécution de la commande",
   "faqs.1.q": "PayTabs ou Tap : lequel choisir pour le Golfe ?",
-  "faqs.1.a": "Ils se recoupent largement. PayTabs va plus loin en Égypte, en Jordanie et en Irak ; Tap est le plus fort au Koweït et en Arabie saoudite. La réponse honnête : comparez les tarifs proposés pour votre propre marché et votre volume, et derrière PaymentHood, vous pouvez utiliser les deux et router entre eux.",
+  "faqs.1.a": "Leur couverture se chevauche largement. PayTabs s'étend davantage en Égypte, en Jordanie et en Irak ; Tap est plus implanté au Koweït et en Arabie saoudite. Le plus judicieux est de comparer les tarifs proposés selon votre marché et vos volumes. Avec PaymentHood, vous pouvez d'ailleurs utiliser les deux : en AED comme en USD, pris en charge par chacun, chaque prestataire apparaît comme une option distincte sur la page de paiement et le payeur choisit la sienne.",
   "faqs.2.q": "Quels pays PayTabs couvre-t-il ?",
   "faqs.2.a": "L'Arabie saoudite, les Émirats arabes unis, l'Égypte, le Koweït, Oman, la Jordanie et l'Irak, chacun dans sa devise locale plus l'USD. Via PaymentHood, un paiement PayTabs se fait en AED, USD, EUR ou GBP.",
   "faqs.3.q": "Prend-il en charge le paiement en plusieurs fois ?",
-  "faqs.3.a": "Oui : valu et aman en Égypte, et Tabby dans le Golfe. Ils comptent davantage dans la région qu'en Europe, et une page de paiement qui ne les propose pas sera moins performante sur les paniers les plus élevés."
+  "faqs.3.a": "PayTabs propose valu et aman en Égypte ainsi que Tabby dans le Golfe, sur sa propre page de paiement. Via PaymentHood, un paiement PayTabs s'effectue en AED, USD, EUR ou GBP, jamais en livres égyptiennes : vérifiez auprès de PayTabs les facilités de paiement éligibles pour votre compte dans ces devises."
 }

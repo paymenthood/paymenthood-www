@@ -12,7 +12,7 @@
     "integration.webhook": "Received on a PaymentHood URL that carries a secret key. A hosted-page notification's signature is checked with the site's API key and refused if it does not hold; any notification only identifies the payment and is never trusted for its status",
     "integration.verification": "Server-side payment status re-check before fulfilment",
     "faqs.1.q": "How is Zapper different from SnapScan?",
-    "faqs.1.a": "Both are South African QR wallets and both work the same way from the customer's side — scan, confirm in the app, done. They differ mainly in installed base and in the merchant networks that have adopted them. Since neither reaches every customer, most merchants who offer QR payment offer both, which behind PaymentHood is a dashboard toggle rather than a second integration.",
+    "faqs.1.a": "Both are South African QR wallets and both work the same way from the customer's side — scan, confirm in the app, done. They differ mainly in installed base and in the merchant networks that have adopted them. Since neither reaches every customer, most merchants who offer QR payment offer both, which behind PaymentHood is a second gateway in the console rather than a second integration.",
     "faqs.2.q": "Do I need a Zapper merchant account?",
     "faqs.2.a": "Yes. You register with Zapper directly and connect the merchant credentials to PaymentHood. Funds settle from Zapper to your bank account; PaymentHood never holds merchant money.",
     "faqs.3.q": "Where does QR payment actually help conversion?",

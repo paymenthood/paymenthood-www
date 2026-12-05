@@ -26,5 +26,5 @@
   "faqs.4.q": "¿Cómo sabe PaymentHood que un pago de Tpay se ha pagado?",
   "faqs.4.a": "Preguntando a Tpay. PaymentHood no da a Tpay ninguna dirección de notificación ni acepta notificaciones de pago de Tpay: lee la transacción en la API de Tpay cuando el pagador vuelve y, después, en sus propias comprobaciones programadas, así que se localiza incluso a un pagador que cierra la página antes de volver. El pedido se marca como pagado cuando Tpay indica que el pago se ha aceptado.",
   "faqs.5.q": "¿Puedo reembolsar un pago de Tpay desde PaymentHood?",
-  "faqs.5.a": "Sí. Un reembolso iniciado en PaymentHood devuelve lo que queda del pago, es decir, todo salvo que una parte ya se haya reembolsado en tu panel de Tpay, y PaymentHood lo sigue hasta que Tpay lo da por completado. Un reembolso hecho en el panel de Tpay, total o parcial, también se refleja en PaymentHood."
+  "faqs.5.a": "Sí. Un reembolso iniciado en PaymentHood devuelve el importe restante del pago —la totalidad a menos que ya se haya reembolsado una parte desde tu panel de Tpay—, y PaymentHood realiza el seguimiento hasta que Tpay confirma su finalización. Los reembolsos realizados directamente desde el panel de Tpay no se sincronizan de forma automática: regístralos en la consola de PaymentHood mediante <strong>Mark as refund</strong>, que verificará primero el estado del pago en Tpay."
 }

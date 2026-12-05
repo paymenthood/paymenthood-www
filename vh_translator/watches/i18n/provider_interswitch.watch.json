@@ -19,7 +19,7 @@
     "methods.4.label": "QR",
     "methods.4.detail": "Scan-to-pay at checkout",
     "integration.auth": "Merchant code and pay item ID, which go to Interswitch's hosted page in the payment form, and a client ID and secret, held server-side in PaymentHood and exchanged for an access token only to refund a sandbox payment",
-    "integration.webhook": "Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status",
+    "integration.webhook": "None. Interswitch is given no notification address, so no notice reaches PaymentHood; it reads each transaction from Interswitch's API when the shopper returns and on its own scheduled checks",
     "integration.verification": "Server-side transaction query against the Interswitch API before fulfilment",
     "faqs.1.q": "What currency does Interswitch settle in?",
     "faqs.1.a": "Naira is the primary settlement currency, with multi-currency acceptance and USD settlement available for eligible flows. Confirm your own account's currency support with Interswitch rather than assuming it. PaymentHood takes Interswitch payments in naira (NGN).",

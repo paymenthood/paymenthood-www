@@ -14,7 +14,7 @@
   "integration.webhook": "Recebido em uma URL do PaymentHood que contém uma chave secreta; o PaymentHood não tem nenhuma chave do PalmPay para verificar a assinatura, então o payload só identifica o pagamento e nunca é considerado confiável quanto ao status",
   "integration.verification": "Nova verificação, no servidor, do status da transação antes de liberar o pedido",
   "faqs.1.q": "PalmPay ou OPay?",
-  "faqs.1.a": "Eles são concorrentes diretos, com bases de usuários que se sobrepõem, mas não são idênticas, e nenhum dos dois alcança todo mundo. Lojistas que vendem em escala para consumidores nigerianos costumam oferecer os dois, o que, com o PaymentHood, não custa nada a mais — é uma opção no painel sobre a mesma integração.",
+  "faqs.1.a": "Eles são concorrentes diretos com bases de usuários que se sobrepõem, mas não são idênticas, e nenhum dos dois alcança todo mundo. Lojistas que vendem em escala para consumidores nigerianos costumam oferecer ambos: cada um funciona como um gateway no console do PaymentHood, e o pagador escolhe um deles no checkout.",
   "faqs.2.q": "O PalmPay é útil para B2B?",
   "faqs.2.a": "Nem tanto. Seu ponto forte são as carteiras de consumidores e a distribuição por agentes. Para clientes empresariais, transferência bancária e cartão continuam sendo as formas de pagamento esperadas.",
   "faqs.3.q": "Por que a transferência bancária importa tanto na Nigéria?",

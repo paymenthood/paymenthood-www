@@ -15,5 +15,5 @@
   "faqs.2.q": "我的 Braintree 账户会自动接受多币种吗？",
   "faqs.2.a": "不会。Braintree 商户账户按其本币配置，其他币种需要专门添加。这常常让那些以为宣传中的币种数量从第一天起就适用于自己的商户措手不及。",
   "faqs.3.q": "Braintree 还是 Stripe？",
-  "faqs.3.a": "通过 PaymentHood，两者都仅处理银行卡：Braintree 连接不接受 PayPal 或 Venmo，Stripe 连接也不接受 Stripe 的任何本地支付方式。PayPal 在 PaymentHood 中是一个独立的支付服务商，通过 Stripe 的 Alipay 也是如此，而且借助 PaymentHood，您不会被这一选择锁定。"
+  "faqs.3.a": "通过 PaymentHood，两者均支持银行卡，Stripe 还支持 Apple Pay 和 Google Pay；两者均不支持 PayPal、Venmo 或 Stripe 的本地支付方式。在 PaymentHood 中，PayPal 本身就是一个独立的服务商，通过 Stripe 支持的 Alipay 亦是如此。使用 PaymentHood，您完全不会受限于单一选择。"
 }

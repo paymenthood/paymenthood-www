@@ -19,5 +19,5 @@
   "faqs.2.q": "In welchen Währungen kann ich abrechnen?",
   "faqs.2.a": "PayPal unterstützt die wichtigsten Weltwährungen, darunter USD, EUR, GBP, CAD, AUD und JPY, und PaymentHood nimmt PayPal-Zahlungen in all diesen außer JPY an. Welche Sie halten und abheben können, hängt vom Registrierungsland Ihres Kontos ab. Prüfen Sie die Liste von PayPal, bevor Sie sich auf eine Währung festlegen.",
   "faqs.3.q": "Kann ich PayPal neben einem lokalen Anbieter betreiben?",
-  "faqs.3.a": "Ja, und das ist meist die richtige Einrichtung. Leiten Sie Bestellungen in Landeswährung an Ihren lokalen Anbieter, wo Gebühren und Autorisierungsraten besser sind, und lassen Sie PayPal alles andere abdecken. In PaymentHood ist dieses Routing eine Regel im Dashboard, keine Codeänderung."
+  "faqs.3.a": "Ja, und das ist meist auch die beste Konfiguration. Jedes Payment-Gateway verarbeitet eine Währung: Weisen Sie Ihrem lokalen Anbieter die Landeswährung zu – dort profitieren Sie von geringeren Gebühren und besseren Autorisierungsraten – und PayPal die übrigen Währungen. Zahlungen werden automatisch über die Gateways in der jeweiligen Währung abgewickelt. Unterstützen beide dieselbe Währung, wählt der Zahler die gewünschte Option direkt im Checkout. All das konfigurieren Sie ganz einfach in der PaymentHood-Konsole – ganz ohne Code."
 }

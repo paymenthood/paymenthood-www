@@ -73,6 +73,6 @@
   "faqs.4.q": "Ersetzt Orchestrierung mein Payment-Gateway?",
   "faqs.4.a": "Nein, sie liegt über Ihren Payment-Gateways und koordiniert sie. Sie behalten Ihre Konten und Ihre ausgehandelten Konditionen bei jedem Anbieter, und das Geld fließt weiterhin über sie. Was sich ändert: Ihre Anwendung ist an keinen von ihnen mehr fest gebunden.",
   "faqs.5.q": "Verlangsamt eine Orchestrierungsschicht meinen Checkout?",
-  "faqs.5.a": "Die Routing-Entscheidung dauert Millisekunden und ist nicht das, was Kunden wahrnehmen. Wirklich langsam sind im Checkout die Weiterleitung zum Anbieter und die Entscheidung des Kunden selbst – und zu keinem von beiden trägt die Schicht etwas bei.",
+  "faqs.5.a": "Sehr wenig. PaymentHood fügt lediglich eine Seite hinzu – den Checkout, auf dem der Kunde die Zahlungsart wählt und dann dort oder direkt auf der Seite des Anbieters bezahlt. Was Zeit kostet, sind die Ladezeiten des Zahlungsanbieters und die Entscheidung des Kunden – beides fällt mit oder ohne Orchestrierungsschicht an.",
   "faq_eyebrow": "Vergleichs-FAQ"
 }

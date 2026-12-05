@@ -3,5 +3,5 @@
   "meta_description": "Принимайте разовые платежи в своем магазине на Joomla через VirtueMart.",
   "product.requires": "Joomla 4 или 5, VirtueMart 4, PHP 8.0 или новее",
   "product.native": "Для каждого способа оплаты вы выбираете, какой статус получает заказ при каждом состоянии платежа, а новые версии устанавливает встроенный механизм обновлений Joomla.",
-  "product.works_text_2": "Перейдите в <em>Extensions → Manage → Install</em> и загрузите пакет, затем добавьте способ оплаты в <em>VirtueMart → Shop → Payment Methods</em> и выберите для него PaymentHood."
+  "product.works_text_2": "Перейдите в <em>Система → Установка → Расширения</em> и загрузите пакет. Затем добавьте способ оплаты в разделе <em>VirtueMart → Магазин → Способы оплаты</em> и выберите PaymentHood."
 }

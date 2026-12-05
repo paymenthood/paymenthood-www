@@ -10,7 +10,7 @@
   "methods.2.label": "Carteiras digitais",
   "methods.2.detail": "Apple Pay e Google Pay, com um toque na página de checkout do PaymentHood e na da Stripe, aceitos como cartões",
   "integration.auth": "Conexão com a Stripe em um só passo pelo console do PaymentHood, por meio do Stripe App do PaymentHood, que renova o próprio acesso a cada hora; ou uma chave secreta, padrão ou restrita, guardada no servidor do PaymentHood e nunca exposta à loja, além da chave publicável de que o formulário de cartão da Stripe precisa",
-  "integration.webhook": "O PaymentHood registra o próprio endpoint de webhook na sua conta Stripe e verifica o header Stripe-Signature de cada notificação com o segredo de assinatura desse endpoint; uma notificação sem assinatura válida é recusada, e uma válida só identifica o pagamento, cujo status o PaymentHood lê novamente na Stripe",
+  "integration.webhook": "Com chaves coladas, o PaymentHood registra o próprio endpoint de webhook na sua conta da Stripe; ao conectar com a Stripe, as notificações chegam pelo endpoint da Stripe do próprio PaymentHood. De qualquer forma, uma notificação sem um Stripe-Signature válido é recusada, e uma notificação válida apenas identifica o pagamento, cujo status o PaymentHood consulta diretamente na Stripe",
   "integration.verification": "Nova verificação, no servidor, do status do PaymentIntent na API da Stripe antes de liberar o pedido",
   "faqs.1.q": "Quais países podem registrar uma conta Stripe?",
   "faqs.1.a": "A Stripe faz o onboarding de empresas de uma lista definida de países, bem mais curta do que a lista de lugares de onde a Stripe aceita cartões. Verifique seu país de constituição na lista atual da Stripe em vez de presumir.",
@@ -19,5 +19,5 @@
   "faqs.3.q": "O PaymentHood suporta as formas de pagamento locais da Stripe?",
   "faqs.3.a": "Não. A conexão do PaymentHood com a Stripe aceita apenas cartões. Apple Pay e Google Pay são aceitos como cartões: com um toque na página de checkout do PaymentHood e na página de checkout da Stripe. As outras formas de pagamento da Stripe, como SEPA Direct Debit, iDEAL, Klarna ou Link, não são oferecidas por ela, mesmo quando estão ativadas na sua conta Stripe. O Alipay é a exceção: ele funciona na mesma conta Stripe como um provedor à parte.",
   "faqs.4.q": "Posso aceitar Alipay com minha conta Stripe?",
-  "faqs.4.a": "Sim. O Alipay está disponível no PaymentHood como um provedor próprio que funciona na sua conta Stripe, com a mesma chave secreta da Stripe que você usa para cartões. Veja <a href=\"/providers/alipay/\">Alipay pela Stripe</a> para saber quem pode usá-lo, quais moedas ele aceita e como funcionam os reembolsos."
+  "faqs.4.a": "Sim. O Alipay está disponível no PaymentHood como um provedor próprio que opera na sua conta da Stripe, inserindo a chave secreta dessa conta: o Connect with Stripe não contempla essa opção. Acesse <a href=\"/providers/alipay/\">Alipay via Stripe</a> para saber quem pode utilizá-lo, quais moedas são aceitas e como funcionam os reembolsos."
 }

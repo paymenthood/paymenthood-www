@@ -15,5 +15,5 @@
   "faqs.2.q": "¿Mi cuenta de Braintree acepta varias monedas automáticamente?",
   "faqs.2.a": "No. Una cuenta de comercio de Braintree se configura para su moneda local, y las demás monedas hay que añadirlas expresamente. Esto confunde a los comercios que dan por hecho que la cifra de monedas anunciada se les aplica desde el primer día.",
   "faqs.3.q": "¿Braintree o Stripe?",
-  "faqs.3.a": "A través de PaymentHood, ambos aceptan solo tarjetas: la conexión con Braintree no acepta PayPal ni Venmo, y la conexión con Stripe no acepta ninguno de los métodos locales de Stripe. PayPal es un proveedor independiente en PaymentHood, igual que Alipay a través de Stripe, y con PaymentHood no quedas atado a la decisión."
+  "faqs.3.a": "A través de PaymentHood ambos aceptan tarjetas, y Stripe también admite Apple Pay y Google Pay; ninguno acepta PayPal, Venmo ni los métodos locales de Stripe. PayPal funciona como un proveedor independiente dentro de PaymentHood, al igual que Alipay mediante Stripe, y con PaymentHood no te atas a una sola opción."
 }

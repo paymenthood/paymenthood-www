@@ -73,6 +73,6 @@
   "faqs.4.q": "L'orchestrazione sostituisce il mio gateway di pagamento?",
   "faqs.4.a": "No, si colloca sopra i tuoi gateway e li coordina. Mantieni i tuoi account e le tariffe negoziate con ciascun provider, e il denaro continua a passare da loro. Ciò che cambia è che la tua applicazione smette di essere legata a uno solo di essi.",
   "faqs.5.q": "Un livello di orchestrazione rallenterà il mio checkout?",
-  "faqs.5.a": "La decisione di instradamento si misura in millisecondi e non è ciò che percepiscono i clienti. Le parti davvero lente di un checkout sono il reindirizzamento al provider e il tempo che il cliente impiega a decidere, e il livello non allunga nessuna delle due.",
+  "faqs.5.a": "Pochissimo. PaymentHood aggiunge una sola pagina, il suo checkout, in cui il cliente sceglie come pagare per poi completare la transazione lì o sulla pagina del provider. Le parti più lente di qualsiasi checkout sono la pagina del provider e il tempo decisionale del cliente, fattori presenti a prescindere dal livello di orchestrazione.",
   "faq_eyebrow": "Domande frequenti sul confronto"
 }

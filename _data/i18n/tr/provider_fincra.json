@@ -16,7 +16,7 @@
   "methods.2.label": "Kartlar",
   "methods.2.detail": "Etkinleştirildiği yerlerde kartla tahsilat",
   "integration.auth": "Gizli API anahtarı, genel anahtar ve işletme kimliği; PaymentHood'da sunucu tarafında saklanır",
-  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir. PaymentHood bunun imzasını kontrol etmez; bu yüzden içerik yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.webhook": "Yok. Fincra'ya bildirim adresi tanımlanmaz; bu nedenle PaymentHood'a bildirim ulaşmaz. PaymentHood, müşteri geri döndüğünde ve düzenli planlanmış kontrollerle ödeme durumunu doğrudan Fincra API'si üzerinden sorgular.",
   "integration.verification": "Sipariş teslim edilmeden önce işlem durumunun Fincra API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "Sanal isimli hesaplar hangi sorunu çözer?",
   "faqs.1.a": "Birleşik Krallık'taki veya AB'deki müşteriniz, kendi ülkesinde ve kendi para biriminde yerel bir hesaba ödeme yapar; uluslararası havale, muhabir banka ücreti ya da üç günlük bekleme olmaz. Siz ise bir Afrika pazarında tahsilat yaparsınız. Ürünün bütün amacı budur. PaymentHood'un Fincra bağlantısı bu hesapları oluşturmaz: Fincra'nın ödeme sayfasında NGN ödemeleri alır.",

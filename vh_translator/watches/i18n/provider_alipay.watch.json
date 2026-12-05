@@ -12,10 +12,10 @@
     "methods.2.label": "Web and mobile",
     "methods.2.detail": "Alipay users can pay on the web or on a mobile device",
     "integration.auth": "The merchant's own Stripe secret key, the same one used for cards, held server-side in PaymentHood and never exposed to the storefront",
-    "integration.webhook": "Received on a PaymentHood URL that carries a secret key; the payload only identifies the payment and is never trusted for its status",
+    "integration.webhook": "None. Stripe is given no address for Alipay's events, so no notice reaches PaymentHood; it reads each payment from Stripe when the shopper returns and on its own scheduled checks",
     "integration.verification": "Server-side status check of the Stripe payment before an order is marked paid",
     "faqs.1.q": "Do I need a Stripe account to accept Alipay through PaymentHood?",
-    "faqs.1.a": "Yes. Alipay in PaymentHood runs through Stripe, not through a direct Alipay account. You add Alipay as a provider in your PaymentHood dashboard using your own Stripe secret key, the same key you use for cards, and Alipay has to be turned on in the payment method settings of your Stripe Dashboard.",
+    "faqs.1.a": "Yes. Alipay in PaymentHood runs through Stripe, not through a direct Alipay account. You add Alipay as a provider in your PaymentHood dashboard with a secret key of your Stripe account pasted in (Connect with Stripe does not cover Alipay), and Alipay has to be turned on in the payment method settings of your Stripe Dashboard.",
     "faqs.2.q": "Who pays with Alipay?",
     "faqs.2.a": "Stripe describes Alipay's customers as Chinese consumers, overseas Chinese and Chinese travellers. Customers see their purchase amount in CNY.",
     "faqs.3.q": "Which currencies can I charge in?",
@@ -25,7 +25,7 @@
     "faqs.5.q": "Can Alipay payments be disputed?",
     "faqs.5.a": "Stripe states that Alipay has no dispute process that could create chargebacks, because the customer authenticates every payment. If a customer raises a problem with Alipay, Alipay may direct them to you to resolve it.",
     "faqs.6.q": "Can I refund an Alipay payment?",
-    "faqs.6.a": "Yes. A refund started in PaymentHood returns the whole payment, less anything already refunded in your Stripe Dashboard. Stripe allows Alipay refunds up to 90 days after the original payment, and they settle asynchronously, so the final status arrives a few minutes later. A partial refund is possible in your Stripe Dashboard, not from PaymentHood, and PaymentHood reads it back onto the payment, as it does a full refund made there.",
+    "faqs.6.a": "Yes. A refund started in PaymentHood returns the whole payment, less anything already refunded in your Stripe Dashboard. Stripe allows Alipay refunds up to 90 days after the original payment, and they settle asynchronously, so the final status arrives a few minutes later. A partial refund is possible in your Stripe Dashboard, not from PaymentHood. A refund made there is not read back by itself: record it in the PaymentHood console with Mark as refund, which checks the payment at Stripe first.",
     "faqs.7.q": "Can I use Alipay for subscriptions or saved payments?",
     "faqs.7.a": "No. PaymentHood's Alipay connection takes one-time payments only: nothing is saved for a later charge, so the customer pays each invoice, a renewal included, in Alipay when it comes due."
   }

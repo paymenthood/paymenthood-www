@@ -9,7 +9,7 @@
   "methods.2.label": "银行卡",
   "methods.2.detail": "Verve、Mastercard 和 Visa",
   "integration.auth": "用于换取 Bearer 令牌的 API 凭据，以及每笔付款所依据的合约代码，保存在 PaymentHood 服务器端",
-  "integration.webhook": "通过带有密钥的 PaymentHood URL 接收；不校验通知的签名，因此其载荷仅用于识别付款，从不作为付款状态的依据",
+  "integration.webhook": "无需配置。无需向 Moniepoint 提供通知地址，因此 PaymentHood 不会接收支付通知；当付款人返回时以及通过自身的定时检查，PaymentHood 会直接从 Moniepoint 的 API 读取每笔交易状态",
   "integration.verification": "履约前在服务器端重新核查交易状态",
   "faqs.1.q": "Moniepoint 与 Monnify 是什么关系？",
   "faqs.1.a": "Monnify 是 Moniepoint 的支付网关产品，即面向开发者的收款 API。如果您集成在线支付，您使用的是 Monnify；Moniepoint 则是围绕它的更广泛的银行与代理业务。",

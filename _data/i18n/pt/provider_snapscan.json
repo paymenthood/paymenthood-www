@@ -7,14 +7,14 @@
   "methods.1.label": "Código QR",
   "methods.1.detail": "O cliente lê o código no checkout e aprova na app SnapScan",
   "integration.auth": "Chave de API de comerciante e SnapCode, guardados do lado do servidor no PaymentHood",
-  "integration.webhook": "Recebido num URL do PaymentHood que contém uma chave secreta. O PaymentHood não verifica nenhuma assinatura nele, pelo que o payload só identifica o pagamento e nunca é usado para determinar o seu estado",
+  "integration.webhook": "Nenhum. O SnapScan não recebe nenhum endereço de notificação, pelo que nenhuma notificação chega ao PaymentHood; este consulta cada pagamento diretamente na API do SnapScan quando o comprador regressa e através de verificações agendadas próprias",
   "integration.verification": "Nova verificação, do lado do servidor, do estado do pagamento na API de comerciante da SnapScan antes do processamento da encomenda",
   "faqs.1.q": "Como funciona um pagamento SnapScan num checkout online?",
-  "faqs.1.a": "O cliente seleciona SnapScan, é apresentado um código QR com o SnapCode do comerciante, o montante e a referência da encomenda, e o cliente lê-o com a aplicação SnapScan. Aprova com um PIN ou biometria, e o comerciante é notificado em tempo real. Como o montante e a referência da encomenda estão incorporados no código, o cliente não tem de voltar a escrever nada.",
+  "faqs.1.a": "O cliente seleciona o SnapScan, é apresentado um código QR com o seu SnapCode de comerciante, o valor e a referência da encomenda, e o cliente faz a leitura com a app SnapScan. Em seguida, autoriza o pagamento com PIN ou biometria, e o PaymentHood consulta o estado junto do SnapScan assim que o cliente regressa ou na verificação agendada seguinte. Como o valor e a referência já estão incluídos no código, o cliente não precisa de introduzir dados adicionais.",
   "faqs.2.q": "O cliente precisa da aplicação SnapScan?",
   "faqs.2.a": "Sim — a SnapScan é uma carteira baseada numa aplicação, pelo que só chega aos clientes que a instalaram. É exatamente por isso que deve estar ao lado dos cartões e do pagamento por banco, e não substituí-los. O PaymentHood permite-lhe oferecer os três a partir de uma única integração.",
   "faqs.3.q": "A SnapScan é adequada para um checkout em computador?",
   "faqs.3.a": "Funciona, já que o cliente lê com o telemóvel o código apresentado no ecrã. É mais forte em tráfego predominantemente móvel e em vendas por fatura ou por ligação, em que a ligação de pagamento pode ser enviada diretamente ao cliente.",
   "faqs.4.q": "Posso usar a SnapScan e a Zapper em conjunto?",
-  "faqs.4.a": "Sim. São carteiras QR concorrentes com bases de utilizadores diferentes, e oferecer ambas não lhe custa nada a mais com o PaymentHood — ambas são configuradas no painel sobre a mesma integração de checkout."
+  "faqs.4.a": "Sim. São carteiras digitais concorrentes baseadas em códigos QR com bases de utilizadores distintas. Adicione ambas como gateways na consola do PaymentHood: cada uma surgirá como uma opção própria no checkout, cabendo ao cliente escolher a que prefere."
 }

@@ -19,14 +19,14 @@
   "methods.5.label": "QR",
   "methods.5.detail": "Ödeme adımında tarayarak ödeme",
   "integration.auth": "Gizli anahtar; PaymentHood'da sunucu tarafında saklanır ve mağaza ön yüzüne hiçbir zaman açılmaz",
-  "integration.webhook": "x-paystack-signature başlığındaki HMAC SHA512 imzası; herhangi bir sipariş ödenmiş olarak işaretlenmeden önce doğrulanır",
+  "integration.webhook": "Yok. Paystack'e herhangi bir bildirim adresi tanımlanmaz; bu nedenle PaymentHood'a ödeme bildirimi iletilmez. PaymentHood, müşteri geri döndüğünde ve kendi planlanmış kontrolleri sırasında her ödemeyi Paystack'in API'si üzerinden sorgular.",
   "integration.verification": "Sipariş teslim edilmeden önce işlemin Paystack API'si üzerinden sunucu tarafında yeniden doğrulanması",
   "faqs.1.q": "Paystack'i PaymentHood ile hangi ülkeler kullanabilir?",
   "faqs.1.a": "Paystack; Nijerya, Gana, Güney Afrika, Kenya ve Fildişi Sahili'nde kayıtlı üye işyerlerini destekler. Paystack hesabını kayıtlı olduğunuz ülkede kendiniz açar, ardından PaymentHood'a bağlarsınız; PaymentHood bayi değildir ve para akışında yer almaz. PaymentHood, Fildişi Sahili'nin para birimi olan Batı Afrika CFA frangı (XOF) ile tahsilat yapmaz.",
   "faqs.2.q": "Paystack hangi para birimlerini destekliyor?",
   "faqs.2.a": "Nijerya Nairası (NGN), Gana Sedisi (GHS), Güney Afrika Randı (ZAR), Kenya Şilini (KES) ve ABD Doları (USD). Bunlardan hangileriyle gerçekten tahsilat yapabileceğiniz, Paystack hesabınızın kayıtlı olduğu ülkeye bağlıdır.",
-  "faqs.3.q": "Paystack webhook'ları nasıl güvence altına alınır?",
-  "faqs.3.a": "Paystack her webhook'u <em>x-paystack-signature</em> başlığında bir HMAC SHA512 özetiyle imzalar. PaymentHood bu imzayı doğrular ve bir sipariş ödenmiş olarak işaretlenmeden önce işlemi teyit etmek için Paystack API'sini bağımsız olarak yeniden sorgular; böylece sahte veya yeniden oynatılmış bir webhook bir siparişi tamamlayamaz.",
+  "faqs.3.q": "PaymentHood bir Paystack ödemesini nasıl doğrular?",
+  "faqs.3.a": "Doğrudan Paystack'e sorarak. PaymentHood, Paystack'e bir webhook adresi iletmez: Ödemeyi yapan geri döndüğünde ve ardından kendi planlanmış kontrolleri sırasında her işlemi Paystack'in API'sinden sorgular; sipariş teslimi yalnızca Paystack işlemi başarılı olarak bildirdiğinde onaylanır.",
   "faqs.4.q": "İleride Paystack'ten başka bir sağlayıcıya geçebilir miyim?",
   "faqs.4.a": "Evet. Mağazanız Paystack ile değil, PaymentHood ile konuşur; bu yüzden sağlayıcı değiştirmek PaymentHood konsolunda yapılan bir değişikliktir. Eklenti güncellemesi, kod değişikliği veya ikinci bir ödeme sayfası entegrasyonu gerekmez."
 }

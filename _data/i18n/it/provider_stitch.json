@@ -7,7 +7,7 @@
   "methods.1.label": "API bancarie",
   "methods.1.detail": "Pay by bank: il cliente sceglie la propria banca nella pagina di Stitch e autorizza il pagamento dal proprio conto",
   "integration.auth": "Client ID e client secret OAuth, scambiati con un access token, più il conto bancario su cui vengono accreditati i pagamenti (intestatario, banca e numero di conto), tutto custodito lato server in PaymentHood",
-  "integration.webhook": "Ricevuto su un URL di PaymentHood che contiene una chiave segreta. PaymentHood non ne verifica alcuna firma, quindi il payload identifica soltanto il pagamento e non viene mai considerato attendibile per il suo stato",
+  "integration.webhook": "Nessuno. A Stitch non viene fornito alcun indirizzo di notifica, quindi nessuna notifica di pagamento raggiunge PaymentHood; lo stato di ogni transazione viene verificato direttamente tramite le API di Stitch al rientro dell'acquirente e mediante controlli pianificati automatici",
   "integration.verification": "Nuova verifica lato server dello stato del pagamento presso Stitch prima dell'evasione dell'ordine",
   "faqs.1.q": "Cosa fa Stitch che un normale gateway di carte non fa?",
   "faqs.1.a": "Stitch si collega direttamente alle API delle banche sudafricane, così il cliente può pagare all'interno del flusso di autenticazione della propria banca (Capitec Pay, Absa Pay o Nedbank Direct EFT) invece di inserire i dati della carta. In Sudafrica i circuiti bancari nativi hanno di solito un tasso di autorizzazione più alto delle carte, ed è questa la ragione pratica per offrirli.",
@@ -16,5 +16,5 @@
   "faqs.3.q": "Stitch supporta i pagamenti ricorrenti?",
   "faqs.3.a": "Stitch offre gli ordini di addebito autenticati DebiCheck per gli incassi ricorrenti, ma il collegamento Stitch di PaymentHood non li usa. Accetta pagamenti pay-by-bank una tantum: ogni pagamento, compresa una fattura di rinnovo, viene pagato dal cliente sulla pagina di Stitch.",
   "faqs.4.q": "Quali valute supporta Stitch?",
-  "faqs.4.a": "Rand sudafricano (ZAR). Per le valute transfrontaliere, aggiungi un secondo provider nella tua dashboard di PaymentHood e instrada per valuta; l'integrazione del tuo checkout non cambia."
+  "faqs.4.a": "Rand sudafricano (ZAR). Per accettare un'altra valuta, ti basta aggiungere il gateway di un provider che la supporta: al momento del pagamento verranno mostrati solo i gateway nella valuta corrispondente, senza dover modificare l'integrazione del tuo checkout."
 }

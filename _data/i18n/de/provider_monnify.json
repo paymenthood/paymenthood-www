@@ -9,12 +9,12 @@
   "methods.2.label": "Karten",
   "methods.2.detail": "Verve, Mastercard und Visa mit 3-D Secure",
   "integration.auth": "API-Schlüssel und Secret Key, die gegen ein Bearer-Token getauscht werden, plus der Vertragscode, unter dem jede Zahlung erfolgt, serverseitig in PaymentHood gespeichert",
-  "integration.webhook": "Empfang über eine PaymentHood-URL mit geheimem Schlüssel; die Signatur der Zahlungsbenachrichtigung wird nicht geprüft, daher identifizieren ihre Nutzdaten nur die Zahlung, und ihrem Status wird nie vertraut",
+  "integration.webhook": "Keine. Monnify erhält keine Benachrichtigungsadresse, sodass PaymentHood keine Zahlungsbenachrichtigungen empfängt; stattdessen wird jede Transaktion über die Monnify-API abgefragt, sobald der Käufer zurückkehrt, sowie über regelmäßige automatische Prüfungen.",
   "integration.verification": "Serverseitige erneute Prüfung des Transaktionsstatus über die API von Monnify vor der Auftragserfüllung",
   "faqs.1.q": "Wie funktioniert der Ablauf mit virtuellem Konto?",
   "faqs.1.a": "Monnify erzeugt für genau diese Transaktion eine eigene Kontonummer. Der Kunde überweist den exakten Betrag aus jeder nigerianischen Banking-App oder per USSD-Code, und die Zahlung wird automatisch zugeordnet und bestätigt. Das Konto ist kurzlebig, etwa 40 Minuten, sodass ein abgebrochener Checkout kein zahlbares Konto zurücklässt.",
   "faqs.2.q": "Was passiert, wenn der Kunde nach Ablauf des Kontos zahlt?",
-  "faqs.2.a": "PaymentHood übernimmt das Ergebnis aus der API von Monnify. Meldet Monnify eine Zahlung als bezahlt, nachdem PaymentHood sie als abgelaufen geschlossen hat, wird die Zahlung behalten und zu Ihrer Prüfung zurückgehalten, bis eine Person aus Ihrem Team sie freigibt. Eine Überweisung unter dem Betrag wird ebenso zurückgehalten, eine darüber gilt als bezahlt.",
+  "faqs.2.a": "PaymentHood übernimmt das Ergebnis direkt aus der Monnify-API. Meldet Monnify eine Zahlung als bezahlt, nachdem PaymentHood diese bereits als abgelaufen geschlossen hat, wird die Transaktion zur manuellen Prüfung durch Ihr Team zurückgehalten. Zahlungen mit Unter- oder Überbeträgen werden auf dieselbe Weise zurückgehalten.",
   "faqs.3.q": "Können Kunden bar bezahlen?",
   "faqs.3.a": "Der Monnify-Checkout von PaymentHood bietet Karte und Banküberweisung an; die Barzahlung von Monnify an Standorten von Moniepoint-Agenten gehört nicht zu seinen Zahlungsarten."
 }

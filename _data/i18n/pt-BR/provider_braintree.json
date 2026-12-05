@@ -15,5 +15,5 @@
   "faqs.2.q": "Minha conta Braintree aceita várias moedas automaticamente?",
   "faqs.2.a": "Não. Uma conta de lojista Braintree é configurada para a moeda local, e moedas adicionais precisam ser adicionadas intencionalmente. Isso pega de surpresa lojistas que presumem que o número de moedas anunciado vale para eles desde o primeiro dia.",
   "faqs.3.q": "Braintree ou Stripe?",
-  "faqs.3.a": "Pelo PaymentHood, os dois aceitam apenas cartões: a conexão com o Braintree não aceita PayPal nem Venmo, e a conexão com a Stripe não aceita nenhuma das formas de pagamento locais da Stripe. No PaymentHood, o PayPal é um provedor à parte, assim como o Alipay pela Stripe, e com o PaymentHood você não fica preso a essa decisão."
+  "faqs.3.a": "Por meio do PaymentHood, ambos aceitam cartões, e o Stripe também aceita Apple Pay e Google Pay; nenhum aceita PayPal, Venmo ou as formas de pagamento locais do Stripe. O PayPal é um provedor próprio no PaymentHood, assim como o Alipay via Stripe, e com o PaymentHood você não fica preso a essa decisão."
 }

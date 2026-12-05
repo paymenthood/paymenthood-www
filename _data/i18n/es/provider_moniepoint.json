@@ -9,7 +9,7 @@
   "methods.2.label": "Tarjetas",
   "methods.2.detail": "Verve, Mastercard y Visa",
   "integration.auth": "Credenciales de API que se intercambian por un token bearer, y el código de contrato bajo el que se hace cada pago, guardados en el servidor de PaymentHood",
-  "integration.webhook": "Se recibe en una URL de PaymentHood que lleva una clave secreta; la firma de la notificación no se comprueba, así que su contenido solo identifica el pago y nunca se da por fiable para su estado",
+  "integration.webhook": "Ninguno. Moniepoint no recibe ninguna dirección de notificación, por lo que no llega ningún aviso a PaymentHood; este consulta cada transacción directamente en la API de Moniepoint cuando el comprador regresa y mediante sus propias comprobaciones programadas.",
   "integration.verification": "Nueva comprobación, desde el servidor, del estado de la transacción antes de entregar el pedido",
   "faqs.1.q": "¿Qué relación hay entre Moniepoint y Monnify?",
   "faqs.1.a": "Monnify es el producto de pasarela de pago de Moniepoint: la API de cobros pensada para desarrolladores. Si integras pagos online, trabajas con Monnify; Moniepoint es el negocio más amplio de banca y agentes que lo rodea.",

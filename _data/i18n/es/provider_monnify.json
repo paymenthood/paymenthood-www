@@ -9,12 +9,12 @@
   "methods.2.label": "Tarjetas",
   "methods.2.detail": "Verve, Mastercard y Visa con 3-D Secure",
   "integration.auth": "Clave de API y clave secreta que se intercambian por un token bearer, más el código de contrato bajo el que se hace cada pago, guardados en el servidor de PaymentHood",
-  "integration.webhook": "Se recibe en una URL de PaymentHood que lleva una clave secreta; la firma de la notificación no se comprueba, así que su contenido solo identifica el pago y nunca se da por fiable para su estado",
+  "integration.webhook": "Ninguno. A Monnify no se le asigna ninguna dirección de notificación, por lo que PaymentHood no recibe avisos; consulta cada transacción directamente mediante la API de Monnify cuando el comprador regresa y a través de sus propias comprobaciones programadas",
   "integration.verification": "Nueva comprobación, desde el servidor, del estado de la transacción en la API de Monnify antes de entregar el pedido",
   "faqs.1.q": "¿Cómo funciona el flujo de cuenta virtual?",
   "faqs.1.a": "Monnify genera un número de cuenta exclusivo para esa transacción concreta. El cliente transfiere el importe exacto desde la aplicación de cualquier banco nigeriano o con un código USSD, y el pago se concilia y confirma automáticamente. La cuenta dura poco (unos 40 minutos), así que un pago abandonado no deja una cuenta abierta a la que se pueda pagar.",
   "faqs.2.q": "¿Qué pasa si el cliente paga después de que caduque la cuenta?",
-  "faqs.2.a": "PaymentHood toma el resultado de la API de Monnify. Si Monnify notifica como pagado un pago que PaymentHood ya había cerrado por caducado, el pago se conserva y queda retenido para tu revisión hasta que una persona de tu equipo lo libere. Una transferencia inferior al importe queda retenida de la misma forma, y una superior cuenta como pagada.",
+  "faqs.2.a": "PaymentHood obtiene el resultado directamente desde la API de Monnify. Si Monnify confirma un pago después de que PaymentHood lo haya marcado como caducado, la transacción se retiene para que tu equipo la revise antes de liberarla. Cualquier transferencia por un importe inferior o superior al debido se retiene del mismo modo.",
   "faqs.3.q": "¿Pueden pagar los clientes en efectivo?",
   "faqs.3.a": "La página de pago de Monnify en PaymentHood ofrece tarjeta y transferencia bancaria; el pago en efectivo de Monnify en los puntos de agentes de Moniepoint no es uno de sus métodos."
 }

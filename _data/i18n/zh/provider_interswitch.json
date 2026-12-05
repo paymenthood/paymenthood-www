@@ -17,7 +17,7 @@
   "methods.4.label": "二维码",
   "methods.4.detail": "结账时扫码支付",
   "integration.auth": "商户代码和支付项目 ID（随支付表单发送到 Interswitch 的托管页面），以及客户端 ID 和密钥（保存在 PaymentHood 服务器端，仅在为沙箱付款退款时用于换取访问令牌）",
-  "integration.webhook": "通过带有密钥的 PaymentHood URL 接收；不校验通知的签名，因此其载荷仅用于识别付款，从不作为付款状态的依据",
+  "integration.webhook": "无。Interswitch 未配置通知地址，因此不会向 PaymentHood 发送支付通知；PaymentHood 会在买家返回结账页以及定期自检时，通过 Interswitch 的 API 直接查询并读取每笔交易状态",
   "integration.verification": "履约前通过 Interswitch API 在服务器端查询交易",
   "faqs.1.q": "Interswitch 以什么币种结算？",
   "faqs.1.a": "奈拉是主要结算币种，符合条件的业务流程可使用多币种收款和 USD 结算。请向 Interswitch 确认您自己账户支持的币种，而不要想当然。PaymentHood 以奈拉（NGN）接受 Interswitch 付款。",

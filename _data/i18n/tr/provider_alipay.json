@@ -10,10 +10,10 @@
   "methods.2.label": "Web ve mobil",
   "methods.2.detail": "Alipay kullanıcıları web üzerinden veya mobil cihazdan ödeyebilir",
   "integration.auth": "Üye işyerinin kendi Stripe gizli anahtarı (kartlar için kullanılanla aynı); PaymentHood'da sunucu tarafında saklanır ve mağaza ön yüzüne hiçbir zaman açılmaz",
-  "integration.webhook": "Gizli bir anahtar taşıyan bir PaymentHood URL'sine gelir; içerik yalnızca ödemeyi tanımlar ve ödemenin durumu için hiçbir zaman ona güvenilmez",
+  "integration.webhook": "Yok. Alipay olayları için Stripe'a herhangi bir adres iletilmez; bu nedenle PaymentHood'a bildirim ulaşmaz. PaymentHood, müşteri geri döndüğünde ve kendi planlanmış kontrolleri sırasında her ödemeyi Stripe üzerinden sorgular.",
   "integration.verification": "Sipariş ödenmiş olarak işaretlenmeden önce Stripe ödemesinin durumunun sunucu tarafında kontrol edilmesi",
   "faqs.1.q": "PaymentHood üzerinden Alipay kabul etmek için Stripe hesabına ihtiyacım var mı?",
-  "faqs.1.a": "Evet. PaymentHood'da Alipay doğrudan bir Alipay hesabı üzerinden değil, Stripe üzerinden çalışır. Alipay'i PaymentHood konsolunuzda, kartlar için kullandığınız Stripe gizli anahtarınızla sağlayıcı olarak eklersiniz; ayrıca Alipay'in Stripe panelinizin ödeme yöntemi ayarlarında açılması gerekir.",
+  "faqs.1.a": "Evet. PaymentHood'daki Alipay entegrasyonu, doğrudan bir Alipay hesabı üzerinden değil, Stripe aracılığıyla çalışır. Stripe hesabınızın gizli anahtarını girerek PaymentHood konsolunuza Alipay'i bir sağlayıcı olarak eklersiniz (Connect with Stripe seçeneği Alipay'i kapsamaz). Ayrıca Stripe panelinizdeki ödeme yöntemi ayarlarından Alipay'in etkinleştirilmiş olması gerekir.",
   "faqs.2.q": "Alipay ile kimler ödeme yapar?",
   "faqs.2.a": "Stripe, Alipay'in müşterilerini Çinli tüketiciler, yurt dışındaki Çinliler ve Çinli gezginler olarak tanımlar. Müşteriler satın alma tutarını CNY cinsinden görür.",
   "faqs.3.q": "Hangi para birimlerinde tahsilat yapabilirim?",
@@ -23,7 +23,7 @@
   "faqs.5.q": "Alipay ödemelerine itiraz edilebilir mi?",
   "faqs.5.a": "Stripe'a göre Alipay'de ters ibraza yol açabilecek bir itiraz süreci yoktur; çünkü müşteri her ödemede kimliğini doğrular. Bir müşteri Alipay'e bir sorun bildirirse Alipay onu çözüm için size yönlendirebilir.",
   "faqs.6.q": "Bir Alipay ödemesini iade edebilir miyim?",
-  "faqs.6.a": "Evet. PaymentHood'da başlatılan bir iade, Stripe panelinizde daha önce iade edilen tutar düşülerek ödemenin tamamını geri öder. Stripe, Alipay iadelerine orijinal ödemeden sonraki 90 güne kadar izin verir ve iadeler asenkron olarak sonuçlanır; bu yüzden nihai durum birkaç dakika sonra gelir. Kısmi iade PaymentHood'dan değil, Stripe panelinizden yapılabilir; PaymentHood da orada yapılan tam iadelerde olduğu gibi bunu ödemeye geri okur.",
+  "faqs.6.a": "Evet. PaymentHood üzerinden başlatılan bir iade, Stripe panelinizde önceden iade edilmiş tutarlar hariç olmak üzere ödemenin tamamını geri aktarır. Stripe, ilk ödemeden sonraki 90 güne kadar Alipay iadelerine izin verir; iadeler asenkron olarak tamamlandığından nihai durum birkaç dakika sonra yansır. Kısmi iadeler PaymentHood üzerinden değil, yalnızca Stripe panelinizden yapılabilir. Orada gerçekleştirilen bir iade otomatik olarak okunmaz: Önce Stripe tarafındaki ödemeyi doğrulayan <strong>Mark as refund</strong> seçeneği ile bu işlemi PaymentHood konsoluna kaydedebilirsiniz.",
   "faqs.7.q": "Alipay'i abonelikler veya kayıtlı ödemeler için kullanabilir miyim?",
   "faqs.7.a": "Hayır. PaymentHood'un Alipay bağlantısı yalnızca tek seferlik ödemeler alır: sonraki bir tahsilat için hiçbir şey kaydedilmez; bu yüzden müşteri yenileme dahil her faturayı, vadesi geldiğinde Alipay'de öder."
 }

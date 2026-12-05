@@ -17,7 +17,7 @@
   "methods.4.label": "QR",
   "methods.4.detail": "Pagamento por leitura de código no checkout",
   "integration.auth": "Merchant code e pay item ID, que vão para a página hospedada do Interswitch no formulário de pagamento, e um client ID e um secret, guardados no servidor do PaymentHood e trocados por um token de acesso apenas para reembolsar um pagamento de sandbox",
-  "integration.webhook": "Recebido em uma URL do PaymentHood que contém uma chave secreta; a assinatura da notificação não é verificada, então o payload só identifica o pagamento e nunca é considerado confiável quanto ao status",
+  "integration.webhook": "Nenhum. Nenhum endereço de notificação é informado à Interswitch, portanto o PaymentHood não recebe avisos; ele consulta cada transação diretamente pela API da Interswitch quando o comprador retorna e por meio de verificações agendadas",
   "integration.verification": "Consulta da transação, no servidor, na API do Interswitch antes de liberar o pedido",
   "faqs.1.q": "Em que moeda o Interswitch liquida?",
   "faqs.1.a": "A naira é a principal moeda de liquidação, com aceitação multimoeda e liquidação em USD disponíveis para fluxos elegíveis. Confirme com o Interswitch as moedas suportadas pela sua conta em vez de presumir. O PaymentHood aceita pagamentos do Interswitch em naira (NGN).",

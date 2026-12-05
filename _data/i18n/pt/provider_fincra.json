@@ -16,7 +16,7 @@
   "methods.2.label": "Cartões",
   "methods.2.detail": "Cobrança por cartão, onde estiver ativada",
   "integration.auth": "Chave de API secreta, chave pública e ID da empresa, guardados do lado do servidor no PaymentHood",
-  "integration.webhook": "Recebido num URL do PaymentHood que contém uma chave secreta. O PaymentHood não verifica nenhuma assinatura nele, pelo que o payload só identifica o pagamento e nunca é usado para determinar o seu estado",
+  "integration.webhook": "Nenhum. A Fincra não recebe qualquer endereço de notificação, pelo que nenhuma notificação chega ao PaymentHood; o estado de cada pagamento é consultado diretamente na API da Fincra quando o comprador regressa e através de verificações agendadas",
   "integration.verification": "Nova verificação, do lado do servidor, do estado da transação na API da Fincra antes do processamento da encomenda",
   "faqs.1.q": "Que problema resolvem as contas virtuais nominativas?",
   "faqs.1.a": "O seu cliente no Reino Unido ou na UE paga para uma conta local no seu próprio país e na sua moeda — sem transferência internacional, sem comissões de bancos correspondentes, sem três dias de espera — enquanto recebe num mercado africano. É esse todo o propósito do produto. A ligação do PaymentHood à Fincra não emite estas contas: aceita pagamentos em NGN na página de checkout da Fincra.",

@@ -16,7 +16,7 @@
   "methods.2.label": "Karten",
   "methods.2.detail": "Karteninkasso, wo freigeschaltet",
   "integration.auth": "Geheimer API-Schlüssel, öffentlicher Schlüssel und Business-ID, serverseitig in PaymentHood gespeichert",
-  "integration.webhook": "Empfang über eine PaymentHood-URL mit geheimem Schlüssel. PaymentHood prüft keine Signatur darauf, daher identifizieren die Nutzdaten nur die Zahlung, und ihrem Status wird nie vertraut",
+  "integration.webhook": "Keine. Fincra erhält keine Benachrichtigungsadresse, sodass keine Zahlungsbenachrichtigung PaymentHood erreicht; der Status jeder Zahlung wird direkt über die Fincra-API abgerufen, sobald der Kunde zurückkehrt sowie über automatisierte Prüfungen.",
   "integration.verification": "Serverseitige erneute Prüfung des Transaktionsstatus über die API von Fincra vor der Auftragserfüllung",
   "faqs.1.q": "Welches Problem lösen virtuelle Konten auf Ihren Namen?",
   "faqs.1.a": "Ihr Kunde im Vereinigten Königreich oder in der EU zahlt auf ein lokales Konto in seinem eigenen Land und seiner eigenen Währung, ohne internationale Überweisung, ohne Korrespondenzbankgebühren und ohne drei Tage Wartezeit, während Sie in einem afrikanischen Markt kassieren. Genau darum geht es bei diesem Produkt. Die Fincra-Anbindung von PaymentHood stellt diese Konten nicht aus: Sie nimmt NGN-Zahlungen auf der Checkout-Seite von Fincra an.",

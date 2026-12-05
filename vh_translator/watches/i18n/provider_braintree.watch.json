@@ -17,6 +17,6 @@
     "faqs.2.q": "Does my Braintree account accept multiple currencies automatically?",
     "faqs.2.a": "No. A Braintree merchant account is configured for its home currency, and additional currencies have to be added deliberately. This trips up merchants who assume the headline currency figure applies to them on day one.",
     "faqs.3.q": "Braintree or Stripe?",
-    "faqs.3.a": "Through PaymentHood both take cards only: the Braintree connection takes no PayPal or Venmo, and the Stripe connection none of Stripe's local methods. PayPal is a provider of its own in PaymentHood, as is Alipay through Stripe, and behind PaymentHood you are not locked into the decision."
+    "faqs.3.a": "Through PaymentHood both take cards, Stripe's also through Apple Pay and Google Pay; neither takes PayPal, Venmo or Stripe's local methods. PayPal is a provider of its own in PaymentHood, as is Alipay through Stripe, and behind PaymentHood you are not locked into the decision."
   }
 }
