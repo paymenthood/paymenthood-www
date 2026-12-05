@@ -98,9 +98,7 @@
   "faqs.5.a": "Derivare la chiave di idempotenza dalla richiesta invece che dall'ordine. Sembra corretto, supera ogni test scritto per il percorso felice e non protegge nulla, perché un nuovo tentativo è una nuova richiesta e riceve una nuova chiave. La chiave deve identificare il tentativo di pagamento ed essere ricostruibile dai dati che salvi già.",
   "faqs.6.q": "Quanto tempo dovrebbe richiedere?",
   "faqs.6.a": "Esaminare la lista su un'integrazione esistente richiede di solito un pomeriggio, e la maggior parte dei team trova due o tre lacune reali. Costruire le voci mancanti è la parte più lunga, ed è questo l'argomento per controllare prima del lancio invece che dopo il primo incidente.",
-  "faqs.7.q": "Quanto tempo dovrebbe richiedere esaminare questa lista?",
-  "faqs.7.a": "Un unico passaggio richiede un pomeriggio se resisti alla tentazione di correggere qualcosa strada facendo. Segna ogni voce con sì, no o non ancora rilevante, e solo allora decidi su cosa intervenire. Ciò che conta è l'elenco dei «no» nelle sezioni sulla conferma e sui guasti: è quasi sempre breve e contiene quasi sempre qualcosa che vale la pena fare quella settimana.",
-  "faqs.8.q": "Quali voci non possono davvero aspettare?",
-  "faqs.8.a": "Tre. Conferma i pagamenti lato server invece di fidarti del reindirizzamento del browser, verifica la firma di ogni webhook e invia una chiave di idempotenza derivata dall'ordine e dal tentativo. Ometterle è sbagliato a qualunque dimensione, e tutte e tre costano poco finché il percorso del codice è uno solo. Tutto il resto ha una fase in cui diventa rilevante.",
+  "faqs.7.q": "Quali voci non possono davvero aspettare?",
+  "faqs.7.a": "Tre. Conferma i pagamenti lato server invece di fidarti del reindirizzamento del browser, verifica la firma di ogni webhook e invia una chiave di idempotenza derivata dall'ordine e dal tentativo. Ometterle è sbagliato a qualunque dimensione, e tutte e tre costano poco finché il percorso del codice è uno solo. Tutto il resto ha una fase in cui diventa rilevante.",
   "faq_eyebrow": "Domande frequenti sulla checklist"
 }

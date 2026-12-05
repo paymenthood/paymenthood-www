@@ -12,6 +12,10 @@
   "integration.auth": "No account or API key. The merchant's receiving wallet address is the whole setup, saved in PaymentHood and checked when it is saved",
   "integration.webhook": "Received on a PaymentHood URL that names the order. P2Flux does not sign its webhooks, so the notification is only a prompt to check the payment",
   "integration.verification": "Server-side check against P2Flux's verify endpoint, and the payment must match the one PaymentHood created, before an order is marked paid",
+  "setup.heading_1": "Choose the receiving wallet",
+  "setup.text_1": "P2Flux has no merchant accounts: each payment goes from the buyer's wallet straight to a wallet of yours on Base, in USDC. Use a wallet you control — PaymentHood never holds merchant money.",
+  "setup.heading_2": "Add the wallet to PaymentHood",
+  "setup.text_2": "In the PaymentHood console, add a P2Flux gateway with that wallet's address. PaymentHood refuses an address that is not valid when you save it.",
   "faqs.1.q": "What makes P2Flux different from a normal payment gateway?",
   "faqs.1.a": "It never holds the money. The buyer's wallet pays the merchant's wallet in a single transaction on Base, so there is no P2Flux balance, no payout to wait for, and no P2Flux merchant account or approval process. The trade-off is that the buyer must pay in USDC from a crypto wallet, which suits some audiences far better than others.",
   "faqs.2.q": "Which currency do I charge in?",
@@ -21,13 +25,11 @@
   "faqs.4.q": "Does my customer need ETH to pay?",
   "faqs.4.a": "Not for a one-time payment. P2Flux lets the buyer pay the network fee in USDC, so a buyer holding only USDC can complete the payment.",
   "faqs.5.q": "How does PaymentHood confirm a P2Flux payment?",
-  "faqs.5.a": "P2Flux does not sign its webhooks, so PaymentHood treats a notification only as a prompt. It checks the payment with P2Flux's verify endpoint and confirms it is the payment it created before releasing the order. If the wallet that paid is flagged by P2Flux's sanctions screening, the payment is held for review instead of being captured.",
+  "faqs.5.a": "P2Flux does not sign its webhooks, so PaymentHood treats a notification only as a prompt. It checks the payment with P2Flux's verify endpoint and confirms it is the payment it created before releasing the order. If the wallet that paid is flagged by P2Flux's sanctions screening, the payment is held for your review before the order is released, though the USDC is already in your wallet.",
   "faqs.6.q": "Can I refund a P2Flux payment?",
   "faqs.6.a": "On P2Flux a refund is a USDC transfer that you send from your own wallet back to the payer, so you pay the network fee, and partial refunds up to the original amount are allowed. PaymentHood neither sends nor sees that transfer: a refund started in PaymentHood has P2Flux prepare a refund of the whole payment, and the payment stays refunding. To have the payment show refunded, refund on P2Flux instead and record it in PaymentHood as a manual refund.",
   "faqs.7.q": "Does PaymentHood support P2Flux subscriptions?",
   "faqs.7.a": "No. P2Flux offers recurring payments of its own, but PaymentHood's P2Flux connection does not use them: every payment, a renewal invoice included, is paid by the buyer on P2Flux's checkout.",
   "faqs.8.q": "Has P2Flux been audited?",
-  "faqs.8.a": "P2Flux states on its security page that its contracts have not yet had a paid third-party audit. It says the contracts' source is published and verified, that they hold no balance between transactions, and that there is no admin who can move merchant funds. These are P2Flux's own statements, so read its <a href=\"https://p2flux.com/security\" target=\"_blank\" rel=\"noopener\">security page<span class=\"visually-hidden\"> (opens in new tab)</span></a> before you decide.",
-  "faqs.9.q": "Does PaymentHood charge extra on top of P2Flux's fees?",
-  "faqs.9.a": "No. PaymentHood adds nothing to what P2Flux charges: no percentage, no per-transaction cut, and no volume threshold where that changes. P2Flux bills its own fees through the payment itself, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a> and <a href=\"https://p2flux.com/docs/fees.html\" target=\"_blank\" rel=\"noopener\">P2Flux's fees page<span class=\"visually-hidden\"> (opens in new tab)</span></a>."
+  "faqs.8.a": "P2Flux states on its security page that its contracts have not yet had a paid third-party audit. It says the contracts' source is published and verified, that they hold no balance between transactions, and that there is no admin who can move merchant funds. These are P2Flux's own statements, so read its <a href=\"https://p2flux.com/security\" target=\"_blank\" rel=\"noopener\">security page<span class=\"visually-hidden\"> (opens in new tab)</span></a> before you decide."
 }

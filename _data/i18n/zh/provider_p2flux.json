@@ -27,7 +27,5 @@
   "faqs.7.q": "PaymentHood 支持 P2Flux 订阅吗？",
   "faqs.7.a": "不支持。P2Flux 自身提供周期性付款，但 PaymentHood 的 P2Flux 连接不使用它：每一笔付款，包括续费账单，都由买家在 P2Flux 的结账页面上支付。",
   "faqs.8.q": "P2Flux 经过审计吗？",
-  "faqs.8.a": "P2Flux 在其安全页面上声明，其合约尚未经过付费的第三方审计。P2Flux 表示合约源代码已公开并经过验证，合约在交易之间不持有余额，也没有可以转移商户资金的管理员。这些是 P2Flux 自己的说法，因此请在做决定前阅读其<a href=\"https://p2flux.com/security\" target=\"_blank\" rel=\"noopener\">安全页面<span class=\"visually-hidden\">（在新标签页中打开）</span></a>。",
-  "faqs.9.q": "PaymentHood 会在 P2Flux 的费用之外额外收费吗？",
-  "faqs.9.a": "不会。PaymentHood 不会在 P2Flux 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。P2Flux 通过付款本身收取其自身费用，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>和<a href=\"https://p2flux.com/docs/fees.html\" target=\"_blank\" rel=\"noopener\">P2Flux 费用页面<span class=\"visually-hidden\">（在新标签页中打开）</span></a>。"
+  "faqs.8.a": "P2Flux 在其安全页面上声明，其合约尚未经过付费的第三方审计。P2Flux 表示合约源代码已公开并经过验证，合约在交易之间不持有余额，也没有可以转移商户资金的管理员。这些是 P2Flux 自己的说法，因此请在做决定前阅读其<a href=\"https://p2flux.com/security\" target=\"_blank\" rel=\"noopener\">安全页面<span class=\"visually-hidden\">（在新标签页中打开）</span></a>。"
 }

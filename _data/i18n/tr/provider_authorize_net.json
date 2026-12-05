@@ -20,7 +20,5 @@
   "faqs.2.q": "Neden hepsi bir arada bir sağlayıcı yerine bir ödeme geçidi seçilir?",
   "faqs.2.a": "Çünkü beğendiğiniz koşullarla zaten bir acquiring anlaşmanız vardır ya da bankanız bunu şart koşar. Acquirer'ı koruyup yalnızca ödeme geçidini değiştirmek, tüm ödeme ilişkinizi taşımaktan çok daha küçük bir değişikliktir.",
   "faqs.3.q": "Abonelikleri destekliyor mu?",
-  "faqs.3.a": "Evet. Ödemeyi yapan, kartını Authorize.net'in kendi sayfasında, hesabınızdaki bir müşteri profiline kaydeder; PaymentHood da her yenilemede, ödemeyi yapanın bir şey yapmasına gerek kalmadan bu karttan tahsilat yapar. Authorize.net'in Automated Recurring Billing özelliği kullanılmaz.",
-  "faqs.4.q": "PaymentHood, Authorize.net ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.4.a": "Hayır. PaymentHood, Authorize.net ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Authorize.net kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\">PaymentHood fiyatlandırması</a>."
+  "faqs.3.a": "Evet. Ödemeyi yapan, kartını Authorize.net'in kendi sayfasında, hesabınızdaki bir müşteri profiline kaydeder; PaymentHood da her yenilemede, ödemeyi yapanın bir şey yapmasına gerek kalmadan bu karttan tahsilat yapar. Authorize.net'in Automated Recurring Billing özelliği kullanılmaz."
 }

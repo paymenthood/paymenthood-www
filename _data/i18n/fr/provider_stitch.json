@@ -16,7 +16,5 @@
   "faqs.3.q": "Stitch prend-il en charge les paiements récurrents ?",
   "faqs.3.a": "Stitch propose les ordres de prélèvement authentifiés DebiCheck pour l'encaissement récurrent, mais la connexion Stitch de PaymentHood ne les utilise pas. Elle prend des paiements uniques par compte bancaire : chaque paiement, facture de renouvellement comprise, est réglé par le client sur la page de Stitch.",
   "faqs.4.q": "Quelles devises Stitch prend-il en charge ?",
-  "faqs.4.a": "Le rand sud-africain (ZAR). Pour les devises transfrontalières, ajoutez un second prestataire dans votre tableau de bord PaymentHood et routez par devise ; l'intégration de votre page de paiement ne change pas.",
-  "faqs.5.q": "PaymentHood facture-t-il quelque chose en plus des frais de Stitch ?",
-  "faqs.5.a": "Non. PaymentHood n'ajoute rien à ce que facture Stitch : aucun pourcentage, aucune commission par transaction, et aucun seuil de volume à partir duquel cela change. Stitch vous facture directement ses propres frais de traitement, et vous conservez cette relation. La seule offre payante de PaymentHood est Premium, à [premium_price] par mois, qui ajoute une page de paiement en marque blanche et rien à votre coût de transaction. Consultez les <a href=\"/pricing/\" class=\"txt-blue-100\">tarifs de PaymentHood</a>."
+  "faqs.4.a": "Le rand sud-africain (ZAR). Pour les devises transfrontalières, ajoutez un second prestataire dans votre tableau de bord PaymentHood et routez par devise ; l'intégration de votre page de paiement ne change pas."
 }

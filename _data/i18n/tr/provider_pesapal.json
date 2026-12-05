@@ -26,7 +26,5 @@
   "faqs.3.q": "Hangi para birimlerinde tahsilat yapabilirim?",
   "faqs.3.a": "PaymentHood, Pesapal ödemelerini KES ve USD cinsinden alır. Pesapal'ın kendisi UGX, TZS, RWF, ZMW, EUR ve GBP'yi de destekler; PaymentHood bunları Pesapal üzerinden sunmaz.",
   "faqs.4.q": "Her Doğu Afrika ülkesi için ayrı bir entegrasyona ihtiyacım var mı?",
-  "faqs.4.a": "Hayır. Tek bir PaymentHood entegrasyonunun arkasındaki tek bir Pesapal hesabı, hesabınızın onaylandığı pazarları KES veya USD cinsinden tahsilatla kapsar. İleride Pesapal'ın ulaşmadığı bir ülke için ikinci bir sağlayıcı eklerseniz bu, yeni bir ödeme sayfası geliştirmek değil, konsolda yapılan bir değişiklik olur.",
-  "faqs.5.q": "PaymentHood, Pesapal işlemlerinden pay alıyor mu?",
-  "faqs.5.a": "Hayır. PaymentHood, Pesapal ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Pesapal kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood fiyatlandırması</a>."
+  "faqs.4.a": "Hayır. Tek bir PaymentHood entegrasyonunun arkasındaki tek bir Pesapal hesabı, hesabınızın onaylandığı pazarları KES veya USD cinsinden tahsilatla kapsar. İleride Pesapal'ın ulaşmadığı bir ülke için ikinci bir sağlayıcı eklerseniz bu, yeni bir ödeme sayfası geliştirmek değil, konsolda yapılan bir değişiklik olur."
 }

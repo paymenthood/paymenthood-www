@@ -35,7 +35,5 @@
   "faqs.7.q": "¿Puedo reembolsar un pago de Klasha desde PaymentHood?",
   "faqs.7.a": "Klasha no documenta ninguna API de reembolsos, así que el reembolso se hace desde tu panel de Klasha y después se registra en PaymentHood como reembolso manual.",
   "faqs.8.q": "¿PaymentHood admite pagos recurrentes de Klasha?",
-  "faqs.8.a": "No. Klasha ofrece enlaces de pago recurrentes en su panel, pero la conexión de PaymentHood con Klasha no los usa: el cliente paga cada pago, incluida una factura de renovación, en una página de enlace de pago de Klasha.",
-  "faqs.9.q": "¿PaymentHood cobra algo adicional sobre las comisiones de Klasha?",
-  "faqs.9.a": "No. PaymentHood no añade nada a lo que cobra Klasha: ningún porcentaje, ninguna parte por transacción y ningún umbral de volumen a partir del cual eso cambie. Klasha te factura directamente sus propias comisiones de procesamiento, y esa relación sigue siendo tuya. El único plan de pago de PaymentHood es Premium, a [premium_price] al mes, que añade la página de pago de marca blanca y nada a tu coste por transacción. Consulta <a href=\"/pricing/\" class=\"txt-blue-100\">los precios de PaymentHood</a> y <a href=\"https://www.klasha.com/pricing\" target=\"_blank\" rel=\"noopener\">la página de precios de Klasha<span class=\"visually-hidden\"> (se abre en una pestaña nueva)</span></a>."
+  "faqs.8.a": "No. Klasha ofrece enlaces de pago recurrentes en su panel, pero la conexión de PaymentHood con Klasha no los usa: el cliente paga cada pago, incluida una factura de renovación, en una página de enlace de pago de Klasha."
 }

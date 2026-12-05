@@ -22,7 +22,5 @@
   "faqs.2.q": "OPay barındırılan ödeme sayfası sunuyor mu?",
   "faqs.2.a": "Evet; Express Checkout barındırılan bir akıştır ve deneyimi kendiniz kontrol etmek isterseniz sunucudan sunucuya API'ler de vardır. PaymentHood arkasında barındırılan akışı, onu doğrudan entegre etmeden kullanırsınız.",
   "faqs.3.q": "Nijerya'da banka havalesi neden bu kadar önemli?",
-  "faqs.3.a": "Kart kullanımı havale kullanımından düşüktür ve kart reddi sık görülür. Tek seferlik sanal hesap numarası sunan bir ödeme sayfası (müşteri herhangi bir bankacılık uygulamasından transfer yapar ve ödeme saniyeler içinde onaylanır), yalnızca kart sunan bir sayfadan belirgin şekilde daha iyi dönüşüm sağlar. Etkinleştirilmesi gereken en önemli yerel yöntem budur.",
-  "faqs.4.q": "PaymentHood, OPay ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.4.a": "Hayır. PaymentHood, OPay ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. OPay kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\">PaymentHood fiyatlandırması</a>."
+  "faqs.3.a": "Kart kullanımı havale kullanımından düşüktür ve kart reddi sık görülür. Tek seferlik sanal hesap numarası sunan bir ödeme sayfası (müşteri herhangi bir bankacılık uygulamasından transfer yapar ve ödeme saniyeler içinde onaylanır), yalnızca kart sunan bir sayfadan belirgin şekilde daha iyi dönüşüm sağlar. Etkinleştirilmesi gereken en önemli yerel yöntem budur."
 }

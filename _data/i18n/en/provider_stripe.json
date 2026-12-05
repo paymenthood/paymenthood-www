@@ -10,7 +10,7 @@
   "methods.2.label": "Digital wallets",
   "methods.2.detail": "Apple Pay and Google Pay: one-tap buttons on PaymentHood's checkout page, and on Stripe's own page, both taken as cards",
   "integration.auth": "Connect with Stripe in one step from the PaymentHood console, through PaymentHood's Stripe App, which renews its access every hour; or a secret key, standard or restricted, held server-side in PaymentHood and never exposed to the storefront, plus the publishable key Stripe's card form needs",
-  "integration.webhook": "PaymentHood registers its own webhook endpoint on your Stripe account and checks each notice's Stripe-Signature header with that endpoint's signing secret; a notice without a valid signature is refused, and a valid one only names the payment, whose status PaymentHood reads back from Stripe",
+  "integration.webhook": "With pasted keys, PaymentHood registers its own webhook endpoint on your Stripe account; connected with Stripe, notices come through PaymentHood's own Stripe endpoint. Either way a notice without a valid Stripe-Signature is refused, and a valid one only names the payment, whose status PaymentHood reads back from Stripe",
   "integration.verification": "Server-side PaymentIntent status re-check against the Stripe API before fulfilment",
   "faqs.1.q": "Which countries can register a Stripe account?",
   "faqs.1.a": "Stripe onboards businesses from a defined list of countries, which is much shorter than the list of places Stripe can accept a card from. Check your own country of incorporation against Stripe's current list rather than assuming.",
@@ -19,7 +19,5 @@
   "faqs.3.q": "Does PaymentHood support Stripe's local payment methods?",
   "faqs.3.a": "No. PaymentHood's Stripe connection takes cards only. Apple Pay and Google Pay are taken as cards: in one tap on PaymentHood's checkout page, and on Stripe's checkout page. Stripe's other methods, such as SEPA Direct Debit, iDEAL, Klarna or Link, are not offered through it, even when your Stripe account has them turned on. Alipay is the exception: it runs on the same Stripe account as a provider of its own.",
   "faqs.4.q": "Can I accept Alipay with my Stripe account?",
-  "faqs.4.a": "Yes. Alipay is available in PaymentHood as its own provider that runs on your Stripe account, with the same Stripe secret key you use for cards. See <a href=\"/providers/alipay/\">Alipay through Stripe</a> for who can use it, which currencies it takes and how refunds work.",
-  "faqs.5.q": "Does PaymentHood charge extra on top of Stripe?",
-  "faqs.5.a": "No. PaymentHood adds nothing to what Stripe charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Stripe bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.4.a": "Yes. Alipay is available in PaymentHood as its own provider that runs on your Stripe account, with a secret key of that account pasted in: Connect with Stripe does not cover it. See <a href=\"/providers/alipay/\">Alipay through Stripe</a> for who can use it, which currencies it takes and how refunds work."
 }

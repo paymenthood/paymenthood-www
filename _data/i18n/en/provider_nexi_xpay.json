@@ -25,7 +25,5 @@
   "faqs.6.q": "Can I use XPay for subscriptions or saved cards?",
   "faqs.6.a": "No. PaymentHood takes XPay as a one-off payment and saves no card, so each invoice, a renewal included, is paid by the customer on Nexi's page as it comes due.",
   "faqs.7.q": "Can I test before going live?",
-  "faqs.7.a": "Yes. Nexi provides a test environment with test cards after you create a free developer account, and PaymentHood has a sandbox mode for XPay alongside it.",
-  "faqs.8.q": "Does PaymentHood charge extra on top of Nexi for XPay?",
-  "faqs.8.a": "No. PaymentHood adds nothing to what your bank and Nexi charge: no percentage, no per-transaction cut, and no volume threshold where that changes. Your bank bills you directly and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a>."
+  "faqs.7.a": "Yes. Nexi provides a test environment with test cards after you create a free developer account, and PaymentHood has a sandbox mode for XPay alongside it."
 }

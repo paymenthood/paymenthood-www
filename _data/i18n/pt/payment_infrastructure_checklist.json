@@ -98,9 +98,7 @@
   "faqs.5.a": "Derivar a chave de idempotência do pedido em vez da encomenda. Parece correto, passa em todos os testes escritos para o caminho feliz e não protege nada — porque uma nova tentativa é um novo pedido e recebe uma nova chave. A chave tem de identificar a tentativa de pagamento e poder ser reproduzida a partir de dados que já guarda.",
   "faqs.6.q": "Quanto tempo deve levar isto?",
   "faqs.6.a": "Percorrer a lista numa integração existente leva normalmente uma tarde, e a maioria das equipas encontra duas ou três lacunas reais. Construir o que falta é a parte mais demorada, e é esse o argumento para verificar antes do lançamento e não depois do primeiro incidente.",
-  "faqs.7.q": "Quanto tempo deve levar percorrer esta lista?",
-  "faqs.7.a": "Uma única passagem leva uma tarde, se resistir a corrigir o que quer que seja pelo caminho. Marque cada ponto como sim, não ou ainda não relevante, e só depois decida sobre o que agir. O que importa é a lista de respostas «não» nas secções de confirmação e de falhas — é quase sempre curta e quase sempre contém algo que vale a pena fazer nessa semana.",
-  "faqs.8.q": "Que pontos não podem mesmo esperar?",
-  "faqs.8.a": "Três. Confirme os pagamentos do lado do servidor em vez de confiar num redirecionamento do navegador, verifique a assinatura de cada webhook e envie uma chave de idempotência derivada da encomenda e da tentativa. É errado omitir qualquer um deles, seja qual for a dimensão, e os três são baratos enquanto ainda há um único caminho de código. Tudo o resto tem uma fase em que se torna relevante.",
+  "faqs.7.q": "Que pontos não podem mesmo esperar?",
+  "faqs.7.a": "Três. Confirme os pagamentos do lado do servidor em vez de confiar num redirecionamento do navegador, verifique a assinatura de cada webhook e envie uma chave de idempotência derivada da encomenda e da tentativa. É errado omitir qualquer um deles, seja qual for a dimensão, e os três são baratos enquanto ainda há um único caminho de código. Tudo o resto tem uma fase em que se torna relevante.",
   "faq_eyebrow": "FAQ da lista de verificação"
 }

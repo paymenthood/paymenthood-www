@@ -16,7 +16,5 @@
   "faqs.2.q": "Que se passe-t-il si le client paie après l'expiration du compte ?",
   "faqs.2.a": "PaymentHood récupère le résultat via l'API de Monnify. Si Monnify signale un paiement comme payé après que PaymentHood l'a clôturé comme expiré, le paiement est conservé et mis en attente de votre vérification jusqu'à ce qu'une personne de votre équipe le libère. Un virement inférieur au montant est mis en attente de la même manière, et un virement supérieur compte comme payé.",
   "faqs.3.q": "Les clients peuvent-ils payer en espèces ?",
-  "faqs.3.a": "La page de paiement Monnify de PaymentHood propose la carte et le virement bancaire ; le paiement en espèces de Monnify dans les points d'agents Moniepoint ne fait pas partie de ses moyens.",
-  "faqs.4.q": "PaymentHood facture-t-il un supplément en plus de Monnify ?",
-  "faqs.4.a": "Non. PaymentHood n'ajoute rien à ce que facture Monnify : aucun pourcentage, aucune commission par transaction, et aucun seuil de volume à partir duquel cela change. Monnify vous facture directement ses propres frais de traitement, et vous conservez cette relation. La seule offre payante de PaymentHood est Premium, à [premium_price] par mois, qui ajoute une page de paiement en marque blanche et rien à votre coût de transaction. Consultez les <a href=\"/pricing/\">tarifs de PaymentHood</a>."
+  "faqs.3.a": "La page de paiement Monnify de PaymentHood propose la carte et le virement bancaire ; le paiement en espèces de Monnify dans les points d'agents Moniepoint ne fait pas partie de ses moyens."
 }

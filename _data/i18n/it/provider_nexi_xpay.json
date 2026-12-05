@@ -25,7 +25,5 @@
   "faqs.6.q": "Posso usare XPay per abbonamenti o carte salvate?",
   "faqs.6.a": "No. PaymentHood gestisce XPay come pagamento una tantum e non salva alcuna carta, quindi ogni fattura, rinnovo compreso, viene pagata dal cliente sulla pagina di Nexi alla scadenza.",
   "faqs.7.q": "Posso fare dei test prima di passare in modalità live?",
-  "faqs.7.a": "Sì. Nexi mette a disposizione un ambiente di test con carte di prova dopo la creazione di un account sviluppatore gratuito, e PaymentHood offre in parallelo una modalità sandbox per XPay.",
-  "faqs.8.q": "PaymentHood aggiunge costi a quelli di Nexi per XPay?",
-  "faqs.8.a": "No. PaymentHood non aggiunge nulla a quanto addebitano la tua banca e Nexi: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. La tua banca ti fattura direttamente e il rapporto commerciale resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il branding white-label del checkout e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\" class=\"txt-blue-100\">i prezzi di PaymentHood</a>."
+  "faqs.7.a": "Sì. Nexi mette a disposizione un ambiente di test con carte di prova dopo la creazione di un account sviluppatore gratuito, e PaymentHood offre in parallelo una modalità sandbox per XPay."
 }

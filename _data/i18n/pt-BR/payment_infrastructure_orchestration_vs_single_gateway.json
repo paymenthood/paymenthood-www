@@ -74,7 +74,5 @@
   "faqs.4.a": "Não, ela fica acima dos seus gateways e os coordena. Você mantém suas contas e suas taxas negociadas com cada provedor, e o dinheiro continua passando por eles. O que muda é que sua aplicação deixa de estar amarrada a qualquer um deles.",
   "faqs.5.q": "Uma camada de orquestração deixa meu checkout mais lento?",
   "faqs.5.a": "A decisão de roteamento é medida em milissegundos e não é o que os clientes percebem. As partes realmente lentas de um checkout são o redirecionamento para o provedor e a própria decisão do cliente, e a camada não acrescenta nada a nenhuma delas.",
-  "faqs.6.q": "A orquestração tem custo extra por transação?",
-  "faqs.6.a": "Depende totalmente da plataforma, e vale verificar isso antes de qualquer outra coisa. Várias cobram uma taxa por transação além das taxas de processamento do seu provedor. O PaymentHood não cobra, em nenhum volume — o único plano pago é o Premium, por [premium_price]/mês, para a marca própria no checkout white-label.",
   "faq_eyebrow": "Perguntas frequentes da comparação"
 }

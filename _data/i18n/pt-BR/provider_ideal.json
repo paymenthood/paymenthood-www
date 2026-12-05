@@ -18,7 +18,5 @@
   "faqs.3.q": "Posso autorizar agora e capturar depois?",
   "faqs.3.a": "Não. O iDEAL não tem nenhuma etapa de captura separada — o pagamento é concluído em um único redirecionamento. Reembolsos são suportados, pelo mesmo esquema, por até um ano após o pagamento.",
   "faqs.4.q": "Como o PaymentHood confirma o pagamento?",
-  "faqs.4.a": "Consultando novamente a cobrança na PPRO, em vez de confiar em um callback recebido. A PPRO envia as notificações de cada cobrança para o endereço próprio do PaymentHood do seu perfil de pagamento, e uma notificação só informa ao PaymentHood qual pagamento consultar: a assinatura dela não é verificada, então é a verificação no servidor que libera o pedido.",
-  "faqs.5.q": "O PaymentHood cobra algo a mais além do que o iDEAL cobra?",
-  "faqs.5.a": "Não. O PaymentHood não acrescenta nada ao seu custo de processamento: nenhum percentual, nenhuma parcela por transação e nenhum volume a partir do qual isso mude. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que adiciona a marca do checkout white-label e nada ao custo das suas transações. Veja <a href=\"/pricing/\" class=\"txt-blue-100\">os preços do PaymentHood</a>."
+  "faqs.4.a": "Consultando novamente a cobrança na PPRO, em vez de confiar em um callback recebido. A PPRO envia as notificações de cada cobrança para o endereço próprio do PaymentHood do seu perfil de pagamento, e uma notificação só informa ao PaymentHood qual pagamento consultar: a assinatura dela não é verificada, então é a verificação no servidor que libera o pedido."
 }

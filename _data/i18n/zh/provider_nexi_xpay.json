@@ -25,7 +25,5 @@
   "faqs.6.q": "我可以将 XPay 用于订阅或已保存的银行卡吗？",
   "faqs.6.a": "不能。PaymentHood 将 XPay 作为一次性付款处理，不保存任何银行卡，因此每张账单（包括续费账单）都由客户在到期时在 Nexi 的页面上支付。",
   "faqs.7.q": "上线前可以测试吗？",
-  "faqs.7.a": "可以。创建免费开发者账户后，Nexi 会提供带测试卡的测试环境，PaymentHood 也为 XPay 提供沙箱模式。",
-  "faqs.8.q": "PaymentHood 会在 Nexi 的 XPay 费用之外额外收费吗？",
-  "faqs.8.a": "不会。PaymentHood 不会在您的银行和 Nexi 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。您的银行直接向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>。"
+  "faqs.7.a": "可以。创建免费开发者账户后，Nexi 会提供带测试卡的测试环境，PaymentHood 也为 XPay 提供沙箱模式。"
 }

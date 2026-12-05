@@ -20,7 +20,5 @@
   "faqs.2.q": "Perché scegliere un gateway invece di un provider tutto in uno?",
   "faqs.2.a": "Perché hai già un acquiring a condizioni che ti vanno bene, oppure perché lo richiede la tua banca. Mantenere l'acquirer e cambiare solo il gateway è una modifica molto più piccola che spostare l'intero rapporto di pagamento.",
   "faqs.3.q": "Supporta gli abbonamenti?",
-  "faqs.3.a": "Sì. Il pagatore salva una carta sulla pagina di Authorize.net, in un profilo cliente sul tuo account, e PaymentHood addebita quella carta a ogni rinnovo senza alcuna azione da parte del pagatore. L'Automated Recurring Billing di Authorize.net non viene utilizzato.",
-  "faqs.4.q": "PaymentHood applica costi aggiuntivi oltre a quelli di Authorize.net?",
-  "faqs.4.a": "No. PaymentHood non aggiunge nulla a quanto addebita Authorize.net: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. Authorize.net ti fattura direttamente le proprie commissioni di elaborazione, e quel rapporto resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il checkout white-label con il tuo marchio e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\">i prezzi di PaymentHood</a>."
+  "faqs.3.a": "Sì. Il pagatore salva una carta sulla pagina di Authorize.net, in un profilo cliente sul tuo account, e PaymentHood addebita quella carta a ogni rinnovo senza alcuna azione da parte del pagatore. L'Automated Recurring Billing di Authorize.net non viene utilizzato."
 }

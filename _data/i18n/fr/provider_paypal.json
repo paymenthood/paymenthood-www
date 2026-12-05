@@ -19,7 +19,5 @@
   "faqs.2.q": "Dans quelles devises puis-je facturer ?",
   "faqs.2.a": "PayPal prend en charge les principales devises mondiales, dont l'USD, l'EUR, le GBP, le CAD, l'AUD et le JPY, et PaymentHood prend les paiements PayPal dans toutes ces devises sauf le JPY. Celles que vous pouvez détenir et retirer dépendent du pays d'enregistrement de votre compte : consultez la liste de PayPal avant de vous engager sur une devise.",
   "faqs.3.q": "Puis-je utiliser PayPal en parallèle d'un prestataire local ?",
-  "faqs.3.a": "Oui, et c'est généralement la bonne configuration. Routez les commandes en devise locale vers votre prestataire local, où les frais et les taux d'autorisation sont meilleurs, et laissez PayPal couvrir tout le reste. Dans PaymentHood, ce routage est une règle du tableau de bord, pas une modification du code.",
-  "faqs.4.q": "PaymentHood facture-t-il un supplément en plus de PayPal ?",
-  "faqs.4.a": "Non. PaymentHood n'ajoute rien à ce que facture PayPal : aucun pourcentage, aucune commission par transaction, et aucun seuil de volume à partir duquel cela change. PayPal vous facture directement ses propres frais de traitement, et vous conservez cette relation. La seule offre payante de PaymentHood est Premium, à [premium_price] par mois, qui ajoute une page de paiement en marque blanche et rien à votre coût de transaction. Consultez les <a href=\"/pricing/\">tarifs de PaymentHood</a>."
+  "faqs.3.a": "Oui, et c'est généralement la bonne configuration. Routez les commandes en devise locale vers votre prestataire local, où les frais et les taux d'autorisation sont meilleurs, et laissez PayPal couvrir tout le reste. Dans PaymentHood, ce routage est une règle du tableau de bord, pas une modification du code."
 }

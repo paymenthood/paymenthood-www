@@ -21,7 +21,5 @@
   "faqs.2.q": "¿Qué me aporta realmente la adquirencia local de Adyen?",
   "faqs.2.a": "Cuando Adyen hace la adquirencia localmente en lugar de enrutar el pago de forma transfronteriza, el banco emisor ve la transacción como nacional. Eso suele traducirse en una tasa de autorización más alta y en comisiones de red más bajas en ese mercado, y es el principal motivo por el que lo eligen los grandes comercios presentes en varios mercados.",
   "faqs.3.q": "¿Puedo usar Adyen en algunos mercados y otro proveedor en los demás?",
-  "faqs.3.a": "Sí, por moneda. Cada perfil de pago en PaymentHood acepta una moneda, así que Adyen puede aceptar las monedas para las que lo añadas mientras otro proveedor acepta el resto, y eso se configura en la consola, no en tu página de pago.",
-  "faqs.4.q": "¿Cobra PaymentHood algo extra sobre Adyen?",
-  "faqs.4.a": "No. PaymentHood no añade nada a lo que cobra Adyen: ni porcentaje, ni comisión por transacción, ni umbral de volumen a partir del cual eso cambie. Adyen te factura directamente sus propias comisiones de procesamiento, y esa relación sigue siendo tuya. El único plan de pago de PaymentHood es Premium, a [premium_price] al mes, que añade la marca blanca a la página de pago y nada a tu coste por transacción. Consulta los <a href=\"/pricing/\">precios de PaymentHood</a>."
+  "faqs.3.a": "Sí, por moneda. Cada perfil de pago en PaymentHood acepta una moneda, así que Adyen puede aceptar las monedas para las que lo añadas mientras otro proveedor acepta el resto, y eso se configura en la consola, no en tu página de pago."
 }

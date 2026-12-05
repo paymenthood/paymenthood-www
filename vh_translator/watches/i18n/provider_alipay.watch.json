@@ -27,8 +27,6 @@
     "faqs.6.q": "Can I refund an Alipay payment?",
     "faqs.6.a": "Yes. A refund started in PaymentHood returns the whole payment, less anything already refunded in your Stripe Dashboard. Stripe allows Alipay refunds up to 90 days after the original payment, and they settle asynchronously, so the final status arrives a few minutes later. A partial refund is possible in your Stripe Dashboard, not from PaymentHood, and PaymentHood reads it back onto the payment, as it does a full refund made there.",
     "faqs.7.q": "Can I use Alipay for subscriptions or saved payments?",
-    "faqs.7.a": "No. PaymentHood's Alipay connection takes one-time payments only: nothing is saved for a later charge, so the customer pays each invoice, a renewal included, in Alipay when it comes due.",
-    "faqs.8.q": "Does PaymentHood charge extra on top of Stripe for Alipay?",
-    "faqs.8.a": "No. PaymentHood adds nothing to what Stripe charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Stripe bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a> and <a href=\"https://stripe.com/pricing/local-payment-methods\" target=\"_blank\" rel=\"noopener\">Stripe's pricing page<span class=\"visually-hidden\"> (opens in new tab)</span></a>."
+    "faqs.7.a": "No. PaymentHood's Alipay connection takes one-time payments only: nothing is saved for a later charge, so the customer pays each invoice, a renewal included, in Alipay when it comes due."
   }
 }

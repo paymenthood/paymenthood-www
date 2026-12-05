@@ -31,12 +31,10 @@
     "faqs.2.a": "Yes. Running several providers at once is the main reason to use an orchestration layer. You might take domestic cards through a local gateway for better approval rates while routing international customers elsewhere, and PaymentHood decides which provider handles each payment without your checkout code knowing the difference.",
     "faqs.3.q": "How do I switch payment providers?",
     "faqs.3.a": "You activate the new provider in your PaymentHood dashboard and it takes effect immediately. There is no code change, no redeployment and no new plugin to install, because your integration talks to PaymentHood rather than to the provider directly. Stored customer tokens stay valid because they were issued by the provider, not by us.",
-    "faqs.4.q": "Does PaymentHood charge extra for using a payment provider?",
-    "faqs.4.a": "No. PaymentHood takes no percentage and no per-transaction cut at any volume, whichever providers you enable. Each provider bills you directly for its own processing fees on the terms you agreed with them. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost.",
-    "faqs.5.q": "Which payment provider should I choose?",
-    "faqs.5.a": "Start from where your customers actually are rather than from a fee table. The provider that settles in your customers' currency and supports the methods they already use will usually beat a cheaper one they cannot pay with. Because switching later costs nothing, the first choice matters far less than it does with a direct integration.",
-    "faqs.6.q": "What is the difference between a payment gateway and payment orchestration?",
-    "faqs.6.a": "A payment gateway moves one transaction from your checkout to a bank. Payment orchestration sits above several gateways and decides which one each transaction should use, handling routing, verification and reconciliation across all of them. You still need at least one gateway; orchestration is what stops you rebuilding when you add the second.",
+    "faqs.4.q": "Which payment provider should I choose?",
+    "faqs.4.a": "Start from where your customers actually are rather than from a fee table. The provider that settles in your customers' currency and supports the methods they already use will usually beat a cheaper one they cannot pay with. Because switching later costs nothing, the first choice matters far less than it does with a direct integration.",
+    "faqs.5.q": "What is the difference between a payment gateway and payment orchestration?",
+    "faqs.5.a": "A payment gateway moves one transaction from your checkout to a bank. Payment orchestration sits above several gateways and decides which one each transaction should use, handling routing, verification and reconciliation across all of them. You still need at least one gateway; orchestration is what stops you rebuilding when you add the second.",
     "faq_eyebrow": "Provider FAQ"
   }
 }

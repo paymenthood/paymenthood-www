@@ -74,7 +74,5 @@
   "faqs.4.a": "No: se sitúa por encima de tus pasarelas y las coordina. Conservas tus cuentas y tus tarifas negociadas con cada proveedor, y el dinero sigue pasando por ellos. Lo que cambia es que tu aplicación deja de estar atada a uno solo de ellos.",
   "faqs.5.q": "¿Ralentizará una capa de orquestación mi página de pago?",
   "faqs.5.a": "La decisión de enrutamiento se mide en milisegundos y no es algo que perciban los clientes. Las partes realmente lentas de un pago son la redirección al proveedor y la propia decisión del cliente, y la capa no añade tiempo a ninguna de las dos.",
-  "faqs.6.q": "¿Cuesta la orquestación algo más por transacción?",
-  "faqs.6.a": "Depende por completo de la plataforma, y conviene comprobarlo antes que nada. Varias cobran una comisión por transacción además de las comisiones de procesamiento de tu proveedor. PaymentHood no, con ningún volumen: el único plan de pago es Premium, por [premium_price] al mes, para la marca propia en una página de pago de marca blanca.",
   "faq_eyebrow": "Preguntas frecuentes sobre la comparación"
 }

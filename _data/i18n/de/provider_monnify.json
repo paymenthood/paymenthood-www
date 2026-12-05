@@ -16,7 +16,5 @@
   "faqs.2.q": "Was passiert, wenn der Kunde nach Ablauf des Kontos zahlt?",
   "faqs.2.a": "PaymentHood übernimmt das Ergebnis aus der API von Monnify. Meldet Monnify eine Zahlung als bezahlt, nachdem PaymentHood sie als abgelaufen geschlossen hat, wird die Zahlung behalten und zu Ihrer Prüfung zurückgehalten, bis eine Person aus Ihrem Team sie freigibt. Eine Überweisung unter dem Betrag wird ebenso zurückgehalten, eine darüber gilt als bezahlt.",
   "faqs.3.q": "Können Kunden bar bezahlen?",
-  "faqs.3.a": "Der Monnify-Checkout von PaymentHood bietet Karte und Banküberweisung an; die Barzahlung von Monnify an Standorten von Moniepoint-Agenten gehört nicht zu seinen Zahlungsarten.",
-  "faqs.4.q": "Erhebt PaymentHood zusätzlich zu Monnify eigene Gebühren?",
-  "faqs.4.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von Monnify auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. Monnify stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\">Preise von PaymentHood</a>."
+  "faqs.3.a": "Der Monnify-Checkout von PaymentHood bietet Karte und Banküberweisung an; die Barzahlung von Monnify an Standorten von Moniepoint-Agenten gehört nicht zu seinen Zahlungsarten."
 }

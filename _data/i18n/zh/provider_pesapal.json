@@ -26,7 +26,5 @@
   "faqs.3.q": "我可以用哪些币种收款？",
   "faqs.3.a": "PaymentHood 以 KES 和 USD 接受 Pesapal 付款。Pesapal 本身还支持 UGX、TZS、RWF、ZMW、EUR 和 GBP，PaymentHood 不通过它提供这些币种。",
   "faqs.4.q": "每个东非国家都需要单独集成吗？",
-  "faqs.4.a": "不需要。一个 Pesapal 账户加上一次 PaymentHood 集成，即可覆盖您的账户获批的所有市场，以 KES 或 USD 收款。如果您日后为 Pesapal 覆盖不到的国家添加第二家支付服务商，只需在控制台中更改，而不必重新开发结账流程。",
-  "faqs.5.q": "PaymentHood 会从 Pesapal 交易中抽成吗？",
-  "faqs.5.a": "不会。PaymentHood 不会在 Pesapal 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Pesapal 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>。"
+  "faqs.4.a": "不需要。一个 Pesapal 账户加上一次 PaymentHood 集成，即可覆盖您的账户获批的所有市场，以 KES 或 USD 收款。如果您日后为 Pesapal 覆盖不到的国家添加第二家支付服务商，只需在控制台中更改，而不必重新开发结账流程。"
 }

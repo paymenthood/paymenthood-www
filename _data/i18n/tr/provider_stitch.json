@@ -16,7 +16,5 @@
   "faqs.3.q": "Stitch tekrarlayan ödemeleri destekliyor mu?",
   "faqs.3.a": "Stitch, tekrarlayan tahsilat için DebiCheck ile doğrulanmış otomatik ödeme talimatları sunar, ancak PaymentHood'un Stitch bağlantısı bunları kullanmaz. Tek seferlik bankayla ödemeler alır: yenileme faturası dahil her ödeme, müşteri tarafından Stitch'in sayfasında yapılır.",
   "faqs.4.q": "Stitch hangi para birimlerini destekliyor?",
-  "faqs.4.a": "Güney Afrika Randı (ZAR). Sınır ötesi para birimleri için PaymentHood konsolunuzda ikinci bir sağlayıcı ekleyip para birimine göre yönlendirin; ödeme sayfası entegrasyonunuz değişmez.",
-  "faqs.5.q": "PaymentHood, Stitch ücretlerinin üzerine ücret alıyor mu?",
-  "faqs.5.a": "Hayır. PaymentHood, Stitch ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Stitch kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood fiyatlandırması</a>."
+  "faqs.4.a": "Güney Afrika Randı (ZAR). Sınır ötesi para birimleri için PaymentHood konsolunuzda ikinci bir sağlayıcı ekleyip para birimine göre yönlendirin; ödeme sayfası entegrasyonunuz değişmez."
 }

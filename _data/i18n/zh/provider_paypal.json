@@ -19,7 +19,5 @@
   "faqs.2.q": "我可以用哪些币种收款？",
   "faqs.2.a": "PayPal 支持主要的国际币种，包括 USD、EUR、GBP、CAD、AUD 和 JPY，PaymentHood 以其中除 JPY 外的所有币种接受 PayPal 付款。您可以持有和提取哪些币种取决于您账户的注册国家，在确定币种之前，请查看 PayPal 自己的列表。",
   "faqs.3.q": "我可以同时使用 PayPal 和本地支付服务商吗？",
-  "faqs.3.a": "可以，而且这通常是正确的配置。将本币订单路由至费用和授权通过率更有优势的本地支付服务商，其余一切交给 PayPal。在 PaymentHood 中，这一路由只是控制台中的一条规则，无需修改代码。",
-  "faqs.4.q": "PaymentHood 会在 PayPal 的费用之外额外收费吗？",
-  "faqs.4.a": "不会。PaymentHood 不会在 PayPal 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。PayPal 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+  "faqs.3.a": "可以，而且这通常是正确的配置。将本币订单路由至费用和授权通过率更有优势的本地支付服务商，其余一切交给 PayPal。在 PaymentHood 中，这一路由只是控制台中的一条规则，无需修改代码。"
 }

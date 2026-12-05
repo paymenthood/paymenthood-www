@@ -25,10 +25,8 @@
   "faqs.1.a": "Paystack; Nijerya, Gana, Güney Afrika, Kenya ve Fildişi Sahili'nde kayıtlı üye işyerlerini destekler. Paystack hesabını kayıtlı olduğunuz ülkede kendiniz açar, ardından PaymentHood'a bağlarsınız; PaymentHood bayi değildir ve para akışında yer almaz. PaymentHood, Fildişi Sahili'nin para birimi olan Batı Afrika CFA frangı (XOF) ile tahsilat yapmaz.",
   "faqs.2.q": "Paystack hangi para birimlerini destekliyor?",
   "faqs.2.a": "Nijerya Nairası (NGN), Gana Sedisi (GHS), Güney Afrika Randı (ZAR), Kenya Şilini (KES) ve ABD Doları (USD). Bunlardan hangileriyle gerçekten tahsilat yapabileceğiniz, Paystack hesabınızın kayıtlı olduğu ülkeye bağlıdır.",
-  "faqs.3.q": "PaymentHood, Paystack ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.3.a": "Hayır. PaymentHood, Paystack ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Paystack kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood fiyatlandırması</a> ve <a href=\"https://paystack.com/pricing\" target=\"_blank\" rel=\"noopener\">Paystack fiyatlandırma sayfası<span class=\"visually-hidden\"> (yeni sekmede açılır)</span></a>.",
-  "faqs.4.q": "Paystack webhook'ları nasıl güvence altına alınır?",
-  "faqs.4.a": "Paystack her webhook'u <em>x-paystack-signature</em> başlığında bir HMAC SHA512 özetiyle imzalar. PaymentHood bu imzayı doğrular ve bir sipariş ödenmiş olarak işaretlenmeden önce işlemi teyit etmek için Paystack API'sini bağımsız olarak yeniden sorgular; böylece sahte veya yeniden oynatılmış bir webhook bir siparişi tamamlayamaz.",
-  "faqs.5.q": "İleride Paystack'ten başka bir sağlayıcıya geçebilir miyim?",
-  "faqs.5.a": "Evet. Mağazanız Paystack ile değil, PaymentHood ile konuşur; bu yüzden sağlayıcı değiştirmek PaymentHood konsolunda yapılan bir değişikliktir. Eklenti güncellemesi, kod değişikliği veya ikinci bir ödeme sayfası entegrasyonu gerekmez."
+  "faqs.3.q": "Paystack webhook'ları nasıl güvence altına alınır?",
+  "faqs.3.a": "Paystack her webhook'u <em>x-paystack-signature</em> başlığında bir HMAC SHA512 özetiyle imzalar. PaymentHood bu imzayı doğrular ve bir sipariş ödenmiş olarak işaretlenmeden önce işlemi teyit etmek için Paystack API'sini bağımsız olarak yeniden sorgular; böylece sahte veya yeniden oynatılmış bir webhook bir siparişi tamamlayamaz.",
+  "faqs.4.q": "İleride Paystack'ten başka bir sağlayıcıya geçebilir miyim?",
+  "faqs.4.a": "Evet. Mağazanız Paystack ile değil, PaymentHood ile konuşur; bu yüzden sağlayıcı değiştirmek PaymentHood konsolunda yapılan bir değişikliktir. Eklenti güncellemesi, kod değişikliği veya ikinci bir ödeme sayfası entegrasyonu gerekmez."
 }

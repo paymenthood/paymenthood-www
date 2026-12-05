@@ -26,7 +26,5 @@
   "faqs.4.q": "我可以用哪种币种收款？",
   "faqs.4.a": "阿联酋迪拉姆（AED）、沙特里亚尔（SAR）、卡塔尔里亚尔（QAR）和美元（USD）。Amazon Payment Services 其他市场的币种，例如科威特第纳尔，不通过此连接提供。",
   "faqs.5.q": "我可以在 PaymentHood 中对 Amazon Payment Services 付款进行退款吗？",
-  "faqs.5.a": "不能。PaymentHood 不会向 Amazon Payment Services 发起退款：退款需在您的 Amazon Payment Services 后台完成。其全额退款的支付通知会在 PaymentHood 中将该付款标记为已退款；部分退款则不会在 PaymentHood 中产生任何变化。",
-  "faqs.6.q": "PaymentHood 会在 Amazon Payment Services 的费用之外额外收费吗？",
-  "faqs.6.a": "不会。PaymentHood 不会在 Amazon Payment Services 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Amazon Payment Services 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+  "faqs.5.a": "不能。PaymentHood 不会向 Amazon Payment Services 发起退款：退款需在您的 Amazon Payment Services 后台完成。其全额退款的支付通知会在 PaymentHood 中将该付款标记为已退款；部分退款则不会在 PaymentHood 中产生任何变化。"
 }

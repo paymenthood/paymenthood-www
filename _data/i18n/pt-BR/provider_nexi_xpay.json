@@ -25,7 +25,5 @@
   "faqs.6.q": "Posso usar o XPay para assinaturas ou cartões salvos?",
   "faqs.6.a": "Não. O PaymentHood processa o XPay como pagamento único e não salva nenhum cartão, então cada fatura, inclusive uma renovação, é paga pelo cliente na página da Nexi no vencimento.",
   "faqs.7.q": "Posso testar antes de entrar em produção?",
-  "faqs.7.a": "Sim. A Nexi oferece um ambiente de testes com cartões de teste depois que você cria uma conta de desenvolvedor gratuita, e o PaymentHood tem um modo sandbox para o XPay junto com ele.",
-  "faqs.8.q": "O PaymentHood cobra algo a mais além do que a Nexi cobra pelo XPay?",
-  "faqs.8.a": "Não. O PaymentHood não acrescenta nada ao que seu banco e a Nexi cobram: nenhum percentual, nenhuma parcela por transação e nenhum volume a partir do qual isso mude. Seu banco cobra de você diretamente, e esse relacionamento continua sendo seu. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que adiciona a marca do checkout white-label e nada ao custo das suas transações. Veja <a href=\"/pricing/\" class=\"txt-blue-100\">os preços do PaymentHood</a>."
+  "faqs.7.a": "Sim. A Nexi oferece um ambiente de testes com cartões de teste depois que você cria uma conta de desenvolvedor gratuita, e o PaymentHood tem um modo sandbox para o XPay junto com ele."
 }

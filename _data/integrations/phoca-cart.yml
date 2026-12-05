@@ -27,7 +27,7 @@ product:
   # hero_title_html: copy in _data/i18n/en/integration_phoca_cart.json
   checkout_image: /assets/images/phocacart/phocacart-checkout.png
   ecosystem: Joomla                        # named in the default install steps
-  install_path: 'Extensions → Manage → Install'
+  install_path: 'System → Install → Extensions'
 
 # The plugin's own facts (product.requires, product.native, and product.refunds or
 # product.works_text_2 where the shared sentence is not true of it): _data/i18n/en/integration_phoca_cart.json

@@ -15,7 +15,5 @@
   "faqs.2.q": "Braintree hesabım birden fazla para birimini otomatik olarak kabul eder mi?",
   "faqs.2.a": "Hayır. Bir Braintree üye işyeri hesabı kendi ana para birimine göre yapılandırılır ve ek para birimlerinin bilinçli olarak eklenmesi gerekir. Öne çıkarılan para birimi sayısının ilk günden kendileri için geçerli olduğunu varsayan üye işyerleri bu noktada takılır.",
   "faqs.3.q": "Braintree mi, Stripe mı?",
-  "faqs.3.a": "PaymentHood üzerinden ikisi de yalnızca kart kabul eder: Braintree bağlantısı PayPal veya Venmo almaz, Stripe bağlantısı da Stripe'ın yerel yöntemlerinin hiçbirini almaz. PaymentHood'da PayPal ayrı bir sağlayıcıdır, Stripe üzerinden Alipay de öyle; PaymentHood arkasında bu karara bağlı da kalmazsınız.",
-  "faqs.4.q": "PaymentHood, Braintree ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.4.a": "Hayır. PaymentHood, Braintree ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Braintree kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\">PaymentHood fiyatlandırması</a>."
+  "faqs.3.a": "PaymentHood üzerinden ikisi de yalnızca kart kabul eder: Braintree bağlantısı PayPal veya Venmo almaz, Stripe bağlantısı da Stripe'ın yerel yöntemlerinin hiçbirini almaz. PaymentHood'da PayPal ayrı bir sağlayıcıdır, Stripe üzerinden Alipay de öyle; PaymentHood arkasında bu karara bağlı da kalmazsınız."
 }

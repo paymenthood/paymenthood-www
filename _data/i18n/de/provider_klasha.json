@@ -35,7 +35,5 @@
   "faqs.7.q": "Kann ich eine Klasha-Zahlung aus PaymentHood heraus erstatten?",
   "faqs.7.a": "Klasha dokumentiert keine Rückerstattungs-API, daher nehmen Sie eine Rückerstattung in Ihrem Klasha-Dashboard vor und tragen sie anschließend in PaymentHood als manuelle Rückerstattung ein.",
   "faqs.8.q": "Unterstützt PaymentHood wiederkehrende Zahlungen über Klasha?",
-  "faqs.8.a": "Nein. Klasha bietet in seinem Dashboard wiederkehrende Zahlungslinks an, doch die Klasha-Anbindung von PaymentHood nutzt sie nicht: Jede Zahlung, auch eine Verlängerungsrechnung, bezahlt der Kunde auf einer Zahlungslink-Seite von Klasha.",
-  "faqs.9.q": "Erhebt PaymentHood zusätzlich zu den Gebühren von Klasha eigene Gebühren?",
-  "faqs.9.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von Klasha auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. Klasha stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\" class=\"txt-blue-100\">Preise von PaymentHood</a> und <a href=\"https://www.klasha.com/pricing\" target=\"_blank\" rel=\"noopener\">die Preisseite von Klasha<span class=\"visually-hidden\"> (öffnet in neuem Tab)</span></a>."
+  "faqs.8.a": "Nein. Klasha bietet in seinem Dashboard wiederkehrende Zahlungslinks an, doch die Klasha-Anbindung von PaymentHood nutzt sie nicht: Jede Zahlung, auch eine Verlängerungsrechnung, bezahlt der Kunde auf einer Zahlungslink-Seite von Klasha."
 }

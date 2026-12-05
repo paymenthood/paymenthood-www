@@ -26,7 +26,5 @@
   "faqs.4.q": "PaymentHood 如何得知 Tpay 付款已支付？",
   "faqs.4.a": "通过向 Tpay 查询。PaymentHood 不向 Tpay 提供通知地址，也不接收 Tpay 的支付通知：它在付款人返回时从 Tpay 的 API 读取交易，此后还会按计划自行检查，因此即使付款人在返回前关闭了页面，这笔付款仍会被找到。一旦 Tpay 报告付款已被接受，订单即标记为已支付。",
   "faqs.5.q": "我可以在 PaymentHood 中对 Tpay 付款进行退款吗？",
-  "faqs.5.a": "可以。在 PaymentHood 中发起的退款会退还该付款的剩余金额，除非已在您的 Tpay 面板中部分退款，否则即为全额，PaymentHood 会持续跟踪，直到 Tpay 报告退款完成。在 Tpay 面板中进行的全额或部分退款，也会被同步读取回来。",
-  "faqs.6.q": "PaymentHood 会在 Tpay 的费用之外额外收费吗？",
-  "faqs.6.a": "不会。PaymentHood 不会在 Tpay 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Tpay 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+  "faqs.5.a": "可以。在 PaymentHood 中发起的退款会退还该付款的剩余金额，除非已在您的 Tpay 面板中部分退款，否则即为全额，PaymentHood 会持续跟踪，直到 Tpay 报告退款完成。在 Tpay 面板中进行的全额或部分退款，也会被同步读取回来。"
 }

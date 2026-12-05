@@ -26,7 +26,5 @@
   "faqs.4.q": "Em que moeda posso cobrar?",
   "faqs.4.a": "Dirhams dos EAU (AED), riais sauditas (SAR), riais do Catar (QAR) e dólares americanos (USD). As moedas dos outros mercados do Amazon Payment Services, como o dinar kuwaitiano, não são oferecidas através desta ligação.",
   "faqs.5.q": "Posso reembolsar um pagamento Amazon Payment Services a partir do PaymentHood?",
-  "faqs.5.a": "Não. O PaymentHood não envia reembolsos ao Amazon Payment Services: o reembolso é feito no seu back office do Amazon Payment Services. A notificação de um reembolso do pagamento completo marca o pagamento como reembolsado no PaymentHood; um reembolso de parte dele não altera nada no PaymentHood.",
-  "faqs.6.q": "O PaymentHood cobra algo a mais além do que a Amazon Payment Services cobra?",
-  "faqs.6.a": "Não. O PaymentHood não acrescenta nada ao que a Amazon Payment Services cobra: nenhuma percentagem, nenhuma comissão por transação e nenhum limiar de volume a partir do qual isso mude. A Amazon Payment Services fatura-lhe diretamente as suas próprias taxas de processamento, e essa relação continua a ser sua. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que acrescenta a marca white-label ao checkout e nada ao custo das suas transações. Consulte <a href=\"/pricing/\">os preços do PaymentHood</a>."
+  "faqs.5.a": "Não. O PaymentHood não envia reembolsos ao Amazon Payment Services: o reembolso é feito no seu back office do Amazon Payment Services. A notificação de um reembolso do pagamento completo marca o pagamento como reembolsado no PaymentHood; um reembolso de parte dele não altera nada no PaymentHood."
 }

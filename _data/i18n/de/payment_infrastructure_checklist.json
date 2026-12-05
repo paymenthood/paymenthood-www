@@ -98,9 +98,7 @@
   "faqs.5.a": "Den Idempotenzschlüssel aus der Anfrage statt aus der Bestellung abzuleiten. Das sieht korrekt aus, besteht jeden Test für den Normalfall und schützt nichts – denn ein erneuter Versuch ist eine neue Anfrage und erhält einen neuen Schlüssel. Der Schlüssel muss den Zahlungsversuch identifizieren und sich aus Daten rekonstruieren lassen, die Sie bereits speichern.",
   "faqs.6.q": "Wie lange sollte das dauern?",
   "faqs.6.a": "Die Liste für eine bestehende Integration durchzugehen dauert meist einen Nachmittag, und die meisten Teams finden zwei oder drei echte Lücken. Die fehlenden Punkte zu bauen ist der längere Teil – genau das spricht dafür, vor dem Livegang zu prüfen statt nach dem ersten Vorfall.",
-  "faqs.7.q": "Wie lange sollte es dauern, diese Liste durchzugehen?",
-  "faqs.7.a": "Ein einziger Durchgang dauert einen Nachmittag, wenn Sie dem Drang widerstehen, unterwegs etwas zu beheben. Markieren Sie jeden Punkt mit Ja, Nein oder Noch nicht relevant und entscheiden Sie erst danach, was Sie angehen. Entscheidend ist die Liste der Nein-Antworten in den Abschnitten zu Bestätigung und Fehlerfällen – sie ist fast immer kurz und enthält fast immer etwas, das sich noch in derselben Woche lohnt.",
-  "faqs.8.q": "Welche Punkte dulden wirklich keinen Aufschub?",
-  "faqs.8.a": "Drei. Bestätigen Sie Zahlungen serverseitig, statt einer Browser-Weiterleitung zu vertrauen, prüfen Sie jede Webhook-Signatur und senden Sie einen Idempotenzschlüssel mit, der aus Bestellung und Versuch abgeleitet ist. Jeden dieser Punkte wegzulassen ist in jeder Größe falsch, und alle drei sind günstig, solange es noch einen einzigen Codepfad gibt. Alles andere hat eine Phase, in der es relevant wird.",
+  "faqs.7.q": "Welche Punkte dulden wirklich keinen Aufschub?",
+  "faqs.7.a": "Drei. Bestätigen Sie Zahlungen serverseitig, statt einer Browser-Weiterleitung zu vertrauen, prüfen Sie jede Webhook-Signatur und senden Sie einen Idempotenzschlüssel mit, der aus Bestellung und Versuch abgeleitet ist. Jeden dieser Punkte wegzulassen ist in jeder Größe falsch, und alle drei sind günstig, solange es noch einen einzigen Codepfad gibt. Alles andere hat eine Phase, in der es relevant wird.",
   "faq_eyebrow": "FAQ zur Checkliste"
 }

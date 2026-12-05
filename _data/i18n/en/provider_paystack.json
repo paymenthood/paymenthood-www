@@ -19,16 +19,14 @@
   "methods.5.label": "QR",
   "methods.5.detail": "Scan-to-pay at checkout",
   "integration.auth": "Secret key, held server-side in PaymentHood — never exposed to the storefront",
-  "integration.webhook": "HMAC SHA512 signature on the x-paystack-signature header, verified before any order is marked paid",
+  "integration.webhook": "None. Paystack is given no notification address, so no notice reaches PaymentHood; it reads each payment from Paystack's API when the shopper returns and on its own scheduled checks",
   "integration.verification": "Server-side transaction re-verification against the Paystack API before fulfilment",
   "faqs.1.q": "Which countries can use Paystack with PaymentHood?",
   "faqs.1.a": "Paystack supports merchants registered in Nigeria, Ghana, South Africa, Kenya and Côte d'Ivoire. You open the Paystack account yourself in your country of registration, then connect it to PaymentHood — PaymentHood does not resell or sit in the flow of funds. PaymentHood does not charge in the West African CFA franc (XOF), Côte d'Ivoire's currency.",
   "faqs.2.q": "Which currencies does Paystack support?",
   "faqs.2.a": "Nigerian Naira (NGN), Ghanaian Cedi (GHS), South African Rand (ZAR), Kenyan Shilling (KES) and US Dollar (USD). Which of these you can actually charge in depends on the country your Paystack account is registered in.",
-  "faqs.3.q": "Does PaymentHood charge extra on top of Paystack's fees?",
-  "faqs.3.a": "No. PaymentHood adds nothing to what Paystack charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Paystack bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a> and <a href=\"https://paystack.com/pricing\" target=\"_blank\" rel=\"noopener\">Paystack's pricing page<span class=\"visually-hidden\"> (opens in new tab)</span></a>.",
-  "faqs.4.q": "How are Paystack webhooks secured?",
-  "faqs.4.a": "Paystack signs every webhook with an HMAC SHA512 digest in the <em>x-paystack-signature</em> header. PaymentHood verifies that signature and independently re-queries the Paystack API to confirm the transaction before an order is marked paid, so a forged or replayed webhook cannot complete an order.",
-  "faqs.5.q": "Can I switch from Paystack to another provider later?",
-  "faqs.5.a": "Yes. Your store talks to PaymentHood, not to Paystack, so switching provider is a change in the PaymentHood dashboard. No plugin update, no code change and no second checkout integration."
+  "faqs.3.q": "How does PaymentHood confirm a Paystack payment?",
+  "faqs.3.a": "By asking Paystack. PaymentHood gives Paystack no webhook address: it reads each transaction from Paystack's API when the payer comes back, and on its own scheduled checks after that, and the order is released only when Paystack reports the transaction successful.",
+  "faqs.4.q": "Can I switch from Paystack to another provider later?",
+  "faqs.4.a": "Yes. Your store talks to PaymentHood, not to Paystack, so switching provider is a change in the PaymentHood dashboard. No plugin update, no code change and no second checkout integration."
 }

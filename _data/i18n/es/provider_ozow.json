@@ -18,7 +18,5 @@
   "faqs.3.q": "¿Debería ofrecer Ozow en lugar de tarjetas o además de ellas?",
   "faqs.3.a": "Además. El pago a través del banco y las tarjetas encajan con clientes distintos, y ofrecer ambos reduce de forma medible los pagos abandonados. Usar ambos con PaymentHood supone una sola integración y no dos, y puedes añadir o quitar cualquiera de ellos sin cambiar el código.",
   "faqs.4.q": "¿Qué pasa si Ozow no está disponible?",
-  "faqs.4.a": "PaymentHood no traslada un pago a otro proveedor por su cuenta. Cada proveedor que usas es una opción independiente en el pago, así que, si también usas otro proveedor sudafricano, el cliente puede elegirlo en su lugar. Añadir o quitar un proveedor es un cambio en la consola: el código de tu tienda no cambia.",
-  "faqs.5.q": "¿PaymentHood cobra algo adicional sobre lo que cobra Ozow?",
-  "faqs.5.a": "No. PaymentHood no añade nada a lo que cobra Ozow: ningún porcentaje, ninguna parte por transacción y ningún umbral de volumen a partir del cual eso cambie. Ozow te factura directamente sus propias comisiones de procesamiento, y esa relación sigue siendo tuya. El único plan de pago de PaymentHood es Premium, a [premium_price] al mes, que añade la página de pago de marca blanca y nada a tu coste por transacción. Consulta <a href=\"/pricing/\" class=\"txt-blue-100\">los precios de PaymentHood</a>."
+  "faqs.4.a": "PaymentHood no traslada un pago a otro proveedor por su cuenta. Cada proveedor que usas es una opción independiente en el pago, así que, si también usas otro proveedor sudafricano, el cliente puede elegirlo en su lugar. Añadir o quitar un proveedor es un cambio en la consola: el código de tu tienda no cambia."
 }

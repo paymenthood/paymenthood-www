@@ -26,7 +26,5 @@
   "faqs.3.q": "我需要自己的 Payfast 账户吗？",
   "faqs.3.a": "需要。您直接在 Payfast 注册，并将您的商户凭据连接到 PaymentHood。资金从 Payfast 结算至您自己的银行账户；PaymentHood 从不持有商户资金。",
   "faqs.4.q": "我可以同时使用 Payfast 和另一家南非支付服务商吗？",
-  "faqs.4.a": "可以，这正是通过 PaymentHood 使用 Payfast 的主要原因。您可以将 Payfast 与另一家支付服务商（例如提供即时 EFT 的 Ozow）并列提供，而无需改动商店的结账流程：每家在结账时都是一个独立的选项，由客户选择其一。PaymentHood 将客户转至 Payfast 的页面，页面显示您的 Payfast 账户提供的支付方式。",
-  "faqs.5.q": "PaymentHood 会在 Payfast 的费用之外加收费用吗？",
-  "faqs.5.a": "不会。PaymentHood 不会在 Payfast 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Payfast 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>。"
+  "faqs.4.a": "可以，这正是通过 PaymentHood 使用 Payfast 的主要原因。您可以将 Payfast 与另一家支付服务商（例如提供即时 EFT 的 Ozow）并列提供，而无需改动商店的结账流程：每家在结账时都是一个独立的选项，由客户选择其一。PaymentHood 将客户转至 Payfast 的页面，页面显示您的 Payfast 账户提供的支付方式。"
 }

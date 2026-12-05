@@ -3,5 +3,5 @@
   "meta_description": "Accept one-time payments on your Joomla store through VirtueMart.",
   "product.requires": "Joomla 4 or 5, VirtueMart 4, PHP 8.0 or later",
   "product.native": "For each payment method, you choose the order status each payment state sets, and Joomla's updater installs new versions.",
-  "product.works_text_2": "Go to <em>Extensions → Manage → Install</em> and upload the package, then add a payment method under <em>VirtueMart → Shop → Payment Methods</em> and choose PaymentHood for it."
+  "product.works_text_2": "Go to <em>System → Install → Extensions</em> and upload the package, then add a payment method under <em>VirtueMart → Shop → Payment Methods</em> and choose PaymentHood for it."
 }

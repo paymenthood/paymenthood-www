@@ -25,7 +25,5 @@
   "faqs.6.q": "我可以对 Alipay 付款进行退款吗？",
   "faqs.6.a": "可以。在 PaymentHood 中发起的退款会退还整笔付款，扣除已在您的 Stripe 控制面板中退款的部分。Stripe 允许在原始付款后 90 天内对 Alipay 付款退款，且退款为异步结算，因此最终状态会在几分钟后到达。部分退款可以在您的 Stripe 控制面板中进行，但不能从 PaymentHood 发起；PaymentHood 会将其同步读取到该付款上，对在该处进行的全额退款也是如此。",
   "faqs.7.q": "我可以将 Alipay 用于订阅或已保存的支付方式吗？",
-  "faqs.7.a": "不能。PaymentHood 的 Alipay 连接仅接受一次性付款：不会保存任何信息用于后续扣款，因此每张账单（包括续费账单）都由客户在到期时通过 Alipay 支付。",
-  "faqs.8.q": "PaymentHood 会在 Stripe 的 Alipay 费用之外额外收费吗？",
-  "faqs.8.a": "不会。PaymentHood 不会在 Stripe 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Stripe 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>和<a href=\"https://stripe.com/pricing/local-payment-methods\" target=\"_blank\" rel=\"noopener\">Stripe 定价页面<span class=\"visually-hidden\">（在新标签页中打开）</span></a>。"
+  "faqs.7.a": "不能。PaymentHood 的 Alipay 连接仅接受一次性付款：不会保存任何信息用于后续扣款，因此每张账单（包括续费账单）都由客户在到期时通过 Alipay 支付。"
 }

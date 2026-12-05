@@ -17,7 +17,5 @@
   "faqs.2.q": "Por que ele é mais barato do que um pagamento em cripto on-chain?",
   "faqs.2.a": "A transferência acontece entre contas Binance, não por uma blockchain, então não há taxa de rede nem espera por confirmação. O custo é que os dois lados precisam estar na Binance.",
   "faqs.3.q": "Fico exposto à oscilação do preço das criptomoedas?",
-  "faqs.3.a": "Quase nada. O PaymentHood aceita pagamentos com Binance Pay apenas em dólares americanos e cria cada pedido com o mesmo valor em USDT, um USDT por dólar, então não há taxa de câmbio envolvida e o dinheiro chega à sua conta Binance em USDT, uma stablecoin atrelada ao dólar. Manter ou converter fica a seu critério.",
-  "faqs.4.q": "O PaymentHood cobra algo a mais além do Binance Pay?",
-  "faqs.4.a": "Não. O PaymentHood não acrescenta nada ao que o Binance Pay cobra: nenhum percentual, nenhuma parcela por transação e nenhum volume a partir do qual isso mude. O Binance Pay cobra de você diretamente as próprias taxas de processamento, e esse relacionamento continua sendo seu. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que adiciona a marca do checkout white-label e nada ao custo das suas transações. Veja <a href=\"/pricing/\">os preços do PaymentHood</a>."
+  "faqs.3.a": "Quase nada. O PaymentHood aceita pagamentos com Binance Pay apenas em dólares americanos e cria cada pedido com o mesmo valor em USDT, um USDT por dólar, então não há taxa de câmbio envolvida e o dinheiro chega à sua conta Binance em USDT, uma stablecoin atrelada ao dólar. Manter ou converter fica a seu critério."
 }

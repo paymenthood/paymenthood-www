@@ -18,7 +18,5 @@
   "faqs.3.q": "Şimdi provizyon alıp tahsilatı sonra yapabilir miyim?",
   "faqs.3.a": "Hayır. PPRO üzerinden Bizum, provizyon ve tahsilatın ayrı ayrı yapıldığı değil, tek adımda tamamlanan yönlendirmeli bir satıştır. İadeler desteklenir ve ödemeden sonraki bir yıla kadar aynı sistem üzerinden geri yapılır.",
   "faqs.4.q": "PaymentHood ödemenin başarılı olduğunu nasıl anlar?",
-  "faqs.4.a": "Gelen bir geri çağrıya güvenerek değil, işlemi PPRO'da yeniden okuyarak. PPRO her işlemin ödeme bildirimlerini ödeme profilinize ait PaymentHood adresine gönderir; bir bildirim PaymentHood'a yalnızca hangi ödemeyi okuyacağını söyler: imzası kontrol edilmez, bu yüzden siparişi serbest bırakan şey sunucu tarafındaki kontroldür.",
-  "faqs.5.q": "PaymentHood, Bizum ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.5.a": "Hayır. PaymentHood, işlem maliyetinize hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood fiyatlandırması</a>."
+  "faqs.4.a": "Gelen bir geri çağrıya güvenerek değil, işlemi PPRO'da yeniden okuyarak. PPRO her işlemin ödeme bildirimlerini ödeme profilinize ait PaymentHood adresine gönderir; bir bildirim PaymentHood'a yalnızca hangi ödemeyi okuyacağını söyler: imzası kontrol edilmez, bu yüzden siparişi serbest bırakan şey sunucu tarafındaki kontroldür."
 }

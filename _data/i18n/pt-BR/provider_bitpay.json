@@ -17,7 +17,5 @@
   "faqs.2.q": "Quantas criptomoedas o BitPay aceita?",
   "faqs.2.a": "Uma ampla variedade no checkout, incluindo as principais stablecoins. Atenção à diferença: a lista do que o comprador pode usar para pagar é muito maior do que a lista do que você pode receber na liquidação, e as duas mudam, então a documentação do próprio BitPay é a referência confiável.",
   "faqs.3.q": "Fico exposto à oscilação do preço das criptomoedas?",
-  "faqs.3.a": "Só se você quiser. Esses gateways cotam a fatura na sua moeda de preço e travam a taxa por um curto período, depois liquidam para você em moeda fiduciária ou em cripto, conforme sua configuração. Liquidar em moeda fiduciária elimina a exposição; liquidar em cripto a mantém. Decida isso antes de ativar.",
-  "faqs.4.q": "O PaymentHood cobra algo a mais além do BitPay?",
-  "faqs.4.a": "Não. O PaymentHood não acrescenta nada ao que o BitPay cobra: nenhum percentual, nenhuma parcela por transação e nenhum volume a partir do qual isso mude. O BitPay cobra de você diretamente as próprias taxas de processamento, e esse relacionamento continua sendo seu. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que adiciona a marca do checkout white-label e nada ao custo das suas transações. Veja <a href=\"/pricing/\">os preços do PaymentHood</a>."
+  "faqs.3.a": "Só se você quiser. Esses gateways cotam a fatura na sua moeda de preço e travam a taxa por um curto período, depois liquidam para você em moeda fiduciária ou em cripto, conforme sua configuração. Liquidar em moeda fiduciária elimina a exposição; liquidar em cripto a mantém. Decida isso antes de ativar."
 }

@@ -19,7 +19,5 @@
   "faqs.2.q": "Hangi para birimlerinde tahsilat yapabilirim?",
   "faqs.2.a": "PayPal; USD, EUR, GBP, CAD, AUD ve JPY dahil dünyanın başlıca para birimlerini destekler, PaymentHood da PayPal ödemelerini JPY dışında bunların hepsinde alır. Hangilerini tutup çekebileceğiniz hesabınızın kayıtlı olduğu ülkeye bağlıdır; bir para birimine karar vermeden önce PayPal'ın kendi listesine bakın.",
   "faqs.3.q": "PayPal'ı yerel bir sağlayıcıyla birlikte çalıştırabilir miyim?",
-  "faqs.3.a": "Evet; genellikle doğru kurulum da budur. Yerel para birimindeki siparişleri, ücretlerin ve provizyon onay oranlarının daha iyi olduğu yerel sağlayıcınıza yönlendirin, geri kalan her şeyi PayPal karşılasın. PaymentHood'da bu yönlendirme kod değişikliği değil, konsoldaki bir kuraldır.",
-  "faqs.4.q": "PaymentHood, PayPal ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.4.a": "Hayır. PaymentHood, PayPal ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. PayPal kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\">PaymentHood fiyatlandırması</a>."
+  "faqs.3.a": "Evet; genellikle doğru kurulum da budur. Yerel para birimindeki siparişleri, ücretlerin ve provizyon onay oranlarının daha iyi olduğu yerel sağlayıcınıza yönlendirin, geri kalan her şeyi PayPal karşılasın. PaymentHood'da bu yönlendirme kod değişikliği değil, konsoldaki bir kuraldır."
 }

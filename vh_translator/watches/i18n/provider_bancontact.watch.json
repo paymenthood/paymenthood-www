@@ -20,8 +20,6 @@
     "faqs.3.q": "Can I authorise now and capture later?",
     "faqs.3.a": "No. Bancontact through PPRO is a redirect sale, completed in a single step rather than authorised and captured separately. Refunds are supported, back through the same scheme for up to a year after the payment.",
     "faqs.4.q": "How does PaymentHood confirm the payment?",
-    "faqs.4.a": "By re-reading the charge at PPRO rather than by trusting an inbound callback. PPRO sends each charge's notices to your payment profile's own PaymentHood address, and a notice only tells PaymentHood which payment to read: its signature is not checked, so the server-side check is what releases the order.",
-    "faqs.5.q": "Does PaymentHood charge extra on top of Bancontact?",
-    "faqs.5.a": "No. PaymentHood adds nothing to your processing cost: no percentage, no per-transaction cut, and no volume threshold where that changes. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a>."
+    "faqs.4.a": "By re-reading the charge at PPRO rather than by trusting an inbound callback. PPRO sends each charge's notices to your payment profile's own PaymentHood address, and a notice only tells PaymentHood which payment to read: its signature is not checked, so the server-side check is what releases the order."
   }
 }

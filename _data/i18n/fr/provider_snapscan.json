@@ -16,7 +16,5 @@
   "faqs.3.q": "SnapScan convient-il à une page de paiement sur ordinateur ?",
   "faqs.3.a": "Cela fonctionne, puisque le client scanne le code affiché à l'écran avec son téléphone. C'est sur un trafic majoritairement mobile et pour la vente par facture ou par lien qu'il est le plus fort, car le lien de paiement peut être envoyé directement au client.",
   "faqs.4.q": "Puis-je utiliser SnapScan et Zapper ensemble ?",
-  "faqs.4.a": "Oui. Ce sont des portefeuilles QR concurrents aux bases d'utilisateurs différentes, et proposer les deux ne vous coûte rien de plus derrière PaymentHood : tous deux se configurent dans le tableau de bord, sur la même intégration de page de paiement.",
-  "faqs.5.q": "PaymentHood facture-t-il quelque chose en plus des frais de SnapScan ?",
-  "faqs.5.a": "Non. PaymentHood n'ajoute rien à ce que facture SnapScan : aucun pourcentage, aucune commission par transaction, et aucun seuil de volume à partir duquel cela change. SnapScan vous facture directement ses propres frais de traitement, et vous conservez cette relation. La seule offre payante de PaymentHood est Premium, à [premium_price] par mois, qui ajoute une page de paiement en marque blanche et rien à votre coût de transaction. Consultez les <a href=\"/pricing/\" class=\"txt-blue-100\">tarifs de PaymentHood</a>."
+  "faqs.4.a": "Oui. Ce sont des portefeuilles QR concurrents aux bases d'utilisateurs différentes, et proposer les deux ne vous coûte rien de plus derrière PaymentHood : tous deux se configurent dans le tableau de bord, sur la même intégration de page de paiement."
 }
