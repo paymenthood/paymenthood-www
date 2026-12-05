@@ -74,7 +74,5 @@
   "faqs.4.a": "Non, elle se place au-dessus de vos passerelles et les coordonne. Vous conservez vos comptes et vos tarifs négociés avec chaque prestataire, et l'argent continue de transiter par eux. Ce qui change, c'est que votre application n'est plus câblée à l'un d'eux en particulier.",
   "faqs.5.q": "Une couche d'orchestration ralentira-t-elle ma page de paiement ?",
   "faqs.5.a": "La décision de routage se mesure en millisecondes et n'est pas ce que perçoivent les clients. Les étapes réellement lentes d'un paiement sont la redirection vers le prestataire et la prise de décision du client lui-même, et la couche n'allonge ni l'une ni l'autre.",
-  "faqs.6.q": "L'orchestration coûte-t-elle un supplément par transaction ?",
-  "faqs.6.a": "Cela dépend entièrement de la plateforme, et c'est à vérifier avant toute chose. Plusieurs facturent des frais par transaction en plus des frais de traitement de votre prestataire. PaymentHood non, quel que soit le volume : la seule offre payante est Premium, à [premium_price] par mois, pour une page de paiement en marque blanche.",
   "faq_eyebrow": "FAQ comparative"
 }

@@ -20,7 +20,7 @@
   "methods.6.label": "QR",
   "methods.6.detail": "Scan-to-pay, listed among Flutterwave's payment channels",
   "integration.auth": "Client ID and client secret exchanged for a short-lived bearer token on Flutterwave's v4 API, and an encryption key the hosted checkout does not use, held server-side in PaymentHood",
-  "integration.webhook": "Received on a PaymentHood URL that carries a secret key; the payload only identifies the payment and is never trusted for its status",
+  "integration.webhook": "None. Flutterwave is given no notification address, so no notice reaches PaymentHood; it reads each charge from Flutterwave's API when the shopper returns and on its own scheduled checks",
   "integration.verification": "Server-side charge lookup by transaction reference against the Flutterwave API before an order is marked paid",
   "faqs.1.q": "Which countries can use Flutterwave with PaymentHood?",
   "faqs.1.a": "Flutterwave supports merchants in Nigeria, Ghana, Kenya and South Africa, whose local currencies PaymentHood's Flutterwave connection handles, and names further markets on its own requirements page. You open and verify the Flutterwave account yourself, then connect it to PaymentHood. PaymentHood does not resell Flutterwave or sit in the flow of funds.",
@@ -29,9 +29,7 @@
   "faqs.3.q": "Do card details pass through my store or PaymentHood?",
   "faqs.3.a": "No. PaymentHood sends the customer to Flutterwave's hosted checkout page, and the card is entered there. Neither your store nor PaymentHood receives the card number; PaymentHood only learns the outcome, plus the masked card digits Flutterwave reports back.",
   "faqs.4.q": "How does PaymentHood confirm a Flutterwave payment?",
-  "faqs.4.a": "It never marks an order paid on the strength of a webhook alone. The webhook arrives on a PaymentHood URL carrying a secret key, and its content is used only to find the payment. PaymentHood then looks the charge up on Flutterwave's API by its transaction reference and releases the order only if Flutterwave reports it succeeded.",
+  "faqs.4.a": "From Flutterwave's API alone: PaymentHood gives Flutterwave no notification address, so no webhook arrives. When the customer returns, and on its own scheduled checks, PaymentHood looks the charge up by its transaction reference and releases the order only if Flutterwave reports it succeeded.",
   "faqs.5.q": "Can I refund a Flutterwave payment from PaymentHood?",
-  "faqs.5.a": "Yes. A refund started in PaymentHood gives back what is left of the charge, all of it unless part was already refunded, and PaymentHood tracks it until Flutterwave reports the refund made. A refund made in Flutterwave's dashboard, in full or in part, is read back too.",
-  "faqs.6.q": "Does PaymentHood charge extra on top of Flutterwave's fees?",
-  "faqs.6.a": "No. PaymentHood adds nothing to what Flutterwave charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Flutterwave bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a> and <a href=\"https://flutterwave.com/ng/pricing\" target=\"_blank\" rel=\"noopener\">Flutterwave's pricing page<span class=\"visually-hidden\"> (opens in new tab)</span></a>."
+  "faqs.5.a": "Yes. A refund started in PaymentHood gives back what is left of the charge, all of it unless part was already refunded, and PaymentHood tracks it until Flutterwave reports the refund made. A refund made in Flutterwave's dashboard is not read back by itself: record it in the PaymentHood console with Mark as refund, which checks the payment at Flutterwave first."
 }

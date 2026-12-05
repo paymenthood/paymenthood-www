@@ -18,7 +18,5 @@
   "faqs.2.q": "Hangi para birimlerinde tahsilat yapabilirim?",
   "faqs.2.a": "BDT'nin yanı sıra USD, EUR, GBP, SGD, INR ve MYR; geçerli kurdan BDT'ye çevrilerek. Dönüştürme koşullarını SSLCommerz ile teyit edin; elinize gerçekte geçen tutarı etkiler.",
   "faqs.3.q": "Hangi entegrasyon seçenekleri var?",
-  "faqs.3.a": "Barındırılan ödeme sayfaları, gömülü bir ödeme sayfası veya REST API'nin tamamı. PaymentHood arkasında, bunların hiçbirini kendiniz entegre etmeden barındırılan akışı kullanırsınız.",
-  "faqs.4.q": "PaymentHood, SSLCommerz ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.4.a": "Hayır. PaymentHood, SSLCommerz ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. SSLCommerz kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\">PaymentHood fiyatlandırması</a>."
+  "faqs.3.a": "Barındırılan ödeme sayfaları, gömülü bir ödeme sayfası veya REST API'nin tamamı. PaymentHood arkasında, bunların hiçbirini kendiniz entegre etmeden barındırılan akışı kullanırsınız."
 }

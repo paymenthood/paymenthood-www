@@ -25,10 +25,8 @@
   "faqs.1.a": "Paystack 支持在尼日利亚、加纳、南非、肯尼亚和科特迪瓦注册的商户。您需在注册所在国自行开设 Paystack 账户，然后将其连接到 PaymentHood。PaymentHood 不转售，也不介入资金流转。PaymentHood 不以科特迪瓦的货币西非法郎（XOF）收款。",
   "faqs.2.q": "Paystack 支持哪些币种？",
   "faqs.2.a": "尼日利亚奈拉（NGN）、加纳塞地（GHS）、南非兰特（ZAR）、肯尼亚先令（KES）和美元（USD）。您实际能以其中哪些币种收款，取决于您的 Paystack 账户注册所在的国家。",
-  "faqs.3.q": "PaymentHood 会在 Paystack 的费用之外额外收费吗？",
-  "faqs.3.a": "不会。PaymentHood 不会在 Paystack 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Paystack 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>和<a href=\"https://paystack.com/pricing\" target=\"_blank\" rel=\"noopener\">Paystack 定价页面<span class=\"visually-hidden\">（在新标签页中打开）</span></a>。",
-  "faqs.4.q": "Paystack Webhook 如何保障安全？",
-  "faqs.4.a": "Paystack 在 <em>x-paystack-signature</em> 请求头中用 HMAC SHA512 摘要为每个 Webhook 签名。PaymentHood 会校验该签名，并在订单标记为已支付之前独立地重新查询 Paystack API 以确认交易，因此伪造或重放的 Webhook 无法完成订单。",
-  "faqs.5.q": "我以后可以从 Paystack 切换到其他支付服务商吗？",
-  "faqs.5.a": "可以。您的商店与 PaymentHood 通信，而不是与 Paystack 通信，因此更换支付服务商只需在 PaymentHood 控制台中修改设置。无需更新插件，无需改动代码，也无需再集成第二套结账。"
+  "faqs.3.q": "Paystack Webhook 如何保障安全？",
+  "faqs.3.a": "Paystack 在 <em>x-paystack-signature</em> 请求头中用 HMAC SHA512 摘要为每个 Webhook 签名。PaymentHood 会校验该签名，并在订单标记为已支付之前独立地重新查询 Paystack API 以确认交易，因此伪造或重放的 Webhook 无法完成订单。",
+  "faqs.4.q": "我以后可以从 Paystack 切换到其他支付服务商吗？",
+  "faqs.4.a": "可以。您的商店与 PaymentHood 通信，而不是与 Paystack 通信，因此更换支付服务商只需在 PaymentHood 控制台中修改设置。无需更新插件，无需改动代码，也无需再集成第二套结账。"
 }

@@ -98,9 +98,7 @@
   "faqs.5.a": "Derivar a chave de idempotência da requisição, e não do pedido. Parece correto, passa em todos os testes escritos para o caminho feliz e não protege nada — porque uma nova tentativa é uma nova requisição e recebe uma nova chave. A chave precisa identificar a tentativa de pagamento e poder ser reproduzida a partir de dados que você já armazena.",
   "faqs.6.q": "Quanto tempo isso deve levar?",
   "faqs.6.a": "Percorrer a lista em uma integração existente costuma levar uma tarde, e a maioria das equipes encontra duas ou três lacunas reais. Construir os itens que faltam é a parte mais longa, e esse é o argumento para verificar antes do lançamento, e não depois do primeiro incidente.",
-  "faqs.7.q": "Quanto tempo leva percorrer esta lista?",
-  "faqs.7.a": "Uma única rodada leva uma tarde, se você resistir a corrigir qualquer coisa no caminho. Marque cada item como sim, não ou ainda não relevante, e só então decida no que agir. O que importa é a lista de respostas “não” nas seções de confirmação e de falhas — ela quase sempre é curta e quase sempre contém algo que vale fazer naquela semana.",
-  "faqs.8.q": "Quais itens realmente não podem esperar?",
-  "faqs.8.a": "Três. Confirme pagamentos no servidor em vez de confiar em um redirecionamento do navegador, verifique a assinatura de todo webhook e envie uma chave de idempotência derivada do pedido e da tentativa. Omitir qualquer um deles é errado em qualquer tamanho, e os três são baratos enquanto ainda há um único caminho de código. Todo o resto tem uma etapa em que se torna relevante.",
+  "faqs.7.q": "Quais itens realmente não podem esperar?",
+  "faqs.7.a": "Três. Confirme pagamentos no servidor em vez de confiar em um redirecionamento do navegador, verifique a assinatura de todo webhook e envie uma chave de idempotência derivada do pedido e da tentativa. Omitir qualquer um deles é errado em qualquer tamanho, e os três são baratos enquanto ainda há um único caminho de código. Todo o resto tem uma etapa em que se torna relevante.",
   "faq_eyebrow": "Perguntas sobre o checklist"
 }

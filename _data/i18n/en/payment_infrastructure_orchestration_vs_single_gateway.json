@@ -73,8 +73,6 @@
   "faqs.4.q": "Does orchestration replace my payment gateway?",
   "faqs.4.a": "No, it sits above your gateways and coordinates them. You keep your accounts and your negotiated rates with each provider, and money still moves through them. What changes is that your application stops being wired to any one of them.",
   "faqs.5.q": "Will an orchestration layer slow down my checkout?",
-  "faqs.5.a": "The routing decision is measured in milliseconds and is not what customers experience. The parts of a checkout that are actually slow are the provider redirect and the customer's own decision-making, neither of which the layer adds to.",
-  "faqs.6.q": "Does orchestration cost extra per transaction?",
-  "faqs.6.a": "It depends entirely on the platform, and this is worth checking before anything else. Several charge a fee per transaction on top of your provider's processing fees. PaymentHood does not, at any volume - the only paid plan is Premium at [premium_price] a month for white-label checkout branding.",
+  "faqs.5.a": "Very little. PaymentHood adds one page, its checkout, where the customer chooses how to pay, then pays there or on the provider's own page. The slow parts of any checkout are the provider's page and the customer's own decision, which are there with or without the layer.",
   "faq_eyebrow": "Comparison FAQ"
 }

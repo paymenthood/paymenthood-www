@@ -16,7 +16,5 @@
   "faqs.3.q": "A Stitch suporta pagamentos recorrentes?",
   "faqs.3.a": "A Stitch oferece débitos diretos autenticados DebiCheck para cobranças recorrentes, mas a ligação do PaymentHood à Stitch não os usa. Aceita pagamentos únicos por banco: cada pagamento, incluindo uma fatura de renovação, é pago pelo cliente na página da Stitch.",
   "faqs.4.q": "Que moedas suporta a Stitch?",
-  "faqs.4.a": "Rand sul-africano (ZAR). Para moedas transfronteiriças, adicione um segundo fornecedor no seu painel do PaymentHood e encaminhe por moeda; a sua integração de checkout não muda.",
-  "faqs.5.q": "O PaymentHood cobra algo além das taxas da Stitch?",
-  "faqs.5.a": "Não. O PaymentHood não acrescenta nada ao que a Stitch cobra: nenhuma percentagem, nenhuma comissão por transação e nenhum limiar de volume a partir do qual isso mude. A Stitch fatura-lhe diretamente as suas próprias taxas de processamento, e essa relação continua a ser sua. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que acrescenta a marca white-label ao checkout e nada ao custo das suas transações. Consulte <a href=\"/pricing/\" class=\"txt-blue-100\">os preços do PaymentHood</a>."
+  "faqs.4.a": "Rand sul-africano (ZAR). Para moedas transfronteiriças, adicione um segundo fornecedor no seu painel do PaymentHood e encaminhe por moeda; a sua integração de checkout não muda."
 }

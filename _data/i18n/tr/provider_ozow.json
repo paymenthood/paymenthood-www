@@ -18,7 +18,5 @@
   "faqs.3.q": "Ozow'u kartların yerine mi, yoksa onlara ek olarak mı sunmalıyım?",
   "faqs.3.a": "Kartlara ek olarak. Bankayla ödeme ve kartlar farklı müşterilere hitap eder; ikisini birden sunmak terk edilen ödeme sayfalarını ölçülebilir şekilde azaltır. İkisini PaymentHood arkasında çalıştırmak iki değil tek entegrasyon demektir ve herhangi birini kod değişikliği olmadan ekleyip kaldırabilirsiniz.",
   "faqs.4.q": "Ozow kullanılamazsa ne olur?",
-  "faqs.4.a": "PaymentHood bir ödemeyi kendiliğinden başka bir sağlayıcıya taşımaz. Çalıştırdığınız her sağlayıcı ödeme sayfasında ayrı bir seçenektir; bu yüzden başka bir Güney Afrika sağlayıcısı da çalıştırıyorsanız müşteri onun yerine onu seçebilir. Bir sağlayıcı eklemek veya kaldırmak konsolda yapılan bir değişikliktir; mağazanızın kodu değişmez.",
-  "faqs.5.q": "PaymentHood, Ozow ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.5.a": "Hayır. PaymentHood, Ozow ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Ozow kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood fiyatlandırması</a>."
+  "faqs.4.a": "PaymentHood bir ödemeyi kendiliğinden başka bir sağlayıcıya taşımaz. Çalıştırdığınız her sağlayıcı ödeme sayfasında ayrı bir seçenektir; bu yüzden başka bir Güney Afrika sağlayıcısı da çalıştırıyorsanız müşteri onun yerine onu seçebilir. Bir sağlayıcı eklemek veya kaldırmak konsolda yapılan bir değişikliktir; mağazanızın kodu değişmez."
 }

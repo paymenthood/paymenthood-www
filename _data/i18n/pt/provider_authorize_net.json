@@ -20,7 +20,5 @@
   "faqs.2.q": "Porque é que hei de escolher um gateway em vez de um fornecedor tudo-em-um?",
   "faqs.2.a": "Porque já tem adquirência em condições que lhe convêm, ou porque o seu banco o exige. Manter o adquirente e mudar apenas o gateway é uma alteração muito menor do que mudar toda a sua relação de pagamentos.",
   "faqs.3.q": "Suporta subscrições?",
-  "faqs.3.a": "Sim. O pagador guarda um cartão na própria página da Authorize.net, num perfil de cliente da sua conta, e o PaymentHood cobra esse cartão em cada renovação sem qualquer ação do pagador. O Automated Recurring Billing da Authorize.net não é usado.",
-  "faqs.4.q": "O PaymentHood cobra algo além das taxas da Authorize.net?",
-  "faqs.4.a": "Não. O PaymentHood não acrescenta nada ao que a Authorize.net cobra: nenhuma percentagem, nenhuma comissão por transação e nenhum limiar de volume a partir do qual isso mude. A Authorize.net fatura-lhe diretamente as suas próprias taxas de processamento, e essa relação continua a ser sua. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que acrescenta a marca white-label ao checkout e nada ao custo das suas transações. Consulte <a href=\"/pricing/\">os preços do PaymentHood</a>."
+  "faqs.3.a": "Sim. O pagador guarda um cartão na própria página da Authorize.net, num perfil de cliente da sua conta, e o PaymentHood cobra esse cartão em cada renovação sem qualquer ação do pagador. O Automated Recurring Billing da Authorize.net não é usado."
 }

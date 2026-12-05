@@ -26,7 +26,5 @@
   "faqs.4.q": "In welcher Währung kann ich abrechnen?",
   "faqs.4.a": "VAE-Dirham (AED), Saudi-Riyal (SAR), Katar-Riyal (QAR) und US-Dollar (USD). Die Währungen der übrigen Märkte von Amazon Payment Services, etwa der Kuwait-Dinar, werden über diese Anbindung nicht angeboten.",
   "faqs.5.q": "Kann ich eine Zahlung über Amazon Payment Services aus PaymentHood heraus erstatten?",
-  "faqs.5.a": "Nein. PaymentHood sendet Amazon Payment Services keine Rückerstattung: Eine Rückerstattung nehmen Sie in Ihrem Backoffice von Amazon Payment Services vor. Dessen Zahlungsbenachrichtigung über eine Rückerstattung der gesamten Zahlung markiert die Zahlung in PaymentHood als erstattet; eine Teilerstattung ändert dort nichts.",
-  "faqs.6.q": "Erhebt PaymentHood zusätzlich zu Amazon Payment Services eigene Gebühren?",
-  "faqs.6.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von Amazon Payment Services auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. Amazon Payment Services stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\">Preise von PaymentHood</a>."
+  "faqs.5.a": "Nein. PaymentHood sendet Amazon Payment Services keine Rückerstattung: Eine Rückerstattung nehmen Sie in Ihrem Backoffice von Amazon Payment Services vor. Dessen Zahlungsbenachrichtigung über eine Rückerstattung der gesamten Zahlung markiert die Zahlung in PaymentHood als erstattet; eine Teilerstattung ändert dort nichts."
 }

@@ -66,6 +66,10 @@ links:
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/P2Flux (refund and subscription answers).
 # integration: copy in _data/i18n/en/provider_p2flux.json (integration.auth, integration.verification, integration.webhook)
 
+# setup: copy in _data/i18n/en/provider_p2flux.json (setup.heading_1, setup.text_1, setup.heading_2, setup.text_2).
+# P2Flux has no merchant account and no key, only the receiving wallet, so these replace the template's
+# generic first two steps ("Open your account", "Add the credentials").
+
 # faqs: copy in _data/i18n/en/provider_p2flux.json (faqs.N.a, faqs.N.q)
 
 verification:

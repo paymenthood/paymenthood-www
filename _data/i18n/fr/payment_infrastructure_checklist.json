@@ -98,9 +98,7 @@
   "faqs.5.a": "Dériver la clé d'idempotence de la requête au lieu de la commande. Cela paraît correct, passe tous les tests écrits pour le cas nominal et ne protège rien, car une nouvelle tentative est une nouvelle requête et reçoit une nouvelle clé. La clé doit identifier la tentative de paiement et pouvoir être reproduite à partir de données que vous stockez déjà.",
   "faqs.6.q": "Combien de temps cela devrait-il prendre ?",
   "faqs.6.a": "Passer la liste en revue sur une intégration existante prend généralement un après-midi, et la plupart des équipes trouvent deux ou trois vraies lacunes. Développer les points manquants est la partie la plus longue, ce qui plaide pour une vérification avant le lancement plutôt qu'après le premier incident.",
-  "faqs.7.q": "Combien de temps faut-il pour passer cette liste en revue ?",
-  "faqs.7.a": "Un seul passage prend un après-midi si vous résistez à l'envie de corriger quoi que ce soit en cours de route. Marquez chaque point oui, non ou pas encore pertinent, et décidez seulement ensuite de ce sur quoi agir. Ce qui compte, c'est la liste des « non » dans les sections confirmation et échecs : elle est presque toujours courte et contient presque toujours quelque chose qui mérite d'être fait la semaine même.",
-  "faqs.8.q": "Quels points ne peuvent vraiment pas attendre ?",
-  "faqs.8.a": "Trois. Confirmer les paiements côté serveur plutôt que de faire confiance à une redirection du navigateur, vérifier la signature de chaque webhook, et envoyer une clé d'idempotence dérivée de la commande et de la tentative. Les omettre est une erreur quelle que soit votre taille, et les trois sont peu coûteux tant qu'il n'existe qu'un seul chemin de code. Tout le reste a un stade à partir duquel il devient pertinent.",
+  "faqs.7.q": "Quels points ne peuvent vraiment pas attendre ?",
+  "faqs.7.a": "Trois. Confirmer les paiements côté serveur plutôt que de faire confiance à une redirection du navigateur, vérifier la signature de chaque webhook, et envoyer une clé d'idempotence dérivée de la commande et de la tentative. Les omettre est une erreur quelle que soit votre taille, et les trois sont peu coûteux tant qu'il n'existe qu'un seul chemin de code. Tout le reste a un stade à partir duquel il devient pertinent.",
   "faq_eyebrow": "FAQ de la check-list"
 }

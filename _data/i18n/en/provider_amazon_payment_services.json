@@ -26,7 +26,5 @@
   "faqs.4.q": "Which currency can I charge in?",
   "faqs.4.a": "UAE dirhams (AED), Saudi riyals (SAR), Qatari riyals (QAR) and US dollars (USD). The currencies of Amazon Payment Services' other markets, such as the Kuwaiti dinar, are not offered through this connection.",
   "faqs.5.q": "Can I refund an Amazon Payment Services payment from PaymentHood?",
-  "faqs.5.a": "No. PaymentHood sends Amazon Payment Services no refund: a refund is made in your Amazon Payment Services back office. Its notice of a refund of the whole payment marks the payment refunded in PaymentHood; a refund of part of it changes nothing there.",
-  "faqs.6.q": "Does PaymentHood charge extra on top of Amazon Payment Services?",
-  "faqs.6.a": "No. PaymentHood adds nothing to what Amazon Payment Services charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Amazon Payment Services bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.5.a": "No. PaymentHood sends Amazon Payment Services no refund: a refund is made in your Amazon Payment Services back office. Its notice of a refund of the whole payment marks the payment refunded in PaymentHood; a refund of part of it changes nothing there."
 }

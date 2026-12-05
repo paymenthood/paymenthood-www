@@ -21,8 +21,6 @@
     "faqs.3.q": "Does PaymentHood support Stripe's local payment methods?",
     "faqs.3.a": "No. PaymentHood's Stripe connection takes cards only. Apple Pay and Google Pay are taken as cards: in one tap on PaymentHood's checkout page, and on Stripe's checkout page. Stripe's other methods, such as SEPA Direct Debit, iDEAL, Klarna or Link, are not offered through it, even when your Stripe account has them turned on. Alipay is the exception: it runs on the same Stripe account as a provider of its own.",
     "faqs.4.q": "Can I accept Alipay with my Stripe account?",
-    "faqs.4.a": "Yes. Alipay is available in PaymentHood as its own provider that runs on your Stripe account, with the same Stripe secret key you use for cards. See <a href=\"/providers/alipay/\">Alipay through Stripe</a> for who can use it, which currencies it takes and how refunds work.",
-    "faqs.5.q": "Does PaymentHood charge extra on top of Stripe?",
-    "faqs.5.a": "No. PaymentHood adds nothing to what Stripe charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Stripe bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+    "faqs.4.a": "Yes. Alipay is available in PaymentHood as its own provider that runs on your Stripe account, with the same Stripe secret key you use for cards. See <a href=\"/providers/alipay/\">Alipay through Stripe</a> for who can use it, which currencies it takes and how refunds work."
   }
 }

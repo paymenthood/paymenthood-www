@@ -18,7 +18,5 @@
   "faqs.3.q": "Posso autorizzare ora e acquisire in seguito?",
   "faqs.3.a": "No. iDEAL non prevede alcuna fase di acquisizione separata: il pagamento si completa con un unico reindirizzamento. I rimborsi sono supportati, tramite lo stesso circuito, fino a un anno dopo il pagamento.",
   "faqs.4.q": "Come conferma PaymentHood il pagamento?",
-  "faqs.4.a": "Rileggendo l'addebito presso PPRO invece di fidarsi di una callback in entrata. PPRO invia le notifiche di pagamento di ogni addebito all'indirizzo PaymentHood del tuo profilo di pagamento, e una notifica indica a PaymentHood solo quale pagamento leggere: la sua firma non viene verificata, quindi è il controllo lato server a rilasciare l'ordine.",
-  "faqs.5.q": "PaymentHood aggiunge costi a quelli di iDEAL?",
-  "faqs.5.a": "No. PaymentHood non aggiunge nulla al tuo costo di elaborazione: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il checkout white-label con il tuo marchio e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\" class=\"txt-blue-100\">i prezzi di PaymentHood</a>."
+  "faqs.4.a": "Rileggendo l'addebito presso PPRO invece di fidarsi di una callback in entrata. PPRO invia le notifiche di pagamento di ogni addebito all'indirizzo PaymentHood del tuo profilo di pagamento, e una notifica indica a PaymentHood solo quale pagamento leggere: la sua firma non viene verificata, quindi è il controllo lato server a rilasciare l'ordine."
 }

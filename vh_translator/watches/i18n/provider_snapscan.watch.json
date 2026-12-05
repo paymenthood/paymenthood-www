@@ -18,8 +18,6 @@
     "faqs.3.q": "Is SnapScan suitable for a desktop checkout?",
     "faqs.3.a": "It works, since the customer scans the on-screen code with their phone. It is strongest on mobile-heavy traffic and for invoice or link-based selling, where the payment link can be sent directly to the customer.",
     "faqs.4.q": "Can I use SnapScan and Zapper together?",
-    "faqs.4.a": "Yes. They are competing QR wallets with different user bases, and offering both costs you nothing extra behind PaymentHood — both are configured in the dashboard against the same checkout integration.",
-    "faqs.5.q": "Does PaymentHood charge on top of SnapScan's fees?",
-    "faqs.5.a": "No. PaymentHood adds nothing to what SnapScan charges: no percentage, no per-transaction cut, and no volume threshold where that changes. SnapScan bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a>."
+    "faqs.4.a": "Yes. They are competing QR wallets with different user bases, and offering both costs you nothing extra behind PaymentHood — both are configured in the dashboard against the same checkout integration."
   }
 }

@@ -21,7 +21,5 @@
   "faqs.2.q": "Was bringt mir das lokale Acquiring von Adyen tatsächlich?",
   "faqs.2.a": "Wenn Adyen lokal acquired, statt grenzüberschreitend zu routen, wirkt die Transaktion für die kartenausgebende Bank wie eine inländische. Das bedeutet in diesem Markt typischerweise eine höhere Autorisierungsrate und niedrigere Kartensystemgebühren, der Hauptgrund, warum große Händler in mehreren Märkten sich dafür entscheiden.",
   "faqs.3.q": "Kann ich Adyen für einige Märkte und anderswo einen anderen Anbieter nutzen?",
-  "faqs.3.a": "Ja, nach Währung. Jedes Zahlungsprofil in PaymentHood nimmt eine Währung an. Adyen kann also die Währungen übernehmen, für die Sie es hinzufügen, während ein anderer Anbieter den Rest übernimmt, und das richten Sie im Dashboard ein statt in Ihrem Checkout.",
-  "faqs.4.q": "Erhebt PaymentHood zusätzlich zu Adyen eigene Gebühren?",
-  "faqs.4.a": "Nein. PaymentHood schlägt nichts auf die Gebühren von Adyen auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. Adyen stellt Ihnen seine eigenen Bearbeitungsgebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\">Preise von PaymentHood</a>."
+  "faqs.3.a": "Ja, nach Währung. Jedes Zahlungsprofil in PaymentHood nimmt eine Währung an. Adyen kann also die Währungen übernehmen, für die Sie es hinzufügen, während ein anderer Anbieter den Rest übernimmt, und das richten Sie im Dashboard ein statt in Ihrem Checkout."
 }

@@ -25,7 +25,5 @@
   "faqs.6.q": "Kann ich XPay für Abonnements oder gespeicherte Karten nutzen?",
   "faqs.6.a": "Nein. PaymentHood wickelt XPay als Einmalzahlung ab und speichert keine Karte, daher bezahlt der Kunde jede Rechnung, auch eine Verlängerung, bei Fälligkeit auf der Seite von Nexi.",
   "faqs.7.q": "Kann ich vor dem Livegang testen?",
-  "faqs.7.a": "Ja. Nexi stellt nach dem Anlegen eines kostenlosen Entwicklerkontos eine Testumgebung mit Testkarten bereit, und PaymentHood bietet dazu einen Sandbox-Modus für XPay.",
-  "faqs.8.q": "Erhebt PaymentHood bei XPay zusätzlich zu Nexi eigene Gebühren?",
-  "faqs.8.a": "Nein. PaymentHood schlägt nichts auf die Gebühren Ihrer Bank und von Nexi auf: keinen Prozentsatz, keinen Anteil pro Transaktion und keine Volumenschwelle, ab der sich das ändert. Ihre Bank stellt Ihnen ihre Gebühren direkt in Rechnung, und diese Geschäftsbeziehung bleibt bei Ihnen. Der einzige kostenpflichtige Tarif von PaymentHood ist Premium für [premium_price] pro Monat; er ergänzt das White-Label-Branding des Checkouts und erhöht Ihre Transaktionskosten nicht. Siehe <a href=\"/pricing/\" class=\"txt-blue-100\">Preise von PaymentHood</a>."
+  "faqs.7.a": "Ja. Nexi stellt nach dem Anlegen eines kostenlosen Entwicklerkontos eine Testumgebung mit Testkarten bereit, und PaymentHood bietet dazu einen Sandbox-Modus für XPay."
 }

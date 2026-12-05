@@ -74,7 +74,5 @@
   "faqs.4.a": "Nein, sie liegt über Ihren Payment-Gateways und koordiniert sie. Sie behalten Ihre Konten und Ihre ausgehandelten Konditionen bei jedem Anbieter, und das Geld fließt weiterhin über sie. Was sich ändert: Ihre Anwendung ist an keinen von ihnen mehr fest gebunden.",
   "faqs.5.q": "Verlangsamt eine Orchestrierungsschicht meinen Checkout?",
   "faqs.5.a": "Die Routing-Entscheidung dauert Millisekunden und ist nicht das, was Kunden wahrnehmen. Wirklich langsam sind im Checkout die Weiterleitung zum Anbieter und die Entscheidung des Kunden selbst – und zu keinem von beiden trägt die Schicht etwas bei.",
-  "faqs.6.q": "Kostet Orchestrierung pro Transaktion extra?",
-  "faqs.6.a": "Das hängt ganz von der Plattform ab, und genau das sollten Sie vor allem anderen prüfen. Mehrere berechnen eine Gebühr pro Transaktion zusätzlich zu den Bearbeitungsgebühren Ihres Anbieters. PaymentHood nicht, bei keinem Volumen – der einzige kostenpflichtige Tarif ist Premium für [premium_price] pro Monat, für das Branding eines White-Label-Checkouts.",
   "faq_eyebrow": "Vergleichs-FAQ"
 }

@@ -98,9 +98,7 @@
   "faqs.5.a": "Derivar la clave de idempotencia de la solicitud en lugar del pedido. Parece correcto, supera todas las pruebas escritas para el camino feliz y no protege nada, porque un reintento es una solicitud nueva y recibe una clave nueva. La clave tiene que identificar el intento de pago y poder reproducirse a partir de datos que ya guardas.",
   "faqs.6.q": "¿Cuánto debería llevar esto?",
   "faqs.6.a": "Repasar la lista sobre una integración existente suele llevar una tarde, y la mayoría de los equipos encuentran dos o tres carencias reales. Construir lo que falta es la parte más larga, y por eso conviene comprobarlo antes del lanzamiento y no después del primer incidente.",
-  "faqs.7.q": "¿Cuánto debería llevar repasar esta lista?",
-  "faqs.7.a": "Una sola pasada lleva una tarde si resistes la tentación de arreglar cosas sobre la marcha. Marca cada punto con sí, no o todavía no relevante, y solo después decide qué hacer. Lo que importa es la lista de respuestas «no» en las secciones de confirmación y de fallos: casi siempre es corta y casi siempre contiene algo que merece la pena hacer esa misma semana.",
-  "faqs.8.q": "¿Qué puntos no pueden esperar de verdad?",
-  "faqs.8.a": "Tres. Confirmar los pagos en el servidor en lugar de fiarse de una redirección del navegador, verificar la firma de cada webhook y enviar una clave de idempotencia derivada del pedido y del intento. Omitir cualquiera de ellos es un error sea cual sea tu tamaño, y los tres son baratos mientras todavía hay un único camino de código. Todo lo demás tiene una fase en la que se vuelve relevante.",
+  "faqs.7.q": "¿Qué puntos no pueden esperar de verdad?",
+  "faqs.7.a": "Tres. Confirmar los pagos en el servidor en lugar de fiarse de una redirección del navegador, verificar la firma de cada webhook y enviar una clave de idempotencia derivada del pedido y del intento. Omitir cualquiera de ellos es un error sea cual sea tu tamaño, y los tres son baratos mientras todavía hay un único camino de código. Todo lo demás tiene una fase en la que se vuelve relevante.",
   "faq_eyebrow": "Preguntas frecuentes sobre la lista"
 }

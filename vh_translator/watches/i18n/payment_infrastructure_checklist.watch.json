@@ -100,10 +100,8 @@
     "faqs.5.a": "Deriving the idempotency key from the request instead of from the order. It looks correct, passes every test written against the happy path, and protects nothing - because a retry is a new request and gets a new key. The key has to identify the payment attempt and be reproducible from data you already store.",
     "faqs.6.q": "How long should this take?",
     "faqs.6.a": "Working through the list against an existing integration is usually an afternoon, and most teams find two or three genuine gaps. Building the items you are missing is the longer part, which is the argument for checking before launch rather than after the first incident.",
-    "faqs.7.q": "How long should working through this take?",
-    "faqs.7.a": "A single pass takes an afternoon if you resist fixing anything while you go. Mark each item yes, no, or not yet relevant, and only then decide what to act on. What matters is the list of no answers in the confirmation and failure sections - it is almost always short and almost always contains something worth doing that week.",
-    "faqs.8.q": "Which items genuinely cannot wait?",
-    "faqs.8.a": "Three. Confirm payments server-side rather than trusting a browser redirect, verify every webhook signature, and send an idempotency key derived from the order and attempt. Each of these is wrong to omit at any size, and all three are cheap while there is still one code path. Everything else has a stage at which it becomes relevant.",
+    "faqs.7.q": "Which items genuinely cannot wait?",
+    "faqs.7.a": "Three. Confirm payments server-side rather than trusting a browser redirect, verify every webhook signature, and send an idempotency key derived from the order and attempt. Each of these is wrong to omit at any size, and all three are cheap while there is still one code path. Everything else has a stage at which it becomes relevant.",
     "faq_eyebrow": "Checklist FAQ"
   }
 }

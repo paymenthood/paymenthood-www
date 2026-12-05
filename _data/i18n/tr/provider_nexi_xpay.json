@@ -25,7 +25,5 @@
   "faqs.6.q": "XPay'i abonelikler veya kayıtlı kartlar için kullanabilir miyim?",
   "faqs.6.a": "Hayır. PaymentHood, XPay'i tek seferlik ödeme olarak alır ve hiçbir kartı kaydetmez; bu yüzden yenileme dahil her fatura, vadesi geldiğinde müşteri tarafından Nexi'nin sayfasında ödenir.",
   "faqs.7.q": "Canlıya geçmeden önce test edebilir miyim?",
-  "faqs.7.a": "Evet. Nexi, ücretsiz bir geliştirici hesabı oluşturduktan sonra test kartlarıyla bir test ortamı sunar; PaymentHood'da da bunun yanında XPay için bir sandbox modu bulunur.",
-  "faqs.8.q": "PaymentHood, XPay için Nexi ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.8.a": "Hayır. PaymentHood, bankanızın ve Nexi'nin ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Bankanız size doğrudan fatura keser ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood fiyatlandırması</a>."
+  "faqs.7.a": "Evet. Nexi, ücretsiz bir geliştirici hesabı oluşturduktan sonra test kartlarıyla bir test ortamı sunar; PaymentHood'da da bunun yanında XPay için bir sandbox modu bulunur."
 }

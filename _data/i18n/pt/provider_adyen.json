@@ -21,7 +21,5 @@
   "faqs.2.q": "O que me traz, de facto, a adquirência local da Adyen?",
   "faqs.2.a": "Quando a Adyen faz adquirência local em vez de encaminhar a transação para o estrangeiro, a transação parece doméstica ao banco emissor. Isso significa normalmente uma taxa de autorização mais alta e comissões de rede mais baixas nesse mercado — o principal motivo pelo qual os grandes comerciantes presentes em vários mercados a escolhem.",
   "faqs.3.q": "Posso usar a Adyen nalguns mercados e outro fornecedor noutros?",
-  "faqs.3.a": "Sim, por moeda. Cada perfil de pagamento no PaymentHood aceita uma moeda, pelo que a Adyen pode aceitar as moedas para as quais a adicionar, enquanto outro fornecedor aceita as restantes, e isso é configurado no painel e não no seu checkout.",
-  "faqs.4.q": "O PaymentHood cobra algo além das taxas da Adyen?",
-  "faqs.4.a": "Não. O PaymentHood não acrescenta nada ao que a Adyen cobra: nenhuma percentagem, nenhuma comissão por transação e nenhum limiar de volume a partir do qual isso mude. A Adyen fatura-lhe diretamente as suas próprias taxas de processamento, e essa relação continua a ser sua. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que acrescenta a marca white-label ao checkout e nada ao custo das suas transações. Consulte <a href=\"/pricing/\">os preços do PaymentHood</a>."
+  "faqs.3.a": "Sim, por moeda. Cada perfil de pagamento no PaymentHood aceita uma moeda, pelo que a Adyen pode aceitar as moedas para as quais a adicionar, enquanto outro fornecedor aceita as restantes, e isso é configurado no painel e não no seu checkout."
 }

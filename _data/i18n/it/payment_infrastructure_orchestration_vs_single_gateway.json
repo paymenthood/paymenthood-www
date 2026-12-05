@@ -74,7 +74,5 @@
   "faqs.4.a": "No, si colloca sopra i tuoi gateway e li coordina. Mantieni i tuoi account e le tariffe negoziate con ciascun provider, e il denaro continua a passare da loro. Ciò che cambia è che la tua applicazione smette di essere legata a uno solo di essi.",
   "faqs.5.q": "Un livello di orchestrazione rallenterà il mio checkout?",
   "faqs.5.a": "La decisione di instradamento si misura in millisecondi e non è ciò che percepiscono i clienti. Le parti davvero lente di un checkout sono il reindirizzamento al provider e il tempo che il cliente impiega a decidere, e il livello non allunga nessuna delle due.",
-  "faqs.6.q": "L'orchestrazione costa di più per ogni transazione?",
-  "faqs.6.a": "Dipende interamente dalla piattaforma, ed è la prima cosa da verificare. Diverse piattaforme applicano una commissione per transazione in aggiunta alle commissioni di elaborazione del tuo provider. PaymentHood no, a qualsiasi volume: l'unico piano a pagamento è Premium, a [premium_price] al mese, per il checkout white-label con il tuo marchio.",
   "faq_eyebrow": "Domande frequenti sul confronto"
 }

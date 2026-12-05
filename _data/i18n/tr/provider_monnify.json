@@ -16,7 +16,5 @@
   "faqs.2.q": "Müşteri, hesabın süresi dolduktan sonra öderse ne olur?",
   "faqs.2.a": "PaymentHood sonucu Monnify'ın API'sinden alır. PaymentHood bir ödemeyi süresi dolduğu için kapattıktan sonra Monnify o ödemeyi ödenmiş olarak bildirirse, ödeme korunur ve ekibinizden biri serbest bırakana kadar incelemeniz için bekletilir. Tutarın altında kalan bir transfer de aynı şekilde bekletilir; tutarın üzerindeki bir transfer ise ödenmiş sayılır.",
   "faqs.3.q": "Müşteriler nakit ödeyebilir mi?",
-  "faqs.3.a": "PaymentHood'un Monnify ödeme sayfası kart ve banka havalesi sunar; Monnify'ın Moniepoint acente noktalarında nakit ödeme seçeneği bu yöntemler arasında değildir.",
-  "faqs.4.q": "PaymentHood, Monnify ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.4.a": "Hayır. PaymentHood, Monnify ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Monnify kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\">PaymentHood fiyatlandırması</a>."
+  "faqs.3.a": "PaymentHood'un Monnify ödeme sayfası kart ve banka havalesi sunar; Monnify'ın Moniepoint acente noktalarında nakit ödeme seçeneği bu yöntemler arasında değildir."
 }

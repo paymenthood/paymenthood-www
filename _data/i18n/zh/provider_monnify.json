@@ -16,7 +16,5 @@
   "faqs.2.q": "如果客户在账户过期后才付款，会怎样？",
   "faqs.2.a": "PaymentHood 以 Monnify API 返回的结果为准。如果在 PaymentHood 已将付款作为过期关闭之后，Monnify 报告该付款已支付，该付款会被保留并暂扣，等待您的团队成员审核放行。转账金额不足时同样会被暂扣，超出金额的则视为已支付。",
   "faqs.3.q": "客户可以用现金付款吗？",
-  "faqs.3.a": "PaymentHood 的 Monnify 结账提供银行卡和银行转账；Monnify 在 Moniepoint 代理点的现金支付不在其支付方式之列。",
-  "faqs.4.q": "PaymentHood 会在 Monnify 的费用之外额外收费吗？",
-  "faqs.4.a": "不会。PaymentHood 不会在 Monnify 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Monnify 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+  "faqs.3.a": "PaymentHood 的 Monnify 结账提供银行卡和银行转账；Monnify 在 Moniepoint 代理点的现金支付不在其支付方式之列。"
 }

@@ -25,7 +25,7 @@ product:
   logo: { src: /assets/images/virtuemart/virtuemart-logo.png, width: 300, height: 120 }
   checkout_image: /assets/images/virtuemart/virtuemart-checkout.png
   ecosystem: Joomla                        # named in the default install steps
-  install_path: 'Extensions → Manage → Install'
+  install_path: 'System → Install → Extensions'
   marketplace_url: https://extensions.joomla.org/extension/e-commerce/payment-gateway/paymenthood-payment-gateway-for-virtuemart/
   marketplace_name: Joomla Extensions Directory
 

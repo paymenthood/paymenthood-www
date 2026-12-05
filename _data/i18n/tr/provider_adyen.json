@@ -21,7 +21,5 @@
   "faqs.2.q": "Adyen'in yerel acquiring'i bana gerçekte ne kazandırır?",
   "faqs.2.a": "Adyen sınır ötesi yönlendirme yerine yerel acquiring yaptığında, işlem kartı çıkaran bankaya yurt içi işlem gibi görünür. Bu genellikle o pazarda daha yüksek provizyon onay oranı ve daha düşük kart şeması ücretleri demektir; birden fazla pazarda faaliyet gösteren büyük üye işyerlerinin Adyen'i seçmesinin ana nedeni de budur.",
   "faqs.3.q": "Bazı pazarlar için Adyen'i, diğerlerinde başka bir sağlayıcıyı kullanabilir miyim?",
-  "faqs.3.a": "Evet, para birimine göre. PaymentHood'daki her ödeme profili tek bir para birimi alır; böylece Adyen onu eklediğiniz para birimlerini, başka bir sağlayıcı da geri kalanını alabilir. Bu, ödeme sayfanızda değil konsolda yapılandırılır.",
-  "faqs.4.q": "PaymentHood, Adyen ücretlerinin üzerine ek ücret alıyor mu?",
-  "faqs.4.a": "Hayır. PaymentHood, Adyen ücretlerinin üzerine hiçbir şey eklemez: yüzde yok, işlem başına pay yok ve bunun değiştiği bir hacim eşiği de yok. Adyen kendi işlem komisyonlarını size doğrudan faturalandırır ve bu ilişki sizde kalır. PaymentHood'un tek ücretli planı aylık [premium_price] olan Premium'dur; white-label ödeme sayfası markalaması ekler, işlem maliyetinize ise hiçbir şey eklemez. Bkz. <a href=\"/pricing/\">PaymentHood fiyatlandırması</a>."
+  "faqs.3.a": "Evet, para birimine göre. PaymentHood'daki her ödeme profili tek bir para birimi alır; böylece Adyen onu eklediğiniz para birimlerini, başka bir sağlayıcı da geri kalanını alabilir. Bu, ödeme sayfanızda değil konsolda yapılandırılır."
 }

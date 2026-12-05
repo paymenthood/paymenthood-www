@@ -74,8 +74,6 @@
   "faqs.5.a": "沙箱。它是一个独立的应用，拥有专属的 App ID、API 密钥和服务商配置，且不涉及真实资金变动。未送达的沙箱 Webhook 会在 15 分钟后停止重试，而正式应用的 Webhook 则会持续重试 10 天。测试通过后，使用正式应用的凭据重复上述步骤即可。",
   "faqs.6.q": "我可以在 Wix、Framer、Webflow 或 Squarespace 上使用吗？",
   "faqs.6.a": "无法通过提示词实现。这些产品托管您的网站，几乎不提供运行您自己服务端代码的地方，而这项集成需要这一点。如果您的商店运行在 WooCommerce、WHMCS、VirtueMart、Phoca Cart 或 J2Commerce 上，<a href=\"/integrations/\">免费插件</a>无需任何代码即可完成同样的工作。",
-  "faqs.7.q": "PaymentHood 会为此额外收费吗？",
-  "faqs.7.a": "不会。PaymentHood 不在您的支付服务商收费之外加收任何费用：没有百分比抽成，也没有按笔分成。您的服务商直接向您收费。请参阅 <a href=\"/pricing/\">PaymentHood 定价</a>。",
   "steps.1": "在 PaymentHood 控制台中创建一个沙箱应用，并添加一个支付服务商配置。复制其 App ID 和 API 密钥。",
   "steps.2": "在控制台的 Shops 页面上，该商店的 New signing secret 按钮会显示其 whsec_ 密钥，且只显示一次：请复制。应用部署后，使用 Events 按钮将应用的 Webhook URL 设为该商店的事件地址。",
   "steps.3": "在下方选择您的工具，复制其提示词，并粘贴到您用于销售的项目中。",

@@ -22,7 +22,5 @@
   "faqs.2.q": "OPay offre un checkout ospitato?",
   "faqs.2.a": "Sì: Express Checkout è un flusso ospitato, e ci sono API server-to-server se vuoi controllare tu l'esperienza. Con PaymentHood ottieni il flusso ospitato senza integrarlo direttamente.",
   "faqs.3.q": "Perché il bonifico bancario conta così tanto in Nigeria?",
-  "faqs.3.a": "La diffusione delle carte è inferiore all'uso dei bonifici, e i rifiuti delle carte sono frequenti. Un checkout che offre un numero di conto virtuale monouso (il cliente trasferisce da qualsiasi app bancaria e il pagamento si conferma in pochi secondi) converte sensibilmente meglio di uno che offre solo carte. È il metodo locale più importante da attivare.",
-  "faqs.4.q": "PaymentHood applica costi aggiuntivi oltre a quelli di OPay?",
-  "faqs.4.a": "No. PaymentHood non aggiunge nulla a quanto addebita OPay: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. OPay ti fattura direttamente le proprie commissioni di elaborazione, e quel rapporto resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il checkout white-label con il tuo marchio e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\">i prezzi di PaymentHood</a>."
+  "faqs.3.a": "La diffusione delle carte è inferiore all'uso dei bonifici, e i rifiuti delle carte sono frequenti. Un checkout che offre un numero di conto virtuale monouso (il cliente trasferisce da qualsiasi app bancaria e il pagamento si conferma in pochi secondi) converte sensibilmente meglio di uno che offre solo carte. È il metodo locale più importante da attivare."
 }

@@ -17,7 +17,5 @@
   "faqs.2.q": "Quante criptovalute accetta BitPay?",
   "faqs.2.a": "Un'ampia gamma al checkout, comprese le principali stablecoin. Nota la distinzione: le valute con cui un acquirente può pagare sono un elenco molto più lungo di quelle in cui puoi ricevere il regolamento, ed entrambi gli elenchi cambiano, quindi la fonte di cui fidarti è la documentazione di BitPay.",
   "faqs.3.q": "Sono esposto alle oscillazioni di prezzo delle criptovalute?",
-  "faqs.3.a": "Solo se scegli di esserlo. Questi gateway quotano la fattura nella valuta dei tuoi prezzi e bloccano il tasso per una breve finestra, poi ti regolano in valuta fiat o in criptovalute a seconda della tua impostazione. Il regolamento in fiat elimina l'esposizione; quello in criptovalute la mantiene. Decidilo prima di attivarlo.",
-  "faqs.4.q": "PaymentHood applica costi aggiuntivi oltre a quelli di BitPay?",
-  "faqs.4.a": "No. PaymentHood non aggiunge nulla a quanto addebita BitPay: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. BitPay ti fattura direttamente le proprie commissioni di elaborazione, e quel rapporto resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il checkout white-label con il tuo marchio e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\">i prezzi di PaymentHood</a>."
+  "faqs.3.a": "Solo se scegli di esserlo. Questi gateway quotano la fattura nella valuta dei tuoi prezzi e bloccano il tasso per una breve finestra, poi ti regolano in valuta fiat o in criptovalute a seconda della tua impostazione. Il regolamento in fiat elimina l'esposizione; quello in criptovalute la mantiene. Decidilo prima di attivarlo."
 }

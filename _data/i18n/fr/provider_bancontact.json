@@ -18,7 +18,5 @@
   "faqs.3.q": "Puis-je autoriser maintenant et capturer plus tard ?",
   "faqs.3.a": "Non. Bancontact via PPRO est une vente par redirection, réalisée en une seule étape plutôt qu'avec une autorisation et une capture séparées. Les remboursements sont pris en charge, par le même réseau, jusqu'à un an après le paiement.",
   "faqs.4.q": "Comment PaymentHood confirme-t-il le paiement ?",
-  "faqs.4.a": "En relisant la transaction auprès de PPRO plutôt qu'en se fiant à un rappel entrant. PPRO envoie les notifications de paiement de chaque transaction à l'adresse PaymentHood propre à votre profil de paiement, et une notification indique seulement à PaymentHood quel paiement lire : sa signature n'est pas vérifiée, c'est donc la vérification côté serveur qui libère la commande.",
-  "faqs.5.q": "PaymentHood facture-t-il un supplément en plus de Bancontact ?",
-  "faqs.5.a": "Non. PaymentHood n'ajoute rien à votre coût de traitement : aucun pourcentage, aucune commission par transaction, et aucun seuil de volume à partir duquel cela change. La seule offre payante de PaymentHood est Premium, à [premium_price] par mois, qui ajoute une page de paiement en marque blanche et rien à votre coût de transaction. Consultez les <a href=\"/pricing/\" class=\"txt-blue-100\">tarifs de PaymentHood</a>."
+  "faqs.4.a": "En relisant la transaction auprès de PPRO plutôt qu'en se fiant à un rappel entrant. PPRO envoie les notifications de paiement de chaque transaction à l'adresse PaymentHood propre à votre profil de paiement, et une notification indique seulement à PaymentHood quel paiement lire : sa signature n'est pas vérifiée, c'est donc la vérification côté serveur qui libère la commande."
 }

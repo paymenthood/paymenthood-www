@@ -21,7 +21,5 @@
   "faqs.2.q": "Cosa mi dà davvero l'acquiring locale di Adyen?",
   "faqs.2.a": "Quando Adyen fa acquiring locale anziché instradare il pagamento all'estero, la transazione appare nazionale alla banca emittente. Di solito questo significa un tasso di autorizzazione più alto e commissioni di circuito più basse in quel mercato: è il motivo principale per cui la scelgono i grandi esercenti presenti su più mercati.",
   "faqs.3.q": "Posso usare Adyen per alcuni mercati e un altro provider altrove?",
-  "faqs.3.a": "Sì, per valuta. In PaymentHood ogni profilo di pagamento accetta una sola valuta, quindi Adyen può accettare le valute per cui lo aggiungi mentre un altro provider accetta le altre, e lo configuri nella dashboard anziché nel checkout.",
-  "faqs.4.q": "PaymentHood applica costi aggiuntivi oltre a quelli di Adyen?",
-  "faqs.4.a": "No. PaymentHood non aggiunge nulla a quanto addebita Adyen: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. Adyen ti fattura direttamente le proprie commissioni di elaborazione, e quel rapporto resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il checkout white-label con il tuo marchio e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\">i prezzi di PaymentHood</a>."
+  "faqs.3.a": "Sì, per valuta. In PaymentHood ogni profilo di pagamento accetta una sola valuta, quindi Adyen può accettare le valute per cui lo aggiungi mentre un altro provider accetta le altre, e lo configuri nella dashboard anziché nel checkout."
 }

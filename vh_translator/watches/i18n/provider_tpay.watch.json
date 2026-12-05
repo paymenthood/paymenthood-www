@@ -28,8 +28,6 @@
     "faqs.4.q": "How does PaymentHood know a Tpay payment is paid?",
     "faqs.4.a": "By asking Tpay. PaymentHood gives Tpay no notification address and takes no Tpay notice: it reads the transaction from Tpay's API when the payer comes back, and on its own scheduled checks after that, so a payer who closes the page before coming back is still found. The order is marked paid once Tpay reports the payment accepted.",
     "faqs.5.q": "Can I refund a Tpay payment from PaymentHood?",
-    "faqs.5.a": "Yes. A refund started in PaymentHood returns what is left of the payment, all of it unless part was already refunded in your Tpay panel, and PaymentHood follows it until Tpay reports it done. A refund made in Tpay's panel, in full or in part, is read back too.",
-    "faqs.6.q": "Does PaymentHood charge extra on top of Tpay?",
-    "faqs.6.a": "No. PaymentHood adds nothing to what Tpay charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Tpay bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+    "faqs.5.a": "Yes. A refund started in PaymentHood returns what is left of the payment, all of it unless part was already refunded in your Tpay panel, and PaymentHood follows it until Tpay reports it done. A refund made in Tpay's panel, in full or in part, is read back too."
   }
 }

@@ -26,7 +26,5 @@
   "faqs.3.q": "Em quais moedas posso cobrar?",
   "faqs.3.a": "O PaymentHood aceita pagamentos do Pesapal em KES e USD. O próprio Pesapal também suporta UGX, TZS, RWF, ZMW, EUR e GBP, que o PaymentHood não oferece por ele.",
   "faqs.4.q": "Preciso de uma integração separada para cada país da África Oriental?",
-  "faqs.4.a": "Não. Uma conta Pesapal em uma integração do PaymentHood cobre os mercados para os quais sua conta foi aprovada, cobrando em KES ou USD. Se depois você adicionar um segundo provedor para um país que o Pesapal não alcança, isso é uma mudança no painel, não a construção de um novo checkout.",
-  "faqs.5.q": "O PaymentHood fica com uma parte das transações do Pesapal?",
-  "faqs.5.a": "Não. O PaymentHood não acrescenta nada ao que o Pesapal cobra: nenhum percentual, nenhuma parcela por transação e nenhum volume a partir do qual isso mude. O Pesapal cobra de você diretamente as próprias taxas de processamento, e esse relacionamento continua sendo seu. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que adiciona a marca do checkout white-label e nada ao custo das suas transações. Veja <a href=\"/pricing/\" class=\"txt-blue-100\">os preços do PaymentHood</a>."
+  "faqs.4.a": "Não. Uma conta Pesapal em uma integração do PaymentHood cobre os mercados para os quais sua conta foi aprovada, cobrando em KES ou USD. Se depois você adicionar um segundo provedor para um país que o Pesapal não alcança, isso é uma mudança no painel, não a construção de um novo checkout."
 }

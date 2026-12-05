@@ -18,7 +18,5 @@
   "faqs.3.q": "我可以先授权、稍后再请款吗？",
   "faqs.3.a": "不可以。通过 PPRO 的 Bizum 是跳转式销售，一步完成，而非分别授权和请款。支持退款，可在付款后一年内通过同一支付体系退回。",
   "faqs.4.q": "PaymentHood 如何得知付款成功？",
-  "faqs.4.a": "通过在 PPRO 重新读取该笔扣款，而不是信任传入的回调。PPRO 将每笔扣款的支付通知发送到您支付配置专属的 PaymentHood 地址，而支付通知只告诉 PaymentHood 该读取哪笔付款：其签名不会被校验，因此放行订单依靠的是服务器端的核验。",
-  "faqs.5.q": "PaymentHood 会在 Bizum 的费用之外额外收费吗？",
-  "faqs.5.a": "不会。PaymentHood 不会增加您的支付处理成本：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>。"
+  "faqs.4.a": "通过在 PPRO 重新读取该笔扣款，而不是信任传入的回调。PPRO 将每笔扣款的支付通知发送到您支付配置专属的 PaymentHood 地址，而支付通知只告诉 PaymentHood 该读取哪笔付款：其签名不会被校验，因此放行订单依靠的是服务器端的核验。"
 }

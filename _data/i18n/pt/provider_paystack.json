@@ -25,10 +25,8 @@
   "faqs.1.a": "A Paystack suporta comerciantes registados na Nigéria, no Gana, na África do Sul, no Quénia e na Costa do Marfim. Abre a conta Paystack por conta própria no seu país de registo e depois liga-a ao PaymentHood — o PaymentHood não revende nem se coloca no fluxo de fundos. O PaymentHood não cobra em franco CFA da África Ocidental (XOF), a moeda da Costa do Marfim.",
   "faqs.2.q": "Que moedas suporta a Paystack?",
   "faqs.2.a": "Naira nigeriana (NGN), cedi ganês (GHS), rand sul-africano (ZAR), xelim queniano (KES) e dólar americano (USD). As moedas em que pode efetivamente cobrar dependem do país em que a sua conta Paystack está registada.",
-  "faqs.3.q": "O PaymentHood cobra algo além das taxas da Paystack?",
-  "faqs.3.a": "Não. O PaymentHood não acrescenta nada ao que a Paystack cobra: nenhuma percentagem, nenhuma comissão por transação e nenhum limiar de volume a partir do qual isso mude. A Paystack fatura-lhe diretamente as suas próprias taxas de processamento, e essa relação continua a ser sua. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que acrescenta a marca white-label ao checkout e nada ao custo das suas transações. Consulte <a href=\"/pricing/\" class=\"txt-blue-100\">os preços do PaymentHood</a> e a <a href=\"https://paystack.com/pricing\" target=\"_blank\" rel=\"noopener\">página de preços da Paystack<span class=\"visually-hidden\"> (abre num novo separador)</span></a>.",
-  "faqs.4.q": "Como são protegidos os webhooks da Paystack?",
-  "faqs.4.a": "A Paystack assina cada webhook com um digest HMAC SHA512 no cabeçalho <em>x-paystack-signature</em>. O PaymentHood verifica essa assinatura e consulta de novo, de forma independente, a API da Paystack para confirmar a transação antes de marcar uma encomenda como paga, pelo que um webhook falsificado ou reenviado não consegue concluir uma encomenda.",
-  "faqs.5.q": "Posso mudar mais tarde da Paystack para outro fornecedor?",
-  "faqs.5.a": "Sim. A sua loja comunica com o PaymentHood, não com a Paystack, por isso mudar de fornecedor é uma alteração no painel do PaymentHood. Sem atualização do plugin, sem alterações ao código e sem uma segunda integração de checkout."
+  "faqs.3.q": "Como são protegidos os webhooks da Paystack?",
+  "faqs.3.a": "A Paystack assina cada webhook com um digest HMAC SHA512 no cabeçalho <em>x-paystack-signature</em>. O PaymentHood verifica essa assinatura e consulta de novo, de forma independente, a API da Paystack para confirmar a transação antes de marcar uma encomenda como paga, pelo que um webhook falsificado ou reenviado não consegue concluir uma encomenda.",
+  "faqs.4.q": "Posso mudar mais tarde da Paystack para outro fornecedor?",
+  "faqs.4.a": "Sim. A sua loja comunica com o PaymentHood, não com a Paystack, por isso mudar de fornecedor é uma alteração no painel do PaymentHood. Sem atualização do plugin, sem alterações ao código e sem uma segunda integração de checkout."
 }

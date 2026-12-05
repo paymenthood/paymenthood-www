@@ -16,7 +16,5 @@
   "faqs.3.q": "Stitch 支持周期性付款吗？",
   "faqs.3.a": "Stitch 提供用于周期性收款的 DebiCheck 认证借记指令，但 PaymentHood 的 Stitch 连接不使用它。它接受一次性银行付款：每一笔付款，包括续费账单，都由客户在 Stitch 的页面上支付。",
   "faqs.4.q": "Stitch 支持哪些币种？",
-  "faqs.4.a": "南非兰特（ZAR）。对于跨境币种，请在 PaymentHood 控制台中添加第二家支付服务商并按币种路由；您的结账集成无需改动。",
-  "faqs.5.q": "PaymentHood 会在 Stitch 的费用之外收费吗？",
-  "faqs.5.a": "不会。PaymentHood 不会在 Stitch 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Stitch 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>。"
+  "faqs.4.a": "南非兰特（ZAR）。对于跨境币种，请在 PaymentHood 控制台中添加第二家支付服务商并按币种路由；您的结账集成无需改动。"
 }

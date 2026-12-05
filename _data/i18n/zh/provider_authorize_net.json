@@ -20,7 +20,5 @@
   "faqs.2.q": "为什么选择支付网关而非一体化支付服务商？",
   "faqs.2.a": "因为您已经拥有条件满意的收单服务，或者您的银行有此要求。保留收单机构、只更换支付网关，比迁移整个支付合作关系的改动要小得多。",
   "faqs.3.q": "它支持订阅吗？",
-  "faqs.3.a": "支持。付款人在 Authorize.net 自己的页面上保存银行卡，存入您账户下的客户档案，此后每次续费时 PaymentHood 都会从该银行卡扣款，无需付款人进行任何操作。不使用 Authorize.net 的 Automated Recurring Billing。",
-  "faqs.4.q": "PaymentHood 会在 Authorize.net 的费用之外额外收费吗？",
-  "faqs.4.a": "不会。PaymentHood 不会在 Authorize.net 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Authorize.net 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+  "faqs.3.a": "支持。付款人在 Authorize.net 自己的页面上保存银行卡，存入您账户下的客户档案，此后每次续费时 PaymentHood 都会从该银行卡扣款，无需付款人进行任何操作。不使用 Authorize.net 的 Automated Recurring Billing。"
 }

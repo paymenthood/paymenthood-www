@@ -2,7 +2,7 @@
   "meta_title": "SeerBit Payment Gateway Integration",
   "meta_description": "Accept SeerBit payments through one PaymentHood integration — Africa. Free plugins, no PaymentHood transaction fee.",
   "region": "Africa",
-  "summary": "SeerBit is a pan-African payment gateway covering West, East and Southern Africa, with local acquiring in several markets. It accepts cards, USSD, bank transfer and direct debit through one integration, which suits merchants selling across more than one African country from a single storefront.",
+  "summary": "SeerBit is a pan-African payment gateway covering West, East and Southern Africa, with local acquiring in several markets. It accepts cards, USSD, bank transfer and direct debit through one integration. Through PaymentHood, a SeerBit payment is in Nigerian naira (NGN).",
   "countries.1": "Nigeria",
   "countries.2": "Ghana",
   "countries.3": "Kenya",
@@ -18,14 +18,12 @@
   "methods.3.label": "Bank transfer",
   "methods.3.detail": "Transfer confirmed against the order",
   "integration.auth": "Public and secret keys exchanged for a bearer token, held server-side in PaymentHood",
-  "integration.webhook": "Received on a PaymentHood URL that carries a secret key. PaymentHood checks no signature on it and refuses an encrypted one that does not decrypt with the secret key; the payload only identifies the payment and is never trusted for its status",
+  "integration.webhook": "None. SeerBit is given no notification address, so no notice reaches PaymentHood; it reads each payment from SeerBit's API when the shopper returns and on its own scheduled checks",
   "integration.verification": "Server-side transaction query against the SeerBit API before fulfilment",
   "faqs.1.q": "Which African markets does SeerBit cover?",
-  "faqs.1.a": "Nigeria, Ghana, Kenya, Uganda, Benin, Senegal, Côte d'Ivoire and South Africa. The Francophone West African coverage is less common among Nigerian-origin gateways and is a genuine reason to pick it.",
+  "faqs.1.a": "Nigeria, Ghana, Kenya, Uganda, Benin, Senegal, Côte d'Ivoire and South Africa. Through PaymentHood, though, a SeerBit payment is in Nigerian naira (NGN) only.",
   "faqs.2.q": "SeerBit or a single-country provider?",
-  "faqs.2.a": "If you sell into one market, a local specialist usually offers deeper method coverage there. SeerBit earns its place when you sell into several African countries and want one contract instead of five.",
+  "faqs.2.a": "If you sell into one market, a local specialist usually offers deeper method coverage there. SeerBit's case is selling into several African countries on one contract, but through PaymentHood it takes naira (NGN) payments only.",
   "faqs.3.q": "Does it support recurring billing?",
-  "faqs.3.a": "SeerBit offers direct debit for authorised recurring collection, but PaymentHood's SeerBit connection does not use it. It takes one-time payments: every payment, a renewal invoice included, is paid by the customer on SeerBit's page.",
-  "faqs.4.q": "Does PaymentHood charge extra on top of SeerBit?",
-  "faqs.4.a": "No. PaymentHood adds nothing to what SeerBit charges: no percentage, no per-transaction cut, and no volume threshold where that changes. SeerBit bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.3.a": "SeerBit offers direct debit for authorised recurring collection, but PaymentHood's SeerBit connection does not use it. It takes one-time payments: every payment, a renewal invoice included, is paid by the customer on SeerBit's page."
 }

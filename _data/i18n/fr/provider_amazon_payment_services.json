@@ -26,7 +26,5 @@
   "faqs.4.q": "Dans quelle devise puis-je facturer ?",
   "faqs.4.a": "Le dirham des Émirats (AED), le riyal saoudien (SAR), le riyal qatari (QAR) et le dollar américain (USD). Les devises des autres marchés d'Amazon Payment Services, comme le dinar koweïtien, ne sont pas proposées via cette connexion.",
   "faqs.5.q": "Puis-je rembourser un paiement Amazon Payment Services depuis PaymentHood ?",
-  "faqs.5.a": "Non. PaymentHood n'envoie aucun remboursement à Amazon Payment Services : un remboursement se fait dans votre back-office Amazon Payment Services. Sa notification d'un remboursement total marque le paiement comme remboursé dans PaymentHood ; un remboursement partiel n'y change rien.",
-  "faqs.6.q": "PaymentHood facture-t-il un supplément en plus d'Amazon Payment Services ?",
-  "faqs.6.a": "Non. PaymentHood n'ajoute rien à ce que facture Amazon Payment Services : aucun pourcentage, aucune commission par transaction, et aucun seuil de volume à partir duquel cela change. Amazon Payment Services vous facture directement ses propres frais de traitement, et vous conservez cette relation. La seule offre payante de PaymentHood est Premium, à [premium_price] par mois, qui ajoute une page de paiement en marque blanche et rien à votre coût de transaction. Consultez les <a href=\"/pricing/\">tarifs de PaymentHood</a>."
+  "faqs.5.a": "Non. PaymentHood n'envoie aucun remboursement à Amazon Payment Services : un remboursement se fait dans votre back-office Amazon Payment Services. Sa notification d'un remboursement total marque le paiement comme remboursé dans PaymentHood ; un remboursement partiel n'y change rien."
 }

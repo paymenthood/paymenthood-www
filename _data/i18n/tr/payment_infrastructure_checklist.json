@@ -98,9 +98,7 @@
   "faqs.5.a": "Idempotency anahtarını siparişten değil, istekten türetmek. Doğru görünür, sorunsuz senaryoya göre yazılmış her testi geçer ve hiçbir şeyi korumaz; çünkü yeniden deneme yeni bir istektir ve yeni bir anahtar alır. Anahtar ödeme denemesini tanımlamalı ve zaten sakladığınız verilerden yeniden üretilebilmelidir.",
   "faqs.6.q": "Bu ne kadar sürer?",
   "faqs.6.a": "Listeyi mevcut bir entegrasyon üzerinde gözden geçirmek genellikle bir öğleden sonra sürer ve çoğu ekip iki üç gerçek eksik bulur. Eksik maddeleri geliştirmek daha uzun süren kısımdır; ilk olaydan sonra değil, canlıya geçmeden önce kontrol etmenin gerekçesi de budur.",
-  "faqs.7.q": "Bu listeyi gözden geçirmek ne kadar sürmeli?",
-  "faqs.7.a": "İlerlerken hiçbir şeyi düzeltme isteğine direnirseniz tek bir tur bir öğleden sonra sürer. Her maddeyi evet, hayır veya henüz ilgili değil olarak işaretleyin ve ancak ondan sonra neye müdahale edeceğinize karar verin. Önemli olan, teyit ve hata bölümlerindeki “hayır” cevapları listesidir; bu liste neredeyse her zaman kısadır ve neredeyse her zaman o hafta yapmaya değer bir şey içerir.",
-  "faqs.8.q": "Hangi maddeler gerçekten bekleyemez?",
-  "faqs.8.a": "Üç madde. Ödemeleri bir tarayıcı yönlendirmesine güvenmek yerine sunucu tarafında teyit edin, her webhook imzasını doğrulayın ve siparişten ve denemeden türetilmiş bir idempotency anahtarı gönderin. Bunların her birini atlamak hangi ölçekte olursa olsun yanlıştır ve hâlâ tek bir kod yolu varken üçü de ucuzdur. Geri kalan her şeyin önem kazandığı bir aşama vardır.",
+  "faqs.7.q": "Hangi maddeler gerçekten bekleyemez?",
+  "faqs.7.a": "Üç madde. Ödemeleri bir tarayıcı yönlendirmesine güvenmek yerine sunucu tarafında teyit edin, her webhook imzasını doğrulayın ve siparişten ve denemeden türetilmiş bir idempotency anahtarı gönderin. Bunların her birini atlamak hangi ölçekte olursa olsun yanlıştır ve hâlâ tek bir kod yolu varken üçü de ucuzdur. Geri kalan her şeyin önem kazandığı bir aşama vardır.",
   "faq_eyebrow": "Kontrol Listesi SSS"
 }

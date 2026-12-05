@@ -9,14 +9,12 @@
   "methods.2.label": "Cards",
   "methods.2.detail": "Verve, Mastercard and Visa with 3-D Secure",
   "integration.auth": "API key and secret key exchanged for a bearer token, plus the contract code each payment is made under, held server-side in PaymentHood",
-  "integration.webhook": "Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status",
+  "integration.webhook": "None. Monnify is given no notification address, so no notice reaches PaymentHood; it reads each transaction from Monnify's API when the shopper returns and on its own scheduled checks",
   "integration.verification": "Server-side transaction status re-check against the Monnify API before fulfilment",
   "faqs.1.q": "How does the virtual account flow work?",
   "faqs.1.a": "Monnify generates a dedicated account number for that specific transaction. The customer transfers the exact amount from any Nigerian bank app or USSD code, and the payment is matched and confirmed automatically. The account is short-lived — around 40 minutes — so an abandoned checkout does not leave a payable account lying around.",
   "faqs.2.q": "What happens if the customer pays after the account expires?",
-  "faqs.2.a": "PaymentHood takes the outcome from Monnify's API. If Monnify reports a payment paid after PaymentHood closed it as expired, the payment is kept and held for your review until a person on your team releases it. A transfer short of the amount is held the same way, and one above it counts as paid.",
+  "faqs.2.a": "PaymentHood takes the outcome from Monnify's API. If Monnify reports a payment paid after PaymentHood closed it as expired, the payment is kept and held for your review until a person on your team releases it. A transfer short of the amount or above it is held the same way.",
   "faqs.3.q": "Can customers pay in cash?",
-  "faqs.3.a": "PaymentHood's Monnify checkout offers card and bank transfer; Monnify's cash payment at Moniepoint agent locations is not one of its methods.",
-  "faqs.4.q": "Does PaymentHood charge extra on top of Monnify?",
-  "faqs.4.a": "No. PaymentHood adds nothing to what Monnify charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Monnify bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.3.a": "PaymentHood's Monnify checkout offers card and bank transfer; Monnify's cash payment at Moniepoint agent locations is not one of its methods."
 }

@@ -21,7 +21,5 @@
   "faqs.3.q": "¿Gestiona CCBill suscripciones y pagos recurrentes?",
   "faqs.3.a": "Sí: la facturación recurrente es el eje de la plataforma, no un complemento. CCBill genera eventos distintos para las renovaciones correctas y fallidas, las cancelaciones, los vencimientos y los cambios de fecha de facturación, así que se ve todo el ciclo de vida de una suscripción y no solo la primera venta.",
   "faqs.4.q": "¿Cómo consigo CCBill a través de PaymentHood?",
-  "faqs.4.a": "Solicítalo: PaymentHood conecta CCBill bajo solicitud. <a href=\"/contact-us/?provider=ccbill\">Solicita CCBill</a> en nuestro formulario de contacto, que ya indica CCBill por ti, y dinos en qué plataforma funciona tu tienda.",
-  "faqs.5.q": "¿PaymentHood cobra algo adicional sobre las comisiones de CCBill?",
-  "faqs.5.a": "No. PaymentHood no añade nada a lo que cobra CCBill: ni porcentaje, ni comisión por transacción, ni umbral de volumen a partir del cual eso cambie. CCBill te factura directamente sus propias comisiones de procesamiento, y esa relación sigue siendo tuya. El único plan de pago de PaymentHood es Premium, a [premium_price] al mes, que añade la marca blanca a la página de pago y nada a tu coste por transacción. Consulta los <a href=\"/pricing/\" class=\"txt-blue-100\">precios de PaymentHood</a> y la <a href=\"https://ccbill.com/pricing\" target=\"_blank\" rel=\"noopener\">página de precios de CCBill<span class=\"visually-hidden\"> (se abre en una pestaña nueva)</span></a>."
+  "faqs.4.a": "Solicítalo: PaymentHood conecta CCBill bajo solicitud. <a href=\"/contact-us/?provider=ccbill\">Solicita CCBill</a> en nuestro formulario de contacto, que ya indica CCBill por ti, y dinos en qué plataforma funciona tu tienda."
 }

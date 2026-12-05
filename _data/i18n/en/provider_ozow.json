@@ -18,7 +18,5 @@
   "faqs.3.q": "Should I offer Ozow instead of cards, or as well?",
   "faqs.3.a": "As well. Pay-by-bank and cards suit different customers, and offering both measurably reduces abandoned checkouts. Running both behind PaymentHood means one integration rather than two, and you can add or remove either without a code change.",
   "faqs.4.q": "What happens if Ozow is unavailable?",
-  "faqs.4.a": "PaymentHood does not move a payment to another provider on its own. Each provider you run is its own option at checkout, so if you also run another South African provider, the customer can choose it instead. Adding or removing a provider is a dashboard change — your storefront code is unchanged.",
-  "faqs.5.q": "Does PaymentHood charge extra on top of Ozow?",
-  "faqs.5.a": "No. PaymentHood adds nothing to what Ozow charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Ozow bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood pricing</a>."
+  "faqs.4.a": "PaymentHood does not move a payment to another provider on its own. Each provider you run is its own option at checkout, so if you also run another South African provider, the customer can choose it instead. Adding or removing a provider is a dashboard change — your storefront code is unchanged."
 }

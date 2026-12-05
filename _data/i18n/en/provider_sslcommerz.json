@@ -16,9 +16,7 @@
   "faqs.1.q": "Why do mobile wallets matter more than cards in Bangladesh?",
   "faqs.1.a": "Mobile financial services like bKash and Nagad reach far more consumers than credit cards do. A Bangladeshi checkout built around cards will convert poorly; one built around MFS will not.",
   "faqs.2.q": "Which currencies can I charge in?",
-  "faqs.2.a": "BDT plus USD, EUR, GBP, SGD, INR and MYR, with conversion to BDT at the prevailing rate. Confirm the conversion terms with SSLCommerz — they affect what you actually receive.",
+  "faqs.2.a": "BDT plus USD, EUR, GBP, AUD, SGD, INR, MYR, SAR, THB and QAR, with conversion to BDT at the prevailing rate. Confirm the conversion terms with SSLCommerz — they affect what you actually receive.",
   "faqs.3.q": "What integration options are there?",
-  "faqs.3.a": "Hosted payment pages, an embedded checkout, or the full REST API. Behind PaymentHood you get the hosted flow without integrating any of them yourself.",
-  "faqs.4.q": "Does PaymentHood charge extra on top of SSLCommerz?",
-  "faqs.4.a": "No. PaymentHood adds nothing to what SSLCommerz charges: no percentage, no per-transaction cut, and no volume threshold where that changes. SSLCommerz bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.3.a": "Hosted payment pages, an embedded checkout, or the full REST API. Behind PaymentHood you get the hosted flow without integrating any of them yourself."
 }

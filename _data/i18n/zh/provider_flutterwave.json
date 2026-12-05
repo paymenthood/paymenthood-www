@@ -31,7 +31,5 @@
   "faqs.4.q": "PaymentHood 如何确认 Flutterwave 付款？",
   "faqs.4.a": "它从不仅凭一个 Webhook 就将订单标记为已支付。Webhook 发送到一个带有密钥的 PaymentHood URL，其内容仅用于找到对应的付款。随后，PaymentHood 通过交易参考号在 Flutterwave 的 API 上查询该笔扣款，只有在 Flutterwave 报告扣款成功时才放行订单。",
   "faqs.5.q": "我可以在 PaymentHood 中对 Flutterwave 付款进行退款吗？",
-  "faqs.5.a": "可以。在 PaymentHood 中发起的退款会退还该笔扣款的剩余金额，除非已部分退款，否则即为全额，PaymentHood 会持续跟踪，直到 Flutterwave 报告退款完成。在 Flutterwave 控制面板中进行的全额或部分退款，也会被同步读取回来。",
-  "faqs.6.q": "PaymentHood 会在 Flutterwave 的费用之外额外收费吗？",
-  "faqs.6.a": "不会。PaymentHood 不会在 Flutterwave 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Flutterwave 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>和<a href=\"https://flutterwave.com/ng/pricing\" target=\"_blank\" rel=\"noopener\">Flutterwave 定价页面<span class=\"visually-hidden\">（在新标签页中打开）</span></a>。"
+  "faqs.5.a": "可以。在 PaymentHood 中发起的退款会退还该笔扣款的剩余金额，除非已部分退款，否则即为全额，PaymentHood 会持续跟踪，直到 Flutterwave 报告退款完成。在 Flutterwave 控制面板中进行的全额或部分退款，也会被同步读取回来。"
 }

@@ -16,7 +16,5 @@
   "faqs.2.q": "O que acontece se o cliente pagar depois de a conta expirar?",
   "faqs.2.a": "O PaymentHood obtém o resultado a partir da API do Monnify. Se o Monnify indicar um pagamento como pago depois de o PaymentHood o ter fechado como expirado, o pagamento é mantido e fica retido para a sua revisão até que uma pessoa da sua equipa o liberte. Uma transferência abaixo do montante fica retida da mesma forma, e uma acima dele conta como paga.",
   "faqs.3.q": "Os clientes podem pagar em numerário?",
-  "faqs.3.a": "O checkout Monnify do PaymentHood oferece cartão e transferência bancária; o pagamento em numerário do Monnify nos agentes Moniepoint não é um dos seus métodos.",
-  "faqs.4.q": "O PaymentHood cobra algo além das taxas do Monnify?",
-  "faqs.4.a": "Não. O PaymentHood não acrescenta nada ao que o Monnify cobra: nenhuma percentagem, nenhuma comissão por transação e nenhum limiar de volume a partir do qual isso mude. O Monnify fatura-lhe diretamente as suas próprias taxas de processamento, e essa relação continua a ser sua. O único plano pago do PaymentHood é o Premium, a [premium_price] por mês, que acrescenta a marca white-label ao checkout e nada ao custo das suas transações. Consulte <a href=\"/pricing/\">os preços do PaymentHood</a>."
+  "faqs.3.a": "O checkout Monnify do PaymentHood oferece cartão e transferência bancária; o pagamento em numerário do Monnify nos agentes Moniepoint não é um dos seus métodos."
 }

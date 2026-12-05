@@ -20,7 +20,5 @@
   "faqs.2.q": "¿Por qué elegir una pasarela en lugar de un proveedor todo en uno?",
   "faqs.2.a": "Porque ya tienes adquirencia en condiciones que te convienen, o porque tu banco lo exige. Mantener el adquirente y cambiar solo la pasarela es un cambio mucho menor que trasladar toda tu relación de pagos.",
   "faqs.3.q": "¿Admite suscripciones?",
-  "faqs.3.a": "Sí. El pagador guarda una tarjeta en la propia página de Authorize.net, en un perfil de cliente de tu cuenta, y PaymentHood cobra esa tarjeta en cada renovación sin que el pagador tenga que hacer nada. No se usa el Automated Recurring Billing de Authorize.net.",
-  "faqs.4.q": "¿Cobra PaymentHood algo extra sobre Authorize.net?",
-  "faqs.4.a": "No. PaymentHood no añade nada a lo que cobra Authorize.net: ni porcentaje, ni comisión por transacción, ni umbral de volumen a partir del cual eso cambie. Authorize.net te factura directamente sus propias comisiones de procesamiento, y esa relación sigue siendo tuya. El único plan de pago de PaymentHood es Premium, a [premium_price] al mes, que añade la marca blanca a la página de pago y nada a tu coste por transacción. Consulta los <a href=\"/pricing/\">precios de PaymentHood</a>."
+  "faqs.3.a": "Sí. El pagador guarda una tarjeta en la propia página de Authorize.net, en un perfil de cliente de tu cuenta, y PaymentHood cobra esa tarjeta en cada renovación sin que el pagador tenga que hacer nada. No se usa el Automated Recurring Billing de Authorize.net."
 }

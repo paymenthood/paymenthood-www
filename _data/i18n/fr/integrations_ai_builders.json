@@ -74,8 +74,6 @@
   "faqs.5.a": "Sandbox. C'est une application distincte avec ses propres App ID, clé API et configuration de prestataires, sans circulation d'argent réel. Les webhooks non distribués en sandbox cessent d'être réessayés après 15 minutes, tandis que ceux en mode production continuent pendant 10 jours. Une fois le test réussi, répétez les étapes avec les identifiants de votre application de production.",
   "faqs.6.q": "Puis-je l'utiliser sur Wix, Framer, Webflow ou Squarespace ?",
   "faqs.6.a": "Pas avec un prompt. Ces produits hébergent le site et ne vous laissent que peu ou pas d'endroit pour exécuter votre propre code serveur, dont cette intégration a besoin. Si votre boutique fonctionne sous WooCommerce, WHMCS, VirtueMart, Phoca Cart ou J2Commerce, les <a href=\"/integrations/\">plugins gratuits</a> font le même travail sans aucun code.",
-  "faqs.7.q": "PaymentHood facture-t-il un supplément pour cela ?",
-  "faqs.7.a": "Non. PaymentHood n'ajoute rien à ce que facture votre prestataire de paiement : aucun pourcentage ni aucune commission par transaction. Votre prestataire vous facture directement. Consultez les <a href=\"/pricing/\">tarifs de PaymentHood</a>.",
   "steps.1": "Créez une application sandbox dans la console PaymentHood et ajoutez un profil de prestataire de paiement. Copiez son App ID et sa clé API.",
   "steps.2": "Sur la page Shops de la console, le bouton New signing secret de la boutique affiche une seule fois son secret whsec_ : copiez-le. Une fois votre application déployée, saisissez son URL de webhook comme adresse d'événements de la boutique avec le bouton Events.",
   "steps.3": "Choisissez votre outil ci-dessous, copiez son prompt et collez-le dans le projet qui vend quelque chose.",

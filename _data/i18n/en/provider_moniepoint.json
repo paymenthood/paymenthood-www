@@ -9,14 +9,12 @@
   "methods.2.label": "Cards",
   "methods.2.detail": "Verve, Mastercard and Visa",
   "integration.auth": "API credentials exchanged for a bearer token, and the contract code each payment is made under, held server-side in PaymentHood",
-  "integration.webhook": "Received on a PaymentHood URL that carries a secret key; the notice's signature is not checked, so its payload only identifies the payment and is never trusted for its status",
+  "integration.webhook": "None. Moniepoint is given no notification address, so no notice reaches PaymentHood; it reads each transaction from Moniepoint's API when the shopper returns and on its own scheduled checks",
   "integration.verification": "Server-side transaction status re-check before fulfilment",
   "faqs.1.q": "How does Moniepoint relate to Monnify?",
   "faqs.1.a": "Monnify is Moniepoint's payment gateway product — the developer-facing collection API. If you are integrating online payments you are working with Monnify; Moniepoint is the wider banking and agent business around it.",
   "faqs.2.q": "What does the agent network add for an online merchant?",
   "faqs.2.a": "Cash reach: Moniepoint's agents take cash from customers without a bank app. Agent cash collection is not a method of PaymentHood's Moniepoint checkout, though, which offers card and bank transfer.",
   "faqs.3.q": "Why does bank transfer matter so much in Nigeria?",
-  "faqs.3.a": "Card penetration is lower than transfer usage, and card declines are common. A checkout offering a one-time virtual account number — the customer transfers from any bank app and the payment confirms in seconds — will convert materially better than one offering cards alone. It is the single most important local method to enable.",
-  "faqs.4.q": "Does PaymentHood charge extra on top of Moniepoint?",
-  "faqs.4.a": "No. PaymentHood adds nothing to what Moniepoint charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Moniepoint bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+  "faqs.3.a": "Card penetration is lower than transfer usage, and card declines are common. A checkout offering a one-time virtual account number — the customer transfers from any bank app and the payment confirms in seconds — will convert materially better than one offering cards alone. It is the single most important local method to enable."
 }

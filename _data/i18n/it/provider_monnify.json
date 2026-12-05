@@ -16,7 +16,5 @@
   "faqs.2.q": "Cosa succede se il cliente paga dopo la scadenza del conto?",
   "faqs.2.a": "PaymentHood prende l'esito dall'API di Monnify. Se Monnify segnala come pagato un pagamento che PaymentHood ha già chiuso come scaduto, il pagamento viene conservato e trattenuto per la tua verifica finché una persona del tuo team non lo rilascia. Un trasferimento inferiore all'importo viene trattenuto allo stesso modo, e uno superiore conta come pagato.",
   "faqs.3.q": "I clienti possono pagare in contanti?",
-  "faqs.3.a": "Il checkout Monnify di PaymentHood offre carta e bonifico bancario; il pagamento in contanti di Monnify presso i punti degli agenti Moniepoint non è tra i suoi metodi.",
-  "faqs.4.q": "PaymentHood applica costi aggiuntivi oltre a quelli di Monnify?",
-  "faqs.4.a": "No. PaymentHood non aggiunge nulla a quanto addebita Monnify: nessuna percentuale, nessuna quota per transazione e nessuna soglia di volume oltre la quale questo cambi. Monnify ti fattura direttamente le proprie commissioni di elaborazione, e quel rapporto resta tuo. L'unico piano a pagamento di PaymentHood è Premium a [premium_price] al mese, che aggiunge il checkout white-label con il tuo marchio e nulla al costo delle tue transazioni. Vedi <a href=\"/pricing/\">i prezzi di PaymentHood</a>."
+  "faqs.3.a": "Il checkout Monnify di PaymentHood offre carta e bonifico bancario; il pagamento in contanti di Monnify presso i punti degli agenti Moniepoint non è tra i suoi metodi."
 }

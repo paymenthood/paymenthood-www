@@ -428,7 +428,12 @@
             <div class="col-lg-4 col-md-6">
                 <div class="how-step">
                     <div class="how-step-num">1</div>
-                    {%- if d.billed_by %}
+                    {%- comment %} A provider whose setup is unlike the generic steps (P2Flux: no account, no key) gives its own
+                    first two steps in its strings, setup.heading_1 / text_1 / heading_2 / text_2. {%- endcomment %}
+                    {%- if d.setup.heading_1 %}
+                    <h3 class="h5">{{ d.setup.heading_1 }}</h3>
+                    <p>{{ d.setup.text_1 }}</p>
+                    {%- elsif d.billed_by %}
                     <h3 class="h5">{{ tpd.setup_heading | default: tpd_en.setup_heading | replace: '[biller]', biller }}</h3>
                     <p>{{ tpd.setup_text | default: tpd_en.setup_text | replace: '[name]', d.name | replace: '[biller]', biller }}</p>
                     {%- else %}
@@ -440,8 +445,13 @@
             <div class="col-lg-4 col-md-6">
                 <div class="how-step">
                     <div class="how-step-num">2</div>
+                    {%- if d.setup.heading_2 %}
+                    <h3 class="h5">{{ d.setup.heading_2 }}</h3>
+                    <p>{{ d.setup.text_2 }}</p>
+                    {%- else %}
                     <h3 class="h5">{{ tpd.setup_heading_3 | default: tpd_en.setup_heading_3 }}</h3>
                     <p>{{ tpd.setup_text_3 | default: tpd_en.setup_text_3 | replace: '[biller]', biller }}</p>
+                    {%- endif %}
                 </div>
             </div>
             <div class="col-lg-4 col-md-6">

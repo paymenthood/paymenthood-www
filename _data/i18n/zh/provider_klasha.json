@@ -35,7 +35,5 @@
   "faqs.7.q": "我可以在 PaymentHood 中对 Klasha 付款进行退款吗？",
   "faqs.7.a": "Klasha 未提供退款 API 文档，因此退款需在您的 Klasha 控制面板中完成，然后在 PaymentHood 中记录为手动退款。",
   "faqs.8.q": "PaymentHood 支持 Klasha 周期性付款吗？",
-  "faqs.8.a": "不支持。Klasha 在其控制面板中提供周期性支付链接，但 PaymentHood 的 Klasha 连接不使用它：每一笔付款，包括续费账单，都由客户在 Klasha 支付链接页面上支付。",
-  "faqs.9.q": "PaymentHood 会在 Klasha 的费用之外额外收费吗？",
-  "faqs.9.a": "不会。PaymentHood 不会在 Klasha 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Klasha 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\" class=\"txt-blue-100\">PaymentHood 定价</a>和<a href=\"https://www.klasha.com/pricing\" target=\"_blank\" rel=\"noopener\">Klasha 定价页面<span class=\"visually-hidden\">（在新标签页中打开）</span></a>。"
+  "faqs.8.a": "不支持。Klasha 在其控制面板中提供周期性支付链接，但 PaymentHood 的 Klasha 连接不使用它：每一笔付款，包括续费账单，都由客户在 Klasha 支付链接页面上支付。"
 }

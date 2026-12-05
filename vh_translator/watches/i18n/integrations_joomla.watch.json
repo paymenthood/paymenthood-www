@@ -60,14 +60,12 @@
     "faqs.1.a": "All three of the widely used ones: <a href=\"/integrations/virtuemart/\" class=\"txt-blue-100\">VirtueMart</a>, <a href=\"/integrations/phoca-cart/\" class=\"txt-blue-100\">Phoca Cart</a> and <a href=\"/integrations/j2commerce/\" class=\"txt-blue-100\">J2Commerce</a>. Each has its own PaymentHood plugin built for that cart's payment API, and all three connect to the same PaymentHood account. If you run more than one Joomla site on different carts, you configure your providers once and both sites use them.",
     "faqs.2.q": "Do I need a separate plugin for every payment gateway in Joomla?",
     "faqs.2.a": "Not with PaymentHood, and that is the whole point of it. The usual Joomla pattern is one third-party extension per gateway - one for PayPal, another for Stripe, another for a local provider - each with its own settings, its own update cycle and its own way of breaking. The PaymentHood plugin is a single extension that reaches every provider on your account, so adding or switching a provider happens in your PaymentHood dashboard rather than by installing another extension.",
-    "faqs.3.q": "Is the Joomla payment plugin free?",
-    "faqs.3.a": "Yes. All three Joomla plugins are free to download and use, and PaymentHood takes no percentage and no per-transaction fee. You keep your own account with each payment provider and they bill you directly for their own processing fees. The only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and changes nothing about your transaction costs. See <a href=\"/pricing/\" class=\"txt-blue-100\">pricing</a>.",
-    "faqs.4.q": "Which version of Joomla is required?",
-    "faqs.4.a": "Joomla 4.0 or newer, for all three carts. Installation is the standard Joomla route - <em>Extensions &rarr; Manage &rarr; Install</em> - so no FTP access or file editing is needed. Each plugin has its own step-by-step install guide linked from its page.",
-    "faqs.5.q": "Can I accept local payment methods as well as cards on Joomla?",
-    "faqs.5.a": "Yes. The same plugin reaches card processors, regional providers and crypto gateways, so a Joomla store can offer cards alongside the local rails its customers actually use - bank transfer schemes in Europe, mobile-money and bank-API providers across Africa, and others by market. Which ones are available depends on your country; the <a href=\"/providers/\" class=\"txt-blue-100\">provider directory</a> lists them all.",
-    "faqs.6.q": "Do I need a developer to set this up?",
-    "faqs.6.a": "No. Installing the plugin is a normal Joomla extension install, and connecting it to your PaymentHood account is a matter of pasting API credentials into the plugin settings. There is no code to write in your template or your cart, and adding a provider later does not touch your site at all.",
+    "faqs.3.q": "Which version of Joomla is required?",
+    "faqs.3.a": "Joomla 4.0 or newer, for all three carts. Installation is the standard Joomla route - <em>Extensions &rarr; Manage &rarr; Install</em> - so no FTP access or file editing is needed. Each plugin has its own step-by-step install guide linked from its page.",
+    "faqs.4.q": "Can I accept local payment methods as well as cards on Joomla?",
+    "faqs.4.a": "Yes. The same plugin reaches card processors, regional providers and crypto gateways, so a Joomla store can offer cards alongside the local rails its customers actually use - bank transfer schemes in Europe, mobile-money and bank-API providers across Africa, and others by market. Which ones are available depends on your country; the <a href=\"/providers/\" class=\"txt-blue-100\">provider directory</a> lists them all.",
+    "faqs.5.q": "Do I need a developer to set this up?",
+    "faqs.5.a": "No. Installing the plugin is a normal Joomla extension install, and connecting it to your PaymentHood account is a matter of pasting API credentials into the plugin settings. There is no code to write in your template or your cart, and adding a provider later does not touch your site at all.",
     "faq_eyebrow": "Joomla FAQ"
   }
 }

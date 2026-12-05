@@ -21,8 +21,6 @@
     "faqs.2.q": "Which currencies can I charge in?",
     "faqs.2.a": "PayPal supports the major world currencies including USD, EUR, GBP, CAD, AUD and JPY, and PaymentHood takes PayPal payments in all of those but JPY. Which ones you can hold and withdraw depends on your account's registered country — check PayPal's own list before committing to a currency.",
     "faqs.3.q": "Can I run PayPal alongside a local provider?",
-    "faqs.3.a": "Yes, and that is usually the right setup. Route local-currency orders to your local provider where the fees and authorisation rates are better, and let PayPal cover everything else. In PaymentHood that routing is a dashboard rule, not a code change.",
-    "faqs.4.q": "Does PaymentHood charge extra on top of PayPal?",
-    "faqs.4.a": "No. PaymentHood adds nothing to what PayPal charges: no percentage, no per-transaction cut, and no volume threshold where that changes. PayPal bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+    "faqs.3.a": "Yes, and that is usually the right setup. Route local-currency orders to your local provider where the fees and authorisation rates are better, and let PayPal cover everything else. In PaymentHood that routing is a dashboard rule, not a code change."
   }
 }

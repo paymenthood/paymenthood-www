@@ -18,8 +18,6 @@
     "faqs.2.q": "What happens if the customer pays after the account expires?",
     "faqs.2.a": "PaymentHood takes the outcome from Monnify's API. If Monnify reports a payment paid after PaymentHood closed it as expired, the payment is kept and held for your review until a person on your team releases it. A transfer short of the amount is held the same way, and one above it counts as paid.",
     "faqs.3.q": "Can customers pay in cash?",
-    "faqs.3.a": "PaymentHood's Monnify checkout offers card and bank transfer; Monnify's cash payment at Moniepoint agent locations is not one of its methods.",
-    "faqs.4.q": "Does PaymentHood charge extra on top of Monnify?",
-    "faqs.4.a": "No. PaymentHood adds nothing to what Monnify charges: no percentage, no per-transaction cut, and no volume threshold where that changes. Monnify bills you directly for its own processing fees, and you keep that relationship. PaymentHood's only paid plan is Premium at [premium_price] a month, which adds white-label checkout branding and nothing to your transaction cost. See <a href=\"/pricing/\">PaymentHood pricing</a>."
+    "faqs.3.a": "PaymentHood's Monnify checkout offers card and bank transfer; Monnify's cash payment at Moniepoint agent locations is not one of its methods."
   }
 }

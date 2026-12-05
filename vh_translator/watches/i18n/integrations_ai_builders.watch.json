@@ -76,8 +76,6 @@
     "faqs.5.a": "Sandbox. It is a separate app with its own App ID, API key and provider setup, and no live money moves. Undelivered sandbox webhooks stop retrying after 15 minutes, while live ones keep retrying for 10 days. Repeat the steps with your live app's credentials once the test passes.",
     "faqs.6.q": "Can I use this on Wix, Framer, Webflow or Squarespace?",
     "faqs.6.a": "Not with a prompt. Those products host the site and give you little or no place to run your own server code, which this integration needs. If your store runs on WooCommerce, WHMCS, VirtueMart, Phoca Cart or J2Commerce, the <a href=\"/integrations/\">free plugins</a> do the same job without any code.",
-    "faqs.7.q": "Does PaymentHood charge extra for this?",
-    "faqs.7.a": "No. PaymentHood adds nothing to what your payment provider charges: no percentage and no per-transaction cut. Your provider bills you directly. See <a href=\"/pricing/\">PaymentHood pricing</a>.",
     "steps.1": "Create a sandbox app in the PaymentHood Console and add a payment provider profile. Copy its App ID and API key.",
     "steps.2": "On the Console's Shops page, the shop's New signing secret button shows its whsec_ secret once: copy it. When your app is deployed, set its webhook URL as the shop's events address with the Events button.",
     "steps.3": "Pick your tool below, copy its prompt and paste it into the project that sells something.",

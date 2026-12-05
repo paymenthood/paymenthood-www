@@ -19,7 +19,5 @@
   "faqs.3.q": "PaymentHood 支持 Stripe 的本地支付方式吗？",
   "faqs.3.a": "不支持。PaymentHood 的 Stripe 连接仅处理银行卡。Apple Pay 和 Google Pay 作为银行卡处理：在 PaymentHood 结账页面上一键支付，以及在 Stripe 的结账页面上支付。Stripe 的其他支付方式，例如 SEPA Direct Debit、iDEAL、Klarna 或 Link，即使您的 Stripe 账户已开启，也不会通过它提供。Alipay 是例外：它在同一个 Stripe 账户上作为一个独立的支付服务商运行。",
   "faqs.4.q": "我可以用我的 Stripe 账户接受 Alipay 吗？",
-  "faqs.4.a": "可以。Alipay 在 PaymentHood 中作为一个独立的支付服务商提供，运行在您的 Stripe 账户上，使用与银行卡相同的 Stripe 密钥。有关谁可以使用、支持哪些币种以及退款如何运作，请参阅<a href=\"/providers/alipay/\">通过 Stripe 使用 Alipay</a>。",
-  "faqs.5.q": "PaymentHood 会在 Stripe 的费用之外额外收费吗？",
-  "faqs.5.a": "不会。PaymentHood 不会在 Stripe 的收费之外增加任何费用：没有百分比抽成，没有按笔分成，也不存在会改变这一点的交易量门槛。Stripe 直接就其自身的支付处理费向您收费，您与它的合作关系保持不变。PaymentHood 唯一的付费套餐是每月 [premium_price] 的高级版，它增加白标结账品牌功能，不会增加您的交易成本。请参阅<a href=\"/pricing/\">PaymentHood 定价</a>。"
+  "faqs.4.a": "可以。Alipay 在 PaymentHood 中作为一个独立的支付服务商提供，运行在您的 Stripe 账户上，使用与银行卡相同的 Stripe 密钥。有关谁可以使用、支持哪些币种以及退款如何运作，请参阅<a href=\"/providers/alipay/\">通过 Stripe 使用 Alipay</a>。"
 }
