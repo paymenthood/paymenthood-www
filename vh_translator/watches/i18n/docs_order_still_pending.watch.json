@@ -14,7 +14,7 @@
     "find3_title": "Check its webhook",
     "find3_text": "On the <strong>Webhook</strong> card, an empty <strong>Webhook sent time</strong> with a <strong>Retry count</strong> above 0 means your store hasn't accepted it.",
     "find4_title": "Send it again",
-    "find4_text": "A live app's webhook is tried for 10 days, a sandbox app's for 15 minutes, and the project's owners get a mail once one has failed for a day. Once it gives up, <strong>Send webhooks again</strong> appears on the card, and <strong>Send all now</strong> on the shop's events sends every failed one at once: fix the cause first, then use it.",
+    "find4_text": "A live app's webhook is tried for 10 days, a sandbox app's for 15 minutes, and your app's <strong>Alert emails</strong> get a mail once one has failed for a day (set in <strong>App settings</strong>; by default, the person who made the app). Once it gives up, <strong>Send webhooks again</strong> appears on the card, and <strong>Send all now</strong> on the shop's events sends every failed one at once: fix the cause first, then use it.",
     "hold": "A payment in <strong>CapturedHold</strong> is paid, but PaymentHood holds it for you to check: its amount or currency differs from the order's, your fraud policy refuses the card or the payer, or it came in after the payment had closed. Your store's order waits until you choose <strong>Unhold</strong>, or <strong>Refund</strong>.",
     "why_title": "Why a store refuses a webhook",
     "why_1": "A firewall or security plugin, such as Cloudflare or Wordfence, blocks PaymentHood's requests. Let them reach your store's webhook address.",

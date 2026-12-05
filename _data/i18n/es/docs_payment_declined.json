@@ -26,5 +26,5 @@
   "tell_text": "Dile que el pago no se completó y sugiérele otra tarjeta u otro método de pago. No menciones ninguna sospecha de fraude.",
   "many_title": "Cuando fallan muchos pagos a la vez",
   "many_1": "De un mismo cliente: probablemente <a href=\"/docs/stop-card-testing/\">pruebas de tarjetas robadas</a>.",
-  "many_2": "De todos, en una misma pasarela: un problema en el proveedor. Consulta su página de estado. Si se prolonga, desactiva la pasarela: así, las tarjetas escritas en la página de pago irán a tu otra pasarela de tarjetas en esa moneda, si tienes una."
+  "many_2": "De todos, en una misma pasarela: un problema en el proveedor, o con las claves de la pasarela o tu cuenta allí. PaymentHood escribe a las <strong>Alert emails</strong> de tu aplicación (en <strong>App settings</strong>; por defecto, la persona que creó la aplicación) cuando el proveedor rechaza las claves de la pasarela o no se le puede consultar, y la página de la pasarela en la consola muestra lo que respondió el proveedor. Consulta la página de estado del proveedor. Si se prolonga, desactiva la pasarela: así, las tarjetas escritas en la página de pago irán a tu otra pasarela de tarjetas en esa moneda, si tienes una."
 }

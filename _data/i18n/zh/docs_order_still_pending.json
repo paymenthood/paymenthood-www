@@ -12,7 +12,7 @@
   "find3_title": "检查其 Webhook",
   "find3_text": "在 <strong>Webhook</strong> 卡片上，如果 <strong>Webhook sent time</strong> 为空，且 <strong>Retry count</strong> 大于 0，说明您的商店没有接受它。",
   "find4_title": "重新发送",
-  "find4_text": "正式应用的 Webhook 会持续重试 10 天，沙箱应用则重试 15 分钟；若重试失败达 1 天，项目所有者将收到邮件通知。停止重试后，卡片上会显示 <strong>Send webhooks again</strong>，商店事件中的 <strong>Send all now</strong> 则会一次性重发所有失败的 Webhook：请先排查并解决问题，然后再执行此操作。",
+  "find4_text": "正式应用的 Webhook 会持续重试 10 天，沙箱应用则重试 15 分钟；若重试失败达 1 天，您应用的 <strong>Alert emails</strong> 将收到邮件通知（在 <strong>App settings</strong> 中设置；默认是创建该应用的人）。停止重试后，卡片上会显示 <strong>Send webhooks again</strong>，商店事件中的 <strong>Send all now</strong> 则会一次性重发所有失败的 Webhook：请先排查并解决问题，然后再执行此操作。",
   "hold": "处于 <strong>CapturedHold</strong> 状态的支付已付款，但 PaymentHood 会将其暂扣，等待您核查：其金额或币种与订单不符、您的欺诈策略拒绝了该银行卡或付款人，或者款项是在该支付关闭之后才到达的。您商店中的订单会一直等待，直到您选择 <strong>Unhold</strong> 或 <strong>Refund</strong>。",
   "why_title": "商店为何拒绝 Webhook",
   "why_1": "防火墙或安全插件（例如 Cloudflare 或 Wordfence）拦截了 PaymentHood 的请求。请允许这些请求到达您商店的 Webhook 地址。",

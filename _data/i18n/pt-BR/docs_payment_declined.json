@@ -26,5 +26,5 @@
   "tell_text": "Diga que o pagamento não foi aprovado e sugira outro cartão ou outra forma de pagamento. Não mencione suspeita de fraude.",
   "many_title": "Quando muitos pagamentos falham de uma vez",
   "many_1": "De um mesmo cliente: provavelmente <a href=\"/docs/stop-card-testing/\">teste de cartões</a>.",
-  "many_2": "De todos, em um mesmo gateway: um problema no provedor. Veja a página de status dele. Se durar, desative o gateway: os cartões digitados no checkout passam a ir para seu outro gateway de cartão nessa moeda, se você tiver um."
+  "many_2": "De todos, em um mesmo gateway: um problema no provedor, ou com as chaves do gateway ou sua conta nele. O PaymentHood envia um e-mail para os <strong>Alert emails</strong> do seu app (em <strong>App settings</strong>; por padrão, a pessoa que criou o app) quando o provedor recusa as chaves do gateway ou não pode ser consultado, e a página do gateway no console mostra o que o provedor respondeu. Veja a página de status do provedor. Se durar, desative o gateway: os cartões digitados no checkout passam a ir para seu outro gateway de cartão nessa moeda, se você tiver um."
 }

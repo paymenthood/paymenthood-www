@@ -26,5 +26,5 @@
   "tell_text": "Ödemenin gerçekleşmediğini söyleyin ve başka bir kart veya ödeme yöntemi önerin. Dolandırıcılık şüphesinden söz etmeyin.",
   "many_title": "Birçok ödeme aynı anda başarısız olduğunda",
   "many_1": "Tek bir müşteriden: büyük olasılıkla <a href=\"/docs/stop-card-testing/\">kart testi saldırısı</a>.",
-  "many_2": "Herkesten, tek bir ödeme geçidinde: sağlayıcıda bir sorun var. Sağlayıcının durum sayfasını kontrol edin. Sorun sürerse ödeme geçidini kapatın: ödeme sayfasında girilen kartlar o zaman, varsa, o para birimindeki diğer kart ödeme geçidinize gider."
+  "many_2": "Herkesten, tek bir ödeme geçidinde: sağlayıcıda, ödeme geçidinin anahtarlarında ya da oradaki hesabınızda bir sorun var. Sağlayıcı ödeme geçidinin anahtarlarını reddettiğinde veya ona ulaşılamadığında PaymentHood, uygulamanızın <strong>Alert emails</strong> adreslerine (<strong>App settings</strong> içinde; varsayılan olarak uygulamayı oluşturan kişi) e-posta gönderir ve konsoldaki ödeme geçidi sayfası sağlayıcının ne yanıt verdiğini gösterir. Sağlayıcının durum sayfasını kontrol edin. Sorun sürerse ödeme geçidini kapatın: ödeme sayfasında girilen kartlar o zaman, varsa, o para birimindeki diğer kart ödeme geçidinize gider."
 }
