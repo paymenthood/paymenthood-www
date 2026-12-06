@@ -1,7 +1,7 @@
 // ============================================================
 // The icon fonts and entrance animations the site still uses: Font Awesome
-// Free 5.15.4, Themify icons, the three Ikon-Crypto icons of the home page,
-// the fade-in animations behind data-animate, and two layout rules.
+// Free 5.15.4, Themify icons, the fade-in animations behind data-animate, and
+// two layout rules.
 // Cut on 2026-12-06 from the old theme's vendor pack (138 KB) to the rules
 // the built site matched: every unused library went (select2, Owl Carousel,
 // Magnific Popup, DataTables, FlexSlider). A new icon from these fonts needs
@@ -97,20 +97,14 @@
 
 button::-moz-focus-inner { padding: 0; border: 0; }
 
-@font-face { font-family: 'Ikon-Crypto'; src: url("../fonts/Ikon-Crypto.ttf?h952os") format("truetype"), url("../fonts/Ikon-Crypto.woff?h952os") format("woff"), url("../fonts/Ikon-Crypto.svg?h952os#Ikon-Crypto") format("svg"); font-weight: normal; font-style: normal; font-display: swap; }
-
-.ikon {  font-family: 'Ikon-Crypto' !important; speak: none; font-style: normal; font-weight: normal; font-variant: normal; text-transform: none; line-height: 1;  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-
-.ikon-donught:before { content: "\e90c"; }
-
-.ikon-document:before { content: "\e909"; }
-
-.ikon-paricle-alt:before { content: "\e907"; }
-
 /** Themify Font @v1.0 | Author: Themify.me | License: MIT */
 @font-face { font-family: 'themify'; src: url("../fonts/themify.eot"); src: url("../fonts/themify.eot?#iefix") format("embedded-opentype"), url("../fonts/themify.woff") format("woff"), url("../fonts/themify.ttf") format("truetype"), url("../fonts/themify.svg?#themify") format("svg"); font-weight: normal; font-style: normal; font-display: swap; }
 
 [class^="ti-"], [class*=" ti-"] { font-family: 'themify'; speak: none; font-style: normal; font-weight: normal; font-variant: normal; text-transform: none; line-height: 1; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+.ti-lock:before { content: "\e62b"; }
+
+.ti-key:before { content: "\e631"; }
 
 .ti-arrow-right:before { content: "\e628"; }
 
@@ -125,6 +119,8 @@ button::-moz-focus-inner { padding: 0; border: 0; }
 .ti-book:before { content: "\e6b7"; }
 
 .ti-layout-grid2:before { content: "\e709"; }
+
+.ti-time:before { content: "\e72b"; }
 
 .ti-email:before { content: "\e75a"; }
 
