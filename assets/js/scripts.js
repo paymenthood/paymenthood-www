@@ -1,6 +1,6 @@
 /*!
  * PaymentHood site scripts: vanilla JS (no jQuery).
- * Replaces the legacy ICOCrypto jQuery theme bundle. Bootstrap 5 handles the
+ * Replaces the old theme's jQuery bundle. Bootstrap 5 handles the
  * mobile menu (Offcanvas), the Integrations dropdown, and the home carousel via
  * data attributes; this file covers the few bits Bootstrap doesn't:
  *   - sticky/transparent header (.is-sticky -> .has-fixed on scroll)

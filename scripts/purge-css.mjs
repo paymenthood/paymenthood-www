@@ -39,11 +39,8 @@ function walk(dir, exts, out = []) {
 }
 
 const htmlFiles = walk(SITE, ['.html']);
-const jsFiles = [
-  path.join(ROOT, 'assets/js/scripts.js'),
-  path.join(ROOT, 'assets/js/theme-switch.js'),
-  path.join(ROOT, 'assets/js/bootstrap.bundle.min.js'),
-];
+// Every script of the site: a class only a script writes (contact-form.js's spinner) is kept only if its file is scanned.
+const jsFiles = walk(path.join(ROOT, 'assets/js'), ['.js']);
 
 const content = [
   ...htmlFiles.map((f) => ({ raw: fs.readFileSync(f, 'utf8'), extension: 'html' })),

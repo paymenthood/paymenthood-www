@@ -179,8 +179,8 @@
 }
 
 // ── themify icon font (override) ─────────────────────────────────────────────
-// The vendor pack declares this family too, but that file is vendored verbatim
-// and must not be edited (CLAUDE.md), and its declaration offers no woff2 and
+// _sass/vendor/_icons-and-animations.scss declares this family too, as the
+// library shipped it: its declaration offers no woff2 and
 // points at the full 54 KB face. style.css loads after vendor.bundle.css, so
 // this later @font-face for the same family/weight/style supersedes it.
 //
@@ -206,7 +206,7 @@
 }
 
 // ── Ikon-Crypto icon font (override) ─────────────────────────────────────────
-// Same story as themify, with one extra problem: the vendor pack lists .ttf
+// Same story as themify, with one extra problem: the library's declaration lists .ttf
 // FIRST in its src chain, so every browser downloaded the 35 KB TrueType file
 // even though a woff existed. woff2 first fixes the ordering as well as the size.
 //
