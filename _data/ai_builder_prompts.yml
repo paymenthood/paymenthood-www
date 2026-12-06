@@ -169,7 +169,7 @@ builders:
     sources:
       # label: copy in _data/i18n/en/integrations_ai_builders.json (sources.N.<field>)
       - url: https://docs.replit.com/core-concepts/project-editor/app-setup/secrets
-      - url: https://docs.replit.com/cloud-services/deployments/troubleshooting
+      - url: https://docs.replit.com/build/troubleshooting
     adapter: |
       PLATFORM NOTES (Replit)
       - This is a real server (Express, or Flask or FastAPI). Put the three secrets in Replit Secrets and read them from environment variables. Secrets added while developing do not carry over to the published app, so add all three again in the publishing settings.

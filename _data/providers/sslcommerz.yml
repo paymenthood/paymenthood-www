@@ -40,9 +40,9 @@ methods:
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
 links:
-  website: https://www.sslcommerz.com/
+  website: https://sslcommerz.com/
   docs: https://developer.sslcommerz.com/
-  pricing: https://www.sslcommerz.com/pricing/
+  pricing: https://sslcommerz.com/pricing/
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
@@ -64,5 +64,5 @@ verification:
       - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://paymentgateways.org/gateway/sslcommerz
-    - https://www.sslcommerz.com/
+    - https://sslcommerz.com/
     - https://developer.sslcommerz.com/doc/v4/

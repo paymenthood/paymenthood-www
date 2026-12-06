@@ -50,8 +50,8 @@ methods:
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
 links:
-  website: https://kuda.com/
-  docs: https://kuda.com/en-ng/business/open-api/
+  website: https://www.kuda.com/
+  docs: https://www.kuda.com/business/open-api/
 
 # faqs: copy in _data/i18n/en/provider_kuda.json (faqs.N.a, faqs.N.q)
 
@@ -68,4 +68,4 @@ verification:
         statements to make and to keep current.
       - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
-    - https://kuda.com/en-ng/business/open-api/
+    - https://www.kuda.com/business/open-api/

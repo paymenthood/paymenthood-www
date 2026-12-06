@@ -53,9 +53,9 @@ platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 # The provider publishes no rates: each merchant's are quoted to them (website review 2026-12-05).
 rates_private: true
 links:
-  website: https://www.quidax.io/
+  website: https://quidax.io/
   docs: https://docs.quidax.io/
-  pricing: https://www.quidax.io/   # no public business pricing page: quidax.io/c/business/ names no fees
+  pricing: https://quidax.io/   # no public business pricing page: quidax.io/business names no fees
 
 # faqs: copy in _data/i18n/en/provider_quidax.json (faqs.N.a, faqs.N.q)
 
@@ -72,7 +72,7 @@ verification:
         statements to make and to keep current.
       - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
-    - https://www.quidax.io/c/stablecoin-api/
-    - https://www.quidax.io/c/business/
+    - https://quidax.io/business/stablecoin-api
+    - https://quidax.io/business
     - https://blog.quidax.io/best-stablecoin-payment-infrastructure-in-2026/
     - https://docs.quidax.io/

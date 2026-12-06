@@ -45,7 +45,7 @@ platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 links:
   website: https://bitpay.com/
   docs: https://developer.bitpay.com/docs
-  pricing: https://bitpay.com/pricing
+  pricing: https://www.bitpay.com/pricing
 
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
@@ -75,6 +75,6 @@ verification:
     - https://developer.bitpay.com/docs/settlement
     - https://support.bitpay.com/hc/en-us/articles/115002990783-How-can-I-choose-to-receive-cryptocurrency-settlement
     - https://www.bitpay.com/about
-    - https://bitpay.com/pricing
+    - https://www.bitpay.com/pricing
     - https://bitpay.com/blog/supported-cryptocurrencies
     - https://developer.bitpay.com/reference/invoices

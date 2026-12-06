@@ -54,7 +54,7 @@ platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 # The provider publishes no rates: each merchant's are quoted to them (website review 2026-12-05).
 rates_private: true
 links:
-  website: https://bizum.es/
+  website: https://bizum.com/es/
   # 2026-12-05: PPRO's developer hub has a Bizum page (developer.ppro.com did not answer before,
   # and PPRO's payment-methods page still does not list Bizum).
   docs: https://developerhub.ppro.com/global-api/docs/bizum
@@ -82,6 +82,6 @@ verification:
         statements to make and to keep current.
       - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
-    - https://bizum.es/
+    - https://bizum.com/es/
     - https://www.ppro.com/
     - https://developerhub.ppro.com/global-api/docs/bizum

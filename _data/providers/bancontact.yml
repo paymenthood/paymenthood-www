@@ -50,7 +50,7 @@ rates_private: true
 links:
   website: https://www.bancontact.com/
   # 2026-12-05: PPRO's developer hub has a Bancontact page (developer.ppro.com did not answer before).
-  docs: https://developerhub.ppro.com/global-api/docs/bancontact
+  docs: https://developerhub.ppro.com/global-api/docs/belgium-local-acquiring
   # PPRO publishes no prices: this is its site, whose "Get started" is a contact form.
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
@@ -78,4 +78,4 @@ verification:
     - https://www.bancontact.com/
     - https://www.ppro.com/payment-methods/
     - https://www.ppro.com/
-    - https://developerhub.ppro.com/global-api/docs/bancontact
+    - https://developerhub.ppro.com/global-api/docs/belgium-local-acquiring
