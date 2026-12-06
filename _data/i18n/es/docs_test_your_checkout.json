@@ -12,7 +12,7 @@
   "check1_title": "Un pago que se completa",
   "check1_text": "Haz un pedido y elige <strong>Test Provider</strong> y luego <strong>Approve Payment</strong>. Tu tienda debería mostrar el pedido como pagado, y <strong>Payments</strong>, en la consola, el pago como <strong>Captured</strong>.",
   "check2_title": "Un pago que falla",
-  "check2_text": "Haz otro pedido y elige <strong>Decline Payment</strong>. El pago pasa a <strong>Failed</strong>, con el error «Payment declined by user», y el pedido no debe aparecer como pagado.",
+  "check2_text": "Haz otro pedido y elige <strong>Decline Payment</strong>. El pago pasa a <strong>Declined</strong>, con el error «Payment declined by user», y el pedido no debe aparecer como pagado.",
   "check3_title": "Un reembolso",
   "check3_text": "Reembolsa el pedido pagado desde WooCommerce o WHMCS, o abre el pago en la consola y elige <strong>Refund</strong>. El pago pasa a <strong>Refunded</strong> y el pedido de tu tienda hace lo mismo.",
   "check4_title": "Los correos",

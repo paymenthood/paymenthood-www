@@ -8,7 +8,7 @@
   "find1_title": "Retrouver le paiement",
   "find1_text": "Dans la console, <strong>Payments</strong>, puis <strong>Search</strong> avec le numéro de commande ou de facture.",
   "find2_title": "Lire son état",
-  "find2_text": "<strong>Captured</strong> : l'argent est encaissé. <strong>Created</strong> ou <strong>Authorizing</strong> : le payeur n'a pas terminé, ou le prestataire n'a pas encore confirmé. <strong>Failed</strong> : le paiement n'est pas passé, et <strong>Last error</strong> indique pourquoi.",
+  "find2_text": "<strong>Captured</strong> : l'argent est encaissé. <strong>Created</strong> ou <strong>Authorizing</strong> : le payeur n'a pas terminé, ou le prestataire n'a pas encore confirmé. Un paiement qui n'est pas passé indique comment il s'est terminé : <strong>Expired</strong> (le payeur n'a pas payé à temps), <strong>Canceled</strong>, <strong>Declined</strong> (le prestataire ou la banque du payeur a refusé), <strong>Blocked</strong> (vos règles antifraude ou votre pare-feu) ou <strong>Failed</strong> (une erreur), et <strong>Last error</strong> en dit plus.",
   "find3_title": "Vérifier son webhook",
   "find3_text": "Dans l'encadré <strong>Webhook</strong>, un <strong>Webhook sent time</strong> vide avec un <strong>Retry count</strong> supérieur à 0 signifie que votre boutique ne l'a pas accepté.",
   "find4_title": "Le renvoyer",

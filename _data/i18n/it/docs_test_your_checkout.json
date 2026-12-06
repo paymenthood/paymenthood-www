@@ -12,7 +12,7 @@
   "check1_title": "Un pagamento che va a buon fine",
   "check1_text": "Effettua un ordine e scegli <strong>Test Provider</strong>, poi <strong>Approve Payment</strong>. Il tuo negozio online dovrebbe mostrare l'ordine come pagato, e la console, in <strong>Payments</strong>, il pagamento come <strong>Captured</strong>.",
   "check2_title": "Un pagamento che fallisce",
-  "check2_text": "Effettua un altro ordine e scegli <strong>Decline Payment</strong>. Il pagamento diventa <strong>Failed</strong>, con l'errore «Payment declined by user», e l'ordine non deve risultare pagato.",
+  "check2_text": "Effettua un altro ordine e scegli <strong>Decline Payment</strong>. Il pagamento diventa <strong>Declined</strong>, con l'errore «Payment declined by user», e l'ordine non deve risultare pagato.",
   "check3_title": "Un rimborso",
   "check3_text": "Rimborsa l'ordine pagato da WooCommerce o WHMCS, oppure apri il pagamento nella console e scegli <strong>Refund</strong>. Il pagamento diventa <strong>Refunded</strong> e l'ordine nel tuo negozio si aggiorna di conseguenza.",
   "check4_title": "Le email",

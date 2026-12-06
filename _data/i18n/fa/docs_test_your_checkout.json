@@ -12,7 +12,7 @@
   "check1_title": "پرداختی که موفق می‌شود",
   "check1_text": "سفارشی ثبت کنید و <strong>Test Provider</strong> و سپس <strong>Approve Payment</strong> را انتخاب کنید. فروشگاه شما باید سفارش را پرداخت‌شده نشان دهد، و <strong>Payments</strong> در کنسول باید پرداخت را با وضعیت <strong>Captured</strong> نشان دهد.",
   "check2_title": "پرداختی که ناموفق می‌شود",
-  "check2_text": "سفارش دیگری ثبت کنید و <strong>Decline Payment</strong> را انتخاب کنید. پرداخت با خطای «Payment declined by user» به وضعیت <strong>Failed</strong> می‌رود و سفارش نباید پرداخت‌شده نشان داده شود.",
+  "check2_text": "سفارش دیگری ثبت کنید و <strong>Decline Payment</strong> را انتخاب کنید. پرداخت با خطای «Payment declined by user» به وضعیت <strong>Declined</strong> می‌رود و سفارش نباید پرداخت‌شده نشان داده شود.",
   "check3_title": "استرداد وجه",
   "check3_text": "وجه سفارش پرداخت‌شده را از WooCommerce یا WHMCS مسترد کنید، یا پرداخت را در کنسول باز کنید و <strong>Refund</strong> را انتخاب کنید. پرداخت به وضعیت <strong>Refunded</strong> می‌رود و سفارش فروشگاه شما هم به دنبال آن به‌روز می‌شود.",
   "check4_title": "ایمیل‌ها",

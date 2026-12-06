@@ -12,7 +12,7 @@
   "check1_title": "دفعة تتم بنجاح",
   "check1_text": "أنشئ طلبًا واختر <strong>Test Provider</strong>، ثم <strong>Approve Payment</strong>. يجب أن يعرض متجرك الطلب على أنه مدفوع، وأن تظهر الدفعة في <strong>Payments</strong> بلوحة التحكم بحالة <strong>Captured</strong>.",
   "check2_title": "دفعة تفشل",
-  "check2_text": "أنشئ طلبًا آخر واختر <strong>Decline Payment</strong>. تصبح حالة الدفعة <strong>Failed</strong>، مع الخطأ «Payment declined by user»، ويجب ألا يظهر الطلب على أنه مدفوع.",
+  "check2_text": "أنشئ طلبًا آخر واختر <strong>Decline Payment</strong>. تصبح حالة الدفعة <strong>Declined</strong>، مع الخطأ «Payment declined by user»، ويجب ألا يظهر الطلب على أنه مدفوع.",
   "check3_title": "استرداد",
   "check3_text": "استرد مبلغ الطلب المدفوع من WooCommerce أو WHMCS، أو افتح الدفعة في لوحة التحكم واختر <strong>Refund</strong>. تصبح حالة الدفعة <strong>Refunded</strong>، وتتبعها حالة الطلب في متجرك.",
   "check4_title": "رسائل البريد الإلكتروني",

@@ -8,7 +8,7 @@
   "find1_title": "Найдите платеж",
   "find1_text": "В консоли откройте <strong>Payments</strong>, затем в <strong>Search</strong> введите номер заказа или счета.",
   "find2_title": "Посмотрите его состояние",
-  "find2_text": "<strong>Captured</strong>: деньги списаны. <strong>Created</strong> или <strong>Authorizing</strong>: плательщик не закончил оплату или провайдер ещё не подтвердил её. <strong>Failed</strong>: платеж не прошел, а причина указана в <strong>Last error</strong>.",
+  "find2_text": "<strong>Captured</strong>: деньги списаны. <strong>Created</strong> или <strong>Authorizing</strong>: плательщик не закончил оплату или провайдер ещё не подтвердил её. Платеж, который не прошел, показывает, чем он закончился: <strong>Expired</strong> (плательщик не оплатил вовремя), <strong>Canceled</strong>, <strong>Declined</strong> (отказал провайдер или банк плательщика), <strong>Blocked</strong> (ваши правила защиты от мошенничества или файрвол) или <strong>Failed</strong> (ошибка), а подробности указаны в <strong>Last error</strong>.",
   "find3_title": "Проверьте его вебхук",
   "find3_text": "Если на карточке <strong>Webhook</strong> поле <strong>Webhook sent time</strong> пустое, а <strong>Retry count</strong> больше 0, значит, магазин вебхук не принял.",
   "find4_title": "Отправьте его повторно",

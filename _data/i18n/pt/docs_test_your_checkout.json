@@ -12,7 +12,7 @@
   "check1_title": "Um pagamento bem-sucedido",
   "check1_text": "Faça uma encomenda e escolha <strong>Test Provider</strong> e depois <strong>Approve Payment</strong>. A sua loja deve mostrar a encomenda como paga, e <strong>Payments</strong>, na consola, deve mostrar o pagamento em <strong>Captured</strong>.",
   "check2_title": "Um pagamento que falha",
-  "check2_text": "Faça outra encomenda e escolha <strong>Decline Payment</strong>. O pagamento passa a <strong>Failed</strong>, com o erro «Payment declined by user», e a encomenda não pode aparecer como paga.",
+  "check2_text": "Faça outra encomenda e escolha <strong>Decline Payment</strong>. O pagamento passa a <strong>Declined</strong>, com o erro «Payment declined by user», e a encomenda não pode aparecer como paga.",
   "check3_title": "Um reembolso",
   "check3_text": "Reembolse a encomenda paga a partir do WooCommerce ou do WHMCS, ou abra o pagamento na consola e escolha <strong>Refund</strong>. O pagamento passa a <strong>Refunded</strong>, e a encomenda da sua loja é atualizada.",
   "check4_title": "Os emails",

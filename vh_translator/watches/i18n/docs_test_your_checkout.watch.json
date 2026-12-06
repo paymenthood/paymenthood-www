@@ -14,7 +14,7 @@
     "check1_title": "A payment that goes through",
     "check1_text": "Place an order and choose <strong>Test Provider</strong>, then <strong>Approve Payment</strong>. Your store should show the order as paid, and the console's <strong>Payments</strong> the payment as <strong>Captured</strong>.",
     "check2_title": "A payment that fails",
-    "check2_text": "Place another order and choose <strong>Decline Payment</strong>. The payment becomes <strong>Failed</strong>, with the error \"Payment declined by user\", and the order must not show as paid.",
+    "check2_text": "Place another order and choose <strong>Decline Payment</strong>. The payment becomes <strong>Declined</strong>, with the error \"Payment declined by user\", and the order must not show as paid.",
     "check3_title": "A refund",
     "check3_text": "Refund the paid order from WooCommerce or WHMCS, or open the payment in the console and choose <strong>Refund</strong>. The payment becomes <strong>Refunded</strong>, and your store's order follows.",
     "check4_title": "The emails",

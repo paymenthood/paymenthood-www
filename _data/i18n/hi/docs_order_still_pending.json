@@ -8,7 +8,7 @@
   "find1_title": "पेमेंट ढूंढें",
   "find1_text": "कंसोल में <strong>Payments</strong>, फिर <strong>Search</strong> से ऑर्डर या इनवॉइस नंबर ढूंढें।",
   "find2_title": "उसकी स्थिति देखें",
-  "find2_text": "<strong>Captured</strong>: पैसा ले लिया गया है। <strong>Created</strong> या <strong>Authorizing</strong>: भुगतानकर्ता ने पेमेंट पूरा नहीं किया है, या प्रोवाइडर ने अभी पुष्टि नहीं की है। <strong>Failed</strong>: पेमेंट नहीं हुआ, और <strong>Last error</strong> बताता है कि क्यों।",
+  "find2_text": "<strong>Captured</strong>: पैसा ले लिया गया है। <strong>Created</strong> या <strong>Authorizing</strong>: भुगतानकर्ता ने पेमेंट पूरा नहीं किया है, या प्रोवाइडर ने अभी पुष्टि नहीं की है। जो पेमेंट नहीं हुआ, वह दिखाता है कि वह कैसे ख़त्म हुआ: <strong>Expired</strong> (भुगतानकर्ता ने समय पर भुगतान नहीं किया), <strong>Canceled</strong>, <strong>Declined</strong> (प्रोवाइडर या भुगतानकर्ता के बैंक ने मना कर दिया), <strong>Blocked</strong> (आपके फ़्रॉड नियम या फ़ायरवॉल) या <strong>Failed</strong> (कोई एरर), और <strong>Last error</strong> इसके बारे में और बताता है।",
   "find3_title": "उसका वेबहुक जांचें",
   "find3_text": "<strong>Webhook</strong> कार्ड पर, अगर <strong>Webhook sent time</strong> खाली है और <strong>Retry count</strong> 0 से ज़्यादा है, तो इसका मतलब है कि आपके स्टोर ने वेबहुक स्वीकार नहीं किया है।",
   "find4_title": "इसे दोबारा भेजें",

@@ -12,7 +12,7 @@
   "check1_title": "一笔成功的支付",
   "check1_text": "下一笔订单，选择 <strong>Test Provider</strong>，然后点击 <strong>Approve Payment</strong>。您的商店应显示该订单已付款，控制台的 <strong>Payments</strong> 中该支付应显示为 <strong>Captured</strong>。",
   "check2_title": "一笔失败的支付",
-  "check2_text": "再下一笔订单，选择 <strong>Decline Payment</strong>。该支付会变为 <strong>Failed</strong>，错误信息为“Payment declined by user”，并且订单不得显示为已付款。",
+  "check2_text": "再下一笔订单，选择 <strong>Decline Payment</strong>。该支付会变为 <strong>Declined</strong>，错误信息为“Payment declined by user”，并且订单不得显示为已付款。",
   "check3_title": "一笔退款",
   "check3_text": "从 WooCommerce 或 WHMCS 为已付款的订单退款，或在控制台中打开该支付并选择 <strong>Refund</strong>。该支付会变为 <strong>Refunded</strong>，您商店中的订单也会随之更新。",
   "check4_title": "邮件",

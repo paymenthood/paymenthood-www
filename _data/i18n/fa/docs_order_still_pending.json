@@ -8,7 +8,7 @@
   "find1_title": "پرداخت را پیدا کنید",
   "find1_text": "در کنسول به <strong>Payments</strong> بروید و شماره سفارش یا فاکتور را با <strong>Search</strong> جستجو کنید.",
   "find2_title": "وضعیت آن را ببینید",
-  "find2_text": "<strong>Captured</strong>: پول دریافت شده است. <strong>Created</strong> یا <strong>Authorizing</strong>: پرداخت‌کننده کار را تمام نکرده، یا ارائه‌دهنده پرداخت هنوز تأیید نکرده است. <strong>Failed</strong>: پرداخت انجام نشد، و <strong>Last error</strong> دلیلش را می‌گوید.",
+  "find2_text": "<strong>Captured</strong>: پول دریافت شده است. <strong>Created</strong> یا <strong>Authorizing</strong>: پرداخت‌کننده کار را تمام نکرده، یا ارائه‌دهنده پرداخت هنوز تأیید نکرده است. پرداختی که انجام نشد نشان می‌دهد چطور تمام شد: <strong>Expired</strong> (پرداخت‌کننده به‌موقع پرداخت نکرد)، <strong>Canceled</strong>، <strong>Declined</strong> (ارائه‌دهنده پرداخت یا بانک پرداخت‌کننده آن را رد کرد)، <strong>Blocked</strong> (قوانین ضدتقلب یا فایروال شما) یا <strong>Failed</strong> (یک خطا)، و <strong>Last error</strong> جزئیات بیشتری می‌گوید.",
   "find3_title": "وب‌هوک آن را بررسی کنید",
   "find3_text": "در کارت <strong>Webhook</strong>، اگر <strong>Webhook sent time</strong> خالی باشد و <strong>Retry count</strong> بیشتر از ۰ باشد، یعنی فروشگاه شما آن را نپذیرفته است.",
   "find4_title": "دوباره بفرستید",

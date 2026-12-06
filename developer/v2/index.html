@@ -98,6 +98,7 @@ Content-Type: application/json
               </tbody>
             </table>
           </div>
+          <p>A payment that ended says how in <code>closeReason</code>: <code>expired</code>, <code>canceled</code>, <code>declined</code> (its gateway or the payer's bank refused the payer), <code>blocked</code> (your fraud rules or firewall) or <code>failed</code> (an error).</p>
           <p>Ship on <code>readyForFulfillment</code> alone: it is true for a captured payment that no review hold, refund (of a part too), open or lost dispute, or unknown outcome touches. A payment held for review shows <code>review.status</code> <code>held</code>, with its reasons, until a person in the console releases it. <code>lastOperationResult</code> <code>unknown</code> means a provider's answer was lost on its way; the payment is read again from its provider before anything else is done with it.</p>
 
           <h2 id="actions">Act on a payment</h2>

@@ -10,7 +10,7 @@
     "find1_title": "Find the payment",
     "find1_text": "In the console, <strong>Payments</strong>, then <strong>Search</strong> for the order or invoice number.",
     "find2_title": "Read its state",
-    "find2_text": "<strong>Captured</strong>: the money is taken. <strong>Created</strong> or <strong>Authorizing</strong>: the payer hasn't finished, or the provider hasn't confirmed yet. <strong>Failed</strong>: it didn't go through, and the <strong>Last error</strong> says why.",
+    "find2_text": "<strong>Captured</strong>: the money is taken. <strong>Created</strong> or <strong>Authorizing</strong>: the payer hasn't finished, or the provider hasn't confirmed yet. A payment that didn't go through shows how it ended: <strong>Expired</strong> (the payer never paid in time), <strong>Canceled</strong>, <strong>Declined</strong> (the provider or the payer's bank refused), <strong>Blocked</strong> (your fraud rules or firewall) or <strong>Failed</strong> (an error), and its <strong>Last error</strong> says more.",
     "find3_title": "Check its webhook",
     "find3_text": "On the <strong>Webhook</strong> card, an empty <strong>Webhook sent time</strong> with a <strong>Retry count</strong> above 0 means your store hasn't accepted it.",
     "find4_title": "Send it again",

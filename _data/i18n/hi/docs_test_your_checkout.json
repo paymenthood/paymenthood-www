@@ -12,7 +12,7 @@
   "check1_title": "सफल होने वाला पेमेंट",
   "check1_text": "एक ऑर्डर करें और <strong>Test Provider</strong> चुनें, फिर <strong>Approve Payment</strong>। आपके स्टोर में ऑर्डर भुगतान हुआ दिखना चाहिए, और कंसोल के <strong>Payments</strong> में पेमेंट <strong>Captured</strong>।",
   "check2_title": "फ़ेल होने वाला पेमेंट",
-  "check2_text": "एक और ऑर्डर करें और <strong>Decline Payment</strong> चुनें। पेमेंट <strong>Failed</strong> हो जाता है, “Payment declined by user” एरर के साथ, और ऑर्डर भुगतान हुआ नहीं दिखना चाहिए।",
+  "check2_text": "एक और ऑर्डर करें और <strong>Decline Payment</strong> चुनें। पेमेंट <strong>Declined</strong> हो जाता है, “Payment declined by user” एरर के साथ, और ऑर्डर भुगतान हुआ नहीं दिखना चाहिए।",
   "check3_title": "एक रिफ़ंड",
   "check3_text": "भुगतान हुए ऑर्डर का WooCommerce या WHMCS से रिफ़ंड करें, या कंसोल में पेमेंट खोलें और <strong>Refund</strong> चुनें। पेमेंट <strong>Refunded</strong> हो जाता है, और आपके स्टोर का ऑर्डर भी उसी के अनुसार बदल जाता है।",
   "check4_title": "ईमेल",

@@ -5,7 +5,7 @@
   "answer": "Kart testi saldırısı yapanlar, çalınan kartların hangilerinin geçerli olduğunu anlamak için ödeme sayfanızı kullanır: çoğu reddedilen çok sayıda küçük tutarlı işlem denerler. Bu işlemleri yapan müşterileri engelleyin, mağazanızın formlarına bir doğrulama adımı ekleyin ve dolandırıcılık politikanıza birkaç reddedilen ödemenin ardından müşteriyi durduran bir kural tanımlayın.",
   "art_alt": "Bir kalkanda durdurulan kart akışı ve geçmesine izin verilen tek bir gerçek kart",
   "spot_title": "Nasıl fark edilir?",
-  "spot_1": "Kısa sürede çok sayıda ödeme; çoğu <strong>Failed</strong>.",
+  "spot_1": "Kısa sürede çok sayıda ödeme; çoğu <strong>Declined</strong>.",
   "spot_2": "Tek bir müşteriden veya tek bir e-posta adresinden çok sayıda farklı kart.",
   "spot_3": "Küçük tutarlar; çoğu zaman en ucuz ürününüz veya bir deneme sürümü.",
   "spot_4": "Sağlayıcınızdan bir uyarı ya da retlerinde ani bir artış.",

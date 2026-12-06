@@ -12,7 +12,7 @@
   "check1_title": "Gerçekleşen bir ödeme",
   "check1_text": "Bir sipariş verin, <strong>Test Provider</strong> seçeneğini seçin, ardından <strong>Approve Payment</strong> düğmesine tıklayın. Mağazanız siparişi ödendi olarak, konsoldaki <strong>Payments</strong> sayfası da ödemeyi <strong>Captured</strong> olarak göstermelidir.",
   "check2_title": "Başarısız olan bir ödeme",
-  "check2_text": "Başka bir sipariş verin ve <strong>Decline Payment</strong> düğmesine tıklayın. Ödeme “Payment declined by user” hatasıyla <strong>Failed</strong> olur ve sipariş ödendi olarak görünmemelidir.",
+  "check2_text": "Başka bir sipariş verin ve <strong>Decline Payment</strong> düğmesine tıklayın. Ödeme “Payment declined by user” hatasıyla <strong>Declined</strong> olur ve sipariş ödendi olarak görünmemelidir.",
   "check3_title": "Bir iade",
   "check3_text": "Ödenen siparişi WooCommerce'ten veya WHMCS'ten iade edin ya da konsolda ödemeyi açıp <strong>Refund</strong> seçeneğini seçin. Ödeme <strong>Refunded</strong> olur; mağazanızdaki sipariş de aynı durumu alır.",
   "check4_title": "E-postalar",

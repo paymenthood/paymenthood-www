@@ -8,7 +8,7 @@
   "find1_title": "Ödemeyi bulun",
   "find1_text": "Konsolda <strong>Payments</strong> sayfasını açın, ardından <strong>Search</strong> ile sipariş veya fatura numarasını arayın.",
   "find2_title": "Durumuna bakın",
-  "find2_text": "<strong>Captured</strong>: para tahsil edildi. <strong>Created</strong> veya <strong>Authorizing</strong>: ödemeyi yapan işlemi bitirmedi ya da sağlayıcı henüz onaylamadı. <strong>Failed</strong>: ödeme gerçekleşmedi; nedenini <strong>Last error</strong> gösterir.",
+  "find2_text": "<strong>Captured</strong>: para tahsil edildi. <strong>Created</strong> veya <strong>Authorizing</strong>: ödemeyi yapan işlemi bitirmedi ya da sağlayıcı henüz onaylamadı. Gerçekleşmeyen bir ödeme nasıl sona erdiğini gösterir: <strong>Expired</strong> (ödemeyi yapan zamanında ödemedi), <strong>Canceled</strong>, <strong>Declined</strong> (sağlayıcı ya da ödemeyi yapanın bankası reddetti), <strong>Blocked</strong> (dolandırıcılık kurallarınız ya da güvenlik duvarınız) veya <strong>Failed</strong> (bir hata); ayrıntıyı <strong>Last error</strong> gösterir.",
   "find3_title": "Webhook'u kontrol edin",
   "find3_text": "<strong>Webhook</strong> kartında <strong>Webhook sent time</strong> boşsa ve <strong>Retry count</strong> 0'dan büyükse mağazanız webhook'u kabul etmemiştir.",
   "find4_title": "Yeniden gönderin",

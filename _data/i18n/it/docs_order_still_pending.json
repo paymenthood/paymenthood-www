@@ -8,7 +8,7 @@
   "find1_title": "Trova il pagamento",
   "find1_text": "Nella console, apri <strong>Payments</strong> e cerca con <strong>Search</strong> il numero dell'ordine o della fattura.",
   "find2_title": "Leggi il suo stato",
-  "find2_text": "<strong>Captured</strong>: il denaro è stato incassato. <strong>Created</strong> o <strong>Authorizing</strong>: il pagatore non ha finito, oppure il provider non ha ancora confermato. <strong>Failed</strong>: non è andato a buon fine, e <strong>Last error</strong> spiega perché.",
+  "find2_text": "<strong>Captured</strong>: il denaro è stato incassato. <strong>Created</strong> o <strong>Authorizing</strong>: il pagatore non ha finito, oppure il provider non ha ancora confermato. Un pagamento non andato a buon fine mostra come si è concluso: <strong>Expired</strong> (il pagatore non ha pagato in tempo), <strong>Canceled</strong>, <strong>Declined</strong> (il provider o la banca del pagatore lo ha rifiutato), <strong>Blocked</strong> (le tue regole antifrode o il tuo firewall) o <strong>Failed</strong> (un errore), e <strong>Last error</strong> spiega di più.",
   "find3_title": "Controlla il suo webhook",
   "find3_text": "Nel riquadro <strong>Webhook</strong>, un <strong>Webhook sent time</strong> vuoto con un <strong>Retry count</strong> superiore a 0 significa che il tuo negozio online non l'ha accettato.",
   "find4_title": "Invialo di nuovo",
