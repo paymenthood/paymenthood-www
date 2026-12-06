@@ -13,6 +13,7 @@
   "help_2": "<strong>Moins de pages.</strong> Avec une passerelle de cartes Stripe, Braintree ou Revolut, le payeur saisit sa carte sur la page de paiement de PaymentHood et n'est pas redirigé vers une autre page.",
   "help_3": "<strong>Les moyens qu'ils connaissent.</strong> Les payeurs à l'étranger cherchent leur propre moyen de paiement local. Ajoutez une passerelle qui le propose, dans leur devise.",
   "help_4": "<strong>Votre nom et votre identité visuelle.</strong> Avec <a href=\"/pricing/\">Premium</a>, la page de paiement affiche votre logo, votre couleur et vos textes, sur votre propre domaine : <strong>App settings</strong>, <strong>Checkout customization</strong>.",
+  "help_5": "<strong>Qui vous êtes.</strong> Quelle que soit l'offre, le pied de la page de paiement et du panneau client peut afficher le nom de votre entreprise, votre adresse postale et votre e-mail de contact, ainsi que des liens vers votre politique de confidentialité, vos conditions et votre politique de remboursement : <strong>App settings</strong>, <strong>Business details</strong>. Chaque élément est facultatif, et celui laissé vide n'est pas affiché.",
   "bank_title": "La vérification de la banque",
   "bank_text": "La banque de certains payeurs leur demande de confirmer le paiement avec un code ou dans leur application bancaire. Votre prestataire et leur banque décident quand ; il n'y a rien à configurer dans PaymentHood. Un payeur qui abandonne à ce stade voit le paiement échouer et peut réessayer."
 }

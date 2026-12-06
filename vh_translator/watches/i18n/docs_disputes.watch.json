@@ -20,6 +20,7 @@
     "prevent_1": "Set the statement descriptor, the name on the payer's card statement, in each provider's dashboard: your shop's name or domain. PaymentHood doesn't set it, so a new provider starts with its own default.",
     "prevent_2": "Say in your receipt how the charge will look on the statement.",
     "prevent_3": "Make it easy to reach you and to get a refund: a customer who gets one from you doesn't need their bank.",
+    "prevent_4": "Show who you are at checkout: your business name, contact email and refund policy at the foot of the checkout page and the customer panel, on any plan, under <strong>App settings</strong>, <strong>Business details</strong> in the console.",
     "refund_title": "Refund or fight?",
     "refund_text": "If the customer is right, <a href=\"/docs/refunds/\">refund</a> before a dispute opens. A dispute usually costs a fee even when you win, and too many of them put your provider account at risk."
   }

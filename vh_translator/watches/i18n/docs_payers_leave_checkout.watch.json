@@ -15,6 +15,7 @@
     "help_2": "<strong>Fewer pages.</strong> With a card gateway from Stripe, Braintree or Revolut, the payer types the card on PaymentHood's checkout and isn't sent on to another page.",
     "help_3": "<strong>The methods they know.</strong> Payers abroad look for their own local method. Add a gateway that offers it, in their currency.",
     "help_4": "<strong>Your name and look.</strong> With <a href=\"/pricing/\">Premium</a>, the checkout shows your logo, colour and words, at your own domain: <strong>App settings</strong>, <strong>Checkout customization</strong>.",
+    "help_5": "<strong>Who you are.</strong> On any plan, the foot of the checkout and the customer panel can show your business name, postal address and contact email, and links to your privacy policy, terms and refund policy: <strong>App settings</strong>, <strong>Business details</strong>. Each is optional, and one left empty isn't shown.",
     "bank_title": "The bank's check",
     "bank_text": "Some payers are asked by their bank to confirm the payment with a code or in their banking app. Your provider and their bank decide when; there is nothing to set in PaymentHood. A payer who gives up there sees the payment fail and can try again."
   }

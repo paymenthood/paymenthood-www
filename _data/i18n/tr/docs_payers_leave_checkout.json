@@ -13,6 +13,7 @@
   "help_2": "<strong>Daha az sayfa.</strong> Stripe, Braintree veya Revolut'un kart ödeme geçidiyle ödemeyi yapan, kartını PaymentHood'un ödeme sayfasında girer ve başka bir sayfaya yönlendirilmez.",
   "help_3": "<strong>Tanıdıkları yöntemler.</strong> Yurt dışındaki ödemeyi yapanlar kendi yerel yöntemlerini arar. Bu yöntemi sunan bir ödeme geçidini onların para biriminde ekleyin.",
   "help_4": "<strong>Adınız ve görünümünüz.</strong> <a href=\"/pricing/\">Premium</a> ile ödeme sayfası kendi alan adınızda logonuzu, renginizi ve metinlerinizi gösterir: <strong>App settings</strong>, <strong>Checkout customization</strong>.",
+  "help_5": "<strong>Kim olduğunuz.</strong> Her planda, ödeme sayfasının ve müşteri panelinin alt kısmı işletmenizin adını, posta adresinizi ve iletişim e-postanızı, ayrıca gizlilik politikanızın, koşullarınızın ve iade politikanızın bağlantılarını gösterebilir: <strong>App settings</strong>, <strong>Business details</strong>. Her biri isteğe bağlıdır ve boş bırakılan gösterilmez.",
   "bank_title": "Bankanın kontrolü",
   "bank_text": "Bazı durumlarda banka, ödemeyi yapandan işlemi bir kodla veya bankacılık uygulamasında onaylamasını ister. Bunun ne zaman isteneceğine sağlayıcınız ve ödemeyi yapanın bankası karar verir; PaymentHood'da ayarlanacak bir şey yoktur. Bu adımda vazgeçen ödemeyi yapan, ödemenin başarısız olduğunu görür ve yeniden deneyebilir."
 }
