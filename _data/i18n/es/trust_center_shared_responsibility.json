@@ -35,7 +35,7 @@
   "parties.1.owns": "Los servidores donde opera el servicio, la seguridad de la aplicación, el aislamiento entre cuentas, el cifrado de las credenciales de los proveedores que nos confías, la firma de webhooks, los registros de auditoría y la disponibilidad de la API de pagos.",
   "parties.2.name": "Tú",
   "parties.2.role": "El comercio",
-  "parties.2.owns": "Tu propia integración: cómo guardas la clave de API que te emitimos, a quién das acceso a la consola, si tu endpoint verifica la firma de nuestros webhooks y cualquier canal a través del cual recojas tú mismo datos de pago.",
+  "parties.2.owns": "Tu propia integración: cómo guardas las claves de tus tiendas, a quién das acceso a la consola, si tu endpoint verifica la firma de nuestros webhooks y cualquier canal a través del cual recojas tú mismo datos de pago.",
   "domains.1.name": "Auditoría y aseguramiento",
   "domains.2.name": "Seguridad de aplicaciones e interfaces",
   "domains.3.name": "Continuidad del negocio y resiliencia",
@@ -53,8 +53,8 @@
   "domains.15.name": "Gestión y responsabilidad de la cadena de suministro",
   "domains.16.name": "Gestión de amenazas y vulnerabilidades",
   "domains.17.name": "Gestión universal de endpoints",
-  "merchant_duties.1.title": "La clave de API que te emitimos",
-  "merchant_duties.1.body": "Sirve para autenticar tu aplicación. La clave que recibes debe custodiarse de forma segura y sustituirse de inmediato si llega a quedar expuesta.",
+  "merchant_duties.1.title": "Las claves de tus tiendas",
+  "merchant_duties.1.body": "La clave de una tienda autentica tu tienda online; la creas en la página Shops, o la crea el botón Connect de un plugin. Te corresponde guardarla de forma segura y revocarla si llega a quedar expuesta.",
   "merchant_duties.2.title": "A quién invitas a la consola",
   "merchant_duties.2.body": "Exigir a tu equipo que confirme su identidad con un segundo factor en PaymentHood ID es una opción que configuras en la consola; nosotros validamos cada permiso en el servidor con cada solicitud. Solo tú puedes determinar qué miembros de tu equipo deben tener permisos para emitir un reembolso.",
   "merchant_duties.3.title": "Cualquier canal en el que recojas tú mismo datos de tarjeta",
@@ -64,7 +64,7 @@
   "merchant_duties.5.title": "Actuar según los webhooks que enviamos",
   "merchant_duties.5.body": "Cada webhook está firmado con HMAC-SHA256 sobre el id, la marca de tiempo y el cuerpo del evento. Tu endpoint debe verificar esa firma y nunca debe considerar la redirección del navegador a tu tienda como prueba de que un pago se ha completado.",
   "merchant_duties.6.title": "Probar antes de pasar a producción",
-  "merchant_duties.6.body": "Cada cuenta tiene un sandbox con sus propias claves de API, aislado de los datos de producción y conectado a las credenciales de prueba de tu proveedor. Te corresponde validar ahí tu integración, incluido que tu endpoint verifica nuestra firma, antes de pasar a las claves de producción.",
+  "merchant_duties.6.body": "Cada proyecto tiene una aplicación sandbox con sus propias claves, aislada de los datos de producción y conectada a las credenciales de prueba de tu proveedor. Te corresponde validar ahí tu integración, incluido que tu endpoint verifica nuestra firma, antes de pasar a las claves de producción.",
   "merchant_duties.7.title": "Lo que pones en los campos que te damos",
   "merchant_duties.7.body": "Los campos de metadatos y de referencia se almacenan tal como los envías. No incluyas en ellos datos del titular de la tarjeta ni datos personales innecesarios.",
   "limits.1.title": "Sin auditoría independiente",
@@ -74,5 +74,5 @@
   "limits.3.title": "Sin claves gestionadas por el cliente",
   "limits.3.body": "Las credenciales se cifran con nuestra clave, no con una clave que tú suministres o controles.",
   "limits.4.title": "Sin rotación de la clave maestra de credenciales",
-  "limits.4.body": "Los secretos individuales que controlas (el secreto de firma de tus webhooks, las credenciales de tus proveedores) se pueden sustituir en cualquier momento desde tu consola. La clave maestra que protege el almacén de credenciales no se puede rotar actualmente sin volver a cifrar."
+  "limits.4.body": "Los secretos individuales que controlas (el secreto de firma de tus webhooks, las credenciales de tus proveedores) se pueden sustituir en cualquier momento desde la consola. La clave maestra que protege el almacén de credenciales no se puede rotar actualmente sin volver a cifrar."
 }

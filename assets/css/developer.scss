@@ -162,6 +162,12 @@
   }
 }
 
+// A path too long for its column wraps, after a slash (each carries a <wbr>): the doc tables keep a first column's
+// code on one line (_doc-pages.scss), which cut the paths off mid-word on a phone.
+.doc-article .dev-endpoints td:first-child code {
+  white-space: normal;
+}
+
 // on a phone, what an endpoint does goes under it, not into a squeezed column
 @media (max-width: 575px) {
   .dev-endpoints {

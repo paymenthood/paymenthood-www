@@ -2,15 +2,15 @@
   "meta_title": "PalmPay-Payment-Gateway-Integration",
   "meta_description": "Binden Sie das Payment-Gateway von PalmPay mit einem kostenlosen PaymentHood-Plugin in WooCommerce, WHMCS und mehr ein – Nigeria, ohne zusätzliche Transaktionsgebühr.",
   "region": "Nigeria",
-  "summary": "PalmPay ist ein nigerianischer Anbieter für Mobile Money und Wallets mit einem großen Kundenstamm, der auf kostenlosen Überweisungen und Agentenvertrieb aufbaut. Für Händler ist PalmPay ein Kanal zur Wallet-Akzeptanz: Kunden zahlen aus einem PalmPay-Guthaben, das sie bereits haben, statt zur Karte zu greifen.",
+  "summary": "PalmPay ist eine nigerianische App für Mobile Money und Wallets mit einem großen Kundenstamm und einem Agentennetz. Für Händler ist PalmPay ein Kanal zur Wallet-Akzeptanz: Kunden können aus einem PalmPay-Guthaben zahlen, das sie bereits haben, statt zur Karte zu greifen.",
   "countries.1": "Nigeria",
   "methods.1.label": "PalmPay-Wallet",
   "methods.1.detail": "Zahlung aus dem PalmPay-Guthaben des Kunden",
   "methods.2.label": "Banküberweisung",
-  "methods.2.detail": "Überweisung, mit der Bestellung abgeglichen",
+  "methods.2.detail": "Überweisung auf eine temporäre Kontonummer, mit der Bestellung abgeglichen",
   "methods.3.label": "Karten",
   "methods.3.detail": "Kartenzahlung, wo für das Konto freigeschaltet",
-  "integration.auth": "Händler-Zugangsdaten mit Signierung der Anfragen, serverseitig in PaymentHood gespeichert",
+  "integration.auth": "Ihre PalmPay App ID und Ihr privater Händlerschlüssel, der jede Anfrage signiert, serverseitig in PaymentHood gespeichert",
   "integration.webhook": "Empfang über eine PaymentHood-URL mit geheimem Schlüssel; PaymentHood besitzt keinen PalmPay-Schlüssel zur Prüfung der Signatur, daher identifizieren die Nutzdaten nur die Zahlung, und ihrem Status wird nie vertraut",
   "integration.verification": "Serverseitige erneute Prüfung des Transaktionsstatus vor der Auftragserfüllung",
   "faqs.1.q": "PalmPay oder OPay?",
@@ -18,5 +18,5 @@
   "faqs.2.q": "Ist PalmPay für B2B nützlich?",
   "faqs.2.a": "Weniger. Seine Stärke sind Verbraucher-Wallets und der Vertrieb über Agenten. Bei Geschäftskunden bleiben Banküberweisung und Karte die erwarteten Zahlungsarten.",
   "faqs.3.q": "Warum ist die Banküberweisung in Nigeria so wichtig?",
-  "faqs.3.a": "Karten sind weniger verbreitet als Überweisungen, und Kartenablehnungen sind häufig. Ein Checkout, der eine einmalige virtuelle Kontonummer anbietet, bei der der Kunde aus jeder Banking-App überweist und die Zahlung in Sekunden bestätigt wird, konvertiert deutlich besser als einer, der nur Karten anbietet. Es ist die wichtigste lokale Zahlungsart, die Sie aktivieren können."
+  "faqs.3.a": "Viele nigerianische Zahler bezahlen online per Banküberweisung statt per Karte. Der Checkout von PalmPay kann neben seiner Wallet und Karten eine Überweisung auf eine temporäre Kontonummer anbieten: Welche davon ein Zahler sieht, hängt von den Produkten ab, die in Ihrem PalmPay-Konto aktiviert sind."
 }

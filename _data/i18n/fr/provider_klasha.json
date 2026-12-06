@@ -8,7 +8,7 @@
   "countries.3": "Kenya",
   "countries.4": "Afrique du Sud",
   "methods.1.label": "Cartes",
-  "methods.1.detail": "Visa et Mastercard, ainsi que Verve au Nigeria, comme l'indique Klasha pour ses marchés de cartes",
+  "methods.1.detail": "Visa, Mastercard et Verve, indiqués par Klasha pour le Nigeria, le Kenya et l'Afrique du Sud",
   "methods.2.label": "Virement bancaire",
   "methods.2.detail": "Indiqué par Klasha pour le Nigeria, le Ghana, le Kenya et l'Afrique du Sud",
   "methods.3.label": "Mobile money",
@@ -33,7 +33,7 @@
   "faqs.6.q": "Comment PaymentHood confirme-t-il un paiement Klasha ?",
   "faqs.6.a": "Il ne marque jamais une commande comme payée sur la seule foi d'une notification. Klasha ne documente aucune signature sur son webhook : le webhook sert donc uniquement à retrouver le paiement. PaymentHood consulte ensuite les transactions du lien de paiement via l'API de Klasha et ne libère la commande que si Klasha en indique une réussie. Il effectue aussi ses propres vérifications, si bien qu'un paiement est retrouvé même si le webhook n'arrive jamais.",
   "faqs.7.q": "Puis-je rembourser un paiement Klasha depuis PaymentHood ?",
-  "faqs.7.a": "Klasha ne documente aucune API de remboursement : un remboursement se fait donc depuis votre tableau de bord Klasha, puis s'enregistre dans PaymentHood comme remboursement manuel.",
+  "faqs.7.a": "Non. Klasha ne documente aucune API de remboursement : un remboursement se fait donc depuis votre tableau de bord Klasha, puis s'enregistre dans la console PaymentHood avec Mark as refund.",
   "faqs.8.q": "PaymentHood prend-il en charge les paiements récurrents Klasha ?",
   "faqs.8.a": "Non. Klasha propose des liens de paiement récurrents dans son tableau de bord, mais la connexion Klasha de PaymentHood ne les utilise pas : chaque paiement, facture de renouvellement comprise, est réglé par le client sur une page de lien de paiement Klasha."
 }

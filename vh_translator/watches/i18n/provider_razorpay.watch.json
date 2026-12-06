@@ -4,18 +4,24 @@
     "meta_title": "Razorpay Payment Gateway Integration",
     "meta_description": "Accept Razorpay payments through one PaymentHood integration — India. Free plugins, no PaymentHood transaction fee.",
     "region": "India",
-    "summary": "Razorpay is India's leading payment gateway, and its decisive feature is UPI — the real-time account-to-account rail that now carries the majority of Indian digital payments. A checkout in India without UPI is missing the method most customers reach for first.",
+    "summary": "Razorpay is an Indian payment gateway that takes cards, UPI, netbanking and wallets on one payment page. UPI, India's real-time account-to-account rail, is the method many Indian customers reach for first, so a checkout in India without it misses them.",
     "countries.1": "India",
     "methods.1.label": "Cards",
     "methods.1.detail": "Visa, Mastercard, American Express, RuPay and Diners Club",
+    "methods.2.label": "UPI",
+    "methods.2.detail": "Real-time account-to-account payment, for INR payments",
+    "methods.3.label": "Netbanking",
+    "methods.3.detail": "Direct payment from Indian bank accounts, for INR payments",
+    "methods.4.label": "Wallets",
+    "methods.4.detail": "Indian digital wallet balances, for INR payments",
     "integration.auth": "Key ID and key secret, held server-side in PaymentHood",
     "integration.webhook": "No webhook is used; PaymentHood reads each payment link and its payment back from the Razorpay API instead",
     "integration.verification": "Server-side payment status re-check against the Razorpay API before fulfilment",
     "faqs.1.q": "Do I have to support UPI?",
-    "faqs.1.a": "If you sell to Indian consumers, effectively yes. UPI carries the majority of India's digital payment volume and costs less to accept than cards. A card-only Indian checkout loses a large share of orders. PaymentHood's Razorpay connection does not offer UPI, though: it takes no INR, only foreign currencies such as USD, EUR and GBP, for international card payments.",
+    "faqs.1.a": "If you sell to Indian consumers, effectively yes: many of them pay by UPI. With PaymentHood, an INR payment opens Razorpay's payment page, which offers UPI beside cards, netbanking and wallets, as your Razorpay account has them turned on. A payment in another currency, such as USD, EUR or GBP, is an international card payment.",
     "faqs.2.q": "Can I accept international payments?",
-    "faqs.2.a": "Yes — Razorpay supports a wide range of currencies for international cards, with settlement to your Indian bank account in INR. International acceptance usually needs separate approval, so confirm it before launch.",
+    "faqs.2.a": "Yes — Razorpay takes international cards in a wide range of currencies. International acceptance usually needs separate approval, so confirm it before launch.",
     "faqs.3.q": "Do I need an Indian entity?",
-    "faqs.3.a": "Generally yes. Razorpay onboards Indian-registered businesses. If you are selling into India without one, a merchant-of-record provider is usually the more practical route."
+    "faqs.3.a": "Generally yes. Razorpay's Indian service onboards Indian-registered businesses; Razorpay runs separate services in a few other countries. If you are selling into India without an Indian entity, a merchant-of-record provider is usually the more practical route."
   }
 }

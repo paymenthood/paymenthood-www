@@ -2,7 +2,7 @@
   "meta_title": "Pesapal 支付网关集成",
   "meta_description": "通过一次 PaymentHood 集成接受 Pesapal 付款，适用地区：东非和南部非洲。免费插件，不收取 PaymentHood 交易手续费。",
   "region": "东非和南部非洲",
-  "summary": "Pesapal 是一家东非支付服务商，让企业通过一次集成在肯尼亚、乌干达、坦桑尼亚、卢旺达、马拉维、赞比亚和津巴布韦接受移动货币、银行卡和银行付款。在这些市场中，大多数地区的主导支付方式是移动货币而非银行卡，这使 Pesapal 成为该地区务实的默认选择。",
+  "summary": "Pesapal 是一家东非支付服务商，让企业通过一次集成在肯尼亚、乌干达、坦桑尼亚、卢旺达、马拉维、赞比亚和津巴布韦接受移动货币、银行卡和银行付款。其结账页面在银行卡之外还支持 M-PESA 和 Airtel Money 等移动货币。",
   "countries.1": "肯尼亚",
   "countries.2": "乌干达",
   "countries.3": "坦桑尼亚",
@@ -24,7 +24,7 @@
   "faqs.2.q": "我可以通过 PaymentHood 收取 M-PESA 付款吗？",
   "faqs.2.a": "可以，通过 Pesapal。移动货币与银行卡在同一结账页面中提供，因此没有银行卡的客户也能完成订单。",
   "faqs.3.q": "我可以用哪些币种收款？",
-  "faqs.3.a": "PaymentHood 以 KES 和 USD 接受 Pesapal 付款。Pesapal 本身还支持 UGX、TZS、RWF、ZMW、EUR 和 GBP，PaymentHood 不通过它提供这些币种。",
+  "faqs.3.a": "PaymentHood 以 KES 和 USD 接受 Pesapal 付款。Pesapal 本身还支持其他币种，PaymentHood 不通过它提供这些币种。",
   "faqs.4.q": "每个东非国家都需要单独集成吗？",
-  "faqs.4.a": "不需要。一个 Pesapal 账户加上一次 PaymentHood 集成，即可覆盖您的账户获批的所有市场，以 KES 或 USD 收款。如果您日后为 Pesapal 覆盖不到的国家添加第二家支付服务商，只需在控制台中更改，而不必重新开发结账流程。"
+  "faqs.4.a": "不需要。PaymentHood 通过同一个结账流程，以 KES 或 USD 从您的 Pesapal 账户收款，该账户服务哪些市场由 Pesapal 决定。如果您日后为 Pesapal 覆盖不到的国家添加第二家支付服务商，只需在控制台中更改，而不必重新开发结账流程。"
 }

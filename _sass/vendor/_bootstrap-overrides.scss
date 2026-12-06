@@ -53,10 +53,15 @@ $spacers: (
 
 $enable-negative-margins: true;
 
-// forms — theme text color on transparent fields
+// forms — theme text color on transparent fields; the placeholder 4.78:1 on the contact form's
+// pale panel (at .6 it was 2.9:1), still lighter than what is typed
 $input-color: #415076;
 $input-bg: transparent;
-$input-placeholder-color: rgba(65, 80, 118, .6);
+$input-placeholder-color: rgba(65, 80, 118, .82);
+
+// inline code — a darker pink than Bootstrap's #d63384 (3.9:1 on the grey panels): 5.06:1 on --gray-200,
+// 5.87:1 on white; the dark theme sets its own (--bs-code-color in _dark.scss)
+$code-color: #c2185b;
 
 // tables
 $table-border-color: rgba(22, 163, 254, .2);

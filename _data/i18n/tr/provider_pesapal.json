@@ -2,7 +2,7 @@
   "meta_title": "Pesapal Ödeme Geçidi Entegrasyonu",
   "meta_description": "Tek bir PaymentHood entegrasyonuyla Pesapal ödemeleri kabul edin — Doğu ve Güney Afrika. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
   "region": "Doğu ve Güney Afrika",
-  "summary": "Pesapal, işletmelerin Kenya, Uganda, Tanzanya, Ruanda, Malavi, Zambiya ve Zimbabve'de mobil para, kart ve banka ödemelerini tek bir entegrasyonla kabul etmesini sağlayan Doğu Afrikalı bir ödeme hizmeti sağlayıcısıdır. Bu pazarların çoğunda baskın ödeme yöntemi kart değil mobil paradır; Pesapal'ı bölge için pratik bir varsayılan yapan da budur.",
+  "summary": "Pesapal, işletmelerin Kenya, Uganda, Tanzanya, Ruanda, Malavi, Zambiya ve Zimbabve'de mobil para, kart ve banka ödemelerini tek bir entegrasyonla kabul etmesini sağlayan Doğu Afrikalı bir ödeme hizmeti sağlayıcısıdır. Ödeme sayfası kartların yanında M-PESA ve Airtel Money gibi mobil para seçeneklerini de kabul eder.",
   "countries.1": "Kenya",
   "countries.2": "Uganda",
   "countries.3": "Tanzanya",
@@ -24,7 +24,7 @@
   "faqs.2.q": "PaymentHood üzerinden M-PESA ödemesi alabilir miyim?",
   "faqs.2.a": "Evet, Pesapal üzerinden. Mobil para aynı ödeme sayfasında kartların yanında sunulur; böylece kartı olmayan bir müşteri de siparişi tamamlayabilir.",
   "faqs.3.q": "Hangi para birimlerinde tahsilat yapabilirim?",
-  "faqs.3.a": "PaymentHood, Pesapal ödemelerini KES ve USD cinsinden alır. Pesapal'ın kendisi UGX, TZS, RWF, ZMW, EUR ve GBP'yi de destekler; PaymentHood bunları Pesapal üzerinden sunmaz.",
+  "faqs.3.a": "PaymentHood, Pesapal ödemelerini KES ve USD cinsinden alır. Pesapal'ın kendisi başka para birimlerini de kabul eder; PaymentHood bunları Pesapal üzerinden sunmaz.",
   "faqs.4.q": "Her Doğu Afrika ülkesi için ayrı bir entegrasyona ihtiyacım var mı?",
-  "faqs.4.a": "Hayır. Tek bir PaymentHood entegrasyonunun arkasındaki tek bir Pesapal hesabı, hesabınızın onaylandığı pazarları KES veya USD cinsinden tahsilatla kapsar. İleride Pesapal'ın ulaşmadığı bir ülke için ikinci bir sağlayıcı eklerseniz bu, yeni bir ödeme sayfası geliştirmek değil, konsolda yapılan bir değişiklik olur."
+  "faqs.4.a": "Hayır. PaymentHood, Pesapal hesabınız üzerinden aynı ödeme sayfasıyla KES veya USD cinsinden tahsilat yapar; bu hesabın hangi pazarlara hizmet verdiğini ise Pesapal belirler. İleride Pesapal'ın ulaşmadığı bir ülke için ikinci bir sağlayıcı eklerseniz bu, yeni bir ödeme sayfası geliştirmek değil, konsolda yapılan bir değişiklik olur."
 }

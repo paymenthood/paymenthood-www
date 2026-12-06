@@ -11,9 +11,9 @@
   "faqs.1.q": "Posso accettare pagamenti con carta tramite Kuda?",
   "faqs.1.a": "No, ed è la cosa da chiarire prima di sceglierlo. La Kuda Open API è costruita attorno a bonifici bancari e conti virtuali, non all'acquiring di carte. Se ti servono le carte, affiancagli un provider di carte.",
   "faqs.2.q": "In cosa è davvero forte Kuda?",
-  "faqs.2.a": "Incassi e accrediti sui circuiti bancari nigeriani, con una vera licenza bancaria alle spalle. I conti virtuali per cliente rendono semplice la riconciliazione, ed è per questo che è adatto agli incassi ricorrenti e agli accrediti dei marketplace.",
+  "faqs.2.a": "Incassi e accrediti sui circuiti bancari nigeriani, da parte di una banca autorizzata dalla Central Bank of Nigeria. I conti di incasso per cliente rendono semplice la riconciliazione, e la stessa API esegue bonifici in blocco.",
   "faqs.3.q": "Perché il bonifico bancario conta così tanto in Nigeria?",
-  "faqs.3.a": "La diffusione delle carte è inferiore all'uso dei bonifici, e i rifiuti delle carte sono frequenti. Un checkout che offre un numero di conto virtuale monouso (il cliente trasferisce da qualsiasi app bancaria e il pagamento si conferma in pochi secondi) converte sensibilmente meglio di uno che offre solo carte. È il metodo locale più importante da attivare.",
+  "faqs.3.a": "Molti clienti nigeriani pagano con bonifico bancario anziché con carta. Un checkout che offre un numero di conto monouso consente al cliente di effettuare il bonifico da qualsiasi app bancaria, e il pagamento viene confermato non appena il bonifico arriva.",
   "faqs.4.q": "Come ottengo Kuda tramite PaymentHood?",
   "faqs.4.a": "Richiedilo: PaymentHood collega Kuda su richiesta. <a href=\"/contact-us/?provider=kuda\">Richiedi Kuda</a> dal nostro modulo di contatto, che indica già Kuda per te, e dicci su quale piattaforma gira il tuo negozio online."
 }

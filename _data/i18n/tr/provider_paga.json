@@ -2,17 +2,17 @@
   "meta_title": "Paga Ödeme Geçidi Entegrasyonu",
   "meta_description": "Tek bir PaymentHood entegrasyonuyla Paga ödemeleri kabul edin — Nijerya. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
   "region": "Nijerya",
-  "summary": "Paga, cüzdanı ve ülke çapındaki temsilci ağıyla Nijerya'nın en köklü mobil para operatörlerinden biridir. Üye işyeri tahsilat araçları cüzdan ödemelerini, banka USSD'sini ve ödeme bağlantılarını kapsar; bunlar ne kartı ne de akıllı telefon bankacılık uygulaması olan müşterilere ulaşır.",
+  "summary": "Paga, bir iştiraki Nijerya Merkez Bankası'ndan mobil para lisansı almış, cüzdanı ve temsilci ağı olan Nijeryalı bir ödeme şirketidir. Üye işyeri tahsilat araçları kartları, banka havalesini, banka USSD'sini, Paga cüzdanını ve ödeme bağlantılarını kapsar; banka USSD'si ne kartı ne de internet bankacılığı olan müşterilere ulaşır.",
   "countries.1": "Nijerya",
   "methods.1.label": "Paga cüzdanı",
   "methods.1.detail": "Müşteri ödemeyi Paga cüzdanından onaylar",
   "integration.auth": "Paga'nın Collect API'sine giden her istekle gönderilen genel kimlik ve parola, ayrıca her isteğin hash'ini oluşturan ve Paga'nın geri çağrılarını kontrol eden HMAC anahtarı; PaymentHood'da sunucu tarafında saklanır",
-  "integration.webhook": "İmzalı ödeme bildirimi; sipariş serbest bırakılmadan önce doğrulanır",
+  "integration.webhook": "HMAC anahtarınızla hash'lenen geri çağrı; hash'i tutmayan reddedilir, geçerli olan ise yalnızca ödemeyi belirtir ve PaymentHood ödemenin durumunu Paga'dan yeniden okur",
   "integration.verification": "Sipariş teslim edilmeden önce işlem durumunun Paga API'sinde sunucu tarafında sorgulanması",
   "faqs.1.q": "Paga, bir kart ödeme geçidinin ulaşamadığı kimlere ulaşır?",
   "faqs.1.a": "Kartı olmayan müşteriler. Paga cüzdanı, banka USSD'si ve acente ağı üzerinden tahsilat yapar; PaymentHood'un Paga bağlantısı ödemeyi müşterinin Paga cüzdanından alır ve yalnızca kart sunan bir ödeme sayfasının hizmet veremediği kişilere ulaşır.",
   "faqs.2.q": "Ödeme bağlantıları online bir mağaza için faydalı mı?",
-  "faqs.2.a": "Nijerya'da beklediğinizden çok daha fazla; çünkü burada satışların büyük kısmı web sitesi yerine WhatsApp ve Instagram üzerinden gerçekleşir. Paga'nın kendi ödeme bağlantıları PaymentHood üzerinden çalışmaz; ancak PaymentHood konsolunda oluşturulan bir ödeme bağlantısı sohbette paylaşılabilir. Bu bağlantı, ödemeyi yapan kişinin Paga'yı seçebileceği PaymentHood ödeme sayfasını açar.",
+  "faqs.2.a": "Sohbetlerde ve sosyal medyada, yani satış yaptığınız yerde ödeme almanızı sağlar; Paga da bunun için kendi ödeme sayfasını bir bağlantı olarak sunar. Paga'nın kendi ödeme bağlantıları PaymentHood üzerinden çalışmaz; ancak PaymentHood konsolunda oluşturulan bir ödeme bağlantısı sohbette paylaşılabilir. Bu bağlantı, ödemeyi yapan kişinin Paga'yı seçebileceği PaymentHood ödeme sayfasını açar.",
   "faqs.3.q": "Nijerya'da banka havalesi neden bu kadar önemli?",
-  "faqs.3.a": "Kart kullanımı havaleye kıyasla daha düşüktür ve kart retleri yaygındır. Bu nedenle tek kullanımlık sanal hesap numarası sunan (müşterinin dilediği banka uygulamasından transfer yaptığı ve ödemenin saniyeler içinde onaylandığı) bir ödeme sayfası, yalnızca kart sunan bir sayfaya göre belirgin şekilde daha yüksek dönüşüm sağlar. PaymentHood'un Paga entegrasyonu yalnızca Paga cüzdanını destekler; banka havalesi sunmak için bunu destekleyen bir sağlayıcının NGN ödeme geçidini ekleyin."
+  "faqs.3.a": "Nijeryalı müşterilerin çoğu kartla değil banka havalesiyle öder. Tek seferlik bir hesap numarası, herhangi bir banka uygulamasından transfer yapmalarını sağlar. PaymentHood'un Paga entegrasyonu yalnızca Paga cüzdanını destekler; banka havalesi sunmak için bunu destekleyen bir sağlayıcının NGN ödeme geçidini ekleyin."
 }

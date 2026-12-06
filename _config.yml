@@ -25,7 +25,7 @@ author: PaymentHood
 # as [provider_floor]; a bump also changes `description:` above (no Liquid here) and the
 # share images that print it (assets/images/og-image.jpg, and assets/images/og/: the
 # platforms' and pricing's).
-provider_count: 40
+provider_count: 39
 provider_floor: "40+"
 
 # Console sign-up destination. The integration plugins are useless without an

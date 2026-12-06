@@ -1,8 +1,8 @@
 {
-  "meta_title": "2Checkout Payment Gateway Integration on Request",
+  "meta_title": "2Checkout Payment Gateway on Request",
   "meta_description": "PaymentHood connects 2Checkout on request — Global. Free plugins, no PaymentHood transaction fee.",
   "region": "Global",
-  "summary": "2Checkout, now part of Verifone, sells as a merchant of record: it becomes the seller on the buyer's statement and takes on tax calculation, remittance and compliance in each market. For software and digital-goods businesses selling worldwide, that removes the VAT and sales-tax burden entirely.",
+  "summary": "2Checkout, now part of Verifone, is a payment and digital-commerce platform for software, SaaS and digital-goods businesses selling worldwide. On its 2Monetize plan it is the merchant of record, and calculates, collects and remits VAT, GST and sales tax for you; on its 2Sell and 2Subscribe plans tax stays with you.",
   "coverage": "Sells into most countries and territories worldwide, with a broad set of payment methods and billing currencies. The available set narrows by region, and 2Checkout's own documentation is authoritative on what your account can actually use.",
   "coverage_short": "Worldwide",
   "methods.1.label": "Cards",
@@ -14,11 +14,11 @@
   "methods.4.label": "Bank transfer",
   "methods.4.detail": "Where offered in the buyer's market",
   "faqs.1.q": "What does merchant of record mean for me?",
-  "faqs.1.a": "2Checkout is the legal seller for the transaction, so it calculates, collects and remits sales tax and VAT in each market and appears on the buyer's statement. You avoid registering for tax in every country you sell into — the reason it is popular with SaaS and digital goods.",
+  "faqs.1.a": "On 2Checkout's 2Monetize plan, 2Checkout is the merchant of record: it calculates, collects and remits VAT, GST and sales tax worldwide, so you need not handle that tax in every country you sell into. On its 2Sell and 2Subscribe plans, tax compliance stays with you.",
   "faqs.2.q": "What is the trade-off?",
-  "faqs.2.a": "Cost and ownership. Merchant-of-record pricing is well above a plain gateway's, and the customer relationship, refunds and chargebacks sit partly with 2Checkout rather than with you.",
+  "faqs.2.a": "Cost and control. The merchant-of-record service is a plan of its own, 2Monetize, priced apart from 2Sell and 2Subscribe, and 2Checkout takes on the sale's tax and compliance in your place. 2Checkout's pricing page has the current terms.",
   "faqs.3.q": "Is it a good fit for physical goods?",
-  "faqs.3.a": "Rarely. The model is built for digital goods and subscriptions, where tax treatment is the hard part. For physical goods a conventional gateway is usually both cheaper and simpler.",
+  "faqs.3.a": "2Checkout presents itself as built for software, SaaS and digital goods. If you sell physical goods, ask 2Checkout whether its plans fit.",
   "faqs.4.q": "How do I get 2Checkout through PaymentHood?",
   "faqs.4.a": "Ask for it: PaymentHood connects 2Checkout on request. <a href=\"/contact-us/?provider=2checkout\">Request 2Checkout</a> on our contact form, which names 2Checkout for you, and tell us the platform your store runs on."
 }

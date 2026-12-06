@@ -22,6 +22,11 @@
       // The site header switches to position: fixed on scroll, so this nav has
       // to stick below it. _provider.scss ships static fallbacks; measuring the
       // real header keeps them correct if its padding or logo size ever change.
+      // Measured again whenever the header changes size, not only at load: it
+      // is 117px over the top of the page and shrinks to about 93px once stuck
+      // (.has-fixed.is-shrink), and a nav left at 117px showed the page's text
+      // scrolling through the gap between the two. The shrink is padding, so the
+      // observer watches the border box (its content box keeps its height).
       var header = document.querySelector('.header-main');
       if (header) {
         var syncHeaderHeight = function () {
@@ -29,6 +34,7 @@
           if (h > 0) document.documentElement.style.setProperty('--ph-header-h', h + 'px');
         };
         syncHeaderHeight();
+        if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(header, { box: 'border-box' });
         window.addEventListener('resize', syncHeaderHeight);
       }
 

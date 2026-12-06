@@ -2,15 +2,15 @@
   "meta_title": "Integração do gateway de pagamento PalmPay",
   "meta_description": "Adicione o gateway de pagamento PalmPay ao WooCommerce, ao WHMCS e a outras plataformas com um único plugin grátis do PaymentHood — Nigéria, sem taxa por transação adicional.",
   "region": "Nigéria",
-  "summary": "A PalmPay é um fornecedor nigeriano de dinheiro móvel e de carteiras, com uma grande base de consumidores construída com transferências gratuitas e distribuição através de agentes. Para os comerciantes, é um canal de aceitação por carteira: os clientes pagam com um saldo PalmPay que já têm em vez de recorrerem a um cartão.",
+  "summary": "A PalmPay é uma app nigeriana de dinheiro móvel e de carteira, com uma grande base de consumidores e uma rede de agentes. Para os comerciantes, é um canal de aceitação por carteira: os clientes podem pagar com um saldo PalmPay que já têm em vez de recorrerem a um cartão.",
   "countries.1": "Nigéria",
   "methods.1.label": "Carteira PalmPay",
   "methods.1.detail": "Pagamento com o saldo PalmPay do cliente",
   "methods.2.label": "Transferência bancária",
-  "methods.2.detail": "Transferência confirmada face à encomenda",
+  "methods.2.detail": "Transferência para um número de conta temporário, confirmada face à encomenda",
   "methods.3.label": "Cartões",
   "methods.3.detail": "Pagamento com cartão, onde estiver ativado na conta",
-  "integration.auth": "Credenciais de comerciante com assinatura de pedidos, guardadas do lado do servidor no PaymentHood",
+  "integration.auth": "O seu App ID PalmPay e a chave privada de comerciante, que assina cada pedido, guardados do lado do servidor no PaymentHood",
   "integration.webhook": "Recebido num URL do PaymentHood que contém uma chave secreta; o PaymentHood não tem nenhuma chave da PalmPay para verificar a sua assinatura, pelo que o payload só identifica o pagamento e nunca é usado para determinar o seu estado",
   "integration.verification": "Nova verificação, do lado do servidor, do estado da transação antes do processamento da encomenda",
   "faqs.1.q": "PalmPay ou OPay?",
@@ -18,5 +18,5 @@
   "faqs.2.q": "A PalmPay é útil para B2B?",
   "faqs.2.a": "Nem tanto. A sua força está nas carteiras de consumidores e na distribuição por agentes. Para clientes empresariais, a transferência bancária e o cartão continuam a ser os métodos esperados.",
   "faqs.3.q": "Porque é que a transferência bancária é tão importante na Nigéria?",
-  "faqs.3.a": "A penetração dos cartões é inferior ao uso de transferências, e as recusas de cartões são frequentes. Um checkout que ofereça um número de conta virtual de uso único — o cliente transfere a partir de qualquer aplicação bancária e o pagamento é confirmado em segundos — converte bastante melhor do que um que ofereça apenas cartões. É o método local mais importante a ativar."
+  "faqs.3.a": "Muitos pagadores nigerianos pagam online por transferência bancária em vez de cartão. O checkout da PalmPay pode oferecer uma transferência para um número de conta temporário a par da carteira e dos cartões: as opções que um pagador vê dependem dos produtos ativados na sua conta PalmPay."
 }

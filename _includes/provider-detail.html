@@ -110,8 +110,14 @@
             </div>
             <div class="col-lg-5 mt-5 mt-lg-0">
                 <div class="hero-visual-card">
+                    {%- comment %}
+                      The plate draws its logo up to 240px wide. `hero_logo` (optional) is a file
+                      for that size, the provider's own vector logo in assets/images/providers/,
+                      where `logo` is the small icon the hub and the strips show and would be
+                      drawn blurred here; without it the plate shows `logo`.
+                    {% endcomment -%}
                     <div class="logo-box">
-                        <img src="{{ d.logo | relative_url }}" alt="{{ d.name }}" width="180" height="60">
+                        <img src="{{ d.hero_logo | default: d.logo | relative_url }}" alt="{{ d.name }}" width="180" height="60">
                     </div>
                     <dl class="spec-list">
                         <div><dt>{{ tpd.hero_label_2 | default: tpd_en.hero_label_2 }}</dt><dd>{{ d.region }}</dd></div>
@@ -219,7 +225,7 @@
                           calling that "their pricing page" would be a small lie on every one of
                           those pages. When it is not a distinct URL, name the provider instead.
                         {% endcomment -%}
-                        <dd class="fact-value">{% if d.links.pricing and d.links.pricing != d.links.website %}{{ tpd.fees_billed_pricing | default: tpd_en.fees_billed_pricing | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}{% else %}{{ tpd.fees_billed_site | default: tpd_en.fees_billed_site | replace: '[biller]', biller | replace: '[website]', d.links.website }}{% endif %}</dd>
+                        <dd class="fact-value">{% if d.links.pricing and d.links.pricing != d.links.website %}{{ tpd.fees_billed_pricing | default: tpd_en.fees_billed_pricing | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}{% elsif d.rates_private %}{{ tpd.fees_billed_private | default: tpd_en.fees_billed_private | replace: '[biller]', biller }}{% else %}{{ tpd.fees_billed_site | default: tpd_en.fees_billed_site | replace: '[biller]', biller | replace: '[website]', d.links.website }}{% endif %}</dd>
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">{{ tpd.overview_label_5 | default: tpd_en.overview_label_5 }}</dt>
@@ -313,7 +319,7 @@
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">{{ tpd.fees_label_4 | default: tpd_en.fees_label_4 }}</dt>
-                        <dd class="fact-value">{% if d.links.pricing and d.links.pricing != d.links.website %}{{ tpd.check_rates_pricing | default: tpd_en.check_rates_pricing | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}{% else %}{{ tpd.check_rates_site | default: tpd_en.check_rates_site | replace: '[biller]', biller | replace: '[website]', d.links.website }}{% endif %}</dd>
+                        <dd class="fact-value">{% if d.links.pricing and d.links.pricing != d.links.website %}{{ tpd.check_rates_pricing | default: tpd_en.check_rates_pricing | replace: '[biller]', biller | replace: '[pricing]', d.links.pricing }}{% elsif d.rates_private %}{{ tpd.check_rates_private | default: tpd_en.check_rates_private | replace: '[biller]', biller }}{% else %}{{ tpd.check_rates_site | default: tpd_en.check_rates_site | replace: '[biller]', biller | replace: '[website]', d.links.website }}{% endif %}</dd>
                     </div>
                 </dl>
             </div>

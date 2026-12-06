@@ -19,7 +19,7 @@ nav_active: integrations
 
       <!-- Intro -->
       <div class="section-head wide text-center">
-        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.one_integration_every_title }}</h2>
+        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.one_integration_every_title | replace: '[provider_floor]', site.provider_floor }}</h2>
         <p class="lead animated" data-animate="fadeInUp" data-delay=".3">{{ t.one_integration_every_desc | replace: '[provider_floor]', site.provider_floor }}</p>
       </div>
 
@@ -158,19 +158,15 @@ nav_active: integrations
           <p class="lead mb-0 txt-blue-50">{{ t.one_integration_every_desc_2 }}</p>
         </div>
         <div class="row g-4 mt-3 text-center">
-          <div class="col-6 col-md-3">
+          <div class="col-4">
             <div class="fs-1 fw-bold text-white lh-1">{{ site.provider_floor }}</div>
             <div class="small mt-2 txt-blue-50">{{ t.one_integration_every_text_8 }}</div>
           </div>
-          <div class="col-6 col-md-3">
-            <div class="fs-1 fw-bold text-white lh-1">{{ t.one_integration_every_text_9 }}</div>
-            <div class="small mt-2 txt-blue-50">{{ t.one_integration_every_text_10 }}</div>
-          </div>
-          <div class="col-6 col-md-3">
+          <div class="col-4">
             <div class="fs-1 fw-bold text-white lh-1">$0</div>
             <div class="small mt-2 txt-blue-50">{{ t.one_integration_every_text_11 }}</div>
           </div>
-          <div class="col-6 col-md-3">
+          <div class="col-4">
             <div class="fs-1 fw-bold text-white lh-1">1</div>
             <div class="small mt-2 txt-blue-50">{{ t.one_integration_every_text_12 }}</div>
           </div>

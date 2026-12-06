@@ -152,6 +152,21 @@
   }
 }
 
+// ---- Bootstrap's outline button, in the palette ----
+// The brand blue where it was Bootstrap's own #0d6efd, which the palette does not have ("Read the documentation",
+// "Full Disclosure Policy"); the dark theme gives it a light blue (_dark.scss).
+.btn-outline-primary {
+  --bs-btn-color: var(--blue-200);
+  --bs-btn-border-color: var(--blue-200);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--blue-200);
+  --bs-btn-hover-border-color: var(--blue-200);
+  --bs-btn-focus-shadow-rgb: var(--blue-200-rgb);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--blue-200);
+  --bs-btn-active-border-color: var(--blue-200);
+}
+
 // ---- responsive sizing ----
 @media (min-width: 576px) {
   .vh-btn {

@@ -35,7 +35,7 @@
   "parties.1.owns": "I server su cui opera il servizio, la sicurezza dell'applicazione, l'isolamento dei tenant, la crittografia delle credenziali dei provider che ci affidi, la firma dei webhook, i log di audit e la disponibilità dell'API di pagamento.",
   "parties.2.name": "Tu",
   "parties.2.role": "L'esercente",
-  "parties.2.owns": "La tua integrazione: come conservi la chiave API che ti rilasciamo, a chi concedi l'accesso alla console, se il tuo endpoint verifica la firma dei nostri webhook e qualsiasi canale tramite cui raccogli direttamente i dati di pagamento.",
+  "parties.2.owns": "La tua integrazione: come conservi le chiavi dei tuoi negozi, a chi concedi l'accesso alla console, se il tuo endpoint verifica la firma dei nostri webhook e qualsiasi canale tramite cui raccogli direttamente i dati di pagamento.",
   "domains.1.name": "Audit e garanzia",
   "domains.2.name": "Sicurezza delle applicazioni e delle interfacce",
   "domains.3.name": "Continuità operativa e resilienza",
@@ -53,8 +53,8 @@
   "domains.15.name": "Gestione della supply chain e responsabilità",
   "domains.16.name": "Gestione delle minacce e delle vulnerabilità",
   "domains.17.name": "Gestione universale degli endpoint",
-  "merchant_duties.1.title": "La chiave API che ti rilasciamo",
-  "merchant_duties.1.body": "Autentica la tua applicazione. Spetta a te custodire in modo sicuro la chiave in tuo possesso e sostituirla se dovesse mai essere esposta.",
+  "merchant_duties.1.title": "Le chiavi dei tuoi negozi",
+  "merchant_duties.1.body": "La chiave di un negozio autentica il tuo negozio online; la crei nella pagina Shops, oppure la crea il pulsante Connect di un plugin. Spetta a te custodirla in modo sicuro e revocarla se dovesse mai essere esposta.",
   "merchant_duties.2.title": "Chi inviti nella console",
   "merchant_duties.2.body": "Se il tuo team debba confermare la propria identità con un secondo fattore su PaymentHood ID lo stabilisci tu nella console, e noi verifichiamo ogni autorizzazione lato server a ogni richiesta. Non possiamo sapere quali membri del tuo staff debbano avere il permesso di emettere un rimborso.",
   "merchant_duties.3.title": "Qualsiasi canale in cui raccogli tu i dati della carta",
@@ -64,7 +64,7 @@
   "merchant_duties.5.title": "Agire in base ai webhook che inviamo",
   "merchant_duties.5.body": "Ogni webhook è firmato con HMAC-SHA256 su ID evento, timestamp e corpo del messaggio. Il tuo endpoint deve sempre verificare questa firma e non considerare mai il semplice reindirizzamento del browser al tuo sito come prova dell'avvenuto pagamento.",
   "merchant_duties.6.title": "Testare prima di passare in modalità live",
-  "merchant_duties.6.body": "Ogni account ha una sandbox con le proprie chiavi API, isolata dai dati live e collegata alle credenziali di test del tuo provider. Collaudare lì la tua integrazione, compresa la verifica della nostra firma da parte del tuo endpoint, spetta a te prima di passare alle chiavi live.",
+  "merchant_duties.6.body": "Ogni progetto ha un'app sandbox con le proprie chiavi, isolata dai dati live e collegata alle credenziali di test del tuo provider. Collaudare lì la tua integrazione, compresa la verifica della nostra firma da parte del tuo endpoint, spetta a te prima di passare alle chiavi live.",
   "merchant_duties.7.title": "Cosa inserisci nei campi che ti forniamo",
   "merchant_duties.7.body": "I campi di metadati e di riferimento vengono conservati così come li invii. Non inserirvi dati dei titolari di carta né dati personali non necessari.",
   "limits.1.title": "Nessun audit indipendente",
@@ -74,5 +74,5 @@
   "limits.3.title": "Nessuna chiave gestita dal cliente",
   "limits.3.body": "Le credenziali sono crittografate con la nostra chiave, non con una chiave che fornisci o controlli tu.",
   "limits.4.title": "Nessuna rotazione della chiave master delle credenziali",
-  "limits.4.body": "I singoli segreti che controlli tu, il segreto di firma dei webhook e le credenziali dei provider, possono essere sostituiti in qualsiasi momento dalla tua dashboard. La chiave master che protegge l'archivio delle credenziali al momento non può essere ruotata senza una nuova crittografia."
+  "limits.4.body": "I singoli segreti che controlli tu, il segreto di firma dei webhook e le credenziali dei provider, possono essere sostituiti in qualsiasi momento dalla console. La chiave master che protegge l'archivio delle credenziali al momento non può essere ruotata senza una nuova crittografia."
 }

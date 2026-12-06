@@ -2,7 +2,7 @@
   "meta_title": "Integração do gateway de pagamento Moniepoint",
   "meta_description": "Adicione o gateway de pagamento Moniepoint ao WooCommerce, ao WHMCS e a outras plataformas com um plugin grátis do PaymentHood — Nigéria, sem taxa extra por transação.",
   "region": "Nigéria",
-  "summary": "A Moniepoint é um grupo nigeriano de serviços bancários e de pagamentos para empresas, mais conhecido pela rede de correspondentes bancários que processa uma grande parte das transações presenciais do país. Para lojistas online, oferece recebimento por cartão, por transferência e em dinheiro nos agentes, tendo o Monnify como gateway voltado a desenvolvedores.",
+  "summary": "A Moniepoint é um grupo nigeriano de serviços bancários e de pagamentos para empresas, mais conhecido pela rede de maquininhas e de correspondentes bancários. Para lojistas online, oferece recebimento por cartão, por transferência e em dinheiro nos agentes, tendo o Monnify como gateway voltado a desenvolvedores.",
   "countries.1": "Nigéria",
   "methods.1.label": "Transferência bancária",
   "methods.1.detail": "Recebimento por conta virtual, confirmado em tempo real",
@@ -16,5 +16,5 @@
   "faqs.2.q": "O que a rede de agentes acrescenta para um lojista online?",
   "faqs.2.a": "Alcance em dinheiro vivo: os agentes da Moniepoint recebem dinheiro de clientes sem app de banco. O recebimento em dinheiro por agentes, porém, não é uma forma de pagamento do checkout Moniepoint do PaymentHood, que oferece cartão e transferência bancária.",
   "faqs.3.q": "Por que a transferência bancária importa tanto na Nigéria?",
-  "faqs.3.a": "O uso de cartões é menor do que o de transferências, e recusas de cartão são comuns. Um checkout que oferece um número de conta virtual de uso único — o cliente transfere de qualquer app de banco e o pagamento é confirmado em segundos — converte bem melhor do que um que oferece só cartões. É a forma de pagamento local mais importante a ativar."
+  "faqs.3.a": "Muitos clientes nigerianos pagam por transferência bancária, e não com cartão. O checkout Moniepoint do PaymentHood dá ao cliente um número de conta de uso único para transferir de qualquer app de banco, e o pagamento é confirmado assim que a transferência chega."
 }

@@ -4,7 +4,7 @@
     "meta_title": "Monnify Payment Gateway Integration",
     "meta_description": "Accept Monnify payments through one PaymentHood integration — Nigeria. Free plugins, no PaymentHood transaction fee.",
     "region": "Nigeria",
-    "summary": "Monnify is Moniepoint's payment gateway for Nigerian merchants, built around reserved virtual accounts: each transaction gets its own account number, the customer transfers to it from any bank app, and the payment confirms instantly. Cards, USSD and cash at agent locations sit alongside it.",
+    "summary": "Monnify is Moniepoint's payment gateway for Nigerian merchants, built around bank transfer: each transaction gets its own account number, the customer transfers to it from any bank app, and the payment is confirmed automatically. Cards, USSD and cash at Moniepoint agents sit alongside it.",
     "countries.1": "Nigeria",
     "methods.1.label": "Bank transfer",
     "methods.1.detail": "A one-time virtual account number generated per transaction",

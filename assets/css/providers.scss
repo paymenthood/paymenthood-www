@@ -65,18 +65,14 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: calc(.5px * var(--ph-tracking));
-  opacity: .5;
-  transition: opacity .3s ease-in-out;
 }
 
-.provider-card:hover .provider-category {
-  opacity: 1;
-}
-
-// Category colorways
+// Category colorways, each label at 4.5:1 or more on its own pill. They were drawn at half opacity
+// until hovered, 1.6 to 2.5:1, and a phone, which has no hover, never showed them any stronger.
+// The cards stay white in the dark theme too, so one set serves both.
 .category-global {
   background: #e3f2fd;
-  color: #1976d2;
+  color: #1565c0;
 }
 
 .category-regional {
@@ -86,7 +82,7 @@
 
 .category-crypto {
   background: #fff3e0;
-  color: #f57c00;
+  color: #a14a00;
 }
 
 // ── Dark theme ──────────────────────────────────────────────────────────────────────────────

@@ -32,6 +32,11 @@ nav_active: home
                                     <div class="cpn-text cpn-text-s3 mb-0">
                                         <p class="lead lead-s3 animated" data-animate="fadeInUp" data-delay="0.1">{% capture ph_s %}{{ t.hero_slide1_text | replace: '[provider_floor]', site.provider_floor }}{% endcapture %}{% include copy.html s=ph_s %}</p>
                                     </div>
+                                    {%- comment %} The hero's own sign-up, the header's address: the integration modules under it are where to go next.
+                                      data-mcta: the script at the end of this page hides the sections' phone "Start Free" buttons while this one is in view. {% endcomment %}
+                                    <div class="cpn-action animated" data-animate="fadeInUp" data-delay="0.15" data-mcta>
+                                        <a href="{{ site.signup_url }}" class="vh-btn btn-md btn-brand-equal btn-green-300 no-change"><span class="fs-5">{{ tc.cta_start_free }}</span><em class="ti ti-arrow-right ps-2" aria-hidden="true"></em></a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -107,7 +112,7 @@ nav_active: home
                             </span>
                             <div>
                                 <p class="mb-0 fw-semibold txt-blue-600">{{ t.section_text }}</p>
-                                <a href="{{ ph_base }}/docs/match-payouts/" class="small txt-blue-100 text-decoration-none">{{ t.section_link }}</a>
+                                <a href="{{ ph_base }}/docs/match-payouts/" class="small txt-blue-200 text-decoration-none">{{ t.section_link }}</a>
                             </div>
                         </div>
                     </li>
@@ -118,7 +123,7 @@ nav_active: home
                             </span>
                             <div>
                                 <p class="mb-0 fw-semibold txt-blue-600">{{ t.section_text_2 }}</p>
-                                <a href="{{ ph_base }}/docs/pci-compliance/" class="small txt-blue-100 text-decoration-none">{{ t.section_link_2 }}</a>
+                                <a href="{{ ph_base }}/docs/pci-compliance/" class="small txt-blue-200 text-decoration-none">{{ t.section_link_2 }}</a>
                             </div>
                         </div>
                     </li>
@@ -129,7 +134,7 @@ nav_active: home
                             </span>
                             <div>
                                 <p class="mb-0 fw-semibold txt-blue-600">{{ t.section_text_3 }}</p>
-                                <a href="{{ ph_base }}/disclosure/" class="small txt-blue-100 text-decoration-none">{{ t.section_link_3 }}</a>
+                                <a href="{{ ph_base }}/disclosure/" class="small txt-blue-200 text-decoration-none">{{ t.section_link_3 }}</a>
                             </div>
                         </div>
                     </li>
@@ -275,12 +280,12 @@ nav_active: home
                         <div aria-hidden="true">
                             <div class="home-ai-prompt">
                                 <div class="home-ai-prompt-bar"><i></i><i></i><i></i><span>{{ t.ai_builders_banner_label_2 }}</span></div>
-                                <pre class="home-ai-prompt-body">Add payments to this app with <b>PaymentHood</b>.
+                                <pre class="home-ai-prompt-body">{{ t.ai_builders_banner_prompt }}
 
-<b>1.</b> Create the payment on the server
-<b>2.</b> Keep every API key out of the browser
-<b>3.</b> Verify the webhook signature
-<b>4.</b> Mark the order paid only when readyForFulfillment</pre>
+<b>1.</b> {{ t.ai_builders_banner_step_1 }}
+<b>2.</b> {{ t.ai_builders_banner_step_2 }}
+<b>3.</b> {{ t.ai_builders_banner_step_3 }}
+<b>4.</b> {{ t.ai_builders_banner_step_4 }}</pre>
                             </div>
                             <ul class="home-ai-logos">
                                 {%- for b in aib %}
@@ -529,7 +534,7 @@ nav_active: home
                     </div>
                     <div class="col-lg-7 col-md-8">
                         <div class="section-head pb-5">
-                            <span class="animated txt-blue-100 fs-5" data-animate="fadeInUp" data-delay=".1">{{ t.always_up_date_eyebrow }}</span>
+                            <span class="animated txt-blue-50 fs-5" data-animate="fadeInUp" data-delay=".1">{{ t.always_up_date_eyebrow }}</span>
                             <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.always_up_date_title }}</h2>
                             <p class="animated txt-blue-50" data-animate="fadeInUp" data-delay=".3">{{ t.always_up_date_desc }}</p>
                         </div>
@@ -609,7 +614,7 @@ nav_active: home
                     </div>
                     <div class="col-lg-6">
                         <div class="bg-gray-200 border border-5 border-gray-100 rounded-4 p-5">
-                            <h3 class="txt-green-300 animated h4" data-animate="fadeInUp" data-delay=".2">{{ t.integration_modules_heading_4 }}</h3>
+                            <h3 class="txt-green-400 animated h4" data-animate="fadeInUp" data-delay=".2">{{ t.integration_modules_heading_4 }}</h3>
                             <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.integration_modules_text }}</p>
                             <ul id="customIntegrationFeatures" class="list-unstyled d-flex flex-column gap-3 p-0 my-4">
                                 <li class="animated" data-animate="fadeInUp" data-delay=".4">

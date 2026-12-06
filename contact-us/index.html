@@ -27,10 +27,8 @@ contact_form_down: false
           data-animate="fadeInLeft"
           data-delay=".1"
         >
-          <h2 class="title-thin txt-blue-600">{{ t.main_content_title }}</h2>
-          <p class="txt-blue-300">
-            {{ t.main_content_desc }}
-          </p>
+          {%- comment %} No line under it: the banner above says the same (the page's description). {% endcomment %}
+          <h2 class="txt-blue-600">{{ t.main_content_title }}</h2>
         </div>
         
         <!-- Contact Info Cards -->

@@ -2,7 +2,7 @@
   "meta_title": "Integração do gateway de pagamento Monnify",
   "meta_description": "Aceite pagamentos Monnify com uma única integração PaymentHood — Nigéria. Plugins grátis, sem taxa por transação do PaymentHood.",
   "region": "Nigéria",
-  "summary": "O Monnify é o gateway de pagamento da Moniepoint para comerciantes nigerianos, construído em torno de contas virtuais reservadas: cada transação recebe o seu próprio número de conta, o cliente transfere para ele a partir de qualquer app bancária e o pagamento é confirmado instantaneamente. Cartões, USSD e numerário em agentes completam a oferta.",
+  "summary": "O Monnify é o gateway de pagamento da Moniepoint para comerciantes nigerianos, construído em torno da transferência bancária: cada transação recebe o seu próprio número de conta, o cliente transfere para ele a partir de qualquer app bancária e o pagamento é confirmado automaticamente. Cartões, USSD e numerário em agentes Moniepoint completam a oferta.",
   "countries.1": "Nigéria",
   "methods.1.label": "Transferência bancária",
   "methods.1.detail": "Um número de conta virtual de utilização única, gerado por transação",

@@ -196,3 +196,49 @@
   color: var(--blue-600);
   font-size: 1.1rem;
 }
+
+// A table that compares its rows across columns (.doc-table-stack), on a phone: each row a block, its name on top and
+// each value under its column's name, which each cell carries as data-label. As a table, three columns gave half the
+// width to the names and ran the last one off the screen, with no sign that it scrolled.
+@media (max-width: 575px) {
+  .doc-article .doc-table-stack {
+    // the column names stay for a screen reader; each cell shows its own
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    tr,
+    th,
+    td {
+      display: block;
+    }
+
+    tr {
+      padding: .6rem 0;
+      border-bottom-width: 1px;
+    }
+
+    th,
+    td {
+      padding: .2rem 0;
+      border-bottom-width: 0;
+    }
+
+    tbody th {
+      white-space: normal;
+    }
+
+    td:before {
+      content: attr(data-label);
+      display: block;
+      color: var(--blue-600);
+      font-size: .85rem;
+      font-weight: 600;
+    }
+  }
+}

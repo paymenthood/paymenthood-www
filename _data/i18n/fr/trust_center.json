@@ -1,5 +1,5 @@
 {
-  "meta_title": "Centre de confiance",
+  "meta_title": "Centre de confiance : sécurité et protection des données",
   "meta_description": "L'architecture de sécurité de PaymentHood, son flux de données tokenisé, le chiffrement, le contrôle d'accès, le périmètre de conformité et la marche à suivre pour signaler une vulnérabilité.",
   "section_nav_aria": "Sections du Centre de confiance",
   "section_nav_link": "Présentation",
@@ -107,7 +107,7 @@
   "incident_heading": "Détecter",
   "incident_text": "Les interactions avec la plateforme et les passerelles sont journalisées en continu : les anomalies ressortent sur la base d'un historique complet.",
   "incident_heading_2": "Contenir",
-  "incident_text_2": "Les identifiants des prestataires sont stockés chiffrés et jamais journalisés : un incident isolé ne les expose pas — et tout identifiant peut être remplacé depuis votre tableau de bord sans rien redéployer.",
+  "incident_text_2": "Les identifiants des prestataires sont stockés chiffrés et jamais journalisés : un incident isolé ne les expose pas — et tout identifiant peut être remplacé depuis la console sans rien redéployer.",
   "incident_heading_3": "Enquêter",
   "incident_text_3": "Les pistes d'audit de bout en bout nous permettent de reconstituer exactement ce qui s'est passé, quand, et pour quels paiements.",
   "incident_heading_4": "Informer",

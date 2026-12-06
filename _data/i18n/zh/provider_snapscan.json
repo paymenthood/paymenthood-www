@@ -2,7 +2,7 @@
   "meta_title": "SnapScan 支付网关集成",
   "meta_description": "通过一次 PaymentHood 集成接受 SnapScan 付款，适用地区：南非。免费插件，不收取 PaymentHood 交易手续费。",
   "region": "南非",
-  "summary": "SnapScan 是一款南非的二维码支付应用。结账时，客户用 SnapScan 应用扫描二维码，并通过 PIN 码或生物识别确认付款，无需在商户网站上输入任何银行卡信息。它于 2013 年推出，是南非最早的移动支付应用之一，已被数万家商户接受。",
+  "summary": "SnapScan 是一款南非的二维码支付应用，由 Standard Bank 提供支持。结账时，客户用 SnapScan 应用扫描二维码，并在应用中确认付款，无需在商户网站上输入任何银行卡信息。它是南非最早的移动支付应用之一，已被数万家商户接受。",
   "countries.1": "南非",
   "methods.1.label": "二维码",
   "methods.1.detail": "客户在结账时扫码，并在 SnapScan 应用中确认",
@@ -10,11 +10,11 @@
   "integration.webhook": "无需配置。SnapScan 未设置通知地址，因此不会向 PaymentHood 发送支付通知；PaymentHood 会在买家返回结账页面时以及通过定时检查任务，直接从 SnapScan API 读取每笔支付状态。",
   "integration.verification": "履约前通过 SnapScan 商户 API 在服务器端重新核查付款状态",
   "faqs.1.q": "SnapScan 付款在在线结账时如何运作？",
-  "faqs.1.a": "客户选择 SnapScan 后，页面将显示包含您商户 SnapCode、订单金额及订单参考号的二维码，客户使用 SnapScan 应用扫码即可。客户通过 PIN 码或生物识别完成付款授权后，PaymentHood 会在其返回页面时或在下一次计划检查中从 SnapScan 读取支付状态。由于金额和订单信息已内嵌于二维码中，客户无需手动输入任何内容。",
+  "faqs.1.a": "客户选择 SnapScan 后，会被转到对应您 SnapCode 的 SnapScan 支付链接，链接中包含订单金额和订单参考号，客户使用 SnapScan 应用完成付款。随后，PaymentHood 会在客户返回时或在下一次计划检查中从 SnapScan 读取该付款。由于金额和订单参考号已包含在链接中，客户无需手动输入任何内容。",
   "faqs.2.q": "客户需要安装 SnapScan 应用吗？",
   "faqs.2.a": "需要。SnapScan 是一款基于应用的钱包，因此只能覆盖已安装它的客户。这正是它应与银行卡和银行付款并存、而非取而代之的原因。PaymentHood 让您通过一次集成同时提供这三种方式。",
   "faqs.3.q": "SnapScan 适合桌面端结账吗？",
-  "faqs.3.a": "可以使用，因为客户用手机扫描屏幕上的二维码即可。它在移动端流量占比高的场景，以及基于账单或链接的销售中表现最好，在这些场景中支付链接可以直接发送给客户。",
+  "faqs.3.a": "可以使用，因为客户用手机扫描屏幕上的二维码即可。它在移动端流量占比高的场景中表现最好。",
   "faqs.4.q": "我可以同时使用 SnapScan 和 Zapper 吗？",
   "faqs.4.a": "支持。两者是拥有不同用户群体的扫码支付钱包。您只需在 PaymentHood 控制台中将它们均添加为网关即可：结账页面会分别显示这两个独立选项，供客户自主选择。"
 }

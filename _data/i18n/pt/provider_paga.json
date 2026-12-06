@@ -2,17 +2,17 @@
   "meta_title": "Integração do gateway de pagamento Paga",
   "meta_description": "Aceite pagamentos Paga com uma única integração PaymentHood — Nigéria. Plugins grátis, sem taxa por transação do PaymentHood.",
   "region": "Nigéria",
-  "summary": "A Paga é um dos operadores de dinheiro móvel mais antigos da Nigéria, com uma carteira e uma rede nacional de agentes. As suas ferramentas de cobrança para comerciantes abrangem pagamentos por carteira, USSD bancário e ligações de pagamento, que chegam a clientes que não têm nem cartão nem app bancária no smartphone.",
+  "summary": "A Paga é uma empresa de pagamentos nigeriana cuja subsidiária está licenciada pelo Banco Central da Nigéria para prestar serviços de dinheiro móvel, com uma carteira e uma rede de agentes. As suas ferramentas de cobrança para comerciantes abrangem cartões, transferência bancária, USSD bancário, a carteira Paga e ligações de pagamento; o USSD bancário chega a clientes que não têm nem cartão nem banca online.",
   "countries.1": "Nigéria",
   "methods.1.label": "Carteira Paga",
   "methods.1.detail": "O cliente autoriza o pagamento a partir da sua carteira Paga",
   "integration.auth": "ID público e palavra-passe, enviados com cada pedido à Collect API da Paga, e a chave HMAC que gera o hash de cada pedido e verifica os callbacks da Paga, guardados do lado do servidor no PaymentHood",
-  "integration.webhook": "Notificação de pagamento assinada, validada antes de uma encomenda ser libertada",
+  "integration.webhook": "Callback com um hash gerado com a sua chave HMAC; um cujo hash não seja válido é recusado, e um válido apenas identifica o pagamento, cujo estado o PaymentHood volta a ler na Paga",
   "integration.verification": "Consulta, do lado do servidor, do estado da transação na API da Paga antes do processamento da encomenda",
   "faqs.1.q": "A quem chega a Paga que um gateway de cartões não alcança?",
   "faqs.1.a": "Clientes sem cartão. A Paga cobra através da sua carteira, do USSD bancário e da rede de agentes, e a ligação do PaymentHood à Paga aceita o pagamento a partir da carteira Paga do cliente, o que chega a pessoas que um checkout só com cartões não consegue servir.",
   "faqs.2.q": "As ligações de pagamento são úteis para uma loja online?",
-  "faqs.2.a": "Mais do que seria de esperar na Nigéria, onde grande parte das vendas acontece através do WhatsApp e do Instagram, em vez de numa loja online. As próprias hiperligações de pagamento da Paga não passam pelo PaymentHood, mas uma ligação de pagamento criada na consola do PaymentHood pode ser partilhada numa conversa: esta abre a página de checkout do PaymentHood, onde o pagador pode escolher a Paga.",
+  "faqs.2.a": "Permitem-lhe receber pagamentos onde vende, em conversas e nas redes sociais, e a Paga oferece o seu próprio checkout como ligação para esse fim. As próprias ligações de pagamento da Paga não passam pelo PaymentHood, mas uma ligação de pagamento criada na consola do PaymentHood pode ser partilhada numa conversa: esta abre a página de checkout do PaymentHood, onde o pagador pode escolher a Paga.",
   "faqs.3.q": "Porque é que a transferência bancária é tão importante na Nigéria?",
-  "faqs.3.a": "A penetração dos cartões é inferior à utilização de transferências e as recusas de cartões são frequentes. Por isso, um checkout que disponibilize um número de conta virtual de utilização única — o cliente transfere a partir de qualquer app bancária e o pagamento é confirmado em segundos — converte substancialmente melhor do que um que ofereça apenas cartões. A ligação à Paga do PaymentHood aceita apenas a carteira Paga: para disponibilizar transferências bancárias, adicione um gateway em NGN de um fornecedor que as processe."
+  "faqs.3.a": "Muitos clientes nigerianos pagam por transferência bancária em vez de cartão. Um número de conta de utilização única permite-lhes transferir a partir de qualquer app bancária. A ligação à Paga do PaymentHood aceita apenas a carteira Paga: para disponibilizar transferências bancárias, adicione um gateway em NGN de um fornecedor que as processe."
 }

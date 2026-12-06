@@ -29,7 +29,7 @@ accent_text: "#00539b"   # computed: 7.75 on white, 7.35 on bg-light
 
 # countries: copy in _data/i18n/en/provider_sslcommerz.json (countries.N)
 
-currencies: [BDT, USD, EUR, GBP, SGD, INR, MYR]
+currencies: [BDT, USD, EUR, GBP, AUD, SGD, INR, MYR, SAR, THB, QAR]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_sslcommerz.json (methods.N.<field>)
@@ -51,20 +51,18 @@ links:
 # faqs: copy in _data/i18n/en/provider_sslcommerz.json (faqs.N.a, faqs.N.q)
 
 verification:
-  verified_on: 2026-08-07
+  verified_on: 2026-12-05
   verified_by: >-
-    Site owner, 2026-08-08. Scope of this sign-off, stated precisely so nobody
-    later reads more into it than is there:
-      - PaymentHood's OWN claims — that the module is free, what it costs, how
-        it authenticates, what it does on the merchant's behalf — are confirmed
-        correct by the site owner.
-      - The provider's coverage, currencies, payment methods and onboarding
-        terms are reproduced from that provider's own published documentation,
-        listed under `sources` below. They remain the provider's statements to
-        make and to keep current. PaymentHood does not independently audit them,
-        and the page links to the provider's own pages so a reader can check.
-      - Machine-checked on the same date: every URL resolves, and no fee, count
-        or completeness claim is present (scripts/check-provider-data.mjs).
+    PaymentHood, 2026-12-05. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters and AppDbSeeder.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://paymentgateways.org/gateway/sslcommerz
     - https://www.sslcommerz.com/
+    - https://developer.sslcommerz.com/doc/v4/

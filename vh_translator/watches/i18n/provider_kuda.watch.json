@@ -13,9 +13,9 @@
     "faqs.1.q": "Can I accept card payments through Kuda?",
     "faqs.1.a": "No — and this is the thing to get straight before choosing it. The Kuda Open API is built around bank transfers and virtual accounts, not card acquiring. If you need cards, pair it with a card provider.",
     "faqs.2.q": "What is Kuda actually best at?",
-    "faqs.2.a": "Collections and payouts over Nigerian bank rails, with a real banking licence behind them. Virtual accounts per customer make reconciliation straightforward, which is why it suits recurring collections and marketplace payouts.",
+    "faqs.2.a": "Collections and payouts over Nigerian bank rails, from a bank licensed by the Central Bank of Nigeria. Collection accounts per customer make reconciliation straightforward, and the same API makes bulk transfers.",
     "faqs.3.q": "Why does bank transfer matter so much in Nigeria?",
-    "faqs.3.a": "Card penetration is lower than transfer usage, and card declines are common. A checkout offering a one-time virtual account number — the customer transfers from any bank app and the payment confirms in seconds — will convert materially better than one offering cards alone. It is the single most important local method to enable.",
+    "faqs.3.a": "Many Nigerian customers pay by bank transfer rather than by card. A checkout offering a one-time account number lets the customer transfer from any bank app, and the payment is confirmed once the transfer arrives.",
     "faqs.4.q": "How do I get Kuda through PaymentHood?",
     "faqs.4.a": "Ask for it: PaymentHood connects Kuda on request. <a href=\"/contact-us/?provider=kuda\">Request Kuda</a> on our contact form, which names Kuda for you, and tell us the platform your store runs on."
   }

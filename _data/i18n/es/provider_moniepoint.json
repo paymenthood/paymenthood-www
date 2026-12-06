@@ -2,7 +2,7 @@
   "meta_title": "Integración de la pasarela de pago Moniepoint",
   "meta_description": "Añade la pasarela de pago Moniepoint a WooCommerce, WHMCS y más con un solo plugin gratuito de PaymentHood (Nigeria), sin comisión adicional por transacción.",
   "region": "Nigeria",
-  "summary": "Moniepoint es un grupo nigeriano de banca y pagos para empresas, conocido sobre todo por su red de agentes bancarios, que procesa una gran parte de las transacciones presenciales del país. A los comercios online les ofrece cobro con tarjeta, transferencia y efectivo en agentes, con Monnify como pasarela orientada a desarrolladores.",
+  "summary": "Moniepoint es un grupo nigeriano de banca y pagos para empresas, conocido sobre todo por su red de terminales de punto de venta y de agentes bancarios. A los comercios online les ofrece cobro con tarjeta, transferencia y efectivo en agentes, con Monnify como pasarela orientada a desarrolladores.",
   "countries.1": "Nigeria",
   "methods.1.label": "Transferencia bancaria",
   "methods.1.detail": "Cobro mediante cuenta virtual confirmado en tiempo real",
@@ -16,5 +16,5 @@
   "faqs.2.q": "¿Qué aporta la red de agentes a un comercio online?",
   "faqs.2.a": "Alcance en efectivo: los agentes de Moniepoint aceptan efectivo de clientes que no tienen aplicación bancaria. Sin embargo, el cobro en efectivo a través de agentes no es un método de la página de pago de Moniepoint en PaymentHood, que ofrece tarjeta y transferencia bancaria.",
   "faqs.3.q": "¿Por qué importa tanto la transferencia bancaria en Nigeria?",
-  "faqs.3.a": "El uso de tarjetas es menor que el de las transferencias, y los rechazos de tarjeta son frecuentes. Una página de pago que ofrece un número de cuenta virtual de un solo uso (el cliente transfiere desde la aplicación de cualquier banco y el pago se confirma en segundos) convierte bastante mejor que una que solo ofrece tarjetas. Es el método local más importante que puedes activar."
+  "faqs.3.a": "Muchos clientes nigerianos pagan por transferencia bancaria en lugar de con tarjeta. La página de pago de Moniepoint en PaymentHood da al cliente un número de cuenta de un solo uso al que transferir desde la app de cualquier banco, y el pago se confirma en cuanto llega la transferencia."
 }

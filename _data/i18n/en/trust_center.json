@@ -1,5 +1,5 @@
 {
-  "meta_title": "Trust Center",
+  "meta_title": "Trust Center: Security and Data Protection",
   "meta_description": "PaymentHood's security architecture, tokenized data flow, encryption, access control, compliance scope, and how to report a vulnerability.",
   "section_nav_aria": "Trust Center sections",
   "section_nav_link": "Overview",
@@ -107,7 +107,7 @@
   "incident_heading": "Detect",
   "incident_text": "Platform and gateway interactions are continuously logged, so anomalies surface against a complete record.",
   "incident_heading_2": "Contain",
-  "incident_text_2": "Provider credentials are stored encrypted and never logged, so a single issue does not expose them — and any credential can be replaced from your dashboard without redeploying anything.",
+  "incident_text_2": "Provider credentials are stored encrypted and never logged, so a single issue does not expose them — and any credential can be replaced from the console without redeploying anything.",
   "incident_heading_3": "Investigate",
   "incident_text_3": "End to end audit trails let us reconstruct exactly what happened, when, and to which payments.",
   "incident_heading_4": "Notify",

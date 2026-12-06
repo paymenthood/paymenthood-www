@@ -35,7 +35,7 @@
   "parties.1.owns": "Les serveurs hébergeant le service, la sécurité applicative, l'isolation des locataires, le chiffrement des identifiants de prestataire que vous nous confiez, la signature des webhooks, la journalisation d'audit et la disponibilité de l'API de paiement.",
   "parties.2.name": "Vous",
   "parties.2.role": "Le marchand",
-  "parties.2.owns": "Votre propre intégration : la manière dont vous stockez la clé API que nous vous délivrons, les personnes à qui vous donnez accès à la console, la vérification ou non de la signature de nos webhooks par votre endpoint, et tout canal par lequel vous collectez vous-même des données de paiement.",
+  "parties.2.owns": "Votre propre intégration : la manière dont vous stockez les clés de vos boutiques, les personnes à qui vous donnez accès à la console, la vérification ou non de la signature de nos webhooks par votre endpoint, et tout canal par lequel vous collectez vous-même des données de paiement.",
   "domains.1.name": "Audit et assurance",
   "domains.2.name": "Sécurité des applications et des interfaces",
   "domains.3.name": "Continuité d'activité et résilience",
@@ -53,8 +53,8 @@
   "domains.15.name": "Gestion de la chaîne d'approvisionnement et responsabilité",
   "domains.16.name": "Gestion des menaces et des vulnérabilités",
   "domains.17.name": "Gestion universelle des terminaux",
-  "merchant_duties.1.title": "La clé API que nous vous délivrons",
-  "merchant_duties.1.body": "Elle authentifie vos requêtes applicatives. Il vous incombe de stocker votre clé en toute sécurité et de la renouveler immédiatement en cas d'exposition.",
+  "merchant_duties.1.title": "Les clés de vos boutiques",
+  "merchant_duties.1.body": "La clé d'une boutique authentifie votre boutique ; vous la créez sur la page Shops, ou le bouton Connect d'un plugin le fait pour vous. Il vous incombe de la stocker en toute sécurité et de la révoquer en cas d'exposition.",
   "merchant_duties.2.title": "Les personnes que vous invitez dans la console",
   "merchant_duties.2.body": "C'est à vous de définir dans la console si votre équipe doit confirmer son identité avec un second facteur sur PaymentHood ID, et nous vérifions chaque permission côté serveur à chaque requête. Nous ne pouvons pas savoir quels membres de votre équipe devraient pouvoir émettre un remboursement.",
   "merchant_duties.3.title": "Tout canal où vous recueillez vous-même des données de carte",
@@ -64,7 +64,7 @@
   "merchant_duties.5.title": "Agir sur les webhooks que nous envoyons",
   "merchant_duties.5.body": "Chaque webhook est signé avec HMAC-SHA256 sur l'identifiant, l'horodatage et le corps de l'événement. Votre endpoint doit obligatoirement vérifier cette signature et ne doit jamais considérer une simple redirection du navigateur vers votre boutique comme une preuve de paiement.",
   "merchant_duties.6.title": "Tester avant de passer en production",
-  "merchant_duties.6.body": "Chaque compte dispose d'une sandbox avec ses propres clés API, isolée des données de production et fonctionnant avec les identifiants de test de votre prestataire. C'est à vous d'y valider votre intégration — y compris le fait que votre endpoint vérifie notre signature — avant de passer aux clés de production.",
+  "merchant_duties.6.body": "Chaque projet dispose d'une application sandbox avec ses propres clés, isolée des données de production et fonctionnant avec les identifiants de test de votre prestataire. C'est à vous d'y valider votre intégration — y compris le fait que votre endpoint vérifie notre signature — avant de passer aux clés de production.",
   "merchant_duties.7.title": "Ce que vous saisissez dans les champs que nous vous fournissons",
   "merchant_duties.7.body": "Les champs de métadonnées et de référence sont stockés tels que vous les envoyez. N'y placez ni données de titulaire de carte ni données personnelles inutiles.",
   "limits.1.title": "Aucun audit indépendant",
@@ -74,5 +74,5 @@
   "limits.3.title": "Pas de clés gérées par le client",
   "limits.3.body": "Les identifiants sont chiffrés avec notre clé, et non avec une clé que vous fournissez ou contrôlez.",
   "limits.4.title": "Pas de renouvellement de la clé maîtresse des identifiants",
-  "limits.4.body": "Les secrets individuels que vous contrôlez — votre secret de signature des webhooks, vos identifiants de prestataires — peuvent être remplacés à tout moment depuis votre tableau de bord. La clé maîtresse qui scelle le magasin d'identifiants ne peut pas, à ce jour, être renouvelée sans rechiffrement."
+  "limits.4.body": "Les secrets individuels que vous contrôlez — votre secret de signature des webhooks, vos identifiants de prestataires — peuvent être remplacés à tout moment depuis la console. La clé maîtresse qui scelle le magasin d'identifiants ne peut pas, à ce jour, être renouvelée sans rechiffrement."
 }

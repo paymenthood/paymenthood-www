@@ -332,7 +332,21 @@
       another.
     {% endcomment -%}
     <link rel="preload" as="image" href="{{ '/assets/images/home/banner-bg-phone.webp' | relative_url }}" type="image/webp" fetchpriority="high" media="(max-width: 767px)">
-    <link rel="preload" as="image" href="{{ '/assets/images/home/banner-mask-small.svg' | relative_url }}" type="image/svg+xml">
+    {%- comment -%}
+      The hero's wave in the page's theme, which the script at the top of <head> has set by now: the dark theme draws
+      it in the dark page's colour (_dark.scss), and a fixed preload of the light one fetched a picture a dark page
+      never shows, which the browser warned about.
+    {%- endcomment %}
+    <script>
+        (function (d) {
+            var l = d.createElement('link');
+            l.rel = 'preload';
+            l.as = 'image';
+            l.type = 'image/svg+xml';
+            l.href = d.documentElement.getAttribute('data-theme') === 'dark' ? '{{ '/assets/images/home/banner-mask-small-dark.svg' | relative_url }}' : '{{ '/assets/images/home/banner-mask-small.svg' | relative_url }}';
+            d.head.appendChild(l);
+        })(document);
+    </script>
     {%- comment -%}
       shape-x.webp is #homeBannerMask's :after overlay; it stretches across the
       whole hero, so Chrome attributes the home page's LCP to THIS image (not to

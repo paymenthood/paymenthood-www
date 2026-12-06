@@ -1,8 +1,8 @@
 {
-  "meta_title": "Intégration de la passerelle de paiement 2Checkout sur demande",
+  "meta_title": "Passerelle de paiement 2Checkout sur demande",
   "meta_description": "PaymentHood connecte 2Checkout sur demande — monde entier. Plugins gratuits, sans frais de transaction PaymentHood.",
   "region": "Monde entier",
-  "summary": "2Checkout, qui fait désormais partie de Verifone, vend en tant que merchant of record : il devient le vendeur sur le relevé de l'acheteur et prend en charge le calcul, le reversement et la conformité fiscale sur chaque marché. Pour les éditeurs de logiciels et les vendeurs de biens numériques présents dans le monde entier, cela supprime entièrement la charge de la TVA et de la taxe sur les ventes.",
+  "summary": "2Checkout, qui fait désormais partie de Verifone, est une plateforme de paiement et de commerce numérique pour les entreprises de logiciels, de SaaS et de biens numériques qui vendent dans le monde entier. Avec son offre 2Monetize, il est le merchant of record : il calcule, collecte et reverse pour vous la TVA, la GST et la taxe sur les ventes ; avec ses offres 2Sell et 2Subscribe, la fiscalité reste à votre charge.",
   "coverage": "Vend dans la plupart des pays et territoires du monde, avec un large éventail de moyens de paiement et de devises de facturation. L'offre disponible se restreint selon la région, et la documentation de 2Checkout fait foi sur ce que votre compte peut réellement utiliser.",
   "coverage_short": "Monde entier",
   "methods.1.label": "Cartes",
@@ -14,11 +14,11 @@
   "methods.4.label": "Virement bancaire",
   "methods.4.detail": "Là où il est proposé sur le marché de l'acheteur",
   "faqs.1.q": "Que signifie pour moi le statut de merchant of record ?",
-  "faqs.1.a": "2Checkout est le vendeur légal de la transaction : il calcule, collecte et reverse la taxe sur les ventes et la TVA sur chaque marché, et apparaît sur le relevé de l'acheteur. Vous évitez de vous immatriculer à la TVA dans chaque pays où vous vendez, ce qui explique sa popularité dans le SaaS et les biens numériques.",
+  "faqs.1.a": "Avec l'offre 2Monetize, 2Checkout est le merchant of record : il calcule, collecte et reverse la TVA, la GST et la taxe sur les ventes dans le monde entier, de sorte que vous n'avez pas à gérer ces taxes dans chaque pays où vous vendez. Avec ses offres 2Sell et 2Subscribe, la conformité fiscale reste à votre charge.",
   "faqs.2.q": "Quelle est la contrepartie ?",
-  "faqs.2.a": "Le coût et la maîtrise. Les tarifs d'un merchant of record sont bien supérieurs à ceux d'une simple passerelle, et la relation client, les remboursements et les chargebacks relèvent en partie de 2Checkout plutôt que de vous.",
+  "faqs.2.a": "Le coût et la maîtrise. Le service de merchant of record est une offre à part, 2Monetize, tarifée séparément de 2Sell et 2Subscribe, et 2Checkout prend en charge à votre place la fiscalité et la conformité de la vente. La page de tarifs de 2Checkout indique les conditions actuelles.",
   "faqs.3.q": "Convient-il aux biens physiques ?",
-  "faqs.3.a": "Rarement. Ce modèle est conçu pour les biens numériques et les abonnements, où le traitement fiscal est la partie difficile. Pour les biens physiques, une passerelle classique est généralement à la fois moins chère et plus simple.",
+  "faqs.3.a": "2Checkout se présente comme conçu pour les logiciels, le SaaS et les biens numériques. Si vous vendez des biens physiques, demandez à 2Checkout si ses offres vous conviennent.",
   "faqs.4.q": "Comment obtenir 2Checkout via PaymentHood ?",
   "faqs.4.a": "Il suffit de le demander : PaymentHood connecte 2Checkout sur demande. <a href=\"/contact-us/?provider=2checkout\">Demandez 2Checkout</a> via notre formulaire de contact, qui mentionne 2Checkout pour vous, et indiquez-nous la plateforme sur laquelle fonctionne votre boutique."
 }

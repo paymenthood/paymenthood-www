@@ -1,6 +1,9 @@
 {% comment %}
   Supported payment gateways / providers strip - shared dark band, white logos.
   The "+ More Providers" pill links to the full providers page.
+  Each logo is the provider's icon file turned white by a filter. A third part in the list
+  below names a white file of the provider's own instead, drawn as it is: the filter turned
+  OxaPay's filled tile into a white blob with a tiny "PAY", where OxaPay's own white logo reads.
   Background defaults to blue-600; a page can override it by setting
   --pp-strip-bg on #main-content in its <slug>-product.css.
   Params (all optional):
@@ -16,12 +19,16 @@
             {% if include.description %}<p class="txt-white-soft mw-narrow">{{ include.description }}</p>{% endif %}
         </div>
         <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 justify-content-center">
-            {% assign providers = "paypal|PayPal,stripe|Stripe,authorize|Authorize.net,adyen|Adyen,braintree|Braintree,paytabs|PayTabs,tap|Tap,oxapay|Oxapay,binance|Binance Pay,revolut|Revolut,bitpay|BitPay" | split: "," %}
+            {% assign providers = "paypal|PayPal,stripe|Stripe,authorize|Authorize.net,adyen|Adyen,braintree|Braintree,paytabs|PayTabs,tap|Tap,oxapay|OxaPay|/assets/images/providers/oxapay-white.svg,binance|Binance Pay,revolut|Revolut,bitpay|BitPay" | split: "," %}
             {% for p in providers %}
                 {% assign parts = p | split: "|" %}
                 <div class="col">
                     <div class="provider-logo-pill">
+                        {%- if parts[2] %}
+                        <img src="{{ parts[2] | relative_url }}" alt="{{ parts[1] }}" class="provider-logo-white" loading="lazy" decoding="async">
+                        {%- else %}
                         <img src="{{ '/assets/images/home/providers-icon/' | append: parts[0] | append: '.webp' | relative_url }}" alt="{{ parts[1] }}" loading="lazy" decoding="async">
+                        {%- endif %}
                     </div>
                 </div>
             {% endfor %}

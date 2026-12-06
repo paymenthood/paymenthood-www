@@ -7,7 +7,7 @@
 {%- assign op = include.op -%}
 <div class="dev-op">
             <h2 id="op-{{ op.id }}">{{ op.summary }}</h2>
-            <p class="dev-endpoint"><span class="dev-method dev-method--{{ op.method | downcase }}">{{ op.method }}</span> <code>{{ op.path }}</code></p>
+            <p class="dev-endpoint"><span class="dev-method dev-method--{{ op.method | downcase }}">{{ op.method }}</span> <code>{{ op.path | replace: '/', '/<wbr>' }}</code></p>
             {%- if op.description %}
             <p>{{ op.description }}</p>
             {%- endif %}

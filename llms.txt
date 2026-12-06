@@ -26,7 +26,7 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documenta
 - [Orchestration vs a single gateway]({{ site.url }}/payment-infrastructure/orchestration-vs-single-gateway/): When one provider stops being enough, and the four honest alternatives.
 - [Accepting global payments]({{ site.url }}/payment-infrastructure/global-payments/): Local methods by market, and the difference between presentment, processing and settlement currency.
 - [Payment integration launch checklist]({{ site.url }}/payment-infrastructure/checklist/): Engineering checks before a payment integration goes to production.
-- [Pricing]({{ site.url }}/pricing/): Plans. PaymentHood takes no cut of transactions at any volume.
+- [Pricing]({{ site.url }}/pricing/): Free, with every payment feature; Premium, a monthly fee per project, puts the merchant's own logo, colours, wording and domain on the checkout page. PaymentHood takes no cut of transactions at any volume.
 - [Payment providers]({{ site.url }}/providers/): Every supported provider, filterable by global, regional and crypto.
 - [Integrations]({{ site.url }}/integrations/): The e-commerce and billing platforms with a ready-made PaymentHood plugin.
 
@@ -52,6 +52,7 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documenta
 - [J2Commerce]({{ site.url }}/integrations/j2commerce/): Payment plugin for Joomla + J2Commerce.
 - [Joomla]({{ site.url }}/integrations/joomla/): Which of the three Joomla carts a site runs, and the plugin for each.
 - [Hosting & VPN companies]({{ site.url }}/integrations/hosting/): Payments for hosting, VPN, domain and managed-service businesses, including WHMCS billing.
+- [AI app builders]({{ site.url }}/integrations/ai-builders/): Ready-made prompts that add PaymentHood to an app built with Lovable, Bolt, v0, Replit, Base44 or a coding agent.
 
 ## Provider guides
 {% assign provider_pages = site.pages | where_exp: "p", "p.url contains '/providers/'" | where_exp: "p", "p.noindex != true" | where_exp: "p", "p.title" | sort: "title" %}

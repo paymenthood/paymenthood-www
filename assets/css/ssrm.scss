@@ -107,7 +107,8 @@
   }
 }
 
-.ssrm-key--paymenthood  { color: var(--green-300); }
+// The key's label is small text: --green-400 is 4.76:1 on the white pill, where --green-300 was 3.19:1.
+.ssrm-key--paymenthood  { color: var(--green-400); }
 .ssrm-key--shared       { color: var(--blue-600); }
 
 .ssrm-domains {
@@ -243,6 +244,11 @@
 
     .ssrm-domain--paymenthood .ssrm-domain-owner {
       background: rgba(20, 102, 63, .3);
+      color: #8fe3b4;
+    }
+
+    // The legend's PaymentHood key in the same green as its owner labels (--green-400 is 3.4:1 here).
+    .ssrm-key--paymenthood {
       color: #8fe3b4;
     }
 

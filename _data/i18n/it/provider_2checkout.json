@@ -1,8 +1,8 @@
 {
-  "meta_title": "Integrazione del gateway di pagamento 2Checkout su richiesta",
+  "meta_title": "Gateway di pagamento 2Checkout su richiesta",
   "meta_description": "PaymentHood collega 2Checkout su richiesta — Globale. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
   "region": "Globale",
-  "summary": "2Checkout, oggi parte di Verifone, vende come merchant of record: figura come venditore sull'estratto conto dell'acquirente e si fa carico di calcolo, versamento delle imposte e conformità in ogni mercato. Per le aziende di software e beni digitali che vendono in tutto il mondo, questo elimina del tutto l'onere di IVA e sales tax.",
+  "summary": "2Checkout, oggi parte di Verifone, è una piattaforma di pagamento e commercio digitale per aziende di software, SaaS e beni digitali che vendono in tutto il mondo. Con il piano 2Monetize è il merchant of record e calcola, riscuote e versa per te IVA, GST e sales tax; con i piani 2Sell e 2Subscribe le imposte restano a tuo carico.",
   "coverage": "Vende nella maggior parte dei paesi e dei territori del mondo, con un'ampia gamma di metodi di pagamento e valute di fatturazione. L'offerta si restringe a seconda della regione, e cosa può usare davvero il tuo account lo stabilisce la documentazione di 2Checkout.",
   "coverage_short": "In tutto il mondo",
   "methods.1.label": "Carte",
@@ -14,11 +14,11 @@
   "methods.4.label": "Bonifico bancario",
   "methods.4.detail": "Dove offerto nel mercato dell'acquirente",
   "faqs.1.q": "Cosa significa per me merchant of record?",
-  "faqs.1.a": "2Checkout è il venditore legale della transazione, quindi calcola, riscuote e versa l'imposta sulle vendite e l'IVA in ogni mercato, e compare sull'estratto conto dell'acquirente. Eviti di registrarti ai fini fiscali in ogni paese in cui vendi: è il motivo per cui è popolare per SaaS e beni digitali.",
+  "faqs.1.a": "Con il piano 2Monetize di 2Checkout, 2Checkout è il merchant of record: calcola, riscuote e versa IVA, GST e sales tax in tutto il mondo, così non devi gestire queste imposte in ogni paese in cui vendi. Con i piani 2Sell e 2Subscribe, la conformità fiscale resta a tuo carico.",
   "faqs.2.q": "Qual è il compromesso?",
-  "faqs.2.a": "Costo e controllo. I prezzi di un merchant of record sono ben più alti di quelli di un semplice gateway, e il rapporto con il cliente, i rimborsi e i chargeback restano in parte a 2Checkout anziché a te.",
+  "faqs.2.a": "Costo e controllo. Il servizio di merchant of record è un piano a sé, 2Monetize, con un prezzo distinto da 2Sell e 2Subscribe, e 2Checkout si fa carico al posto tuo delle imposte e della conformità della vendita. La pagina dei prezzi di 2Checkout riporta le condizioni attuali.",
   "faqs.3.q": "È adatto ai beni fisici?",
-  "faqs.3.a": "Raramente. Il modello è pensato per beni digitali e abbonamenti, dove il trattamento fiscale è la parte difficile. Per i beni fisici un gateway tradizionale è di solito più economico e più semplice.",
+  "faqs.3.a": "2Checkout si presenta come pensato per software, SaaS e beni digitali. Se vendi beni fisici, chiedi a 2Checkout se i suoi piani fanno al caso tuo.",
   "faqs.4.q": "Come ottengo 2Checkout tramite PaymentHood?",
   "faqs.4.a": "Richiedilo: PaymentHood collega 2Checkout su richiesta. <a href=\"/contact-us/?provider=2checkout\">Richiedi 2Checkout</a> dal nostro modulo di contatto, che indica già 2Checkout per te, e dicci su quale piattaforma gira il tuo negozio online."
 }

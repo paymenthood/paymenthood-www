@@ -47,8 +47,8 @@
 
 // Never wraps: a second line dropped the whole menu (on phones, the hamburger) under the logo and
 // over the page's title. The desktop row is sized to fit every language (_menu.scss); on phones the
-// "Start Free" button folds its label instead (.header-cta-mobile). Below 1200px the navbar is the
-// fixed drawer, out of this row.
+// logo is sized so the "Start Free" button fits beside it (.header-cta-mobile), and below 376px the
+// button folds its label instead. Below 1200px the navbar is the fixed drawer, out of this row.
 .header-wrap {
   position: relative;
   width: 100%;
@@ -187,43 +187,54 @@
 // ---- mobile-only "Start Free" CTA in the header bar ----
 // .header-wrap is justify-content:space-between; margin-left:auto absorbs the
 // free space so the logo stays left while this button and the hamburger sit
-// together on the right. Sized down to fit the compact mobile bar. A label too
-// long for a phone's bar ("Commencer gratuitement" at 414px) takes two lines
-// rather than pushing the hamburger onto a second row.
+// together on the right. 44px tall, a comfortable touch target as the hamburger
+// beside it is (it was 32px, with 12px text). Its label stays on one line: the
+// longest, "Commencer gratuitement", fits a 390px phone beside the logo in every
+// language, which is what sizes the phone's logo below.
 .header-cta-mobile {
+  min-height: 44px;
   margin-left: auto;
   margin-right: 14px;
-  padding: 8px 16px;
-  font-size: 12px;
+  padding: 0 18px;
+  font-size: 14px;
   line-height: 1.2;
-  white-space: normal;
+  white-space: nowrap;
   flex: 0 1 auto;
 }
 
-// Small phones (<=575px): the full-size 171px logo + CTA + hamburger do not fit
-// the bar. Scale the logo down so the row keeps its labels on one line.
+// Phones (<=575px): the full-size 171px logo, the pill and the hamburger do not
+// fit the bar. The logo shrinks to 34px and the box's sides to 12px, so French,
+// the longest label, keeps 10px from the logo at 390px; the 4px to the hamburger
+// shows as 14px, as its lines sit 10px inside its 44px button.
 @media (max-width: 575px) {
   .logo .ph-logo-svg {
-    height: 44px;
+    height: 34px;
+  }
+
+  .page-header:not(.has-fixed) .header-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
   .header-cta-mobile {
-    margin-right: 10px;
-    padding: 7px 13px;
+    margin-right: 4px;
+    padding: 0 12px;
+    font-size: 12px;
   }
 }
 
-// Very narrow phones (<=360px, e.g. iPhone SE): shrink one more step so the
-// logo + CTA + hamburger still share a single row.
-@media (max-width: 360px) {
+// Narrower than 376px (iPhone SE, small Androids): one step smaller, and a label
+// still too long for the row takes two lines inside the pill rather than running
+// into the logo or pushing the hamburger onto a second row.
+@media (max-width: 375px) {
   .logo .ph-logo-svg {
-    height: 36px;
+    height: 30px;
   }
 
   .header-cta-mobile {
-    margin-right: 8px;
-    padding: 6px 11px;
+    padding: 0 10px;
     font-size: 11px;
+    white-space: normal;
   }
 }
 

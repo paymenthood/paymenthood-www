@@ -8,7 +8,7 @@
   "countries.3": "Kenya",
   "countries.4": "Güney Afrika",
   "methods.1.label": "Kartlar",
-  "methods.1.detail": "Klasha'nın kart pazarları için listelediği şekliyle Visa ve Mastercard, Nijerya'da ayrıca Verve",
+  "methods.1.detail": "Klasha'nın Nijerya, Kenya ve Güney Afrika için listelediği Visa, Mastercard ve Verve",
   "methods.2.label": "Banka havalesi",
   "methods.2.detail": "Klasha'nın Nijerya, Gana, Kenya ve Güney Afrika için listelediği yöntem",
   "methods.3.label": "Mobil para",
@@ -33,7 +33,7 @@
   "faqs.6.q": "PaymentHood bir Klasha ödemesini nasıl doğrular?",
   "faqs.6.a": "Bir siparişi hiçbir zaman yalnızca bir bildirime dayanarak ödenmiş olarak işaretlemez. Klasha webhook'u için bir imza belgelemez; bu yüzden webhook yalnızca ödemeyi bulmak için kullanılır. PaymentHood ardından ödeme bağlantısının işlemlerini Klasha'nın API'sinde sorgular ve siparişi yalnızca Klasha başarılı bir işlem listelerse serbest bırakır. Ayrıca kendi başına da kontrol eder; böylece webhook hiç gelmese bile ödeme bulunur.",
   "faqs.7.q": "Bir Klasha ödemesini PaymentHood'dan iade edebilir miyim?",
-  "faqs.7.a": "Klasha bir iade API'si belgelemez; bu yüzden iade Klasha panelinizden yapılır ve ardından PaymentHood'a manuel iade olarak kaydedilir.",
+  "faqs.7.a": "Hayır. Klasha bir iade API'si belgelemez; bu yüzden iade Klasha panelinizden yapılır ve ardından PaymentHood konsolunda Mark as refund ile kaydedilir.",
   "faqs.8.q": "PaymentHood, Klasha tekrarlayan ödemelerini destekliyor mu?",
   "faqs.8.a": "Hayır. Klasha, panelinde tekrarlayan ödeme bağlantıları sunar, ancak PaymentHood'un Klasha bağlantısı bunları kullanmaz: yenileme faturası dahil her ödeme, müşteri tarafından bir Klasha ödeme bağlantısı sayfasında yapılır."
 }

@@ -2,15 +2,15 @@
   "meta_title": "Intégration de la passerelle de paiement PalmPay",
   "meta_description": "Ajoutez la passerelle de paiement PalmPay à WooCommerce, WHMCS et plus encore avec un seul plugin PaymentHood gratuit — Nigeria, sans frais de transaction supplémentaires.",
   "region": "Nigeria",
-  "summary": "PalmPay est un prestataire nigérian de mobile money et de portefeuille, avec une large base de clients bâtie sur des virements gratuits et une distribution par agents. Pour les marchands, c'est un canal d'acceptation par portefeuille : les clients paient depuis un solde PalmPay qu'ils détiennent déjà plutôt que de sortir une carte.",
+  "summary": "PalmPay est une application nigériane de mobile money et de portefeuille, avec une large base de clients et un réseau d'agents. Pour les marchands, c'est un canal d'acceptation par portefeuille : les clients peuvent payer depuis un solde PalmPay qu'ils détiennent déjà plutôt que de sortir une carte.",
   "countries.1": "Nigeria",
   "methods.1.label": "Portefeuille PalmPay",
   "methods.1.detail": "Paiement depuis le solde PalmPay du client",
   "methods.2.label": "Virement bancaire",
-  "methods.2.detail": "Virement rapproché de la commande",
+  "methods.2.detail": "Virement vers un numéro de compte temporaire, rapproché de la commande",
   "methods.3.label": "Cartes",
   "methods.3.detail": "Paiement par carte là où il est activé sur le compte",
-  "integration.auth": "Identifiants marchand avec signature des requêtes, conservés côté serveur dans PaymentHood",
+  "integration.auth": "Votre App ID PalmPay et votre clé privée marchand, qui signe chaque requête, conservées côté serveur dans PaymentHood",
   "integration.webhook": "Reçu sur une URL PaymentHood qui porte une clé secrète ; PaymentHood ne détient aucune clé PalmPay pour vérifier sa signature, si bien que le contenu ne fait qu'identifier le paiement et ne fait jamais foi quant à son statut",
   "integration.verification": "Revérification côté serveur du statut de la transaction avant l'exécution de la commande",
   "faqs.1.q": "PalmPay ou OPay ?",
@@ -18,5 +18,5 @@
   "faqs.2.q": "PalmPay est-il utile en B2B ?",
   "faqs.2.a": "Moins. Sa force, ce sont les portefeuilles grand public et la distribution par agents. Pour les clients professionnels, le virement bancaire et la carte restent les moyens attendus.",
   "faqs.3.q": "Pourquoi le virement bancaire compte-t-il autant au Nigeria ?",
-  "faqs.3.a": "La pénétration des cartes est inférieure à l'usage du virement, et les refus de carte sont fréquents. Une page de paiement proposant un numéro de compte virtuel à usage unique (le client vire depuis n'importe quelle application bancaire et le paiement se confirme en quelques secondes) convertira nettement mieux qu'une page limitée aux cartes. C'est le moyen local le plus important à activer."
+  "faqs.3.a": "De nombreux payeurs nigérians paient en ligne par virement bancaire plutôt que par carte. La page de paiement de PalmPay peut proposer un virement vers un numéro de compte temporaire à côté de son portefeuille et des cartes : ce que voit un payeur dépend des produits activés sur votre compte PalmPay."
 }

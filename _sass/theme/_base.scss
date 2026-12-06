@@ -106,10 +106,13 @@ strong, b {
 
 // ---- links ----
 
+// The brand blue, 8.74:1 on white; the dark theme re-points it to a light blue. The sky blue the theme had,
+// #16a3fe (--blue-100), measured 2.73:1 on white, under AA for text: the help, legal and provider pages had each
+// put --blue-200 on their own links already. A link that sits on a dark band sets its own colour.
 a {
   outline: 0 none;
   transition: all 0.5s;
-  color: #16a3fe;
+  color: var(--blue-200);
 
   &:link, &:visited {
     text-decoration: none;

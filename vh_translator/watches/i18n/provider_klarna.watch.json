@@ -4,7 +4,7 @@
     "meta_title": "Klarna Payment Gateway Integration",
     "meta_description": "Accept Klarna payments through one PaymentHood integration — Europe / US. Free plugins, no PaymentHood transaction fee.",
     "region": "Europe / US",
-    "summary": "Klarna is a buy-now-pay-later provider: the shopper splits the purchase into instalments or defers it, and the merchant is paid in full up front with Klarna carrying the credit risk. It raises average order value on considered purchases, which is why it sits alongside cards rather than replacing them.",
+    "summary": "Klarna is a buy-now-pay-later provider: the shopper splits the purchase into instalments, defers it or pays in full, and the merchant is paid up front and in full with Klarna carrying the credit and fraud risk. Klarna says it raises average order value, and it sits alongside cards rather than replacing them.",
     "countries.1": "Sweden",
     "countries.2": "Norway",
     "countries.3": "Denmark",
@@ -15,17 +15,17 @@
     "methods.1.label": "Pay in instalments",
     "methods.1.detail": "The order is split into scheduled payments",
     "methods.2.label": "Pay later",
-    "methods.2.detail": "The shopper is invoiced after delivery",
+    "methods.2.detail": "The shopper pays up to 30 days later",
     "methods.3.label": "Pay now",
-    "methods.3.detail": "Immediate payment through Klarna's checkout",
-    "integration.auth": "API username and password plus the merchant's Klarna market, a country and its currency, held server-side in PaymentHood; the country picks Klarna's regional API, and the profile takes payments in that currency only",
+    "methods.3.detail": "The shopper pays in full at once, on Klarna's page",
+    "integration.auth": "API username and password plus the merchant's Klarna market, a country and its currency, held server-side in PaymentHood; the country picks Klarna's regional API, and the gateway takes payments in that currency only",
     "integration.webhook": "None. Klarna is given no notification address and PaymentHood takes no Klarna notice, so no inbound message can mark a payment paid; PaymentHood reads it from Klarna's API when the shopper returns and on its own scheduled checks",
     "integration.verification": "Server-side order status re-check against the Klarna API before fulfilment",
     "faqs.1.q": "Do I carry the credit risk with Klarna?",
-    "faqs.1.a": "No. Klarna pays you the full order value and takes on the customer's repayment risk, which is the core of the product. In exchange Klarna's per-transaction fee is materially higher than a card fee.",
+    "faqs.1.a": "No. Klarna pays you up front and in full and takes on the credit and fraud risk, which is the core of the product.",
     "faqs.2.q": "Which markets does Klarna cover?",
     "faqs.2.a": "Through PaymentHood, Klarna's markets in the United States, Canada, the United Kingdom, Australia, Switzerland, Poland, the Nordics and most of the euro area, each in its own currency: USD, CAD, GBP, AUD, CHF, PLN, SEK, NOK, DKK or EUR. Availability is defined per market, so confirm your specific one with Klarna.",
-    "faqs.3.q": "When is buy-now-pay-later worth the higher fee?",
-    "faqs.3.a": "On considered purchases with a large enough basket that the instalment option changes the decision — furniture, electronics, travel. On low-value repeat purchases the fee rarely pays for itself."
+    "faqs.3.q": "Can Klarna charge renewals through PaymentHood?",
+    "faqs.3.a": "Yes. A customer can save their Klarna account through PaymentHood, which keeps it as a Klarna customer token, and PaymentHood then charges later payments, such as a WHMCS renewal, to it with nobody present. Removing the saved method in PaymentHood cancels the token at Klarna."
   }
 }

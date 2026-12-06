@@ -106,6 +106,10 @@
     a.active {
         background: rgba(var(--pp-accent-rgb, 25, 64, 176), .12);
         color: var(--pp-accent-text, var(--pp-accent, var(--blue-200)));
+        // 15% toward black: an accent's text colour is sized for white, and its own tint under the active tab
+        // took 22 providers to 4.09-4.48:1; mixed, the lowest is 5.27:1. A browser without color-mix keeps the
+        // line above. The dark theme sets its own (_dark.scss).
+        color: color-mix(in srgb, var(--pp-accent-text, var(--pp-accent, var(--blue-200))) 85%, #000);
     }
 }
 
@@ -367,12 +371,10 @@ a.how-step {
 //    Colour; Lighthouse "link-in-text-block"). Card-sized and nav links are not
 //    in a text block and stay clean.
 //
-// 2. Colour. The site-wide link colour set in _sass/theme/_base.scss is
-//    #16a3fe, which measures 2.73:1 on white — below the 4.5:1 AA threshold for
-//    body text. That is a pre-existing site-wide issue and fixing it globally
-//    would restyle every link on every page, so this only corrects the blocks
-//    introduced here, using --blue-200 (8.74:1). Worth fixing at the theme
-//    level separately.
+// 2. Colour. --blue-200 (8.74:1 on white). The site-wide link colour in
+//    _sass/theme/_base.scss was #16a3fe, 2.73:1, when this was written; it is
+//    --blue-200 too since 2026-12-05, and this stays for the `txt-blue-100`
+//    class some copy's links carry.
 // Applied via `class="prose-links"` on the <main> of the templates this partial
 // serves (provider-detail, integration-provider, _layouts/post) — deliberately
 // NOT global, so the existing integrations/<slug>/ product pages keep the exact

@@ -2,7 +2,7 @@
   "meta_title": "Intégration de la passerelle de paiement Pesapal",
   "meta_description": "Acceptez les paiements Pesapal via une seule intégration PaymentHood — Afrique de l'Est et australe. Plugins gratuits, sans frais de transaction PaymentHood.",
   "region": "Afrique de l'Est et australe",
-  "summary": "Pesapal est un prestataire de services de paiement d'Afrique de l'Est qui permet aux entreprises d'accepter les paiements par mobile money, carte et banque au Kenya, en Ouganda, en Tanzanie, au Rwanda, au Malawi, en Zambie et au Zimbabwe via une seule intégration. Sur la plupart de ces marchés, c'est le mobile money, et non la carte, qui domine, ce qui fait de Pesapal un choix par défaut pratique pour la région.",
+  "summary": "Pesapal est un prestataire de services de paiement d'Afrique de l'Est qui permet aux entreprises d'accepter les paiements par mobile money, carte et banque au Kenya, en Ouganda, en Tanzanie, au Rwanda, au Malawi, en Zambie et au Zimbabwe via une seule intégration. Sa page de paiement accepte le mobile money, comme M-PESA et Airtel Money, à côté des cartes.",
   "countries.1": "Kenya",
   "countries.2": "Ouganda",
   "countries.3": "Tanzanie",
@@ -24,7 +24,7 @@
   "faqs.2.q": "Puis-je encaisser des paiements M-PESA via PaymentHood ?",
   "faqs.2.a": "Oui, via Pesapal. Le mobile money est proposé aux côtés des cartes sur la même page de paiement : un client sans carte peut donc tout de même finaliser sa commande.",
   "faqs.3.q": "Dans quelles devises puis-je facturer ?",
-  "faqs.3.a": "PaymentHood prend les paiements Pesapal en KES et en USD. Pesapal prend aussi en charge l'UGX, le TZS, le RWF, le ZMW, l'EUR et le GBP, que PaymentHood ne propose pas via Pesapal.",
+  "faqs.3.a": "PaymentHood prend les paiements Pesapal en KES et en USD. Pesapal prend aussi d'autres devises, que PaymentHood ne propose pas via Pesapal.",
   "faqs.4.q": "Ai-je besoin d'une intégration distincte pour chaque pays d'Afrique de l'Est ?",
-  "faqs.4.a": "Non. Un seul compte Pesapal derrière une seule intégration PaymentHood couvre les marchés pour lesquels votre compte est approuvé, avec une facturation en KES ou en USD. Si vous ajoutez plus tard un second prestataire pour un pays que Pesapal ne couvre pas, c'est un changement dans le tableau de bord plutôt que la construction d'une nouvelle page de paiement."
+  "faqs.4.a": "Non. PaymentHood débite votre compte Pesapal en KES ou en USD via la même page de paiement, et les marchés que sert ce compte sont fixés par Pesapal. Si vous ajoutez plus tard un second prestataire pour un pays que Pesapal ne couvre pas, c'est un changement dans la console plutôt que la construction d'une nouvelle page de paiement."
 }

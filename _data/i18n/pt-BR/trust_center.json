@@ -1,5 +1,5 @@
 {
-  "meta_title": "Central de Confiança",
+  "meta_title": "Central de Confiança: segurança e proteção de dados",
   "meta_description": "A arquitetura de segurança do PaymentHood, o fluxo de dados tokenizado, a criptografia, o controle de acesso, o escopo de conformidade e como relatar uma vulnerabilidade.",
   "section_nav_aria": "Seções da Central de Confiança",
   "section_nav_link": "Visão geral",
@@ -107,7 +107,7 @@
   "incident_heading": "Detectar",
   "incident_text": "As interações da plataforma e dos gateways são registradas continuamente, para que anomalias apareçam contra um histórico completo.",
   "incident_heading_2": "Conter",
-  "incident_text_2": "As credenciais dos provedores são armazenadas criptografadas e nunca registradas em log, então um único problema não as expõe — e qualquer credencial pode ser substituída pelo seu painel sem novo deploy.",
+  "incident_text_2": "As credenciais dos provedores são armazenadas criptografadas e nunca registradas em log, então um único problema não as expõe — e qualquer credencial pode ser substituída pelo console sem novo deploy.",
   "incident_heading_3": "Investigar",
   "incident_text_3": "Trilhas de auditoria de ponta a ponta nos permitem reconstruir exatamente o que aconteceu, quando e com quais pagamentos.",
   "incident_heading_4": "Notificar",

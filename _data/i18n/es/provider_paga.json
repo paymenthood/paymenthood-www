@@ -2,17 +2,17 @@
   "meta_title": "Integración de la pasarela de pago Paga",
   "meta_description": "Acepta pagos con Paga mediante una sola integración de PaymentHood (Nigeria). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
   "region": "Nigeria",
-  "summary": "Paga es uno de los operadores de dinero móvil más veteranos de Nigeria, con una billetera y una red de agentes en todo el país. Sus herramientas de cobro para comercios abarcan pagos con billetera, USSD bancario y enlaces de pago, que llegan a clientes que no tienen ni tarjeta ni app de banca en el smartphone.",
+  "summary": "Paga es una empresa de pagos nigeriana cuya filial tiene licencia del Banco Central de Nigeria para prestar servicios de dinero móvil, con una billetera y una red de agentes. Sus herramientas de cobro para comercios abarcan tarjetas, transferencia bancaria, USSD bancario, la billetera de Paga y enlaces de pago; el USSD bancario llega a clientes que no tienen ni tarjeta ni banca por internet.",
   "countries.1": "Nigeria",
   "methods.1.label": "Billetera Paga",
   "methods.1.detail": "El cliente autoriza el pago desde su billetera de Paga",
   "integration.auth": "Public ID y contraseña, enviados con cada solicitud a la Collect API de Paga, y la clave HMAC que genera el hash de cada solicitud y comprueba las devoluciones de llamada de Paga, guardados en el servidor de PaymentHood",
-  "integration.webhook": "Notificación de pago firmada, validada antes de liberar un pedido",
+  "integration.webhook": "Devolución de llamada con un hash calculado con tu clave HMAC; la que tiene un hash que no coincide se rechaza, y una válida solo identifica el pago, cuyo estado PaymentHood vuelve a consultar en Paga",
   "integration.verification": "Consulta, desde el servidor, del estado de la transacción en la API de Paga antes de entregar el pedido",
   "faqs.1.q": "¿A quién llega Paga que no alcanza una pasarela de tarjetas?",
   "faqs.1.a": "Clientes sin tarjeta. Paga cobra a través de su billetera, del USSD bancario y de su red de agentes, y la conexión de PaymentHood con Paga acepta el pago desde la billetera Paga del cliente, lo que llega a personas a las que una página de pago solo con tarjetas no puede atender.",
   "faqs.2.q": "¿Son útiles los enlaces de pago para una tienda online?",
-  "faqs.2.a": "Más de lo que imaginas en Nigeria, donde gran parte de las ventas se realizan por WhatsApp e Instagram en lugar de en una tienda online. Los enlaces de pago propios de Paga no pasan por PaymentHood, pero puedes compartir en cualquier chat un enlace generado en la consola de PaymentHood: este abre la página de pago de PaymentHood, donde el pagador puede elegir Paga.",
+  "faqs.2.a": "Te permiten cobrar allí donde vendes, en chats y en redes sociales, y Paga ofrece para ello su propia página de pago como enlace. Los enlaces de pago propios de Paga no pasan por PaymentHood, pero puedes compartir en un chat un enlace de pago generado en la consola de PaymentHood: abre la página de pago de PaymentHood, donde el pagador puede elegir Paga.",
   "faqs.3.q": "¿Por qué importa tanto la transferencia bancaria en Nigeria?",
-  "faqs.3.a": "El uso de tarjetas es inferior al de las transferencias y los pagos rechazados son frecuentes. Por eso, una página de pago que ofrece un número de cuenta virtual de un solo uso —donde el cliente transfiere desde la app de cualquier banco y el pago se confirma en segundos— convierte notablemente mejor que una que solo acepta tarjetas. La integración de PaymentHood con Paga solo admite la billetera de Paga: para ofrecer transferencias bancarias, añade una pasarela en NGN de un proveedor compatible."
+  "faqs.3.a": "Muchos clientes nigerianos pagan por transferencia bancaria en lugar de con tarjeta. Un número de cuenta de un solo uso les permite transferir desde la app de cualquier banco. La integración de PaymentHood con Paga solo admite la billetera de Paga: para ofrecer transferencias bancarias, añade una pasarela en NGN de un proveedor que las acepte."
 }

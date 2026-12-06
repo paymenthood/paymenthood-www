@@ -20,7 +20,8 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  background: var(--blue-100);
+  // the brand blue's rgb twin, white on it at 8.74:1 in both themes (the sky blue was 2.73:1)
+  background: rgb(var(--blue-200-rgb));
   color: white;
   border-radius: 50%;
   font-size: 24px;
@@ -114,8 +115,12 @@
   padding-top: 10px;
 }
 
+// The footer's column headings, on its brand blue in both themes: the brand's brighter green (the -rgb twin)
+// lightened a quarter toward white measures 4.88:1 there, where --green-300 measured 2.74:1. A browser without
+// color-mix keeps the twin itself, 4.13:1.
 .tc-light .wgs-title {
-  color: var(--green-300);
+  color: rgb(var(--green-300-rgb));
+  color: color-mix(in srgb, rgb(var(--green-300-rgb)) 75%, #fff);
 }
 
 .wgs-logo {

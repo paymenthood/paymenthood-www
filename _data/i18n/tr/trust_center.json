@@ -1,5 +1,5 @@
 {
-  "meta_title": "Güven Merkezi",
+  "meta_title": "Güven Merkezi: Güvenlik ve Veri Koruma",
   "meta_description": "PaymentHood'un güvenlik mimarisi, tokenizasyonlu veri akışı, şifreleme, erişim kontrolü, uyum kapsamı ve bir güvenlik açığını nasıl bildireceğiniz.",
   "section_nav_aria": "Güven Merkezi bölümleri",
   "section_nav_link": "Genel bakış",
@@ -107,7 +107,7 @@
   "incident_heading": "Tespit",
   "incident_text": "Platform ve ödeme geçidi etkileşimleri sürekli olarak kaydedilir; böylece anormallikler eksiksiz bir kayıt üzerinde ortaya çıkar.",
   "incident_heading_2": "Sınırlama",
-  "incident_text_2": "Sağlayıcı kimlik bilgileri şifreli olarak saklanır ve hiçbir zaman kayıtlara yazılmaz; böylece tek bir sorun bunları açığa çıkarmaz. Ayrıca her kimlik bilgisi hiçbir şeyi yeniden dağıtmadan konsolunuzdan değiştirilebilir.",
+  "incident_text_2": "Sağlayıcı kimlik bilgileri şifreli olarak saklanır ve hiçbir zaman kayıtlara yazılmaz; böylece tek bir sorun bunları açığa çıkarmaz. Ayrıca her kimlik bilgisi hiçbir şeyi yeniden dağıtmadan konsoldan değiştirilebilir.",
   "incident_heading_3": "İnceleme",
   "incident_text_3": "Uçtan uca denetim izleri, tam olarak neyin, ne zaman ve hangi ödemelerde gerçekleştiğini yeniden kurgulamamızı sağlar.",
   "incident_heading_4": "Bildirim",

@@ -1,5 +1,5 @@
 {
-  "meta_title": "Trust Center",
+  "meta_title": "Trust Center: sicurezza e protezione dei dati",
   "meta_description": "L'architettura di sicurezza di PaymentHood, il flusso di dati tokenizzato, la crittografia, il controllo degli accessi, il perimetro di conformità e come segnalare una vulnerabilità.",
   "section_nav_aria": "Sezioni del Trust Center",
   "section_nav_link": "Panoramica",
@@ -107,7 +107,7 @@
   "incident_heading": "Rilevare",
   "incident_text": "Le interazioni con la piattaforma e con i gateway sono registrate di continuo, così le anomalie emergono a fronte di un registro completo.",
   "incident_heading_2": "Contenere",
-  "incident_text_2": "Le credenziali dei provider sono conservate crittografate e mai registrate nei log, quindi un singolo problema non le espone, e qualsiasi credenziale può essere sostituita dalla tua dashboard senza alcun nuovo deploy.",
+  "incident_text_2": "Le credenziali dei provider sono conservate crittografate e mai registrate nei log, quindi un singolo problema non le espone, e qualsiasi credenziale può essere sostituita dalla console senza alcun nuovo deploy.",
   "incident_heading_3": "Indagare",
   "incident_text_3": "Gli audit trail end-to-end ci permettono di ricostruire esattamente cosa è successo, quando e a quali pagamenti.",
   "incident_heading_4": "Notificare",

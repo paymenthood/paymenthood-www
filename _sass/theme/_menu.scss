@@ -108,23 +108,22 @@
   transition: all 0.3s;
   margin-right: -10px;
 
-  &.navbar-active {
-    color: #16a3fe;
-    position: relative;
-    z-index: 49;
+  &:hover {
+    background: rgba(246, 250, 253, 0.2);
   }
 
-  &:hover,
+  // While the drawer is open its own close button closes it, the one the keyboard reaches (Bootstrap keeps the
+  // focus inside the drawer). The toggle turned into a second X beside it, under the backdrop: it steps out of
+  // sight instead until the drawer closes.
   &.navbar-active {
-    background: rgba(246, 250, 253, 0.2);
+    visibility: hidden;
   }
 }
 
 .is-transparent:not(.has-fixed) .navbar-toggle {
   color: #fff;
 
-  &:hover,
-  &.navbar-active {
+  &:hover {
     background: rgba(246, 250, 253, 0.2);
   }
 }
@@ -180,32 +179,6 @@
     top: 50%;
     margin-top: -1px;
     width: 20px;
-  }
-}
-
-// ---- toggle in active (off-canvas open) state ----
-.navbar-active .toggle-line {
-  color: #fff;
-
-  &::before,
-  &::after {
-    width: 28px;
-    left: 2px;
-  }
-
-  &::before {
-    transform: rotate(45deg);
-    top: 15px;
-  }
-
-  &::after {
-    transform: rotate(-45deg);
-    bottom: 15px;
-  }
-
-  > span {
-    opacity: 0;
-    visibility: hidden;
   }
 }
 

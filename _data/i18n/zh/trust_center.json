@@ -1,5 +1,5 @@
 {
-  "meta_title": "信任中心",
+  "meta_title": "信任中心：安全与数据保护",
   "meta_description": "PaymentHood 的安全架构、令牌化数据流、加密、访问控制、合规范围，以及如何报告漏洞。",
   "section_nav_aria": "信任中心各部分",
   "section_nav_link": "概览",
@@ -107,7 +107,7 @@
   "incident_heading": "检测",
   "incident_text": "平台和网关交互会被持续记录，因此异常情况会在完整的记录中显现出来。",
   "incident_heading_2": "遏制",
-  "incident_text_2": "服务商凭据加密存储，且从不写入日志，因此单个问题不会使其暴露；任何凭据都可以在您的控制台中更换，无需重新部署任何内容。",
+  "incident_text_2": "服务商凭据加密存储，且从不写入日志，因此单个问题不会使其暴露；任何凭据都可以在控制台中更换，无需重新部署任何内容。",
   "incident_heading_3": "调查",
   "incident_text_3": "端到端审计记录让我们能够准确还原发生了什么、何时发生，以及涉及哪些支付。",
   "incident_heading_4": "通知",

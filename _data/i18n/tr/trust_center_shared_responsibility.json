@@ -35,7 +35,7 @@
   "parties.1.owns": "Hizmetin çalıştığı sunucular, uygulama güvenliği, kiracı izolasyonu (tenant isolation), bize ilettiğiniz sağlayıcı kimlik bilgilerinin şifrelenmesi, webhook imzalama, denetim günlükleri (audit logging) ve ödeme API'sinin erişilebilirliği.",
   "parties.2.name": "Siz",
   "parties.2.role": "Üye işyeri",
-  "parties.2.owns": "Kendi entegrasyonunuz: size verdiğimiz API anahtarını nasıl sakladığınız, konsol erişimini kimlere verdiğiniz, uç noktanızın webhook imzamızı doğrulayıp doğrulamadığı ve ödeme bilgilerini kendiniz topladığınız her kanal.",
+  "parties.2.owns": "Kendi entegrasyonunuz: mağazalarınızın anahtarlarını nasıl sakladığınız, konsol erişimini kimlere verdiğiniz, uç noktanızın webhook imzamızı doğrulayıp doğrulamadığı ve ödeme bilgilerini kendiniz topladığınız her kanal.",
   "domains.1.name": "Denetim ve Güvence",
   "domains.2.name": "Uygulama ve Arayüz Güvenliği",
   "domains.3.name": "İş Sürekliliği ve Dayanıklılık",
@@ -53,8 +53,8 @@
   "domains.15.name": "Tedarik Zinciri Yönetimi ve Hesap Verebilirlik",
   "domains.16.name": "Tehdit ve Güvenlik Açığı Yönetimi",
   "domains.17.name": "Evrensel Uç Nokta Yönetimi",
-  "merchant_duties.1.title": "Size verdiğimiz API anahtarı",
-  "merchant_duties.1.body": "Bu anahtar uygulamanızın kimliğini doğrular. Elinizdeki anahtarı güvenle saklamak ve açığa çıkması durumunda yenilemek sizin sorumluluğunuzdadır.",
+  "merchant_duties.1.title": "Mağazalarınızın anahtarları",
+  "merchant_duties.1.body": "Bir mağaza anahtarı mağazanızın kimliğini doğrular; onu Shops sayfasında siz oluşturursunuz ya da bir eklentinin Connect düğmesi oluşturur. Anahtarı güvenle saklamak ve açığa çıkması durumunda iptal etmek sizin sorumluluğunuzdadır.",
   "merchant_duties.2.title": "Konsola kimleri davet ettiğiniz",
   "merchant_duties.2.body": "Ekibinizin PaymentHood ID'de ikinci bir faktörle kimliğini doğrulamasını zorunlu kılmak konsol üzerinden sizin belirleyeceğiniz bir ayardır; biz her istekte tüm izinleri sunucu tarafında denetleriz. Hangi personelinizin iade yapabilmesi gerektiğini biz bilemeyiz.",
   "merchant_duties.3.title": "Kart bilgilerini kendiniz aldığınız her kanal",
@@ -64,7 +64,7 @@
   "merchant_duties.5.title": "Gönderdiğimiz webhook'lara göre işlem yapmak",
   "merchant_duties.5.body": "Her webhook; olayın kimliği, zaman damgası ve gövdesi üzerinden HMAC-SHA256 ile imzalanır. Uç noktanız bu imzayı doğrulamalı ve tarayıcının sitenize geri yönlendirilmesini asla ödemenin başarılı olduğuna dair bir kanıt saymamalıdır.",
   "merchant_duties.6.title": "Canlıya geçmeden önce test etmek",
-  "merchant_duties.6.body": "Her hesap, canlı verilerden yalıtılmış ve sağlayıcınızın test kimlik bilgileriyle çalışan, kendi API anahtarlarına sahip bir sandbox alır. Canlı anahtarlara geçmeden önce entegrasyonunuzu orada doğrulamak (uç noktanızın imzamızı doğruladığı dahil) size düşer.",
+  "merchant_duties.6.body": "Her projede, canlı verilerden yalıtılmış ve sağlayıcınızın test kimlik bilgileriyle çalışan, kendi anahtarlarına sahip bir sandbox uygulaması bulunur. Canlı anahtarlara geçmeden önce entegrasyonunuzu orada doğrulamak (uç noktanızın imzamızı doğruladığı dâhil) size düşer.",
   "merchant_duties.7.title": "Size sunduğumuz alanlara ne yazdığınız",
   "merchant_duties.7.body": "Meta veri ve referans alanları, gönderdiğiniz şekliyle saklanır. Bu alanlara kart sahibi verisi veya gereksiz kişisel veri koymayın.",
   "limits.1.title": "Bağımsız denetim yok",
@@ -74,5 +74,5 @@
   "limits.3.title": "Müşteri tarafından yönetilen anahtar yok",
   "limits.3.body": "Kimlik bilgileri, sizin sağladığınız veya kontrol ettiğiniz bir anahtarla değil, bizim anahtarımızla şifrelenir.",
   "limits.4.title": "Ana kimlik bilgisi anahtarı yenilenemiyor",
-  "limits.4.body": "Kontrolünüzdeki gizli bilgiler (webhook imzalama gizli anahtarınız, sağlayıcı kimlik bilgileriniz) istediğiniz zaman konsolunuzdan değiştirilebilir. Kimlik bilgisi deposunu mühürleyen ana anahtar ise şu anda yeniden şifreleme yapılmadan yenilenemez."
+  "limits.4.body": "Kontrolünüzdeki gizli bilgiler (webhook imzalama gizli anahtarınız, sağlayıcı kimlik bilgileriniz) istediğiniz zaman konsoldan değiştirilebilir. Kimlik bilgisi deposunu mühürleyen ana anahtar ise şu anda yeniden şifreleme yapılmadan yenilenemez."
 }

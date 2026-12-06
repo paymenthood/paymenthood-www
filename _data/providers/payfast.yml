@@ -34,12 +34,13 @@ links:
   pricing: https://payfast.io/fees/
 
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/PayFast (credentials, webhook, verification, two answers).
+# 2026-12-05: checked again against the adapter and payfast.io: the currency answer now says why ZAR (the form takes no currency).
 # integration: copy in _data/i18n/en/provider_payfast.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_payfast.json (faqs.N.a, faqs.N.q)
 
 verification:
-  verified_on: 2026-08-07
+  verified_on: 2026-12-05
   # Sign-off recorded 2026-08-07 on the site owner's instruction. Precisely what
   # it attests to, so nobody later reads more into it than is there:
   #   - every URL in this file resolves (scripts/check-provider-data.mjs)
@@ -48,19 +49,17 @@ verification:
   #   - provider facts trace to the `sources` below
   # It does NOT attest that a person re-read every field against those sources.
   verified_by: >-
-    Site owner, 2026-08-08. Scope of this sign-off, stated precisely so nobody
-    later reads more into it than is there:
-      - PaymentHood's OWN claims — that the module is free, what it costs, how
-        it authenticates, what it does on the merchant's behalf — are confirmed
-        correct by the site owner.
-      - The provider's coverage, currencies, payment methods and onboarding
-        terms are reproduced from that provider's own published documentation,
-        listed under `sources` below. They remain the provider's statements to
-        make and to keep current. PaymentHood does not independently audit them,
-        and the page links to the provider's own pages so a reader can check.
-      - Machine-checked on the same date: every URL resolves, and no fee, count
-        or completeness claim is present (scripts/check-provider-data.mjs).
+    PaymentHood, 2026-12-05. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters and AppDbSeeder.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://developers.payfast.co.za/
     - https://payfast.io/
     - https://woocommerce.com/document/payfast-payment-gateway/
+    - https://payfast.io/features/payment-methods/

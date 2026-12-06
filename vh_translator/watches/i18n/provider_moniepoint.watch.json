@@ -4,7 +4,7 @@
     "meta_title": "Moniepoint Payment Gateway Integration",
     "meta_description": "Add the Moniepoint payment gateway to WooCommerce, WHMCS and more with one free PaymentHood plugin — Nigeria, no extra transaction fee.",
     "region": "Nigeria",
-    "summary": "Moniepoint is a Nigerian business banking and payments group best known for the agent-banking network that processes a large share of the country's in-person transactions. For online merchants it provides card, transfer and agent-cash collection, with Monnify as its developer-facing gateway.",
+    "summary": "Moniepoint is a Nigerian business banking and payments group best known for its point-of-sale and agent-banking network. For online merchants it provides card, transfer and agent-cash collection, with Monnify as its developer-facing gateway.",
     "countries.1": "Nigeria",
     "methods.1.label": "Bank transfer",
     "methods.1.detail": "Virtual account collection confirmed in real time",
@@ -18,6 +18,6 @@
     "faqs.2.q": "What does the agent network add for an online merchant?",
     "faqs.2.a": "Cash reach: Moniepoint's agents take cash from customers without a bank app. Agent cash collection is not a method of PaymentHood's Moniepoint checkout, though, which offers card and bank transfer.",
     "faqs.3.q": "Why does bank transfer matter so much in Nigeria?",
-    "faqs.3.a": "Card penetration is lower than transfer usage, and card declines are common. A checkout offering a one-time virtual account number — the customer transfers from any bank app and the payment confirms in seconds — will convert materially better than one offering cards alone. It is the single most important local method to enable."
+    "faqs.3.a": "Many Nigerian customers pay by bank transfer rather than by card. PaymentHood's Moniepoint checkout gives the customer a one-time account number to transfer to from any bank app, and the payment is confirmed once the transfer arrives."
   }
 }

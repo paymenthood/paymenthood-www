@@ -142,7 +142,8 @@
 
     // ---- Hamburger <-> Offcanvas state sync ------------------------------
     // Bootstrap's Offcanvas drives the mobile drawer; we mirror its open state
-    // onto the toggle button so the hamburger animates into an X.
+    // onto the toggle button, which _menu.scss hides while the drawer is open:
+    // the drawer's own close button is the one way out, not a second X.
     function initOffcanvasSync() {
         var drawer = document.getElementById('headerMenu');
         var toggle = document.querySelector('.navbar-toggle');

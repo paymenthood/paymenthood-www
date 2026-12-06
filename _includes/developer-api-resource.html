@@ -29,7 +29,7 @@
               <tbody>
                 {%- for op in entry.operations %}
                 <tr>
-                  <td><a class="dev-endpoint-link" href="#op-{{ op.id }}"><span class="dev-method dev-method--{{ op.method | downcase }}">{{ op.method }}</span> <code>{{ op.short_path }}</code></a></td>
+                  <td><a class="dev-endpoint-link" href="#op-{{ op.id }}"><span class="dev-method dev-method--{{ op.method | downcase }}">{{ op.method }}</span> <code>{{ op.short_path | replace: '/', '/<wbr>' }}</code></a></td>
                   <td>{{ op.summary }}</td>
                 </tr>
                 {%- endfor %}

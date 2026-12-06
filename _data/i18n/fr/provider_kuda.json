@@ -11,9 +11,9 @@
   "faqs.1.q": "Puis-je accepter des paiements par carte via Kuda ?",
   "faqs.1.a": "Non, et c'est le point à clarifier avant de le choisir. L'API Kuda Open est conçue autour des virements bancaires et des comptes virtuels, pas de l'acquiring de cartes. Si vous avez besoin des cartes, associez-le à un prestataire de cartes.",
   "faqs.2.q": "Dans quoi Kuda excelle-t-il vraiment ?",
-  "faqs.2.a": "Les encaissements et versements sur les rails bancaires nigérians, adossés à une véritable licence bancaire. Les comptes virtuels par client simplifient le rapprochement, ce qui le rend adapté aux encaissements récurrents et aux versements de marketplaces.",
+  "faqs.2.a": "Les encaissements et versements sur les rails bancaires nigérians, par une banque agréée par la Banque centrale du Nigeria. Les comptes d'encaissement par client simplifient le rapprochement, et la même API effectue des virements groupés.",
   "faqs.3.q": "Pourquoi le virement bancaire compte-t-il autant au Nigeria ?",
-  "faqs.3.a": "La pénétration des cartes est inférieure à l'usage du virement, et les refus de carte sont fréquents. Une page de paiement proposant un numéro de compte virtuel à usage unique (le client vire depuis n'importe quelle application bancaire et le paiement se confirme en quelques secondes) convertira nettement mieux qu'une page limitée aux cartes. C'est le moyen local le plus important à activer.",
+  "faqs.3.a": "De nombreux clients nigérians paient par virement bancaire plutôt que par carte. Une page de paiement proposant un numéro de compte à usage unique permet au client de virer depuis n'importe quelle application bancaire, et le paiement est confirmé dès l'arrivée du virement.",
   "faqs.4.q": "Comment obtenir Kuda via PaymentHood ?",
   "faqs.4.a": "Il suffit de le demander : PaymentHood connecte Kuda sur demande. <a href=\"/contact-us/?provider=kuda\">Demandez Kuda</a> via notre formulaire de contact, qui mentionne Kuda pour vous, et indiquez-nous la plateforme sur laquelle fonctionne votre boutique."
 }

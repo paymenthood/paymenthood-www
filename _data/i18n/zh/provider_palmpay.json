@@ -2,15 +2,15 @@
   "meta_title": "PalmPay 支付网关集成",
   "meta_description": "借助一款免费的 PaymentHood 插件，为 WooCommerce、WHMCS 等平台添加 PalmPay 支付网关，适用地区：尼日利亚，无额外交易手续费。",
   "region": "尼日利亚",
-  "summary": "PalmPay 是尼日利亚的一家移动货币和钱包服务商，凭借免费转账和代理分销积累了庞大的消费者群体。对商户而言，它是一个钱包收款渠道：客户使用已有的 PalmPay 余额付款，而不必拿出银行卡。",
+  "summary": "PalmPay 是尼日利亚的一款移动货币和钱包应用，拥有庞大的消费者群体和代理网络。对商户而言，它是一个钱包收款渠道：客户可以使用已有的 PalmPay 余额付款，而不必拿出银行卡。",
   "countries.1": "尼日利亚",
   "methods.1.label": "PalmPay 钱包",
   "methods.1.detail": "客户使用其 PalmPay 余额付款",
   "methods.2.label": "银行转账",
-  "methods.2.detail": "转账，与订单核对确认",
+  "methods.2.detail": "向临时账号转账，与订单核对确认",
   "methods.3.label": "银行卡",
   "methods.3.detail": "在账户已开通的情况下支持银行卡付款",
-  "integration.auth": "商户凭据，请求经过签名，保存在 PaymentHood 服务器端",
+  "integration.auth": "您的 PalmPay App ID 和用于签署每个请求的商户私钥，保存在 PaymentHood 服务器端",
   "integration.webhook": "通过带有密钥的 PaymentHood URL 接收；PaymentHood 没有用于校验其签名的 PalmPay 密钥，因此其载荷仅用于识别付款，从不作为付款状态的依据",
   "integration.verification": "履约前在服务器端重新核查交易状态",
   "faqs.1.q": "PalmPay 还是 OPay？",
@@ -18,5 +18,5 @@
   "faqs.2.q": "PalmPay 适用于 B2B 吗？",
   "faqs.2.a": "不太适合。它的优势在于消费者钱包和代理分销。对企业客户而言，银行转账和银行卡仍是常用的支付方式。",
   "faqs.3.q": "为什么银行转账在尼日利亚如此重要？",
-  "faqs.3.a": "银行卡普及率低于转账使用率，银行卡交易被拒也很常见。提供一次性虚拟账号的结账页面（客户可从任意银行应用转账，付款在几秒内确认），其转化率会明显高于只提供银行卡的结账页面。这是最值得开启的本地支付方式。"
+  "faqs.3.a": "许多尼日利亚付款人在线付款时使用银行转账而非银行卡。PalmPay 的结账页面可在其钱包和银行卡之外，提供向临时账号转账的选项：付款人能看到其中哪些，取决于您的 PalmPay 账户已开通的产品。"
 }

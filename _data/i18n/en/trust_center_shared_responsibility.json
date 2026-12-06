@@ -35,7 +35,7 @@
   "parties.1.owns": "The servers the service runs on, application security, tenant isolation, encryption of the provider credentials you give us, webhook signing, audit logging, and the availability of the payment API.",
   "parties.2.name": "You",
   "parties.2.role": "The merchant",
-  "parties.2.owns": "Your own integration: how you store the API key we issue, who you grant console access to, whether your endpoint verifies our webhook signature, and any channel through which you collect payment details yourself.",
+  "parties.2.owns": "Your own integration: how you store your shops' keys, who you grant console access to, whether your endpoint verifies our webhook signature, and any channel through which you collect payment details yourself.",
   "domains.1.name": "Audit & Assurance",
   "domains.2.name": "Application & Interface Security",
   "domains.3.name": "Business Continuity & Resilience",
@@ -53,8 +53,8 @@
   "domains.15.name": "Supply Chain Management & Accountability",
   "domains.16.name": "Threat & Vulnerability Management",
   "domains.17.name": "Universal Endpoint Management",
-  "merchant_duties.1.title": "The API key we issue you",
-  "merchant_duties.1.body": "It authenticates as your application. The key you hold is yours to store safely and to replace if it is ever exposed.",
+  "merchant_duties.1.title": "Your shops' keys",
+  "merchant_duties.1.body": "A shop's key authenticates your store; you make it on the Shops page, or a plugin's Connect does. It is yours to store safely and to revoke if it is ever exposed.",
   "merchant_duties.2.title": "Who you invite to the console",
   "merchant_duties.2.body": "Whether your team must confirm it's them with a second factor at PaymentHood ID is yours to set in the console, and we check every permission server-side on every request. We cannot know which of your staff should be able to issue a refund.",
   "merchant_duties.3.title": "Any channel where you take card details yourself",
@@ -64,7 +64,7 @@
   "merchant_duties.5.title": "Acting on the webhooks we send",
   "merchant_duties.5.body": "Every webhook is signed with HMAC-SHA256 over the event's id, timestamp and body. Your endpoint must verify that signature, and must never treat a browser redirect back to your site as proof that a payment succeeded.",
   "merchant_duties.6.title": "Testing before you go live",
-  "merchant_duties.6.body": "Every account gets a sandbox with its own API keys, isolated from live data and running against your provider's test credentials. Proving your integration there — including that your endpoint validates our signature — is yours to do before you switch to live keys.",
+  "merchant_duties.6.body": "Every project has a sandbox app with its own keys, isolated from live data and running against your provider's test credentials. Proving your integration there — including that your endpoint validates our signature — is yours to do before you switch to live keys.",
   "merchant_duties.7.title": "What you put in the fields we give you",
   "merchant_duties.7.body": "Metadata and reference fields are stored as you send them. Do not place cardholder data or unnecessary personal data in them.",
   "limits.1.title": "No independent audit",
@@ -74,5 +74,5 @@
   "limits.3.title": "No customer-managed keys",
   "limits.3.body": "Credentials are encrypted with our key, not a key you supply or control.",
   "limits.4.title": "No rotation of the master credential key",
-  "limits.4.body": "Individual secrets you control — your webhook signing secret, your provider credentials — can be replaced at any time from your dashboard. The master key that seals the credential store cannot currently be rotated without re-encryption."
+  "limits.4.body": "Individual secrets you control — your webhook signing secret, your provider credentials — can be replaced at any time from the console. The master key that seals the credential store cannot currently be rotated without re-encryption."
 }

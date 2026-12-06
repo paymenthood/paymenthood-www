@@ -10,7 +10,7 @@
     "countries.3": "Kenya",
     "countries.4": "South Africa",
     "methods.1.label": "Cards",
-    "methods.1.detail": "Visa and Mastercard, plus Verve in Nigeria, as listed by Klasha for its card markets",
+    "methods.1.detail": "Visa, Mastercard and Verve, listed by Klasha for Nigeria, Kenya and South Africa",
     "methods.2.label": "Bank transfer",
     "methods.2.detail": "Listed by Klasha for Nigeria, Ghana, Kenya and South Africa",
     "methods.3.label": "Mobile money",
@@ -35,7 +35,7 @@
     "faqs.6.q": "How does PaymentHood confirm a Klasha payment?",
     "faqs.6.a": "It never marks an order paid on the strength of a notification alone. Klasha documents no signature on its webhook, so the webhook is used only to find the payment. PaymentHood then looks up the payment link's transactions on Klasha's API and releases the order only if Klasha lists a successful one. It also checks on its own, so a payment is found even if the webhook never arrives.",
     "faqs.7.q": "Can I refund a Klasha payment from PaymentHood?",
-    "faqs.7.a": "Klasha documents no refund API, so a refund is made from your Klasha dashboard and then recorded in PaymentHood as a manual refund.",
+    "faqs.7.a": "No. Klasha documents no refund API, so a refund is made from your Klasha dashboard and then recorded in the PaymentHood console with Mark as refund.",
     "faqs.8.q": "Does PaymentHood support Klasha recurring payments?",
     "faqs.8.a": "No. Klasha offers recurrent payment links on its dashboard, but PaymentHood's Klasha connection does not use them: every payment, a renewal invoice included, is paid by the customer on a Klasha payment-link page."
   }

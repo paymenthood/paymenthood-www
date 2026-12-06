@@ -2,15 +2,15 @@
   "meta_title": "Integrazione del gateway di pagamento PalmPay",
   "meta_description": "Aggiungi il gateway di pagamento PalmPay a WooCommerce, WHMCS e altre piattaforme con un unico plugin PaymentHood gratuito — Nigeria, nessuna commissione aggiuntiva per transazione.",
   "region": "Nigeria",
-  "summary": "PalmPay è un provider nigeriano di mobile money e wallet con un'ampia base di utenti costruita su bonifici gratuiti e distribuzione tramite agenti. Per gli esercenti è un canale di accettazione tramite wallet: i clienti pagano con un saldo PalmPay che hanno già, anziché ricorrere a una carta.",
+  "summary": "PalmPay è un'app nigeriana di mobile money e wallet con un'ampia base di utenti e una rete di agenti. Per gli esercenti è un canale di accettazione tramite wallet: i clienti possono pagare con un saldo PalmPay che hanno già, anziché ricorrere a una carta.",
   "countries.1": "Nigeria",
   "methods.1.label": "Wallet PalmPay",
   "methods.1.detail": "Pagamento con il saldo PalmPay del cliente",
   "methods.2.label": "Bonifico bancario",
-  "methods.2.detail": "Bonifico abbinato all'ordine",
+  "methods.2.detail": "Bonifico su un numero di conto temporaneo, abbinato all'ordine",
   "methods.3.label": "Carte",
   "methods.3.detail": "Pagamento con carta dove abilitato sull'account",
-  "integration.auth": "Credenziali merchant con firma delle richieste, custodite lato server in PaymentHood",
+  "integration.auth": "L'App ID di PalmPay e la chiave privata dell'esercente, che firma ogni richiesta, custoditi lato server in PaymentHood",
   "integration.webhook": "Ricevuto su un URL di PaymentHood che contiene una chiave segreta; PaymentHood non dispone di una chiave PalmPay per verificarne la firma, quindi il payload identifica soltanto il pagamento e non viene mai considerato attendibile per il suo stato",
   "integration.verification": "Nuova verifica lato server dello stato della transazione prima dell'evasione dell'ordine",
   "faqs.1.q": "PalmPay o OPay?",
@@ -18,5 +18,5 @@
   "faqs.2.q": "PalmPay è utile per il B2B?",
   "faqs.2.a": "Meno. Il suo punto di forza sono i wallet dei consumatori e la distribuzione tramite agenti. Per i clienti business, bonifico bancario e carta restano i metodi attesi.",
   "faqs.3.q": "Perché il bonifico bancario conta così tanto in Nigeria?",
-  "faqs.3.a": "La diffusione delle carte è inferiore all'uso dei bonifici, e i rifiuti delle carte sono frequenti. Un checkout che offre un numero di conto virtuale monouso (il cliente trasferisce da qualsiasi app bancaria e il pagamento si conferma in pochi secondi) converte sensibilmente meglio di uno che offre solo carte. È il metodo locale più importante da attivare."
+  "faqs.3.a": "Molti pagatori nigeriani pagano online con bonifico bancario anziché con carta. Il checkout di PalmPay può offrire un bonifico su un numero di conto temporaneo accanto al wallet e alle carte: quali di queste opzioni vede un pagatore dipende dai prodotti attivati sul tuo account PalmPay."
 }

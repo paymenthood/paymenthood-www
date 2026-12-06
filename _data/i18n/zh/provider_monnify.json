@@ -2,7 +2,7 @@
   "meta_title": "Monnify 支付网关集成",
   "meta_description": "通过一次 PaymentHood 集成接受 Monnify 付款，适用地区：尼日利亚。免费插件，不收取 PaymentHood 交易手续费。",
   "region": "尼日利亚",
-  "summary": "Monnify 是 Moniepoint 面向尼日利亚商户的支付网关，围绕预留虚拟账户构建：每笔交易都有自己的账号，客户从任意银行应用向其转账，付款即时确认。此外还支持银行卡、USSD 和代理网点现金付款。",
+  "summary": "Monnify 是 Moniepoint 面向尼日利亚商户的支付网关，围绕银行转账构建：每笔交易都有自己的账号，客户从任意银行应用向其转账，付款会自动确认。此外还支持银行卡、USSD 和在 Moniepoint 代理点现金付款。",
   "countries.1": "尼日利亚",
   "methods.1.label": "银行转账",
   "methods.1.detail": "每笔交易生成一个一次性虚拟账号",

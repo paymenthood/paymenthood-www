@@ -161,6 +161,9 @@ for (const file of files) {
   // a broken image and nothing reported it — the field was set, which was all anyone checked.
   if (d.logo && !fs.existsSync(path.join(ROOT, d.logo.replace(/^\//, ''))))
     issues.push(`logo file does not exist: ${d.logo}`);
+  // The same for the optional larger logo the page's hero shows (provider-detail.html).
+  if (d.hero_logo && !fs.existsSync(path.join(ROOT, d.hero_logo.replace(/^\//, ''))))
+    issues.push(`hero_logo file does not exist: ${d.hero_logo}`);
 
   // Banned claims — check the prose only, not the comment header that explains
   // the rule (it necessarily contains examples of what it forbids).

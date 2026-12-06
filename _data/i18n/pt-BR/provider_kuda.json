@@ -11,9 +11,9 @@
   "faqs.1.q": "Posso aceitar pagamentos com cartão pelo Kuda?",
   "faqs.1.a": "Não — e é isso que você precisa ter claro antes de escolhê-lo. A Kuda Open API é construída em torno de transferências bancárias e contas virtuais, não de adquirência de cartões. Se você precisa de cartões, combine-o com um provedor de cartões.",
   "faqs.2.q": "No que o Kuda é realmente melhor?",
-  "faqs.2.a": "Recebimentos e repasses pelos meios bancários nigerianos, com uma licença bancária de verdade por trás. Contas virtuais por cliente tornam a conciliação simples, e é por isso que ele serve bem para recebimentos recorrentes e repasses de marketplaces.",
+  "faqs.2.a": "Recebimentos e repasses pelos meios bancários nigerianos, a partir de um banco licenciado pelo Banco Central da Nigéria. Contas de recebimento por cliente tornam a conciliação simples, e a mesma API faz transferências em lote.",
   "faqs.3.q": "Por que a transferência bancária importa tanto na Nigéria?",
-  "faqs.3.a": "O uso de cartões é menor do que o de transferências, e recusas de cartão são comuns. Um checkout que oferece um número de conta virtual de uso único — o cliente transfere de qualquer app de banco e o pagamento é confirmado em segundos — converte bem melhor do que um que oferece só cartões. É a forma de pagamento local mais importante a ativar.",
+  "faqs.3.a": "Muitos clientes nigerianos pagam por transferência bancária, e não com cartão. Um checkout que oferece um número de conta de uso único permite que o cliente transfira de qualquer app de banco, e o pagamento é confirmado assim que a transferência chega.",
   "faqs.4.q": "Como obtenho o Kuda pelo PaymentHood?",
   "faqs.4.a": "Solicite: o PaymentHood conecta o Kuda mediante solicitação. <a href=\"/contact-us/?provider=kuda\">Solicite o Kuda</a> pelo nosso formulário de contato, que já indica o Kuda para você, e informe a plataforma em que sua loja funciona."
 }

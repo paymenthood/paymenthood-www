@@ -35,7 +35,7 @@
   "parties.1.owns": "Die Server, auf denen der Dienst läuft, Anwendungssicherheit, Mandantentrennung, Verschlüsselung der von Ihnen hinterlegten Zugangsdaten der Zahlungsanbieter, Webhook-Signaturen, Audit-Protokollierung und die Verfügbarkeit der Zahlungs-API.",
   "parties.2.name": "Sie",
   "parties.2.role": "Der Händler",
-  "parties.2.owns": "Ihre eigene Integration: wie Sie den API-Schlüssel speichern, den wir ausgeben, wem Sie Zugriff auf die Konsole gewähren, ob Ihr Endpunkt unsere Webhook-Signatur prüft, und jeder Kanal, über den Sie selbst Zahlungsdaten erheben.",
+  "parties.2.owns": "Ihre eigene Integration: wie Sie die Schlüssel Ihrer Shops speichern, wem Sie Zugriff auf die Konsole gewähren, ob Ihr Endpunkt unsere Webhook-Signatur prüft, und jeder Kanal, über den Sie selbst Zahlungsdaten erheben.",
   "domains.1.name": "Audit & Assurance",
   "domains.2.name": "Anwendungs- und Schnittstellensicherheit",
   "domains.3.name": "Betriebskontinuität & Resilienz",
@@ -53,8 +53,8 @@
   "domains.15.name": "Lieferkettenmanagement & Verantwortlichkeit",
   "domains.16.name": "Bedrohungs- & Schwachstellenmanagement",
   "domains.17.name": "Universelles Endpunktmanagement",
-  "merchant_duties.1.title": "Der API-Schlüssel, den wir Ihnen ausgeben",
-  "merchant_duties.1.body": "Er authentifiziert Anfragen als Ihre Anwendung. Sie sind dafür verantwortlich, den Schlüssel sicher zu verwahren und ihn zu ersetzen, falls er jemals offengelegt wird.",
+  "merchant_duties.1.title": "Die Schlüssel Ihrer Shops",
+  "merchant_duties.1.body": "Der Schlüssel eines Shops authentifiziert Ihren Shop; Sie erstellen ihn auf der Seite „Shops“, oder das Connect eines Plugins erledigt das. Sie sind dafür verantwortlich, ihn sicher zu verwahren und ihn zu widerrufen, falls er jemals offengelegt wird.",
   "merchant_duties.2.title": "Wen Sie in die Konsole einladen",
   "merchant_duties.2.body": "Ob Ihr Team sich bei PaymentHood ID mit einem zweiten Faktor bestätigen muss, legen Sie in der Konsole fest; wir prüfen jede Berechtigung serverseitig bei jeder Anfrage. Wir können nicht wissen, welche Ihrer Mitarbeiter berechtigt sein sollten, eine Rückerstattung zu veranlassen.",
   "merchant_duties.3.title": "Jeder Kanal, über den Sie selbst Kartendaten entgegennehmen",
@@ -64,7 +64,7 @@
   "merchant_duties.5.title": "Reagieren auf die Webhooks, die wir senden",
   "merchant_duties.5.body": "Jeder Webhook wird mit HMAC-SHA256 über Event-ID, Zeitstempel und Body signiert. Ihr Endpunkt muss diese Signatur prüfen und darf eine Browser-Weiterleitung zurück zu Ihrem Shop niemals als Beleg für eine erfolgreiche Zahlung werten.",
   "merchant_duties.6.title": "Testen vor dem Livegang",
-  "merchant_duties.6.body": "Jedes Konto erhält eine Sandbox mit eigenen API-Schlüsseln, isoliert von Live-Daten und mit den Testzugangsdaten Ihres Anbieters. Ihre Integration dort zu prüfen – einschließlich der Prüfung unserer Signatur durch Ihren Endpunkt – ist Ihre Aufgabe, bevor Sie auf Live-Schlüssel umstellen.",
+  "merchant_duties.6.body": "Jedes Projekt hat eine Sandbox-App mit eigenen Schlüsseln, isoliert von Live-Daten und mit den Testzugangsdaten Ihres Anbieters. Ihre Integration dort zu prüfen – einschließlich der Prüfung unserer Signatur durch Ihren Endpunkt – ist Ihre Aufgabe, bevor Sie auf Live-Schlüssel umstellen.",
   "merchant_duties.7.title": "Was Sie in die Felder eintragen, die wir Ihnen bereitstellen",
   "merchant_duties.7.body": "Metadaten- und Referenzfelder werden so gespeichert, wie Sie sie senden. Tragen Sie darin keine Karteninhaberdaten und keine unnötigen personenbezogenen Daten ein.",
   "limits.1.title": "Kein unabhängiges Audit",
@@ -74,5 +74,5 @@
   "limits.3.title": "Keine kundenverwalteten Schlüssel",
   "limits.3.body": "Zugangsdaten werden mit unserem Schlüssel verschlüsselt, nicht mit einem Schlüssel, den Sie bereitstellen oder kontrollieren.",
   "limits.4.title": "Keine Rotation des Hauptschlüssels für Zugangsdaten",
-  "limits.4.body": "Einzelne Secrets, die Sie kontrollieren – Ihr Webhook-Signatur-Secret, Ihre Zugangsdaten für Anbieter –, lassen sich jederzeit über Ihr Dashboard ersetzen. Der Hauptschlüssel, der den Speicher der Zugangsdaten versiegelt, lässt sich derzeit nicht ohne Neuverschlüsselung rotieren."
+  "limits.4.body": "Einzelne Secrets, die Sie kontrollieren – Ihr Webhook-Signatur-Secret, Ihre Zugangsdaten für Anbieter –, lassen sich jederzeit über die Konsole ersetzen. Der Hauptschlüssel, der den Speicher der Zugangsdaten versiegelt, lässt sich derzeit nicht ohne Neuverschlüsselung rotieren."
 }

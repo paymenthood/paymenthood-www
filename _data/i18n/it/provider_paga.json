@@ -2,17 +2,17 @@
   "meta_title": "Integrazione del gateway di pagamento Paga",
   "meta_description": "Accetta pagamenti Paga con un'unica integrazione PaymentHood — Nigeria. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
   "region": "Nigeria",
-  "summary": "Paga è uno degli operatori di mobile money più longevi della Nigeria, con un wallet e una rete di agenti a livello nazionale. I suoi strumenti di incasso per esercenti coprono pagamenti tramite wallet, USSD bancario e link di pagamento, che raggiungono i clienti privi sia di carta sia di un'app bancaria per smartphone.",
+  "summary": "Paga è un'azienda nigeriana di pagamenti la cui controllata è autorizzata dalla Central Bank of Nigeria a offrire mobile money, con un wallet e una rete di agenti. I suoi strumenti di incasso per esercenti coprono carte, bonifico bancario, USSD bancario, il wallet Paga e link di pagamento; l'USSD bancario raggiunge i clienti privi sia di carta sia di internet banking.",
   "countries.1": "Nigeria",
   "methods.1.label": "Wallet Paga",
   "methods.1.detail": "Il cliente autorizza il pagamento dal proprio wallet Paga",
   "integration.auth": "Public ID e password, inviati con ogni richiesta alla Collect API di Paga, e la chiave HMAC che calcola l'hash di ogni richiesta e verifica le callback di Paga, custoditi lato server in PaymentHood",
-  "integration.webhook": "Notifica di pagamento firmata, convalidata prima del rilascio di un ordine",
+  "integration.webhook": "Callback con hash calcolato con la tua chiave HMAC; quella il cui hash non risulta valido viene rifiutata, e una valida indica soltanto il pagamento, il cui stato PaymentHood rilegge da Paga",
   "integration.verification": "Interrogazione lato server dello stato della transazione tramite l'API di Paga prima dell'evasione dell'ordine",
   "faqs.1.q": "Chi raggiunge Paga che un gateway di carte non raggiunge?",
   "faqs.1.a": "I clienti senza carta. Paga incassa tramite il proprio wallet, l'USSD bancario e la rete di agenti, e il collegamento Paga di PaymentHood accetta il pagamento dal wallet Paga del cliente, raggiungendo persone che un checkout con sole carte non può servire.",
   "faqs.2.q": "I link di pagamento sono utili per un negozio online?",
-  "faqs.2.a": "Più di quanto ti aspetteresti in Nigeria, dove molte vendite avvengono su WhatsApp e Instagram anziché su una vetrina online. I link di pagamento diretti di Paga non passano da PaymentHood, ma puoi generare un link di pagamento nella console di PaymentHood e condividerlo in chat: aprirà la pagina di checkout di PaymentHood, consentendo al pagatore di selezionare Paga.",
+  "faqs.2.a": "Ti permettono di incassare dove vendi, in chat e sui social, e Paga offre per questo il proprio checkout sotto forma di link. I link di pagamento di Paga non passano da PaymentHood, ma puoi generare un link di pagamento nella console di PaymentHood e condividerlo in chat: aprirà la pagina di checkout di PaymentHood, consentendo al pagatore di selezionare Paga.",
   "faqs.3.q": "Perché il bonifico bancario conta così tanto in Nigeria?",
-  "faqs.3.a": "La diffusione delle carte è inferiore rispetto all'uso dei bonifici e i rifiuti delle carte sono frequenti. Per questo, un checkout che offre un numero di conto virtuale usa e getta — con cui il cliente effettua un bonifico da qualsiasi app bancaria e il pagamento viene confermato in pochi secondi — garantisce conversioni nettamente migliori rispetto alle sole carte. L'integrazione di PaymentHood con Paga supporta esclusivamente il wallet Paga: per offrire il bonifico bancario, aggiungi un gateway in NGN di un provider che lo supporta."
+  "faqs.3.a": "Molti clienti nigeriani pagano con bonifico bancario anziché con carta. Un numero di conto monouso consente loro di effettuare il bonifico da qualsiasi app bancaria. L'integrazione di PaymentHood con Paga supporta esclusivamente il wallet Paga: per offrire il bonifico bancario, aggiungi un gateway in NGN di un provider che lo supporta."
 }

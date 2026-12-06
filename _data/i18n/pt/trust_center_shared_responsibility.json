@@ -35,7 +35,7 @@
   "parties.1.owns": "Os servidores onde o serviço é executado, a segurança da aplicação, o isolamento entre comerciantes, a encriptação das credenciais de fornecedores que nos confia, a assinatura de webhooks, os registos de auditoria e a disponibilidade da API de pagamentos.",
   "parties.2.name": "A sua empresa",
   "parties.2.role": "O comerciante",
-  "parties.2.owns": "A sua própria integração: como guarda a chave de API que emitimos, a quem dá acesso à consola, se o seu endpoint verifica a assinatura dos nossos webhooks e qualquer canal através do qual recolha diretamente dados de pagamento.",
+  "parties.2.owns": "A sua própria integração: como guarda as chaves das suas lojas, a quem dá acesso à consola, se o seu endpoint verifica a assinatura dos nossos webhooks e qualquer canal através do qual recolha diretamente dados de pagamento.",
   "domains.1.name": "Auditoria e garantia",
   "domains.2.name": "Segurança de aplicações e interfaces",
   "domains.3.name": "Continuidade do negócio e resiliência",
@@ -53,8 +53,8 @@
   "domains.15.name": "Gestão e responsabilização da cadeia de abastecimento",
   "domains.16.name": "Gestão de ameaças e vulnerabilidades",
   "domains.17.name": "Gestão universal de endpoints",
-  "merchant_duties.1.title": "A chave de API que lhe emitimos",
-  "merchant_duties.1.body": "A autenticação é feita em nome da sua aplicação. Cabe-lhe guardar em segurança a chave que detém e substituí-la se alguma vez for exposta.",
+  "merchant_duties.1.title": "As chaves das suas lojas",
+  "merchant_duties.1.body": "A chave de uma loja autentica a sua loja; cria-a na página Shops, ou o botão Connect de um plugin cria-a por si. Cabe-lhe guardá-la em segurança e revogá-la se alguma vez for exposta.",
   "merchant_duties.2.title": "Quem convida para a consola",
   "merchant_duties.2.body": "Se a sua equipa tem de confirmar a identidade com um segundo fator no PaymentHood ID é definido por si na consola, e verificamos cada permissão do lado do servidor em cada pedido. Não temos como saber quais dos seus colaboradores devem ter permissão para emitir reembolsos.",
   "merchant_duties.3.title": "Qualquer canal em que recolha diretamente dados de cartão",
@@ -64,7 +64,7 @@
   "merchant_duties.5.title": "Agir com base nos webhooks que enviamos",
   "merchant_duties.5.body": "Cada webhook é assinado com HMAC-SHA256 sobre o ID, o timestamp e o corpo do evento. O seu endpoint tem de verificar essa assinatura e nunca deve considerar o redirecionamento do navegador para o seu site como prova de que o pagamento foi bem-sucedido.",
   "merchant_duties.6.title": "Testar antes de passar para produção",
-  "merchant_duties.6.body": "Cada conta tem um sandbox com as suas próprias chaves de API, isolado dos dados de produção e a funcionar com as credenciais de teste do seu fornecedor. Cabe-lhe provar aí a sua integração — incluindo que o seu endpoint valida a nossa assinatura — antes de mudar para as chaves de produção.",
+  "merchant_duties.6.body": "Cada projeto tem uma app de sandbox com as suas próprias chaves, isolada dos dados de produção e a funcionar com as credenciais de teste do seu fornecedor. Cabe-lhe provar aí a sua integração — incluindo que o seu endpoint valida a nossa assinatura — antes de mudar para as chaves de produção.",
   "merchant_duties.7.title": "O que coloca nos campos que lhe damos",
   "merchant_duties.7.body": "Os campos de metadados e de referência são guardados tal como os envia. Não coloque neles dados do titular do cartão nem dados pessoais desnecessários.",
   "limits.1.title": "Sem auditoria independente",
@@ -74,5 +74,5 @@
   "limits.3.title": "Sem chaves geridas pelo cliente",
   "limits.3.body": "As credenciais são encriptadas com a nossa chave, não com uma chave que o comerciante forneça ou controle.",
   "limits.4.title": "Sem renovação da chave mestra das credenciais",
-  "limits.4.body": "Os segredos individuais que controla — o segredo de assinatura dos seus webhooks, as credenciais dos seus fornecedores — podem ser substituídos a qualquer momento a partir do seu painel. A chave mestra que sela o armazenamento de credenciais não pode, de momento, ser renovada sem uma nova encriptação."
+  "limits.4.body": "Os segredos individuais que controla — o segredo de assinatura dos seus webhooks, as credenciais dos seus fornecedores — podem ser substituídos a qualquer momento a partir da consola. A chave mestra que sela o armazenamento de credenciais não pode, de momento, ser renovada sem uma nova encriptação."
 }

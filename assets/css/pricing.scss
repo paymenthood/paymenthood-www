@@ -14,18 +14,18 @@
   color: var(--blue-400);
 }
 
-// The hero sits on the white body, below the blue #pageHeader banner. These were
-// previously white-at-15% pills carried over from a dark-hero design, which made
-// them invisible against white.
+// The hero's three promises, as plain ticked text: drawn as filled pills they read as
+// buttons, and none of them is a link.
 .trust-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 24px;
-  border-radius: 12px;
-  background: var(--blue-30);
-  color: var(--blue-200);
-  font-weight: 700;
+  color: var(--blue-600);
+  font-weight: 600;
+
+  em {
+    color: var(--green-400);
+  }
 }
 
 // ── Plan cards ────────────────────────────────────────────────────────────────

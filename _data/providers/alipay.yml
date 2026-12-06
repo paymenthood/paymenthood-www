@@ -50,14 +50,15 @@ accent_text: "#146deb"   # 4.75:1 on white, 4.51:1 on #f8f9fa — WCAG AA; see _
 # them yet, so they are not claimed here.
 currencies: [USD, EUR, GBP, AUD, CAD, CHF, NZD, SGD, MYR]
 
+# One method: Stripe lists Alipay as one wallet, paid on the web or a mobile device (docs.stripe.com/payments/alipay);
+# "Web and mobile" was no method of its own (2026-12-05).
 methods:
   # detail, label: copy in _data/i18n/en/provider_alipay.json (methods.N.<field>)
   - icon: wallet
-  - icon: mobile
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
-# NOTE: confirm with the owner that Alipay works through every plugin above. The backend
-# provider is a hosted redirect and the plugins name no provider, but that is not a test.
+# Every plugin sends the payer to PaymentHood's checkout page, which offers every gateway in the payment's
+# currency, so no plugin names a provider: answered 2026-12-05, as for every other provider.
 
 links:
   website: https://global.alipay.com/
@@ -75,8 +76,17 @@ links:
 verification:
   # The date the facts were gathered; shown on the page. NOT a sign-off: that is
   # `verified_by`, left empty for a human.
-  verified_on: 2026-10-01
-  verified_by:
+  verified_on: 2026-12-05
+  verified_by: >-
+    PaymentHood, 2026-12-05. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters and AppDbSeeder.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://docs.stripe.com/payments/alipay
     - https://stripe.com/pricing/local-payment-methods

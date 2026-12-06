@@ -2,15 +2,15 @@
   "meta_title": "Integración de la pasarela de pago PalmPay",
   "meta_description": "Añade la pasarela de pago PalmPay a WooCommerce, WHMCS y más con un solo plugin gratuito de PaymentHood (Nigeria), sin comisión adicional por transacción.",
   "region": "Nigeria",
-  "summary": "PalmPay es un proveedor nigeriano de dinero móvil y billetera con una gran base de usuarios, construida sobre transferencias gratuitas y una red de agentes. Para los comercios es un canal de aceptación de billetera: los clientes pagan con un saldo de PalmPay que ya tienen en lugar de recurrir a una tarjeta.",
+  "summary": "PalmPay es una app nigeriana de dinero móvil y billetera con una gran base de usuarios y una red de agentes. Para los comercios es un canal de aceptación de billetera: los clientes pueden pagar con un saldo de PalmPay que ya tienen en lugar de recurrir a una tarjeta.",
   "countries.1": "Nigeria",
   "methods.1.label": "Billetera PalmPay",
   "methods.1.detail": "Pago con el saldo de PalmPay del cliente",
   "methods.2.label": "Transferencia bancaria",
-  "methods.2.detail": "Transferencia confirmada con el pedido",
+  "methods.2.detail": "Transferencia a un número de cuenta temporal, confirmada con el pedido",
   "methods.3.label": "Tarjetas",
   "methods.3.detail": "Pago con tarjeta donde esté habilitado en la cuenta",
-  "integration.auth": "Credenciales de comercio con firma de solicitudes, guardadas en el servidor de PaymentHood",
+  "integration.auth": "Tu App ID de PalmPay y tu clave privada de comercio, que firma cada solicitud, guardados en el servidor de PaymentHood",
   "integration.webhook": "Se recibe en una URL de PaymentHood que lleva una clave secreta; PaymentHood no tiene ninguna clave de PalmPay para comprobar su firma, así que el contenido solo identifica el pago y nunca se da por fiable para su estado",
   "integration.verification": "Nueva comprobación, desde el servidor, del estado de la transacción antes de entregar el pedido",
   "faqs.1.q": "¿PalmPay u OPay?",
@@ -18,5 +18,5 @@
   "faqs.2.q": "¿Es útil PalmPay para B2B?",
   "faqs.2.a": "No tanto. Su fuerte son las billeteras de consumidores y la distribución a través de agentes. Para clientes empresariales, la transferencia bancaria y la tarjeta siguen siendo los métodos esperados.",
   "faqs.3.q": "¿Por qué importa tanto la transferencia bancaria en Nigeria?",
-  "faqs.3.a": "El uso de tarjetas es menor que el de las transferencias, y los rechazos de tarjeta son frecuentes. Una página de pago que ofrece un número de cuenta virtual de un solo uso (el cliente transfiere desde la aplicación de cualquier banco y el pago se confirma en segundos) convierte bastante mejor que una que solo ofrece tarjetas. Es el método local más importante que puedes activar."
+  "faqs.3.a": "Muchos pagadores nigerianos pagan online por transferencia bancaria en lugar de con tarjeta. La página de pago de PalmPay puede ofrecer una transferencia a un número de cuenta temporal junto a su billetera y las tarjetas: cuáles ve un pagador depende de los productos activados en tu cuenta de PalmPay."
 }

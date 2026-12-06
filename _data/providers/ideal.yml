@@ -21,6 +21,9 @@ status: live            # live | on-request | development; see the STATUS note i
 # — their artwork is still outstanding.
 category: regional
 # region: copy in _data/i18n/en/provider_ideal.json
+# iDEAL runs on the merchant's own PPRO account (its API key and merchant id), so PPRO is who
+# bills, onboards and settles the merchant, not iDEAL (2026-12-05, as Bancontact and Bizum).
+billed_by: PPRO
 
 # Confirmed against the delivered artwork: sampling the opaque pixels of ideal.png
 # gives #cd0069/#cd0065, so the published brand value below is right to within a
@@ -40,47 +43,45 @@ currencies: [EUR]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_ideal.json (methods.N.<field>)
+  # 2026-12-05: refunds were listed here as a method and are in the FAQ instead.
   - icon: bank
-  - icon: recurring
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
+# The provider publishes no rates: each merchant's are quoted to them (website review 2026-12-05).
+rates_private: true
 links:
   website: https://www.ideal.nl/
-  # developer.ppro.com resolves in DNS but refuses HTTP, so it can be neither
-  # linked nor cited. Per the rule for unconfirmable developer docs this points at
-  # PPRO's own payment-methods page, which was opened and does list iDEAL.
-  docs: https://www.ppro.com/payment-methods/
-  pricing: https://www.ppro.com/
+  # 2026-12-05: PPRO's developer hub has an iDEAL page (developer.ppro.com did not answer before).
+  docs: https://developerhub.ppro.com/global-api/docs/ideal
+  # PPRO publishes no prices: this is its site, whose "Get started" is a contact form.
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual provider implementation, not to PPRO's docs.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Ppro (no signature check on notices; each charge's notices name the payment).
+# 2026-12-05: checked again (PproProvider.cs): a sale (autoCapture), refunds from PaymentHood of the whole amount left, a
+# partial refund made at PPRO read back, the PPRO-Signature check never called; setup steps are PPRO's (setup.* strings).
+# iDEAL's move onto Wero (betaalvereniging.nl, by the end of 2027) is in the first FAQ.
 # integration: copy in _data/i18n/en/provider_ideal.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_ideal.json (faqs.N.a, faqs.N.q)
 
 verification:
-  verified_on: 2026-08-15
+  verified_on: 2026-12-05
   verified_by: >-
-    Site owner, 2026-08-15. Scope of this sign-off, stated precisely so nobody
-    later reads more into it than is there:
-      - The `integration:` block was read line by line from the PPRO provider
-        implementation in payment-service (PproProvider.cs, PproProviderConfig.cs,
-        PproWebhookSignature.cs, Dtos/PproDtos.cs). It describes what that code
-        does, not what PPRO's documentation says it could do.
-      - Scheme facts — consumer country, euro-only, redirect-only, no separate
-        capture, refundable — come from the same code and from the provider pages
-        under `sources`.
-      - Resolved 2026-08-16, having been open at sign-off: the logo asset now
-        exists (ideal.png) and the `accent` was re-sampled against it — the
-        opaque pixels give #cd0069/#cd0065 against a published #cc0066, so the
-        value stands. The review gate was removed on the same date.
-      - Known and NOT ours to fix: https://www.ideal.nl/ redirects to a target
-        returning HTTP 500. Confirmed from two independent clients on 2026-08-16
-        and on every path tried, so it is an outage at iDEAL rather than a wrong
-        URL — it is still their canonical site. Re-check before assuming rot.
+    PaymentHood, 2026-12-05. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters and AppDbSeeder.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://www.ideal.nl/
+    - https://developerhub.ppro.com/global-api/docs/ideal
+    - https://www.betaalvereniging.nl/en/news/more-online-product-purchases-less-spending-on-travel-and-events-in-2025/
+    - https://www.betaalvereniging.nl/en/?p=5309
     - https://www.ppro.com/payment-methods/
     - https://www.ppro.com/

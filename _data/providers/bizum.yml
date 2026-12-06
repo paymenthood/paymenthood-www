@@ -22,6 +22,9 @@ status: live            # live | on-request | development; see the STATUS note i
 # rendering a broken image.
 category: regional
 # region: copy in _data/i18n/en/provider_bizum.json
+# Bizum runs on the merchant's own PPRO account (its API key and merchant id), so PPRO is who
+# bills, onboards and settles the merchant, not Bizum (2026-12-05).
+billed_by: PPRO
 
 # Sampled from the delivered artwork on 2026-08-16: #05c0c7 is far and away the
 # dominant opaque pixel value in bizum-light.png, so it is the mark's actual
@@ -43,47 +46,42 @@ currencies: [EUR]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_bizum.json (methods.N.<field>)
+  # 2026-12-05: refunds were listed here as a second method and are in the FAQ instead.
   - icon: bank
-  - icon: recurring
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
+# The provider publishes no rates: each merchant's are quoted to them (website review 2026-12-05).
+rates_private: true
 links:
   website: https://bizum.es/
-  # developer.ppro.com resolves in DNS but refuses HTTP, so it can be neither
-  # linked nor cited. PPRO's payment-methods page was opened but does NOT list
-  # Bizum, so it would be a false citation here — this falls back to the marketing
-  # site, per the rule for unconfirmable developer docs.
-  docs: https://www.ppro.com/
-  pricing: https://www.ppro.com/
+  # 2026-12-05: PPRO's developer hub has a Bizum page (developer.ppro.com did not answer before,
+  # and PPRO's payment-methods page still does not list Bizum).
+  docs: https://developerhub.ppro.com/global-api/docs/bizum
+  # PPRO publishes no prices: this is its site, whose "Get started" is a contact form.
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual provider implementation, not to PPRO's docs.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Ppro (no signature check on notices; each charge's notices name the payment).
+# 2026-12-05: checked again (PproProvider.cs): a sale (autoCapture), refunds from PaymentHood of the whole amount left, a
+# partial refund made at PPRO read back, the PPRO-Signature check never called; setup steps are PPRO's (setup.* strings).
 # integration: copy in _data/i18n/en/provider_bizum.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_bizum.json (faqs.N.a, faqs.N.q)
 
 verification:
-  verified_on: 2026-08-15
+  verified_on: 2026-12-05
   verified_by: >-
-    Site owner, 2026-08-15. Scope of this sign-off, stated precisely so nobody
-    later reads more into it than is there:
-      - The `integration:` block was read line by line from the PPRO provider
-        implementation in payment-service (PproProvider.cs, PproProviderConfig.cs,
-        PproWebhookSignature.cs, Dtos/PproDtos.cs). It describes what that code
-        does, not what PPRO's documentation says it could do.
-      - Scheme facts — consumer country, euro-only, redirect-only, refundable —
-        come from the same code and from the provider pages under `sources`.
-      - Resolved 2026-08-16, having been open at sign-off: the logo asset now
-        exists (bizum-light.png, 480x120, transparent) and `accent` was re-sampled
-        from it — #05c0c7 is the dominant opaque pixel value by a wide margin,
-        replacing the provisional #00b7c3. accent_text was re-checked against the
-        new value and stands. The review gate came off on the same date.
-      - `docs` no longer points at developer.ppro.com: that host resolves in DNS
-        but refuses HTTP, so it could be neither linked nor cited. PPRO's
-        payment-methods page does not list Bizum, so citing it here would be a
-        false attribution — the marketing site is the honest fallback.
+    PaymentHood, 2026-12-05. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters and AppDbSeeder.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://bizum.es/
     - https://www.ppro.com/
+    - https://developerhub.ppro.com/global-api/docs/bizum

@@ -8,7 +8,7 @@
   "countries.3": "Kenia",
   "countries.4": "Südafrika",
   "methods.1.label": "Karten",
-  "methods.1.detail": "Visa und Mastercard, dazu Verve in Nigeria, wie von Klasha für seine Kartenmärkte angegeben",
+  "methods.1.detail": "Visa, Mastercard und Verve, von Klasha für Nigeria, Kenia und Südafrika aufgeführt",
   "methods.2.label": "Banküberweisung",
   "methods.2.detail": "Von Klasha für Nigeria, Ghana, Kenia und Südafrika angegeben",
   "methods.3.label": "Mobile Money",
@@ -33,7 +33,7 @@
   "faqs.6.q": "Wie bestätigt PaymentHood eine Klasha-Zahlung?",
   "faqs.6.a": "PaymentHood markiert eine Bestellung nie allein aufgrund einer Zahlungsbenachrichtigung als bezahlt. Klasha dokumentiert keine Signatur für seinen Webhook, daher dient der Webhook nur dazu, die Zahlung zu finden. PaymentHood ruft anschließend die Transaktionen des Zahlungslinks über die API von Klasha ab und gibt die Bestellung nur frei, wenn Klasha eine erfolgreiche Transaktion aufführt. Zudem prüft PaymentHood von sich aus, sodass eine Zahlung auch dann gefunden wird, wenn der Webhook nie eintrifft.",
   "faqs.7.q": "Kann ich eine Klasha-Zahlung aus PaymentHood heraus erstatten?",
-  "faqs.7.a": "Klasha dokumentiert keine Rückerstattungs-API, daher nehmen Sie eine Rückerstattung in Ihrem Klasha-Dashboard vor und tragen sie anschließend in PaymentHood als manuelle Rückerstattung ein.",
+  "faqs.7.a": "Nein. Klasha dokumentiert keine Rückerstattungs-API, daher nehmen Sie eine Rückerstattung in Ihrem Klasha-Dashboard vor und erfassen sie anschließend in der PaymentHood-Konsole mit Mark as refund.",
   "faqs.8.q": "Unterstützt PaymentHood wiederkehrende Zahlungen über Klasha?",
   "faqs.8.a": "Nein. Klasha bietet in seinem Dashboard wiederkehrende Zahlungslinks an, doch die Klasha-Anbindung von PaymentHood nutzt sie nicht: Jede Zahlung, auch eine Verlängerungsrechnung, bezahlt der Kunde auf einer Zahlungslink-Seite von Klasha."
 }

@@ -57,10 +57,9 @@
 
     // Answers are prose, and a link inside prose has two accessibility duties.
     //
-    // Colour: the site-wide link colour (#16a3fe, _sass/theme/_base.scss) is
-    // 2.73:1 on this white panel, well under the 4.5:1 AA minimum. --blue-200
-    // is 8.74:1. This also overrides the `txt-blue-100` class several answers
-    // in _data/integrations/*.yml carry, which is the same failing colour.
+    // Colour: --blue-200, 8.74:1 on this white panel, as the site-wide link
+    // colour is (_sass/theme/_base.scss). This also overrides the `txt-blue-100`
+    // class several answers in _data/integrations/*.yml carry, #16a3fe, 2.73:1.
     //
     // Underline: WCAG 1.4.1 wants a non-colour cue too. --blue-200 against the
     // surrounding --blue-400 body text measures only 1.10:1, nowhere near the

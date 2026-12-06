@@ -51,9 +51,12 @@
 }
 
 // ── Tool picker ──────────────────────────────────────────────────── //
+// Two tiles a row at the least: a phone's 350px is under two 168px tiles and a gap, and the six
+// stacked one by one took about 1,200px of scrolling. Half the row less half the gap is the most a
+// tile's minimum ever needs; wider rows keep 168px, so three or six a row as before.
 .ai-picker {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(168px, calc(50% - 9px)), 1fr));
     gap: 18px;
     list-style: none;
     margin: 0;

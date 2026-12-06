@@ -87,8 +87,17 @@ verification:
   # The date the facts above were gathered, shown on the page as "written against
   # Klasha's own documentation on …". It is NOT a sign-off: that is `verified_by`,
   # left empty for a human (see the header of this file).
-  verified_on: 2026-11-04
-  verified_by:
+  verified_on: 2026-12-05
+  verified_by: >-
+    PaymentHood, 2026-12-05. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters and AppDbSeeder.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://www.klasha.com/
     - https://www.klasha.com/pricing

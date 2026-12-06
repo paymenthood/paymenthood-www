@@ -99,23 +99,22 @@ links:
 # faqs: copy in _data/i18n/en/provider_ccbill.json (faqs.N.a, faqs.N.q)
 
 verification:
-  verified_on: 2026-08-15
+  verified_on: 2026-12-05
   verified_by: >-
-    Site owner, 2026-08-15. Scope of this sign-off, stated precisely so nobody
-    later reads more into it than is there: the `integration:` block was checked
-    line by line against the actual implementation in
-    payment-service/Payment.Provider/Providers/CCBill (CCBillProvider.cs,
-    CCBillHelpers.cs) and rewritten — the previous OAuth / IP-allowlist /
-    API-re-verification description was inferred and wrong. Provider facts and
-    links come from the `sources` below. The logo artwork was replaced on the same
-    day with a real PNG at the sibling scale, so the earlier mismatch is resolved.
-    NOT covered by this sign-off: the `accent` value, which was sampled from the
-    old artwork's blue background block and has not been re-sampled from the new
-    wordmark — see the note above `accent:`.
+    PaymentHood, 2026-12-05. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters and AppDbSeeder.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://ccbill.com/
     - https://ccbill.com/doc/
     - https://ccbill.com/doc/accepted-payment-methods
+    - https://ccbill.com/merchant-account
     - https://ccbill.com/doc/supported-languages-flexforms
     - https://ccbill.com/doc/ccbill-restful-transaction-api/
     - https://ccbill.com/doc/webhooks-user-guide/

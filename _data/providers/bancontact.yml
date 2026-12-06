@@ -16,6 +16,9 @@ status: live
 
 category: regional
 # region: copy in _data/i18n/en/provider_bancontact.json
+# Bancontact runs on the merchant's own PPRO account (its API key and merchant id), so PPRO is who
+# bills, onboards and settles the merchant, not Bancontact (2026-12-05).
+billed_by: PPRO
 
 # Re-sampled from the artwork on 2026-08-16. The provisional value was a dark navy
 # (#1e3791); the real wordmark is a brighter blue, so it was replaced rather than
@@ -35,41 +38,44 @@ currencies: [EUR]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_bancontact.json (methods.N.<field>)
-  - icon: bank
-  - icon: recurring
+  # 2026-12-05: the card form and the app (QR code or app link) on PPRO's hosted page, as PPRO's
+  # Bancontact page describes it; refunds were listed here as a method and are in the FAQ instead.
+  - icon: card
+  - icon: mobile
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
+# The provider publishes no rates: each merchant's are quoted to them (website review 2026-12-05).
+rates_private: true
 links:
   website: https://www.bancontact.com/
-  # developer.ppro.com resolves in DNS but refuses HTTP, so it can be neither
-  # linked nor cited. Per the rule for unconfirmable developer docs this points at
-  # PPRO's own payment-methods page, which was opened and does list Bancontact.
-  docs: https://www.ppro.com/payment-methods/
-  pricing: https://www.ppro.com/
+  # 2026-12-05: PPRO's developer hub has a Bancontact page (developer.ppro.com did not answer before).
+  docs: https://developerhub.ppro.com/global-api/docs/bancontact
+  # PPRO publishes no prices: this is its site, whose "Get started" is a contact form.
 
 # What PaymentHood handles on the merchant's behalf. Keep these accurate to the
 # actual provider implementation, not to PPRO's docs.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Ppro (no signature check on notices; each charge's notices name the payment).
+# 2026-12-05: checked again (PproProvider.cs): a sale (autoCapture), refunds from PaymentHood of the whole amount left, a
+# partial refund made at PPRO read back, the PPRO-Signature check never called; setup steps are PPRO's (setup.* strings).
 # integration: copy in _data/i18n/en/provider_bancontact.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_bancontact.json (faqs.N.a, faqs.N.q)
 
 verification:
-  verified_on: 2026-08-15
+  verified_on: 2026-12-05
   verified_by: >-
-    Site owner, 2026-08-15. Scope of this sign-off, stated precisely so nobody
-    later reads more into it than is there:
-      - The `integration:` block was read line by line from the PPRO provider
-        implementation in payment-service (PproProvider.cs, PproProviderConfig.cs,
-        PproWebhookSignature.cs, Dtos/PproDtos.cs). It describes what that code
-        does, not what PPRO's documentation says it could do.
-      - Scheme facts — consumer country, euro-only, redirect-only, refundable, and
-        the absence of the QR and app-intent flows — come from the same code and
-        from the provider pages under `sources`.
-      - The logo artwork landed on 2026-08-16, and `accent` was re-sampled from it
-        on the same date. Nothing on this page is held back.
+    PaymentHood, 2026-12-05. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters and AppDbSeeder.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://www.bancontact.com/
     - https://www.ppro.com/payment-methods/
     - https://www.ppro.com/
+    - https://developerhub.ppro.com/global-api/docs/bancontact

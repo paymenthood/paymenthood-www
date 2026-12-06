@@ -4,18 +4,18 @@
     "meta_title": "Paga Payment Gateway Integration",
     "meta_description": "Accept Paga payments through one PaymentHood integration — Nigeria. Free plugins, no PaymentHood transaction fee.",
     "region": "Nigeria",
-    "summary": "Paga is one of Nigeria's longest-running mobile money operators, with a wallet and a nationwide agent network. Its merchant collection tools cover wallet payments, bank USSD and payment links, which reach customers who have neither a card nor a smartphone banking app.",
+    "summary": "Paga is a Nigerian payments company whose subsidiary is licensed by the Central Bank of Nigeria to provide mobile money, with a wallet and an agent network. Its merchant collection tools cover cards, bank transfer, bank USSD, the Paga wallet and payment links; bank USSD reaches customers who have neither a card nor internet banking.",
     "countries.1": "Nigeria",
     "methods.1.label": "Paga wallet",
     "methods.1.detail": "The customer authorises payment from their Paga wallet",
     "integration.auth": "Public ID and password, sent with every request to Paga's Collect API, and the HMAC key that hashes each request and checks Paga's callbacks, held server-side in PaymentHood",
-    "integration.webhook": "Signed payment notification, validated before an order is released",
+    "integration.webhook": "Callback hashed with your HMAC key; one whose hash does not hold is refused, and a valid one only names the payment, whose status PaymentHood reads back from Paga",
     "integration.verification": "Server-side transaction status query against the Paga API before fulfilment",
     "faqs.1.q": "Who does Paga reach that a card gateway does not?",
     "faqs.1.a": "Customers with no card. Paga collects through its wallet, bank USSD and agent network, and PaymentHood's Paga connection takes payment from the customer's Paga wallet, which reaches people a card-only checkout cannot serve.",
     "faqs.2.q": "Are payment links useful for an online store?",
-    "faqs.2.a": "More than you would expect in Nigeria, where a lot of selling happens over WhatsApp and Instagram rather than on a storefront. Paga's own payment links do not run through PaymentHood, but a payment link made in the PaymentHood console can go into a chat: it opens PaymentHood's checkout page, where the payer can choose Paga.",
+    "faqs.2.a": "They let you take payment where you sell in chats and on social media, and Paga offers its own checkout as a link for that. Paga's own payment links do not run through PaymentHood, but a payment link made in the PaymentHood console can go into a chat: it opens PaymentHood's checkout page, where the payer can choose Paga.",
     "faqs.3.q": "Why does bank transfer matter so much in Nigeria?",
-    "faqs.3.a": "Card penetration is lower than transfer usage, and card declines are common, so a checkout offering a one-time virtual account number — the customer transfers from any bank app and the payment confirms in seconds — converts materially better than one offering cards alone. PaymentHood's Paga connection takes the Paga wallet only: to offer bank transfer, add an NGN gateway of a provider that takes it."
+    "faqs.3.a": "Many Nigerian customers pay by bank transfer rather than by card. A one-time account number lets them transfer from any bank app. PaymentHood's Paga connection takes the Paga wallet only: to offer bank transfer, add an NGN gateway of a provider that takes it."
   }
 }

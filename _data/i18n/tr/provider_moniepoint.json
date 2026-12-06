@@ -2,7 +2,7 @@
   "meta_title": "Moniepoint Ödeme Geçidi Entegrasyonu",
   "meta_description": "Tek bir ücretsiz PaymentHood eklentisiyle Moniepoint ödeme geçidini WooCommerce, WHMCS ve daha fazlasına ekleyin — Nijerya, ek işlem ücreti yok.",
   "region": "Nijerya",
-  "summary": "Moniepoint, en çok ülkedeki yüz yüze işlemlerin büyük bir bölümünü işleyen temsilci bankacılığı ağıyla tanınan Nijeryalı bir kurumsal bankacılık ve ödeme grubudur. Online üye işyerlerine kart, transfer ve temsilci noktalarında nakit tahsilat sunar; geliştiricilere yönelik ödeme geçidi ise Monnify'dır.",
+  "summary": "Moniepoint, en çok POS ve temsilci bankacılığı ağıyla tanınan Nijeryalı bir kurumsal bankacılık ve ödeme grubudur. Online üye işyerlerine kart, transfer ve temsilci noktalarında nakit tahsilat sunar; geliştiricilere yönelik ödeme geçidi ise Monnify'dır.",
   "countries.1": "Nijerya",
   "methods.1.label": "Banka havalesi",
   "methods.1.detail": "Gerçek zamanlı onaylanan sanal hesapla tahsilat",
@@ -16,5 +16,5 @@
   "faqs.2.q": "Acente ağı, online bir üye işyerine ne katar?",
   "faqs.2.a": "Nakit erişimi: Moniepoint'in acenteleri, bankacılık uygulaması olmayan müşterilerden nakit alır. Ancak acente üzerinden nakit tahsilat, kart ve banka havalesi sunan PaymentHood Moniepoint ödeme sayfasının bir yöntemi değildir.",
   "faqs.3.q": "Nijerya'da banka havalesi neden bu kadar önemli?",
-  "faqs.3.a": "Kart kullanımı havale kullanımından düşüktür ve kart reddi sık görülür. Tek seferlik sanal hesap numarası sunan bir ödeme sayfası (müşteri herhangi bir bankacılık uygulamasından transfer yapar ve ödeme saniyeler içinde onaylanır), yalnızca kart sunan bir sayfadan belirgin şekilde daha iyi dönüşüm sağlar. Etkinleştirilmesi gereken en önemli yerel yöntem budur."
+  "faqs.3.a": "Nijeryalı müşterilerin çoğu kartla değil banka havalesiyle öder. PaymentHood'un Moniepoint ödeme sayfası, müşteriye herhangi bir banka uygulamasından transfer yapabileceği tek seferlik bir hesap numarası verir ve ödeme, transfer ulaştığında onaylanır."
 }

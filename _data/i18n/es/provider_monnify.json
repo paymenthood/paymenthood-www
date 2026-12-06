@@ -2,7 +2,7 @@
   "meta_title": "Integración de la pasarela de pago Monnify",
   "meta_description": "Acepta pagos con Monnify mediante una sola integración de PaymentHood (Nigeria). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
   "region": "Nigeria",
-  "summary": "Monnify es la pasarela de pago de Moniepoint para comercios nigerianos, basada en cuentas virtuales reservadas: cada transacción recibe su propio número de cuenta, el cliente transfiere a él desde la app de cualquier banco y el pago se confirma al instante. Junto a ello ofrece tarjetas, USSD y efectivo en puntos de agente.",
+  "summary": "Monnify es la pasarela de pago de Moniepoint para comercios nigerianos, basada en la transferencia bancaria: cada transacción recibe su propio número de cuenta, el cliente transfiere a él desde la app de cualquier banco y el pago se confirma automáticamente. Junto a ello ofrece tarjetas, USSD y efectivo en agentes de Moniepoint.",
   "countries.1": "Nigeria",
   "methods.1.label": "Transferencia bancaria",
   "methods.1.detail": "Un número de cuenta virtual de un solo uso generado para cada transacción",

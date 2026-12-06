@@ -45,7 +45,7 @@
   "faqs.1.q": "¿Cómo decide PaymentHood qué proveedor gestiona un pago?",
   "faqs.1.a": "El cliente elige entre las pasarelas disponibles para la moneda del pago: cada una figura como una opción independiente en la página de pago de PaymentHood. Las tarjetas introducidas se procesan con una pasarela de tarjeta específica por divisa (la primera que añadiste o la activa más antigua si esa no está disponible). Tu tienda también puede limitar un pago a determinadas pasarelas, y el código de tu proceso de pago nunca hace referencia a ningún proveedor.",
   "faqs.2.q": "¿Qué pasa cuando un proveedor de pagos se cae?",
-  "faqs.2.a": "Sus pagos fallan hasta que se recupera: PaymentHood no pasa por sí solo un pago a otro proveedor. Si usas otro proveedor para la misma moneda, es una opción distinta en la página de pago, así que el cliente puede pagar con él, y tú puedes desactivar en tu consola el proveedor con problemas hasta que vuelva a funcionar.",
+  "faqs.2.a": "Sus pagos fallan hasta que se recupera: PaymentHood no pasa por sí solo un pago a otro proveedor. Si usas otro proveedor para la misma moneda, es una opción distinta en la página de pago, así que el cliente puede pagar con él, y tú puedes desactivar en la consola la pasarela del proveedor con problemas hasta que vuelva a funcionar.",
   "faqs.3.q": "¿Se puede cobrar dos veces un pago si se reintenta una solicitud?",
   "faqs.3.a": "No. La creación de pagos es idempotente. Cada pago incluye la referencia propia de tu tienda, por lo que una solicitud duplicada —por una caída de red, un doble clic o un reintento duplicado— devuelve el pago original en lugar de generar un segundo cargo.",
   "faqs.4.q": "¿Añade una capa de orquestación latencia o un punto de fallo?",

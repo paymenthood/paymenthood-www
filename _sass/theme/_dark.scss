@@ -106,6 +106,11 @@
       color: var(--blue-200) !important;
     }
 
+    // The darker green reads on light panels only; on the dark ones the brighter one does (4.09:1 on --gray-200).
+    .txt-green-400 {
+      color: var(--green-300);
+    }
+
     .wgs-links li a,
     .wgs-links li .footer-link-btn {
       color: var(--blue-600);
@@ -203,24 +208,32 @@
     }
 
     // ---- forms --------------------------------------------------------------------------------
+    // A field's edge at 3.1:1 on the panel round it (the border colour was 1.1:1 there, the edges hard to
+    // find), and its placeholder at 4.9:1 on the field, still dimmer than what is typed.
     .form-control,
     .form-select,
     input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]),
     textarea,
     select {
       background-color: var(--gray-100);
-      border-color: var(--bs-border-color);
+      border-color: rgba(174, 187, 221, .55);
       color: var(--bs-body-color);
+    }
+
+    // Bootstrap's own .form-control rule outranks the two below, so it is mirrored on its own (one
+    // selector a browser does not know would drop the whole list).
+    .form-control::placeholder {
+      color: rgba(174, 187, 221, .7);
     }
 
     input::-webkit-input-placeholder,
     textarea::-webkit-input-placeholder {
-      color: rgba(174, 187, 221, .6);
+      color: rgba(174, 187, 221, .7);
     }
 
     input::-moz-placeholder,
     textarea::-moz-placeholder {
-      color: rgba(174, 187, 221, .6);
+      color: rgba(174, 187, 221, .7);
     }
 
     // ---- the colour selector -----------------------------------------------------------------

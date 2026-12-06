@@ -19,6 +19,7 @@ status: live
 category: global
 # region: copy in _data/i18n/en/provider_stripe.json
 logo: /assets/images/home/providers-icon/stripe.webp
+hero_logo: /assets/images/providers/stripe.svg   # the hero's plate: Stripe's wordmark from its logo kit, stripe.com/newsroom/information
 accent: "#635bff"
 accent_rgb: "99,91,255"
 accent_text: "#6159f9"   # computed: 4.88 on white, 4.63 on bg-light
@@ -32,7 +33,8 @@ accent_text: "#6159f9"   # computed: 4.88 on white, 4.63 on bg-light
 # coverage: copy in _data/i18n/en/provider_stripe.json
 # coverage_short: copy in _data/i18n/en/provider_stripe.json
 
-currencies: [USD, EUR, GBP]
+# The currencies the console offers a Stripe gateway (PaymentHood.Data/Persistence/AppDbSeeder.cs, case Stripe), 2026-12-05.
+currencies: [USD, EUR, GBP, AUD, CAD, AED, CZK, DKK, HUF, MXN, NZD, NOK, PLN, RON, SEK, CHF]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_stripe.json (methods.N.<field>)
@@ -53,26 +55,26 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Stripe (cards only: Link, bank, local and pay-later methods dropped; both keys named; PaymentHood registers the webhook endpoint).
+# 2026-12-05: checked again (StripeProvider.cs, StripeKeyPermissions.cs, Services/StripeConnect): all the console's currencies listed; a restricted key's read permissions named; card brands hedged by the account's country (docs.stripe.com/payments/cards/supported-card-brands).
 # integration: copy in _data/i18n/en/provider_stripe.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_stripe.json (faqs.N.a, faqs.N.q)
 
 verification:
-  verified_on: 2026-08-07
+  verified_on: 2026-12-05
   verified_by: >-
-    Site owner, 2026-08-08. Scope of this sign-off, stated precisely so nobody
-    later reads more into it than is there:
-      - PaymentHood's OWN claims — that the module is free, what it costs, how
-        it authenticates, what it does on the merchant's behalf — are confirmed
-        correct by the site owner.
-      - The provider's coverage, currencies, payment methods and onboarding
-        terms are reproduced from that provider's own published documentation,
-        listed under `sources` below. They remain the provider's statements to
-        make and to keep current. PaymentHood does not independently audit them,
-        and the page links to the provider's own pages so a reader can check.
-      - Machine-checked on the same date: every URL resolves, and no fee, count
-        or completeness claim is present (scripts/check-provider-data.mjs).
+    PaymentHood, 2026-12-05. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters and AppDbSeeder.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
   sources:
     - https://docs.stripe.com/api
     - https://stripe.com/pricing
-    - https://dodopayments.com/blogs/stripe-supported-countries-alternatives
+    - https://stripe.com/global
+    - https://docs.stripe.com/payments/cards/supported-card-brands
+    - https://docs.stripe.com/payments/wallets

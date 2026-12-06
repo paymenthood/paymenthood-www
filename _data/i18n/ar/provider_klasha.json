@@ -8,7 +8,7 @@
   "countries.3": "كينيا",
   "countries.4": "جنوب أفريقيا",
   "methods.1.label": "البطاقات",
-  "methods.1.detail": "Visa وMastercard، إضافة إلى Verve في نيجيريا، كما تدرجها Klasha لأسواق البطاقات لديها",
+  "methods.1.detail": "Visa وMastercard وVerve، كما تدرجها Klasha لنيجيريا وكينيا وجنوب أفريقيا",
   "methods.2.label": "التحويل البنكي",
   "methods.2.detail": "تدرجها Klasha لنيجيريا وغانا وكينيا وجنوب أفريقيا",
   "methods.3.label": "الأموال عبر الهاتف المحمول",
@@ -33,7 +33,7 @@
   "faqs.6.q": "كيف تتحقق PaymentHood من دفعة Klasha؟",
   "faqs.6.a": "لا تعتبر PaymentHood الطلب مدفوعًا بناءً على إشعار وحده أبدًا. لا توثّق Klasha أي توقيع على الـ Webhook الخاص بها، لذا لا يُستخدم الـ Webhook إلا للعثور على الدفعة. ثم تبحث PaymentHood في معاملات رابط الدفع عبر API الخاص بـ Klasha، ولا تحرر الطلب إلا إذا أدرجت Klasha معاملة ناجحة. وهي تتحقق بنفسها أيضًا، فتُكتشف الدفعة حتى لو لم يصل الـ Webhook أبدًا.",
   "faqs.7.q": "هل يمكنني استرداد دفعة Klasha من PaymentHood؟",
-  "faqs.7.a": "لا توثّق Klasha أي API للاسترداد، لذا يُجرى الاسترداد من لوحة تحكم Klasha ثم يُسجَّل في PaymentHood كاسترداد يدوي.",
+  "faqs.7.a": "لا. لا توثّق Klasha أي API للاسترداد، لذا يُجرى الاسترداد من لوحة تحكم Klasha ثم يُسجَّل في لوحة تحكم PaymentHood عبر Mark as refund.",
   "faqs.8.q": "هل تدعم PaymentHood الدفع المتكرر عبر Klasha؟",
   "faqs.8.a": "لا. تقدّم Klasha روابط دفع متكررة في لوحة التحكم الخاصة بها، لكن تكامل PaymentHood مع Klasha لا يستخدمها: كل دفعة، بما فيها فاتورة التجديد، يدفعها العميل على صفحة رابط دفع في Klasha."
 }

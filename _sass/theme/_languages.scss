@@ -179,5 +179,27 @@
     display: inline-block;
     transform: scaleX(-1);
   }
+
+  // The home page's two pictures that lean one way turn with the page, each placed as on a left-to-right page and
+  // then mirrored. A swap only moved them: the hero's wave (#homeBannerMask's picture) still rose on the right, under
+  // the text, where the white "Integration Modules" label vanished on it, and the half hexagons of #hexagonSection
+  // went to the other edge with their cut side facing into the page.
+  #homeBannerMask:before,
+  #hexagonSection:before,
+  #hexagonSection:after {
+    transform: scaleX(-1);
+  }
+
+  #homeBannerMask:before {
+    background-position: 101% 101%;
+  }
+
+  #hexagonSection:before {
+    background-position: left top;
+  }
+
+  #hexagonSection:after {
+    background-position: right bottom;
+  }
 }
 /*! rtl:end:ignore */

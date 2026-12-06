@@ -58,9 +58,12 @@
 @media (max-width: 575px) {
   // On phones the hero's content is centred in a fixed-height box and, at several widths (about 330
   // to 430px), its first line "All-in-One" rode up under the header bar. A little padding on top
-  // keeps it clear.
+  // keeps it clear. The padding at the foot keeps its last button above the wave, which rises about
+  // 60px into the box at the buttons' right end: with the hero's "Start Free" above them, a title of
+  // four lines (French) put WooCommerce's button half on the wave, and the box now grows instead.
   #homeHero .banner {
     padding-top: 1.75rem;
+    padding-bottom: 64px;
   }
 
   // The fixed 599px box has no slack at these widths, so give the hero 41px more. Beats the theme's
