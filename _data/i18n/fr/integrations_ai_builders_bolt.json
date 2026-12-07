@@ -1,0 +1,12 @@
+{
+  "meta_title": "Ajouter les paiements à une application Bolt.new",
+  "meta_description": "Un prompt prêt à l'emploi pour que Bolt.new ajoute la page de paiement PaymentHood à votre application, avec le code serveur dans des fonctions Supabase ou Netlify et aucune clé dans le navigateur.",
+  "intro_title": "Les paiements dans votre application Bolt.new, hors du navigateur",
+  "intro_desc": "Bolt.new exécute son aperçu dans votre navigateur : tout ce qui se trouve dans le code client peut donc être lu par n'importe qui. Le prompt ci-dessous demande à Bolt de placer le code de paiement dans les Supabase Edge Functions ou les Netlify Functions, selon le service sur lequel votre projet est déployé, de conserver les clés dans les secrets de ce service et de vérifier chaque webhook avant qu'une commande ne soit marquée comme payée.",
+  "faqs.1.q": "Où s'exécute le code de paiement dans une application Bolt.new ?",
+  "faqs.1.a": "Dans les Supabase Edge Functions ou les Netlify Functions, selon le service sur lequel votre projet est déployé. L'aperçu de Bolt s'exécute dans le navigateur, où n'importe qui peut lire le code : on n'y place donc aucune clé ni aucun appel à PaymentHood.",
+  "faqs.2.q": "Pourquoi le parcours de paiement fonctionne-t-il dans l'aperçu mais échoue-t-il une fois déployé ?",
+  "faqs.2.a": "Le site déployé a besoin de sa propre copie de chaque secret. Ajoutez aussi les trois clés PaymentHood à l'environnement déployé, pas seulement à l'aperçu.",
+  "faqs.3.q": "Ces notes proviennent-elles de la documentation officielle de Bolt ?",
+  "faqs.3.a": "Non. Elles proviennent de guides tiers et du fonctionnement de Supabase et de Netlify : effectuez donc un paiement de bout en bout dans la sandbox avant de passer en production."
+}

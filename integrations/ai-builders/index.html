@@ -13,16 +13,19 @@ nav_active: integrations
   /integrations/hosting/ and /integrations/joomla/ it is hand-written.
 
   OWNERSHIP (see .docs/seo-page-ownership.md). This page owns the SEGMENT: "add
-  payments to an AI-built app", "payment gateway for lovable / bolt / v0 apps". It
-  must NOT own "payment integration" as a general topic, and it must
-  not explain a platform's own checkout settings; every WooCommerce or WHMCS
-  mention is one sentence plus a link.
+  payments to an AI-built app". Each tool has its own page as well,
+  /integrations/ai-builders/<slug>/ (_includes/ai-builder-page.html), which owns that
+  tool's query ("add payments to a Lovable app") and its particular questions; each
+  tab here links to it. This page must NOT own "payment integration" as a general
+  topic, and it must not explain a platform's own checkout settings; every
+  WooCommerce or WHMCS mention is one sentence plus a link.
 
   DATA. Everything that changes lives in _data/ai_builder_prompts.yml: the shared
   contract, a short adapter per tool, the per-tool notes, the docs links and the
-  FAQ. This page joins the contract and the adapter into the prompt a visitor
-  copies, so a correction to how PaymentHood works is made once, in `contract`, and
-  every prompt gets it. Nothing is generated outside the repository. The one
+  FAQ. The prompt panel, _includes/ai-builder-panel.html, joins the contract and the
+  adapter into the prompt a visitor copies, here and on the tool's own page alike, so
+  a correction to how PaymentHood works is made once, in `contract`, and every prompt
+  gets it. Nothing is generated outside the repository. The one
   exception is a builder with its own `prompt:` (the owner's Lovable prompt), which
   is used exactly as written and skips the assembly.
 
@@ -106,99 +109,8 @@ nav_active: integrations
 
       <div class="tab-content">
         {%- for b in ai.builders %}
-        {%- comment %}
-          The prompt a visitor copies. A builder with its own `prompt:` uses that exactly as
-          written (the owner's Lovable prompt goes in this way). Every other builder gets the
-          shared contract with that tool's adapter slotted in after the BUILD block. Blank lines
-          between the blocks are literal newlines inside this capture; strip on each part keeps
-          the data file's block-scalar indentation and trailing newlines out of the output.
-        {% endcomment %}
-        {%- capture assembled %}
-{%- if b.agent %}{{ c.opening_agent | strip }}{% else %}{{ c.opening_app | strip }}{% endif %}
-
-{{ c.build | strip }}
-
-{{ b.adapter | strip }}
-
-{% if b.agent %}{{ c.secrets_agent | strip }}{% else %}{{ c.secrets_app | strip }}{% endif %}
-
-{{ c.create | strip }}
-
-{{ c.webhook | strip }}
-
-{{ c.states | strip }}
-
-{{ c.self_check | strip }}
-
-{% if b.agent %}{{ c.finish_agent | strip }}{% else %}{{ c.finish_app | strip }}{% endif %}
-        {%- endcapture %}
-        {%- if b.prompt %}{% assign prompt_text = b.prompt | strip %}{% elsif b.adapter %}{% assign prompt_text = assembled | strip %}{% else %}{% assign prompt_text = '' %}{% endif %}
         <div class="tab-pane fade{% if forloop.first %} show active{% endif %}" id="pane-{{ b.slug }}" role="tabpanel" aria-labelledby="tab-{{ b.slug }}" tabindex="0">
-          <div class="ai-panel" data-copy-scope>
-            <div class="row g-5">
-              <div class="col-lg-5">
-                <div class="ai-panel-head">
-                  <span class="ai-panel-logo{% if b.logos.size > 1 %} ai-panel-logo--multi{% endif %}">
-                    {%- for logo in b.logos %}
-                    <img src="{{ '/assets/images/ai-builders/' | append: logo | relative_url }}" alt="" width="34" height="34" loading="lazy" decoding="async">
-                    {%- endfor %}
-                  </span>
-                  <h3>{{ b.name }}</h3>
-                </div>
-
-                <dl class="ai-meta">
-                  <div>
-                    <dt>{{ t.pane_label }}</dt>
-                    <dd class="mb-0">{{ b.fits }}</dd>
-                  </div>
-                  <div>
-                    <dt>{{ t.pane_label_2 }}</dt>
-                    <dd class="mb-0">{{ b.backend }}</dd>
-                  </div>
-                  {%- if b.also %}
-                  <div>
-                    <dt>{{ t.pane_label_3 }}</dt>
-                    <dd class="mb-0">{{ b.also }}</dd>
-                  </div>
-                  {%- endif %}
-                </dl>
-
-                <h4 class="h6 txt-blue-600 mb-3">{{ t.pane_heading }}</h4>
-                <ul class="ai-watch">
-                  {%- for g in b.gotchas %}
-                  <li>{{ g }}</li>
-                  {%- endfor %}
-                </ul>
-
-                <p class="ai-basis">
-                  {{ b.basis }}
-                  {%- if b.sources.size > 0 %} {{ t.basis_read_more }}
-                  {%- for s in b.sources %}
-                  <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}<span class="visually-hidden"> {{ tc.new_tab }}</span></a>{% unless forloop.last %},{% endunless %}
-                  {%- endfor %}.
-                  {%- endif %}
-                </p>
-              </div>
-
-              <div class="col-lg-7">
-                {%- if prompt_text != '' %}
-                <div class="ai-prompt-bar">
-                  <span><strong>{{ t.prompt_for | replace: '[name]', b.name }}</strong> &middot; {% assign ph_words = prompt_text | number_of_words %}{{ t.prompt_words | replace: '[count]', ph_words }}</span>
-                  <button type="button" class="btn btn-green-300 rounded-pill px-4 ai-copy" data-copy-target="prompt-{{ b.slug }}" data-copy-name="{{ b.slug }}" data-ph-label-done="{{ t.copy_done }}" data-ph-status-done="{{ t.copy_done_status }}" data-ph-label-blocked="{{ t.copy_blocked }}" data-ph-status-blocked="{{ t.copy_blocked_status }}">
-                    <span data-copy-label>{{ t.pane_label_4 }}</span>
-                  </button>
-                </div>
-                <pre class="code-block ai-prompt" id="prompt-{{ b.slug }}" tabindex="0" aria-label="{{ t.prompt_for | replace: '[name]', b.name }}">{{ prompt_text | escape }}</pre>
-                <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
-                {%- else %}
-                <div class="ai-waiting">
-                  <strong>{{ t.pane_strong | replace: '[name]', b.name }}</strong>
-                  <span>{{ t.pane_label_5 }}</span>
-                </div>
-                {%- endif %}
-              </div>
-            </div>
-          </div>
+          {% include ai-builder-panel.html b=b c=c link=true %}
         </div>
         {%- endfor %}
       </div>

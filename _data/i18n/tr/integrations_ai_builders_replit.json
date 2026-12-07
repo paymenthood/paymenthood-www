@@ -1,0 +1,12 @@
+{
+  "meta_title": "Replit Uygulamanıza Ödeme Ekleyin",
+  "meta_description": "Replit Agent ile uygulamanızın Express, Flask veya FastAPI sunucusuna PaymentHood ödeme sayfasını ekleyen hazır bir istem; anahtarlar Replit Secrets içinde.",
+  "intro_title": "Replit uygulamanızda ödemeler, kendi sunucusunda",
+  "intro_desc": "Replit Agent; Express, Flask veya FastAPI ile gerçek bir sunucu kurar. Aşağıdaki istem ondan her ödemeyi orada oluşturmasını, anahtarları Replit Secrets içinde tutmasını, imzasının doğrulanabilmesi için webhook gövdesini ham bayt olarak almasını ve geliştirme adresi yerine yayımlanan adresinizi kullanmasını ister.",
+  "faqs.1.q": "Replit uygulamasında ödeme kodu nerede çalışır?",
+  "faqs.1.a": "Uygulamanın kendi sunucusunda; Express, Flask veya FastAPI ile. Üç anahtar Replit Secrets içinde saklanır ve ortam değişkenlerinden okunur.",
+  "faqs.2.q": "Ödeme sayfası neden çalışma alanında çalışıyor da yayımlanan uygulamada çalışmıyor?",
+  "faqs.2.a": "Geliştirme sırasında eklediğiniz gizli değerler yayımlanan uygulamaya aktarılmaz. Üçünü de yayımlama ayarlarında yeniden ekleyin.",
+  "faqs.3.q": "Webhook'lar için PaymentHood'a hangi adresi vermeliyim?",
+  "faqs.3.a": "replit.app üzerindeki ya da kendi alan adınızdaki yayımlanan adresinizi. Geliştirme adresi değişir; bu yüzden oraya gönderilen webhook'lar kaybolur."
+}

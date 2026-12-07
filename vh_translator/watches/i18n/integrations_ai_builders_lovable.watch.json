@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Add Payments to a Lovable App",
+    "meta_description": "A ready-made prompt that has Lovable add PaymentHood checkout to your app: server code in Supabase Edge Functions, keys in its secrets, every webhook verified.",
+    "intro_title": "Payments in your Lovable app, on the server side",
+    "intro_desc": "Lovable puts your app's server code in Supabase Edge Functions. The prompt below has it create each payment there, keep your three PaymentHood keys in Supabase's secrets, and verify every webhook before an order is marked paid. Your customers then pay through any provider you connect in the console.",
+    "faqs.1.q": "Where does the payment code run in a Lovable app?",
+    "faqs.1.a": "In Supabase Edge Functions, the server side of a Lovable app. Nothing that calls PaymentHood runs in the browser, and no key sits in a <code>VITE_</code> variable or any other client file.",
+    "faqs.2.q": "Why does the webhook function answer PaymentHood with a 401?",
+    "faqs.2.a": "Supabase turns away any call that carries no signed-in user's token, and PaymentHood's webhook carries none. The prompt turns that check off for the webhook function only, with <code>verify_jwt = false</code>, and the webhook's signature check takes its place.",
+    "faqs.3.q": "Can I test payments in the Lovable preview?",
+    "faqs.3.a": "No. PaymentHood cannot reach the editor's preview, so its webhooks never arrive there. Publish the app, set the webhook function's address as your shop's events address in the console, and pay in the sandbox on the published app."
+  }
+}

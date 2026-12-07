@@ -1,0 +1,12 @@
+{
+  "meta_title": "Add Payments to a Replit App",
+  "meta_description": "A ready-made prompt that has Replit Agent add PaymentHood checkout to your app's Express, Flask or FastAPI server, with the keys in Replit Secrets.",
+  "intro_title": "Payments in your Replit app, on its own server",
+  "intro_desc": "Replit Agent builds a real server, in Express, Flask or FastAPI. The prompt below has it create each payment there, keep the keys in Replit Secrets, take the webhook's body as raw bytes so its signature can be verified, and use your published address rather than the development one.",
+  "faqs.1.q": "Where does the payment code run in a Replit app?",
+  "faqs.1.a": "On the app's own server, in Express, Flask or FastAPI. The three keys are kept in Replit Secrets and read from environment variables.",
+  "faqs.2.q": "Why does checkout work in the workspace but not in the published app?",
+  "faqs.2.a": "Secrets added while you develop do not carry over to the published app. Add all three again in the publishing settings.",
+  "faqs.3.q": "Which address do I give PaymentHood for webhooks?",
+  "faqs.3.a": "Your published address, on replit.app or your own domain. The development address changes, so webhooks sent to it are lost."
+}

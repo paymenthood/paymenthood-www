@@ -1,0 +1,12 @@
+{
+  "meta_title": "Ajouter les paiements à une application Base44",
+  "meta_description": "Un prompt prêt à l'emploi pour que Base44 ajoute la page de paiement PaymentHood à votre application, avec le code serveur dans ses fonctions backend et les clés dans ses secrets d'application.",
+  "intro_title": "Les paiements dans votre application Base44, dans ses fonctions backend",
+  "intro_desc": "Base44 exécute le code serveur de votre application sous forme de fonctions backend, chacune avec sa propre adresse. Le prompt ci-dessous lui demande de créer chaque paiement pour l'utilisateur connecté, de conserver les clés dans les secrets de l'application et de n'accepter un webhook qu'une fois sa signature vérifiée, puisqu'aucun utilisateur n'est connecté quand PaymentHood appelle.",
+  "faqs.1.q": "Où s'exécute le code de paiement dans une application Base44 ?",
+  "faqs.1.a": "Dans les fonctions backend de Base44, qui s'exécutent sur Deno. Chacune a sa propre adresse, et c'est l'adresse de la fonction de webhook que PaymentHood appelle.",
+  "faqs.2.q": "Comment le webhook met-il à jour une commande alors qu'aucun utilisateur n'est connecté ?",
+  "faqs.2.a": "Il utilise le rôle de service, car l'appel de PaymentHood n'est associé à aucun utilisateur Base44. La vérification de la signature devient ainsi le seul contrôle de l'appelant : elle ne doit donc jamais être supprimée.",
+  "faqs.3.q": "Où placer les clés PaymentHood ?",
+  "faqs.3.a": "Dans les secrets de l'application, et elles sont lues dans le gestionnaire de la fonction plutôt qu'à son chargement. La documentation de Base44 montre deux façons de lire un secret : vérifiez donc que chaque clé est bien définie avant le premier paiement."
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Add Payments with a Coding Agent",
+    "meta_description": "A ready-made prompt that has Cursor, Windsurf, Claude Code or GitHub Copilot add PaymentHood checkout to your repository, in its own stack, with tests.",
+    "intro_title": "Payments in your own repository, written by your agent",
+    "intro_desc": "A coding agent works in your repository, in the stack you already use. The prompt below sends it to PaymentHood's documentation first, then has it add the checkout in your project's own style, keep the keys in environment variables, and write tests for the parts that cost money when they go wrong.",
+    "faqs.1.q": "Which coding agents does this prompt work with?",
+    "faqs.1.a": "Any agent that can read web pages and edit your repository. It is written with Cursor, Windsurf, Claude Code and GitHub Copilot in mind.",
+    "faqs.2.q": "Why does the prompt send the agent to the documentation?",
+    "faqs.2.a": "An agent that reads PaymentHood's pages and its OpenAPI document writes against the real contract instead of guessing it. If the two ever disagree, the OpenAPI document wins.",
+    "faqs.3.q": "Which tests does the agent write?",
+    "faqs.3.a": "Five: the webhook signature against a known answer, a stale timestamp turned away, a tampered body turned away, a paid order that never moves back, and an amount of 20.00 sent as the string <code>\"20.00\"</code>, not 2000."
+  }
+}

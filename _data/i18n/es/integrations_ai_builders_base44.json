@@ -1,0 +1,12 @@
+{
+  "meta_title": "Añade pagos a una app de Base44",
+  "meta_description": "Un prompt listo para usar con el que Base44 añade la página de pago de PaymentHood a tu app, con el código de servidor en sus funciones de backend y las claves en los secretos de la app.",
+  "intro_title": "Pagos en tu app de Base44, en sus funciones de backend",
+  "intro_desc": "Base44 ejecuta el código de servidor de tu app como funciones de backend, cada una con su propia dirección. El prompt de abajo le pide que cree cada pago para el usuario con sesión iniciada, que guarde las claves en los secretos de la app y que acepte un webhook solo después de verificar su firma, ya que no hay ningún usuario con sesión iniciada cuando llama PaymentHood.",
+  "faqs.1.q": "¿Dónde se ejecuta el código de pago en una app de Base44?",
+  "faqs.1.a": "En las funciones de backend de Base44, que se ejecutan en Deno. Cada una tiene su propia dirección, y PaymentHood llama a la de la función del webhook.",
+  "faqs.2.q": "¿Cómo actualiza el webhook un pedido si no hay ningún usuario con sesión iniciada?",
+  "faqs.2.a": "Usa el rol de servicio, porque la llamada de PaymentHood no viene de ningún usuario de Base44. Eso convierte la comprobación de la firma en la única verificación del llamante, así que nunca debe eliminarse.",
+  "faqs.3.q": "¿Dónde van las claves de PaymentHood?",
+  "faqs.3.a": "En los secretos de la app, y se leen dentro del handler de la función, no al cargarla. La documentación de Base44 muestra dos formas de leer un secreto, así que comprueba que cada clave está definida antes del primer pago."
+}

@@ -1,0 +1,12 @@
+{
+  "meta_title": "Aggiungere pagamenti a un'app Base44",
+  "meta_description": "Un prompt già pronto con cui Base44 aggiunge il checkout PaymentHood alla tua app, con il codice server nelle sue funzioni di backend e le chiavi nei segreti dell'app.",
+  "intro_title": "Pagamenti nella tua app Base44, nelle sue funzioni di backend",
+  "intro_desc": "Base44 esegue il codice server della tua app come funzioni di backend, ciascuna con il proprio indirizzo. Il prompt qui sotto gli chiede di creare ogni pagamento per l'utente autenticato, di custodire le chiavi nei segreti dell'app e di accettare un webhook solo dopo che la sua firma è stata verificata, poiché quando PaymentHood chiama non c'è nessun utente autenticato.",
+  "faqs.1.q": "Dove viene eseguito il codice di pagamento in un'app Base44?",
+  "faqs.1.a": "Nelle funzioni di backend di Base44, che girano su Deno. Ognuna ha il proprio indirizzo, e quello della funzione del webhook è l'indirizzo che PaymentHood chiama.",
+  "faqs.2.q": "Come fa il webhook ad aggiornare un ordine se nessun utente è autenticato?",
+  "faqs.2.a": "Usa il ruolo di servizio, perché la chiamata di PaymentHood non arriva da alcun utente Base44. Così la verifica della firma diventa l'unico controllo sul chiamante, e per questo non va mai rimossa.",
+  "faqs.3.q": "Dove vanno le chiavi PaymentHood?",
+  "faqs.3.a": "Nei segreti dell'app, e vanno lette all'interno dell'handler della funzione anziché al suo caricamento. La documentazione di Base44 mostra due modi per leggere un segreto, quindi verifica che ogni chiave sia definita prima del primo pagamento."
+}

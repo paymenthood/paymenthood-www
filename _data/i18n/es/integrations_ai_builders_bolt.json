@@ -1,0 +1,12 @@
+{
+  "meta_title": "Añade pagos a una app de Bolt.new",
+  "meta_description": "Un prompt listo para usar con el que Bolt.new añade la página de pago de PaymentHood a tu app, con el código de servidor en funciones de Supabase o Netlify y ninguna clave en el navegador.",
+  "intro_title": "Pagos en tu app de Bolt.new, fuera del navegador",
+  "intro_desc": "Bolt.new ejecuta su vista previa en tu navegador, así que cualquiera puede leer lo que haya en el código del cliente. El prompt de abajo le pide a Bolt que ponga el código de pago en Supabase Edge Functions o en Netlify Functions, según dónde se despliegue tu proyecto, que guarde las claves en los secretos de ese servicio y que verifique cada webhook antes de marcar un pedido como pagado.",
+  "faqs.1.q": "¿Dónde se ejecuta el código de pago en una app de Bolt.new?",
+  "faqs.1.a": "En Supabase Edge Functions o en Netlify Functions, según dónde se despliegue tu proyecto. La vista previa de Bolt se ejecuta en el navegador, donde cualquiera puede leer el código, así que allí no va ninguna clave ni ninguna llamada a PaymentHood.",
+  "faqs.2.q": "¿Por qué el proceso de pago funciona en la vista previa pero falla una vez desplegada la app?",
+  "faqs.2.a": "El sitio desplegado necesita su propia copia de cada secreto. Añade también las tres claves de PaymentHood al entorno desplegado, no solo a la vista previa.",
+  "faqs.3.q": "¿Estas notas proceden de la documentación oficial de Bolt?",
+  "faqs.3.a": "No. Proceden de guías de terceros y del funcionamiento de Supabase y Netlify, así que haz un pago de principio a fin en el sandbox antes de pasar a producción."
+}

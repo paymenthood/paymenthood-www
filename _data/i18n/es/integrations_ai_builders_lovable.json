@@ -1,0 +1,12 @@
+{
+  "meta_title": "Añade pagos a una app de Lovable",
+  "meta_description": "Un prompt listo para usar con el que Lovable añade la página de pago de PaymentHood a tu app: código de servidor en Supabase Edge Functions, claves en sus secretos y cada webhook verificado.",
+  "intro_title": "Pagos en tu app de Lovable, del lado del servidor",
+  "intro_desc": "Lovable pone el código de servidor de tu app en Supabase Edge Functions. El prompt de abajo le pide que cree allí cada pago, que guarde tus tres claves de PaymentHood en los secretos de Supabase y que verifique cada webhook antes de marcar un pedido como pagado. Después, tus clientes pagan a través de cualquier proveedor que conectes en la consola.",
+  "faqs.1.q": "¿Dónde se ejecuta el código de pago en una app de Lovable?",
+  "faqs.1.a": "En Supabase Edge Functions, la parte de servidor de una app de Lovable. Nada que llame a PaymentHood se ejecuta en el navegador, y ninguna clave está en una variable <code>VITE_</code> ni en ningún otro archivo del cliente.",
+  "faqs.2.q": "¿Por qué la función del webhook responde a PaymentHood con un 401?",
+  "faqs.2.a": "Supabase rechaza cualquier llamada que no lleve el token de un usuario con sesión iniciada, y el webhook de PaymentHood no lleva ninguno. El prompt desactiva esa comprobación solo para la función del webhook, con <code>verify_jwt = false</code>, y la comprobación de la firma del webhook ocupa su lugar.",
+  "faqs.3.q": "¿Puedo probar pagos en la vista previa de Lovable?",
+  "faqs.3.a": "No. PaymentHood no puede acceder a la vista previa del editor, así que sus webhooks nunca llegan allí. Publica la app, define la dirección de la función del webhook como dirección de eventos de tu tienda en la consola y paga en el sandbox en la app publicada."
+}

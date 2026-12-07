@@ -1,0 +1,12 @@
+{
+  "meta_title": "Ajouter les paiements avec un agent de code",
+  "meta_description": "Un prompt prêt à l'emploi pour que Cursor, Windsurf, Claude Code ou GitHub Copilot ajoute la page de paiement PaymentHood à votre dépôt, dans sa propre stack, avec des tests.",
+  "intro_title": "Les paiements dans votre propre dépôt, codés par votre agent",
+  "intro_desc": "Un agent de code travaille dans votre dépôt, avec la stack que vous utilisez déjà. Le prompt ci-dessous l'oriente d'abord vers la documentation de PaymentHood, puis lui demande d'ajouter la page de paiement en respectant le style de votre projet, de conserver les clés dans des variables d'environnement et d'écrire des tests pour les parties qui coûtent de l'argent en cas d'erreur.",
+  "faqs.1.q": "Avec quels agents de code ce prompt fonctionne-t-il ?",
+  "faqs.1.a": "Avec tout agent capable de lire des pages web et de modifier votre dépôt. Il a été rédigé en pensant à Cursor, Windsurf, Claude Code et GitHub Copilot.",
+  "faqs.2.q": "Pourquoi le prompt renvoie-t-il l'agent vers la documentation ?",
+  "faqs.2.a": "Un agent qui lit les pages de PaymentHood et son document OpenAPI code d'après le contrat réel au lieu de le deviner. Si les deux divergent un jour, le document OpenAPI fait foi.",
+  "faqs.3.q": "Quels tests l'agent écrit-il ?",
+  "faqs.3.a": "Cinq : la signature du webhook comparée à un résultat connu, le refus d'un horodatage périmé, le refus d'un corps altéré, une commande payée qui ne revient jamais en arrière, et un montant de 20.00 envoyé sous forme de chaîne <code>\"20.00\"</code>, et non 2000."
+}

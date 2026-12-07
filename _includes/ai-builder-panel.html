@@ -1,0 +1,110 @@
+{%- comment -%}
+  One AI builder's prompt panel: what the tool suits, where its server code runs, what to watch
+  for, and the prompt a visitor copies. Rendered in each tab of /integrations/ai-builders/ and on
+  each tool's own page, /integrations/ai-builders/<slug>/ (_includes/ai-builder-page.html), so the
+  two never drift apart. The page also includes copy-prompt.html, which makes the button work.
+
+  Parameters:
+    b    - (required) one entry of ai_builder_prompts.builders, read through | i18n_data
+    c    - (required) the shared contract, ai_builder_prompts.contract
+    link - true on the hub: the notes end with a link to the tool's own page, its title as the text
+{%- endcomment -%}
+{%- assign ab = include.b %}
+{%- assign ac = include.c %}
+{%- assign ai_t = site.data.i18n[ph_lang].integrations_ai_builders | default: site.data.i18n.en.integrations_ai_builders %}
+{%- comment %}
+  The prompt a visitor copies. A builder with its own `prompt:` uses that exactly as
+  written (the owner's Lovable prompt goes in this way). Every other builder gets the
+  shared contract with that tool's adapter slotted in after the BUILD block. Blank lines
+  between the blocks are literal newlines inside this capture; strip on each part keeps
+  the data file's block-scalar indentation and trailing newlines out of the output.
+{% endcomment %}
+{%- capture assembled %}
+{%- if ab.agent %}{{ ac.opening_agent | strip }}{% else %}{{ ac.opening_app | strip }}{% endif %}
+
+{{ ac.build | strip }}
+
+{{ ab.adapter | strip }}
+
+{% if ab.agent %}{{ ac.secrets_agent | strip }}{% else %}{{ ac.secrets_app | strip }}{% endif %}
+
+{{ ac.create | strip }}
+
+{{ ac.webhook | strip }}
+
+{{ ac.states | strip }}
+
+{{ ac.self_check | strip }}
+
+{% if ab.agent %}{{ ac.finish_agent | strip }}{% else %}{{ ac.finish_app | strip }}{% endif %}
+{%- endcapture %}
+{%- if ab.prompt %}{% assign prompt_text = ab.prompt | strip %}{% elsif ab.adapter %}{% assign prompt_text = assembled | strip %}{% else %}{% assign prompt_text = '' %}{% endif %}
+  <div class="ai-panel" data-copy-scope>
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="ai-panel-head">
+          <span class="ai-panel-logo{% if ab.logos.size > 1 %} ai-panel-logo--multi{% endif %}">
+            {%- for logo in ab.logos %}
+            <img src="{{ '/assets/images/ai-builders/' | append: logo | relative_url }}" alt="" width="34" height="34" loading="lazy" decoding="async">
+            {%- endfor %}
+          </span>
+          <h3>{{ ab.name }}</h3>
+        </div>
+
+        <dl class="ai-meta">
+          <div>
+            <dt>{{ ai_t.pane_label }}</dt>
+            <dd class="mb-0">{{ ab.fits }}</dd>
+          </div>
+          <div>
+            <dt>{{ ai_t.pane_label_2 }}</dt>
+            <dd class="mb-0">{{ ab.backend }}</dd>
+          </div>
+          {%- if ab.also %}
+          <div>
+            <dt>{{ ai_t.pane_label_3 }}</dt>
+            <dd class="mb-0">{{ ab.also }}</dd>
+          </div>
+          {%- endif %}
+        </dl>
+
+        <h4 class="h6 txt-blue-600 mb-3">{{ ai_t.pane_heading }}</h4>
+        <ul class="ai-watch">
+          {%- for g in ab.gotchas %}
+          <li>{{ g }}</li>
+          {%- endfor %}
+        </ul>
+
+        <p class="ai-basis">
+          {{ ab.basis }}
+          {%- if ab.sources.size > 0 %} {{ ai_t.basis_read_more }}
+          {%- for s in ab.sources %}
+          <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}<span class="visually-hidden"> {{ tc.new_tab }}</span></a>{% unless forloop.last %},{% endunless %}
+          {%- endfor %}.
+          {%- endif %}
+        </p>
+        {%- if include.link %}
+        {%- assign ph_tool_key = 'integrations_ai_builders_' | append: ab.slug | replace: '-', '_' %}
+        <a class="ai-page-link" href="{{ ph_base }}/integrations/ai-builders/{{ ab.slug }}/">{{ site.data.i18n[ph_lang][ph_tool_key].meta_title | default: site.data.i18n.en[ph_tool_key].meta_title }}</a>
+        {%- endif %}
+      </div>
+
+      <div class="col-lg-7">
+        {%- if prompt_text != '' %}
+        <div class="ai-prompt-bar">
+          <span><strong>{{ ai_t.prompt_for | replace: '[name]', ab.name }}</strong> &middot; {% assign ph_words = prompt_text | number_of_words %}{{ ai_t.prompt_words | replace: '[count]', ph_words }}</span>
+          <button type="button" class="btn btn-green-300 rounded-pill px-4 ai-copy" data-copy-target="prompt-{{ ab.slug }}" data-copy-name="{{ ab.slug }}" data-ph-label-done="{{ ai_t.copy_done }}" data-ph-status-done="{{ ai_t.copy_done_status }}" data-ph-label-blocked="{{ ai_t.copy_blocked }}" data-ph-status-blocked="{{ ai_t.copy_blocked_status }}">
+            <span data-copy-label>{{ ai_t.pane_label_4 }}</span>
+          </button>
+        </div>
+        <pre class="code-block ai-prompt" id="prompt-{{ ab.slug }}" tabindex="0" aria-label="{{ ai_t.prompt_for | replace: '[name]', ab.name }}">{{ prompt_text | escape }}</pre>
+        <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+        {%- else %}
+        <div class="ai-waiting">
+          <strong>{{ ai_t.pane_strong | replace: '[name]', ab.name }}</strong>
+          <span>{{ ai_t.pane_label_5 }}</span>
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+  </div>

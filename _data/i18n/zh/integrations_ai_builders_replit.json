@@ -1,0 +1,12 @@
+{
+  "meta_title": "为 Replit 应用添加支付功能",
+  "meta_description": "一条现成的提示词，让 Replit Agent 为您应用的 Express、Flask 或 FastAPI 服务器添加 PaymentHood 结账，密钥存放在 Replit Secrets 中。",
+  "intro_title": "为您的 Replit 应用接入支付，在它自己的服务器上完成",
+  "intro_desc": "Replit Agent 会构建一个真正的服务器，基于 Express、Flask 或 FastAPI。下方的提示词会让它在那里创建每笔支付，将密钥保存在 Replit Secrets 中，以原始字节接收 Webhook 请求体以便校验签名，并使用已发布应用的地址，而不是开发地址。",
+  "faqs.1.q": "Replit 应用中的支付代码运行在哪里？",
+  "faqs.1.a": "在应用自己的服务器上，基于 Express、Flask 或 FastAPI。三个密钥保存在 Replit Secrets 中，并从环境变量中读取。",
+  "faqs.2.q": "为什么结账在工作区中正常，在已发布的应用中却不行？",
+  "faqs.2.a": "开发期间添加的密钥不会带到已发布的应用中。请在发布设置中重新添加全部三个密钥。",
+  "faqs.3.q": "我应该向 PaymentHood 提供哪个 Webhook 地址？",
+  "faqs.3.a": "您已发布应用的地址，位于 replit.app 或您自己的域名下。开发地址会变化，因此发送到该地址的 Webhook 会丢失。"
+}

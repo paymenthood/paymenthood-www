@@ -115,10 +115,10 @@ contract:
     Summarise what you changed, which secrets I still need to set, and the one URL PaymentHood will call, which I set as my shop's events address in the PaymentHood Console (the Shops page, the shop's Events button).
 
 builders:
-  # also, basis, fits, gotchas, kind, unverified: copy in _data/i18n/en/integrations_ai_builders.json (builders.N.<field>)
+  # also, backend, basis, fits, gotchas, kind, unverified, and coding-agents' name: copy in
+  # _data/i18n/en/integrations_ai_builders.json (builders.N.<field>). A product's own name stays here.
   - slug: lovable
     name: "Lovable"
-    backend: "Supabase Edge Functions"
     logos:
       - lovable.svg
     sources:
@@ -135,7 +135,6 @@ builders:
       - The webhook URL is the deployed function URL, https://<project-ref>.supabase.co/functions/v1/<webhook-function-name>. The editor preview is not reachable by PaymentHood, so test on the published app.
   - slug: bolt
     name: "Bolt.new"
-    backend: "Supabase Edge Functions or Netlify Functions"
     logos:
       - bolt.svg
     sources: []
@@ -147,7 +146,6 @@ builders:
       - The webhook URL must be the deployed function URL. A preview URL inside the editor is not reachable by PaymentHood.
   - slug: v0
     name: "v0"
-    backend: "Next.js Route Handlers"
     logos:
       - v0.svg
     sources:
@@ -163,7 +161,6 @@ builders:
       - Store orders in the database this project already uses.
   - slug: replit
     name: "Replit Agent"
-    backend: "Express, Flask or FastAPI"
     logos:
       - replit.svg
     sources:
@@ -178,7 +175,6 @@ builders:
       - Store orders in the project's database.
   - slug: base44
     name: "Base44"
-    backend: "Base44 backend functions (Deno)"
     logos:
       - base44.webp
     sources:
@@ -190,8 +186,6 @@ builders:
       - Store the three values as app secrets and read them inside the handler.
       - A webhook call has no signed-in Base44 user, so inside paymenthood-webhook use the service role to update the order. The signature check is then the only check on who is calling, so it must not be skipped. create-checkout runs as the signed-in user.
   - slug: coding-agents
-    name: "Coding agents"
-    backend: "Whatever your repository already uses"
     agent: true
     logos:
       - cursor.svg

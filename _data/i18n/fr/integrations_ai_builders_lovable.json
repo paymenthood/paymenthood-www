@@ -1,0 +1,12 @@
+{
+  "meta_title": "Ajouter les paiements à une application Lovable",
+  "meta_description": "Un prompt prêt à l'emploi pour que Lovable ajoute la page de paiement PaymentHood à votre application : code serveur dans les Supabase Edge Functions, clés dans ses secrets, chaque webhook vérifié.",
+  "intro_title": "Les paiements dans votre application Lovable, côté serveur",
+  "intro_desc": "Lovable place le code serveur de votre application dans les Supabase Edge Functions. Le prompt ci-dessous lui demande d'y créer chaque paiement, de conserver vos trois clés PaymentHood dans les secrets de Supabase et de vérifier chaque webhook avant qu'une commande ne soit marquée comme payée. Vos clients paient ensuite via n'importe quel prestataire que vous connectez dans la console.",
+  "faqs.1.q": "Où s'exécute le code de paiement dans une application Lovable ?",
+  "faqs.1.a": "Dans les Supabase Edge Functions, la partie serveur d'une application Lovable. Rien de ce qui appelle PaymentHood ne s'exécute dans le navigateur, et aucune clé ne se trouve dans une variable <code>VITE_</code> ni dans aucun autre fichier client.",
+  "faqs.2.q": "Pourquoi la fonction de webhook renvoie-t-elle une erreur 401 à PaymentHood ?",
+  "faqs.2.a": "Supabase refuse tout appel qui ne porte pas le jeton d'un utilisateur connecté, et le webhook de PaymentHood n'en porte aucun. Le prompt désactive cette vérification pour la seule fonction de webhook, avec <code>verify_jwt = false</code>, et la vérification de la signature du webhook prend le relais.",
+  "faqs.3.q": "Puis-je tester les paiements dans l'aperçu de Lovable ?",
+  "faqs.3.a": "Non. PaymentHood ne peut pas joindre l'aperçu de l'éditeur, donc ses webhooks n'y arrivent jamais. Publiez l'application, saisissez l'adresse de la fonction de webhook comme adresse d'événements de votre boutique dans la console, et payez dans la sandbox sur l'application publiée."
+}

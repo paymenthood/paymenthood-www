@@ -1,0 +1,127 @@
+{%- comment -%}
+  The whole of one AI builder's own page, /integrations/ai-builders/<slug>/. The page itself is a
+  stub (see integrations/ai-builders/lovable/index.html) that names the builder in `builder:`, its
+  entry in _data/ai_builder_prompts.yml, and its strings in `i18n:`,
+  _data/i18n/en/integrations_ai_builders_<slug>.json (hyphens as underscores): its title and
+  description, the introduction and its own questions. Everything else is the hub's: the prompt
+  panel (ai-builder-panel.html, the same one the hub's tabs show), the steps and the shared words
+  (integrations_ai_builders.json), so a tool page never says something the hub does not.
+
+  OWNERSHIP (.docs/seo-page-ownership.md). A tool page owns that tool's own query, "add payments to
+  a Lovable app", "lovable payment integration", and answers only what is particular to the tool:
+  where it runs server code and keeps secrets, and what goes wrong there. The general questions and
+  the six rules stay on the hub, /integrations/ai-builders/, which owns "add payments to an
+  AI-built app" and links to every tool page from its tabs. The hub's TRADEMARKS and UNTESTED notes
+  hold here too.
+
+  The steps are the hub's, but the third, which there says to pick a tool below, is tool_step_3.
+{%- endcomment -%}
+{% include header-secondary.html %}
+{% assign ph_lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[ph_lang][page.i18n] %}
+{%- assign ai_t = site.data.i18n[ph_lang].integrations_ai_builders %}
+{% include breadcrumb.html %}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/ai-builders.css' | relative_url }}">
+{%- assign ai = site.data.ai_builder_prompts | i18n_data: 'integrations_ai_builders' %}
+{%- assign tb = ai.builders | where: 'slug', page.builder | first %}
+{%- comment %} The page's own copy, in its structure: tp.faqs is the list faq.html takes. {% endcomment %}
+{%- assign tp = nil | i18n_data: page.i18n %}
+
+<main id="main-content" class="overflow-hidden">
+
+  <!-- What the prompt has this tool do -->
+  <section class="section">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <div class="section-eyebrow animated" data-animate="fadeInUp" data-delay=".1">{{ tb.kind }}</div>
+          <h2 class="txt-blue-600 mb-4 animated" data-animate="fadeInUp" data-delay=".2">{{ t.intro_title }}</h2>
+          <p class="lead animated" data-animate="fadeInUp" data-delay=".3">{{ t.intro_desc }}</p>
+          <div class="d-flex flex-wrap gap-3 mt-4 animated" data-animate="fadeInUp" data-delay=".4">
+            <a href="#prompt" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ ai_t.tool_link }}</a>
+            <a href="/developer/" class="btn btn-outline-primary btn-lg px-4 rounded-pill fw-semibold" target="_blank" rel="noopener">{{ ai_t.works_link_2 }}</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="ai-steps-card animated" data-animate="fadeInUp" data-delay=".3">
+            <h3 class="h5 txt-blue-600 mb-4">{{ ai_t.works_heading }}</h3>
+            <ol class="ai-steps">
+              {%- for step in ai.steps %}
+              <li>{% if forloop.index == 3 %}{{ ai_t.tool_step_3 }}{% else %}{{ step }}{% endif %}</li>
+              {%- endfor %}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The prompt -->
+  <section class="section bg-blue-30" id="prompt">
+    <div class="container">
+      <div class="section-head wide-sm text-center">
+        <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ ai_t.tool_prompt_eyebrow }}</span>
+        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ ai_t.prompt_for | replace: '[name]', tb.name }}</h2>
+        <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ ai_t.prompts_desc }}</p>
+      </div>
+
+      {% include ai-builder-panel.html b=tb c=ai.contract %}
+
+      <p class="ai-fineprint">{{ ai_t.prompts_text }}</p>
+    </div>
+  </section>
+
+  <!-- The other tools -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head wide-sm text-center">
+        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">{{ ai_t.tool_others_title }}</h2>
+        <p class="animated" data-animate="fadeInUp" data-delay=".2">{{ ai_t.tool_others_desc }}</p>
+      </div>
+
+      <ul class="ai-picker">
+        {%- for b in ai.builders %}
+        {%- unless b.slug == page.builder %}
+        <li>
+          <a class="ai-tile" href="{{ ph_base }}/integrations/ai-builders/{{ b.slug }}/">
+            <span class="ai-tile-logo{% if b.logos.size > 1 %} ai-tile-logo--multi{% endif %}">
+              {%- for logo in b.logos %}
+              <img src="{{ '/assets/images/ai-builders/' | append: logo | relative_url }}" alt="" width="64" height="64" loading="lazy" decoding="async">
+              {%- endfor %}
+            </span>
+            <span class="ai-tile-name">{{ b.name }}</span>
+            <span class="ai-tile-kind">{{ b.kind }}</span>
+          </a>
+        </li>
+        {%- endunless %}
+        {%- endfor %}
+      </ul>
+
+      <div class="text-center mt-5">
+        <a href="{{ ph_base }}/integrations/ai-builders/" class="btn btn-outline-primary btn-lg px-4 rounded-pill fw-semibold">{{ ai_t.tool_others_link }}</a>
+      </div>
+    </div>
+  </section>
+
+  {% include faq.html items=tp.faqs eyebrow=ai_t.faq_eyebrow bg="bg-light" first_open=true %}
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner text-center">
+        <h2 class="h2 fw-bold mb-3">{{ ai_t.cta_title }}</h2>
+        <p class="lead mb-4 mw-narrow">{{ ai_t.cta_desc }}</p>
+        <div class="cta-buttons d-flex flex-wrap gap-3 justify-content-center">
+          <a href="{{ site.signup_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ ai_t.cta_link }}</a>
+          <a href="/developer/quickstart/" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold border-2" target="_blank" rel="noopener">{{ ai_t.cta_link_2 }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{% include copy-prompt.html %}
+
+{% include footer.html %}

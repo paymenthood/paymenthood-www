@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "items": {
+    "meta_title": "Add Payments to a Bolt.new App",
+    "meta_description": "A ready-made prompt that has Bolt.new add PaymentHood checkout to your app, with the server code in Supabase or Netlify functions and no key in the browser.",
+    "intro_title": "Payments in your Bolt.new app, kept out of the browser",
+    "intro_desc": "Bolt.new runs its preview in your browser, so anything in client code can be read by anyone. The prompt below has Bolt put the payment code in Supabase Edge Functions or Netlify Functions, whichever your project deploys to, keep the keys in that service's secrets, and verify every webhook before an order is marked paid.",
+    "faqs.1.q": "Where does the payment code run in a Bolt.new app?",
+    "faqs.1.a": "In Supabase Edge Functions or Netlify Functions, whichever your project deploys to. Bolt's preview runs in the browser, where anyone can read the code, so no key and no call to PaymentHood goes there.",
+    "faqs.2.q": "Why does checkout work in the preview but fail once deployed?",
+    "faqs.2.a": "The deployed site needs its own copy of every secret. Add the three PaymentHood keys to the deployed environment as well, not only to the preview.",
+    "faqs.3.q": "Do these notes come from Bolt's own documentation?",
+    "faqs.3.a": "No. They come from third-party guides and from how Supabase and Netlify work, so run one payment end to end in the sandbox before you go live."
+  }
+}

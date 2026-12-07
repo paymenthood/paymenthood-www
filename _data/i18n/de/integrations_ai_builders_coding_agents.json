@@ -1,0 +1,12 @@
+{
+  "meta_title": "Zahlungen mit einem Coding-Agenten einbauen",
+  "meta_description": "Ein fertiger Prompt, mit dem Cursor, Windsurf, Claude Code oder GitHub Copilot den PaymentHood-Checkout in Ihr Repository einbaut, im vorhandenen Stack und mit Tests.",
+  "intro_title": "Zahlungen in Ihrem eigenen Repository, geschrieben von Ihrem Agenten",
+  "intro_desc": "Ein Coding-Agent arbeitet in Ihrem Repository, mit dem Stack, den Sie bereits nutzen. Der Prompt unten schickt ihn zuerst zur Dokumentation von PaymentHood und lässt ihn dann den Checkout im Stil Ihres Projekts einbauen, die Schlüssel in Umgebungsvariablen aufbewahren und Tests für die Teile schreiben, die Geld kosten, wenn sie schiefgehen.",
+  "faqs.1.q": "Mit welchen Coding-Agenten funktioniert dieser Prompt?",
+  "faqs.1.a": "Mit jedem Agenten, der Webseiten lesen und Ihr Repository bearbeiten kann. Geschrieben ist er mit Blick auf Cursor, Windsurf, Claude Code und GitHub Copilot.",
+  "faqs.2.q": "Warum schickt der Prompt den Agenten zur Dokumentation?",
+  "faqs.2.a": "Ein Agent, der die Seiten von PaymentHood und dessen OpenAPI-Dokument liest, richtet sich nach dem tatsächlichen Vertrag, statt ihn zu erraten. Sollten sich beide je widersprechen, gilt das OpenAPI-Dokument.",
+  "faqs.3.q": "Welche Tests schreibt der Agent?",
+  "faqs.3.a": "Fünf: die Webhook-Signatur gegen einen bekannten Sollwert, ein abgewiesener veralteter Zeitstempel, ein abgewiesener manipulierter Body, eine bezahlte Bestellung, die nie einen Status zurückgeht, und ein Betrag von 20.00, der als String <code>\"20.00\"</code> gesendet wird, nicht als 2000."
+}

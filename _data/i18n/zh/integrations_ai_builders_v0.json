@@ -1,0 +1,12 @@
+{
+  "meta_title": "为 v0 应用添加支付功能",
+  "meta_description": "一条现成的提示词，让 v0 为您的 Next.js 应用添加 PaymentHood 结账：服务端使用 Route Handlers，密钥存放在环境变量中，Webhook 均经过验证。",
+  "intro_title": "为您的 v0 应用接入支付，在 Next.js Route Handlers 中完成",
+  "intro_desc": "v0 编写的是部署在 Vercel 上的 Next.js 应用。下方的提示词会让它在服务端的 Route Handler 中创建每笔支付，将密钥保存在不带 <code>NEXT_PUBLIC_</code> 前缀的环境变量中，并读取 Webhook 的原始请求体，以便校验其签名。",
+  "faqs.1.q": "v0 应用中的支付代码运行在哪里？",
+  "faqs.1.a": "在服务端的两个 Next.js Route Handlers 中，即 <code>app/api/checkout</code> 和 <code>app/api/paymenthood/webhook</code>，使用 Node.js 运行时。对 PaymentHood 的调用不会出现在客户端组件中。",
+  "faqs.2.q": "我已添加密钥，但应用读取不到。为什么？",
+  "faqs.2.a": "环境变量的更改只对新的部署生效，因此添加后请重新部署。变量名不要带 <code>NEXT_PUBLIC_</code> 前缀，否则它们会被发送到浏览器。",
+  "faqs.3.q": "为什么 PaymentHood 的 Webhook 在预览部署上会收到 401？",
+  "faqs.3.a": "部署保护可能要求先登录才能访问预览，而 Webhook 不携带任何登录凭据。请将生产环境地址设为您商店的事件地址。"
+}

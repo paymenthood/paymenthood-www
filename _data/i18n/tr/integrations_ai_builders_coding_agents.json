@@ -1,0 +1,12 @@
+{
+  "meta_title": "Kodlama Ajanıyla Ödeme Ekleyin",
+  "meta_description": "Cursor, Windsurf, Claude Code veya GitHub Copilot ile deponuza PaymentHood ödeme sayfasını, kendi teknoloji yığınında ve testleriyle ekleyen hazır bir istem.",
+  "intro_title": "Kendi deponuzda ödemeler, ajanınız tarafından yazılır",
+  "intro_desc": "Bir kodlama ajanı, deponuzda ve zaten kullandığınız teknoloji yığınında çalışır. Aşağıdaki istem onu önce PaymentHood'un dokümantasyonuna gönderir, ardından ödeme sayfasını projenizin kendi stilinde eklemesini, anahtarları ortam değişkenlerinde tutmasını ve yanlış gittiğinde size paraya mal olan kısımlar için test yazmasını ister.",
+  "faqs.1.q": "Bu istem hangi kodlama ajanlarıyla çalışır?",
+  "faqs.1.a": "Web sayfalarını okuyabilen ve deponuzu düzenleyebilen her ajanla. Cursor, Windsurf, Claude Code ve GitHub Copilot düşünülerek yazılmıştır.",
+  "faqs.2.q": "İstem ajanı neden dokümantasyona gönderiyor?",
+  "faqs.2.a": "PaymentHood'un sayfalarını ve OpenAPI belgesini okuyan bir ajan, sözleşmeyi tahmin etmek yerine gerçek sözleşmeye göre kod yazar. İkisi bir gün çelişirse OpenAPI belgesi esas alınır.",
+  "faqs.3.q": "Ajan hangi testleri yazar?",
+  "faqs.3.a": "Beş test: bilinen bir yanıta karşı webhook imzası, eski bir zaman damgasının reddedilmesi, kurcalanmış bir gövdenin reddedilmesi, ödenmiş bir siparişin asla geri gitmemesi ve 20.00 tutarının 2000 olarak değil, <code>\"20.00\"</code> dizesi olarak gönderilmesi."
+}

@@ -1,0 +1,12 @@
+{
+  "meta_title": "Adicionar pagamentos a uma app v0",
+  "meta_description": "Um prompt pronto a usar para o v0 adicionar o checkout do PaymentHood à sua app Next.js: Route Handlers no servidor, chaves em variáveis de ambiente, webhooks verificados.",
+  "intro_title": "Pagamentos na sua app v0, nos Route Handlers do Next.js",
+  "intro_desc": "O v0 escreve apps Next.js que são publicadas na Vercel. O prompt abaixo leva-o a criar cada pagamento num Route Handler no servidor, a guardar as chaves em variáveis de ambiente sem o prefixo <code>NEXT_PUBLIC_</code> e a ler o corpo em bruto do webhook, para que a sua assinatura possa ser verificada.",
+  "faqs.1.q": "Onde é executado o código de pagamento numa app v0?",
+  "faqs.1.a": "Em dois Route Handlers do Next.js no servidor, <code>app/api/checkout</code> e <code>app/api/paymenthood/webhook</code>, no runtime Node.js. As chamadas ao PaymentHood ficam fora dos componentes do cliente.",
+  "faqs.2.q": "Adicionei as chaves, mas a app não as vê. Porquê?",
+  "faqs.2.a": "Uma alteração às variáveis de ambiente só se aplica a novas implementações, por isso volte a publicar depois de as adicionar. Mantenha-as sem o prefixo <code>NEXT_PUBLIC_</code>, que as enviaria para o navegador.",
+  "faqs.3.q": "Porque é que os webhooks do PaymentHood recebem um 401 numa implementação de pré-visualização?",
+  "faqs.3.a": "A proteção de implementações pode exigir um início de sessão para aceder a uma pré-visualização, e um webhook não inicia sessão. Use o endereço de produção como endereço de eventos da sua loja."
+}

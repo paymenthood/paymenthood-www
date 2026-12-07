@@ -1,0 +1,12 @@
+{
+  "meta_title": "Zahlungen in eine Lovable-App einbauen",
+  "meta_description": "Ein fertiger Prompt, mit dem Lovable den PaymentHood-Checkout in Ihre App einbaut: Servercode in Supabase Edge Functions, Schlüssel in deren Secrets, jeder Webhook verifiziert.",
+  "intro_title": "Zahlungen in Ihrer Lovable-App, serverseitig",
+  "intro_desc": "Bei Lovable läuft der Servercode Ihrer App in Supabase Edge Functions. Der Prompt unten sorgt dafür, dass Lovable dort jede Zahlung anlegt, Ihre drei PaymentHood-Schlüssel in den Secrets von Supabase aufbewahrt und jeden Webhook verifiziert, bevor eine Bestellung als bezahlt markiert wird. Ihre Kunden bezahlen dann über jeden Anbieter, den Sie in der Konsole verbinden.",
+  "faqs.1.q": "Wo läuft der Zahlungscode in einer Lovable-App?",
+  "faqs.1.a": "In Supabase Edge Functions, der Serverseite einer Lovable-App. Nichts, was PaymentHood aufruft, läuft im Browser, und kein Schlüssel liegt in einer <code>VITE_</code>-Variable oder einer anderen Client-Datei.",
+  "faqs.2.q": "Warum antwortet die Webhook-Funktion PaymentHood mit einem 401?",
+  "faqs.2.a": "Supabase weist jeden Aufruf ab, der kein Token eines angemeldeten Benutzers mitbringt, und der Webhook von PaymentHood bringt keines mit. Der Prompt schaltet diese Prüfung nur für die Webhook-Funktion ab, mit <code>verify_jwt = false</code>, und an ihre Stelle tritt die Signaturprüfung des Webhooks.",
+  "faqs.3.q": "Kann ich Zahlungen in der Vorschau von Lovable testen?",
+  "faqs.3.a": "Nein. PaymentHood erreicht die Vorschau des Editors nicht, daher kommen die Webhooks dort nie an. Veröffentlichen Sie die App, hinterlegen Sie in der Konsole die Adresse der Webhook-Funktion als Ereignisadresse Ihres Shops und führen Sie in der veröffentlichten App eine Zahlung in der Sandbox durch."
+}
