@@ -73,7 +73,7 @@ i18n: payment_infrastructure
     </div>
   </section>
 
-  <!-- The five jobs -->
+  <!-- The six jobs -->
   <section class="section">
     <div class="container">
       <div class="section-head wide text-center">
@@ -203,7 +203,7 @@ i18n: payment_infrastructure
             <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">{{ t.deep_dive_title_14 }}</h2>
           </div>
           <p class="txt-blue-400 animated" data-animate="fadeInUp" data-delay=".2">
-            {% capture ph_s %}{{ t.deep_dive_text_40 | replace: '[provider_floor]', site.provider_floor }}{% endcapture %}{% include copy.html s=ph_s %}
+            {% capture ph_s %}{{ t.deep_dive_text_40 | replace: '[provider_floor]', ph_floor }}{% endcapture %}{% include copy.html s=ph_s %}
           </p>
           <p class="txt-blue-400 animated" data-animate="fadeInUp" data-delay=".2">
             {{ t.deep_dive_text_41 }}

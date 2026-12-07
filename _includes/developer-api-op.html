@@ -15,15 +15,15 @@
             {%- if op.params.size > 0 %}
             <h3>Parameters</h3>
             <div class="table-responsive">
-              <table class="table">
+              <table class="table doc-table-stack">
                 <thead><tr><th scope="col">Name</th><th scope="col">In</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
                 <tbody>
                   {%- for p in op.params %}
                   <tr>
                     <td><code>{{ p.name }}</code>{% if p.required %} <span class="dev-flag">required</span>{% endif %}</td>
-                    <td>{{ p.in }}</td>
-                    <td>{% if p.ref %}<a href="#type-{{ p.ref }}"><code>{{ p.type }}</code></a>{% else %}<code>{{ p.type }}</code>{% endif %}{% if p.default %} <span class="dev-flag">default {{ p.default }}</span>{% endif %}</td>
-                    <td>{{ p.description }}</td>
+                    <td data-label="In">{{ p.in }}</td>
+                    <td data-label="Type">{% if p.ref %}<a href="#type-{{ p.ref }}"><code>{{ p.type }}</code></a>{% else %}<code>{{ p.type }}</code>{% endif %}{% if p.default %} <span class="dev-flag">default {{ p.default }}</span>{% endif %}</td>
+                    <td data-label="Description">{{ p.description }}</td>
                   </tr>
                   {%- endfor %}
                 </tbody>

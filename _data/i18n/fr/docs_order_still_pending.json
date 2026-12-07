@@ -1,6 +1,6 @@
 {
-  "meta_title": "Paiement effectué, mais la commande reste en attente",
-  "meta_description": "Votre boutique marque une commande comme payée quand le webhook de PaymentHood lui parvient. Comment retrouver le paiement, voir si le webhook est passé, et le renvoyer.",
+  "meta_title": "Payé, mais la commande reste en attente",
+  "meta_description": "Votre boutique marque une commande payée quand le webhook PaymentHood lui parvient. Comment retrouver le paiement, voir si le webhook est passé et le renvoyer.",
   "nav_title": "Commande toujours en attente",
   "answer": "Votre boutique marque une commande comme payée quand le webhook de PaymentHood lui parvient, ou quand le payeur revient sur votre boutique. Si le paiement est à l'état <strong>Captured</strong> dans la console mais que la commande attend toujours, votre boutique n'a pas accepté le webhook. Trouvez pourquoi, corrigez le problème, puis renvoyez le webhook.",
   "art_alt": "Le prestataire indique que le paiement est réglé, mais le message destiné à la boutique se perd, donc la commande attend",

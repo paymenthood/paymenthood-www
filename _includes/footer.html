@@ -9,7 +9,7 @@
                             <a href="{{ ph_base }}/" class="wgs-logo" aria-label="{{ tc.logo_alt }}">
                                 {% include logo-lockup.html id="footer" %}
                             </a>
-                            {% assign ph_year = "now" | date: "%Y" %}
+                            {% assign ph_year = "now" | date: "%Y" | localize_digits %}
                             <p class="mb-0">{{ tc.footer_copyright | replace: '[year]', ph_year }}</p>
                             <ul class="footer-social d-flex align-items-center gap-2 list-unstyled mb-0">
                                 <li>

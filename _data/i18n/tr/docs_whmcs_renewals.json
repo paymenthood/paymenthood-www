@@ -1,6 +1,6 @@
 {
   "meta_title": "WHMCS'te otomatik yenilemeler",
-  "meta_description": "PaymentHood'un WHMCS yenileme faturalarını kayıtlı bir ödeme yöntemiyle nasıl tahsil ettiği, hangi sağlayıcıların yöntem kaydedebildiği ve bir yenileme başarısız olduğunda ne olduğu.",
+  "meta_description": "PaymentHood'un WHMCS yenilemelerini kayıtlı ödeme yöntemiyle nasıl tahsil ettiği, hangi sağlayıcıların yöntem kaydedebildiği ve başarısız yenilemede ne olduğu.",
   "nav_title": "WHMCS yenilemeleri",
   "answer": "PaymentHood'un WHMCS modülü, vadesi gelen bir yenileme faturasını, müşterinin önceki bir ödemede kaydettiği ödeme yöntemiyle kendiliğinden tahsil eder. Stripe, Revolut, PayPal, Klarna ve Authorize.net yöntem kaydedebilir. Tahsilat başarısız olursa fatura ödenmemiş kalır ve müşterinin faturayı sizin yardımınızla ödemesi gerekir.",
   "art_alt": "Her ay yeniden tahsilat yapılan kayıtlı bir kart",

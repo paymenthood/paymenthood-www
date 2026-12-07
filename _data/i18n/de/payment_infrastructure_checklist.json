@@ -1,6 +1,6 @@
 {
-  "meta_title": "Checkliste für den Livegang einer Zahlungsintegration",
-  "meta_description": "31 Prüfpunkte für eine Zahlungsintegration vor dem Produktivbetrieb: Idempotenz, Webhook-Signaturen, unbekannte Zustände, Rückerstattungen und die Pfade, die niemand testet.",
+  "meta_title": "Livegang-Checkliste für Zahlungsintegrationen",
+  "meta_description": "52 Prüfpunkte vor dem Livegang einer Zahlungsintegration: Idempotenz, Webhook-Signaturen, unbekannte Zustände, Rückerstattungen und Pfade, die niemand testet.",
   "intro_eyebrow": "Vor dem Livegang",
   "intro_title": "Die Prüfungen, die erst zählen, wenn Sie echte Kunden haben",
   "intro_desc": "Eine Zahlungsintegration, die funktioniert, ist leicht zu bauen. Eine, die sich korrekt verhält, wenn das Netzwerk es nicht tut, wenn ein Webhook zweimal ankommt oder wenn ein Anbieter erfolgreich ist und vergisst, es mitzuteilen – das ist der Teil, der im Produktivbetrieb entdeckt wird, meist von einem Kunden. Diese Liste ist für diejenigen, die den Code geschrieben haben. Wenn Sie den Shop statt der Integration prüfen, ist <a href=\"/docs/test-your-checkout/\">Testen Sie Ihren Checkout vor dem Livegang</a> die passende Fassung dafür.",

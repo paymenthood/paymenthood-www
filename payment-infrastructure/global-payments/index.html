@@ -46,21 +46,21 @@ i18n: payment_infrastructure_global_payments
       <div class="row gy-4 justify-content-center">
         <div class="col-lg-4 col-md-6">
           <div class="how-step animated" data-animate="fadeInUp" data-delay=".4">
-            <div class="how-step-num">1</div>
+            <div class="how-step-num">{{ '1' | localize_digits }}</div>
             <h3 class="h5">{{ t.three_heading }}</h3>
             <p>{{ t.three_text }}</p>
           </div>
         </div>
         <div class="col-lg-4 col-md-6">
           <div class="how-step animated" data-animate="fadeInUp" data-delay=".5">
-            <div class="how-step-num">2</div>
+            <div class="how-step-num">{{ '2' | localize_digits }}</div>
             <h3 class="h5">{{ t.three_heading_2 }}</h3>
             <p>{{ t.three_text_2 }}</p>
           </div>
         </div>
         <div class="col-lg-4 col-md-6">
           <div class="how-step animated" data-animate="fadeInUp" data-delay=".6">
-            <div class="how-step-num">3</div>
+            <div class="how-step-num">{{ '3' | localize_digits }}</div>
             <h3 class="h5">{{ t.three_heading_3 }}</h3>
             <p>{{ t.three_text_3 }}</p>
           </div>
@@ -258,7 +258,7 @@ i18n: payment_infrastructure_global_payments
             <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">{{ t.deep_dive_title_8 }}</h2>
           </div>
           <p class="txt-blue-400 animated" data-animate="fadeInUp" data-delay=".2">
-            {% capture ph_s %}{{ t.deep_dive_text_25 | replace: '[provider_floor]', site.provider_floor }}{% endcapture %}{% include copy.html s=ph_s %}
+            {% capture ph_s %}{{ t.deep_dive_text_25 | replace: '[provider_floor]', ph_floor }}{% endcapture %}{% include copy.html s=ph_s %}
           </p>
           <p class="txt-blue-400 animated" data-animate="fadeInUp" data-delay=".2">
             {{ t.deep_dive_text_26 }}

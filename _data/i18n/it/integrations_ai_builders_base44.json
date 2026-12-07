@@ -1,6 +1,6 @@
 {
   "meta_title": "Aggiungere pagamenti a un'app Base44",
-  "meta_description": "Un prompt già pronto con cui Base44 aggiunge il checkout PaymentHood alla tua app, con il codice server nelle sue funzioni di backend e le chiavi nei segreti dell'app.",
+  "meta_description": "Un prompt già pronto con cui Base44 aggiunge il checkout PaymentHood alla tua app: codice server nelle sue funzioni di backend e chiavi nei segreti dell'app.",
   "intro_title": "Pagamenti nella tua app Base44, nelle sue funzioni di backend",
   "intro_desc": "Base44 esegue il codice server della tua app come funzioni di backend, ciascuna con il proprio indirizzo. Il prompt qui sotto gli chiede di creare ogni pagamento per l'utente autenticato, di custodire le chiavi nei segreti dell'app e di accettare un webhook solo dopo che la sua firma è stata verificata, poiché quando PaymentHood chiama non c'è nessun utente autenticato.",
   "faqs.1.q": "Dove viene eseguito il codice di pagamento in un'app Base44?",

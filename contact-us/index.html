@@ -10,6 +10,8 @@ contact_form_down: false
 {% include header-secondary.html %}
 {% assign ph_lang = page.lang | default: 'en' %}
 {% assign t = site.data.i18n[ph_lang][page.i18n] %}
+{%- comment %} The English of a key its language has not translated yet. {% endcomment %}
+{% assign t_en = site.data.i18n.en[page.i18n] %}
 
 <style>
   .bg-green-300 {
@@ -163,7 +165,7 @@ contact_form_down: false
                 name="message" 
                 class="form-control form-control-lg" 
                 rows="6" 
-                placeholder="Tell us more about your inquiry..." 
+                placeholder="{{ t.message_placeholder | default: t_en.message_placeholder }}"
                 required
               ></textarea>
             </div>

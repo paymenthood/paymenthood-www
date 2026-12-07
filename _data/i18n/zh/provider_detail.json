@@ -107,8 +107,8 @@
   "check_rates_private": "[biller] 不公开其费率：请向 [biller] 询问您合同中的费率。我们特意不在此列出任何数字，因为一个已悄然变化的费率，比没有费率更糟糕。",
   "orchestration_desc_billed": "自行通过 [biller] 集成 [name] 远不止调用一个 API。以下是每个团队最终都要重新构建的部分，也是 PaymentHood 已经为您做好的部分。",
   "orchestration_desc": "直接集成 [name] 远不止调用一个 API。以下是每个团队最终都要重新构建的部分，也是 PaymentHood 已经为您做好的部分。",
-  "setup_step3_text": "为您所在的平台安装 PaymentHood 插件，点击“连接”按钮即可将商店绑定至您的 PaymentHood 项目：随后 [name] 将作为支付方式显示在结账页面。建议先在沙箱应用中完成测试，再添加至正式应用。",
-  "setup_step3_text_no_sandbox": "为您所在的平台安装 PaymentHood 插件，点击“连接”按钮即可将商店绑定至您的 PaymentHood 项目：随后 [name] 将作为支付方式显示在结账页面。由于 PaymentHood 不提供 [name] 沙箱环境，请使用小额真实付款进行测试。",
+  "setup_step3_text": "为您所在的平台安装 PaymentHood 插件，点击 Connect 按钮即可将商店绑定至您的 PaymentHood 项目：随后 [name] 将作为支付方式显示在结账页面。建议先在沙箱应用中完成测试，再添加至正式应用。",
+  "setup_step3_text_no_sandbox": "为您所在的平台安装 PaymentHood 插件，点击 Connect 按钮即可将商店绑定至您的 PaymentHood 项目：随后 [name] 将作为支付方式显示在结账页面。由于 PaymentHood 不提供 [name] 沙箱环境，请使用小额真实付款进行测试。",
   "methods_one": "种支付方式",
   "methods_many": "种支付方式",
   "faq_eyebrow": "常见问题"

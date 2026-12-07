@@ -26,7 +26,8 @@ nav_active: integrations
                         {{ t.hero_section_title }}
                     </h2>
                     <p class="lead mb-4 animated" data-animate="fadeInUp" data-delay=".3">
-                        {{ t.hero_section_desc | replace: '[provider_floor]', site.provider_floor }}
+                        {%- assign ph_floor_local = site.provider_floor | localize_digits -%}
+                        {{ t.hero_section_desc | replace: '[provider_floor]', ph_floor_local }}
                     </p>
                     <div class="d-flex flex-wrap gap-3 align-items-center animated" data-animate="fadeInUp" data-delay=".4">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WooCommerce/releases/latest/download/paymenthood-woocommerce.zip"
@@ -41,17 +42,19 @@ nav_active: integrations
                             {{ t.hero_section_link_2 }}
                         </a>
                     </div>
-                    <div class="mt-4 d-flex align-items-center gap-3 animated" data-animate="fadeInUp" data-delay=".5">
+                    <div class="mt-4 d-flex align-items-center gap-3 flex-wrap animated" data-animate="fadeInUp" data-delay=".5">
                         <span class="badge bg-white text-dark px-3 py-2">
                             <i class="fas fa-star text-warning" aria-hidden="true"></i> {{ t.hero_section_label_2 }}
                         </span>
                         <span class="badge bg-white text-dark px-3 py-2">
-                            <strong>{{ t.hero_section_strong }}</strong>
+                            <strong dir="ltr">{{ t.hero_section_strong }}</strong>
                         </span>
                     </div>
                 </div>
                 <div class="col-lg-5 mt-5 mt-lg-0 text-center animated" data-animate="fadeInRight" data-delay=".3">
-                    <img src="{{ '/assets/images/woocommerce/woo-logo.png' | relative_url }}" class="img-fluid install-hero-logo" alt="" width="446" height="113">
+                    <span class="logo-wrap">
+                        <img src="{{ '/assets/images/woocommerce/woo-logo.png' | relative_url }}" class="img-fluid install-hero-logo" alt="" width="446" height="113">
+                    </span>
                 </div>
             </div>
         </div>
@@ -69,7 +72,7 @@ nav_active: integrations
 
                     <!-- Step 1: Download -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".2">
-                        <span class="step-number">1</span>
+                        <span class=\"step-number\">{{ '1' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text }}</p>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WooCommerce/releases/latest/download/paymenthood-woocommerce.zip"
@@ -85,7 +88,7 @@ nav_active: integrations
 
                     <!-- Step 2: Navigate to Plugins -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".3">
-                        <span class="step-number">2</span>
+                        <span class=\"step-number\">{{ '2' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_2 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_3 }}</p>
                         <div class="screenshot-container">
@@ -95,7 +98,7 @@ nav_active: integrations
 
                     <!-- Step 3: Upload & Install -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".4">
-                        <span class="step-number">3</span>
+                        <span class=\"step-number\">{{ '3' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_3 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_4 }}</p>
                         <div class="screenshot-container">
@@ -105,7 +108,7 @@ nav_active: integrations
 
                     <!-- Step 4: Activate -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".5">
-                        <span class="step-number">4</span>
+                        <span class=\"step-number\">{{ '4' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_4 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_5 }}</p>
                         <div class="screenshot-container">
@@ -115,7 +118,7 @@ nav_active: integrations
 
                     <!-- Step 5: Open PaymentHood's settings -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".6">
-                        <span class="step-number">5</span>
+                        <span class=\"step-number\">{{ '5' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_5 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_6 }}</p>
                         <div class="screenshot-container">
@@ -129,7 +132,7 @@ nav_active: integrations
 
                     <!-- Step 6: Connect to a project -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".7">
-                        <span class="step-number">6</span>
+                        <span class=\"step-number\">{{ '6' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_6 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_8 }}</p>
                         <div class="info-box">
@@ -140,12 +143,12 @@ nav_active: integrations
 
                     <!-- Step 7: Set up the gateways -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".8">
-                        <span class="step-number">7</span>
+                        <span class=\"step-number\">{{ '7' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_7 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_10 }}</p>
                         <div class="warning-box">
                             <i class="fas fa-shield-alt me-2" aria-hidden="true"></i>
-                            {{ t.installation_steps_1_text_11 }}
+                            {% include copy.html s=t.installation_steps_1_text_11 %}
                         </div>
                         <div class="screenshot-container mt-3">
                             <img src="{{ '/assets/images/woocommerce/6-connected-gateway-setup.png' | relative_url }}" alt="{{ t.installation_steps_1_alt_6 }}" loading="lazy" width="1060" height="700">
@@ -154,7 +157,7 @@ nav_active: integrations
 
                     <!-- Step 8: Enable at checkout -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".9">
-                        <span class="step-number">8</span>
+                        <span class=\"step-number\">{{ '8' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_steps_1_heading_8 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_steps_1_text_12 }}</p>
                         <div class="screenshot-container">

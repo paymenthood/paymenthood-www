@@ -146,8 +146,10 @@
     padding: 0;
   }
 
+  // The menu's own text colour (dark re-points it), not a faded one: at 55% it was 2.8:1 on the
+  // white drawer and 1.4:1 on the dark one.
   .integrations-menu-head {
-    color: rgba(65, 80, 118, .55);
+    color: var(--blue-400);
     padding: 14px 4px 4px;
   }
 
@@ -187,11 +189,22 @@
       max-height: 22px;
       max-width: 132px;
 
-      // Phoca Cart's PNG has heavy vertical whitespace — size it larger than
-      // the 30px window so the clip trims the padding and the mark reads even.
+      // WHMCS's and Phoca Cart's files are mostly white margin round a small mark: each is drawn
+      // large enough for its mark to stand as tall as the others' (about 16px), the 30px window
+      // cuts the margin above and below, and a negative margin the one before it, so the mark
+      // lines up with the others' left edges.
+      &[alt="WHMCS"] {
+        height: 60px;
+        max-height: none;
+        max-width: none;
+        margin-left: -11px;
+      }
+
       &[alt="Phoca Cart"] {
-        max-height: 46px;
-        max-width: 46px;
+        height: 80px;
+        max-height: none;
+        max-width: none;
+        margin-left: -7px;
       }
 
       &[alt="J2Commerce"] {

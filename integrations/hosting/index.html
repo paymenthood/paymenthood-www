@@ -88,7 +88,7 @@ nav_active: integrations
       <!-- WHMCS -->
       <div class="text-center mt-5 pt-5">
         <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">{{ t.hosting_billing_not_title_4 }}</h2>
-        <p class="lead animated" data-animate="fadeInUp" data-delay=".2">{{ t.hosting_billing_not_desc_2 | replace: '[provider_floor]', site.provider_floor }}</p>
+        <p class="lead animated" data-animate="fadeInUp" data-delay=".2">{{ t.hosting_billing_not_desc_2 | replace: '[provider_floor]', ph_floor }}</p>
         <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 animated" data-animate="fadeInUp" data-delay=".3">
           <a href="{{ ph_base }}/integrations/whmcs/" class="vh-btn btn-lg btn-blue-100">
             <span>{{ t.hosting_billing_not_label }}</span>
@@ -219,7 +219,10 @@ nav_active: integrations
     </div>
   </section>
 
-  {% assign ph_faq = site.data.hosting | i18n_data: 'integrations_hosting' %}{% include faq.html items=ph_faq.faqs eyebrow=t.faq_eyebrow bg="bg-light" first_open=true %}
+  {%- comment %} The WHMCS version in an answer reads left to right in every language: on a right-to-left page its "+" jumped to the front. {% endcomment %}
+  {%- assign ph_whmcs_os = site.data.integrations.whmcs.software.operating_system %}
+  {%- capture ph_whmcs_os_ltr %}<bdi dir="ltr">{{ ph_whmcs_os }}</bdi>{% endcapture %}
+  {% assign ph_faq = site.data.hosting | i18n_data: 'integrations_hosting' %}{% capture ph_faq_html %}{% include faq.html items=ph_faq.faqs eyebrow=t.faq_eyebrow bg="bg-light" first_open=true %}{% endcapture %}{{ ph_faq_html | replace: ph_whmcs_os, ph_whmcs_os_ltr }}
 </main>
 
 

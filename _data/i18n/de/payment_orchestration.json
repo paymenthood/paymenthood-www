@@ -1,6 +1,6 @@
 {
-  "meta_title": "Was ist Payment Orchestration? Funktionsweise & Vorteile",
-  "meta_description": "Mehrere Zahlungsanbieter über einen Checkout und eine Integration steuern: Zahlungsstatus direkt beim Anbieter prüfen und neue Anbieter ohne Code-Anpassung ergänzen.",
+  "meta_title": "Was ist Payment Orchestration? Funktionsweise",
+  "meta_description": "Mehrere Zahlungsanbieter über einen Checkout und eine Integration steuern: Zahlungsstatus beim Anbieter prüfen und neue Anbieter ohne Codeänderung ergänzen.",
   "intro_layer_one_eyebrow": "Die Orchestrierungsschicht",
   "intro_layer_one_title": "Eine Integration zwischen Ihrem Checkout und jedem Anbieter",
   "intro_layer_one_desc": "<strong>Payment-Orchestrierung ist eine Softwareschicht zwischen Ihrem Checkout und Ihren Zahlungsanbietern</strong>. Sie bündelt alle Anbieter in einem Checkout, prüft Zahlungsstatus direkt beim jeweiligen Anbieter und erfasst alle Transaktionen einheitlich. Ihr Checkout kommuniziert mit PaymentHood, PaymentHood wiederum mit <a href=\"/providers/\">[provider_floor] Zahlungsanbietern</a> – so konfigurieren Sie Anbieter flexibel, statt Code anzupassen.",

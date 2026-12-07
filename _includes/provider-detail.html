@@ -103,7 +103,7 @@
                           which nobody is going to notice. The region does not go stale.
                         {% endcomment -%}
                         <div class="hero-stat-pill"><strong>{{ d.coverage_short | default: d.region }}</strong></div>
-                        <div class="hero-stat-pill"><strong>{{ d.methods | size }}</strong>&nbsp;{{ methods_label }}</div>
+                        <div class="hero-stat-pill"><strong>{{ d.methods | size | localize_digits }}</strong>&nbsp;{{ methods_label }}</div>
                         <div class="hero-stat-pill">{{ tpd.hero_text | default: tpd_en.hero_text }}</div>
                     </div>
                 </div>
@@ -121,7 +121,7 @@
                     </div>
                     <dl class="spec-list">
                         <div><dt>{{ tpd.hero_label_2 | default: tpd_en.hero_label_2 }}</dt><dd>{{ d.region }}</dd></div>
-                        <div><dt>{{ tpd.hero_label_3 | default: tpd_en.hero_label_3 }}</dt><dd>{{ d.methods | size }}</dd></div>
+                        <div><dt>{{ tpd.hero_label_3 | default: tpd_en.hero_label_3 }}</dt><dd>{{ d.methods | size | localize_digits }}</dd></div>
                         {%- if on_request %}
                         <div><dt>{{ tpd.hero_label_4 | default: tpd_en.hero_label_4 }}</dt><dd>{{ tpd.hero_value | default: tpd_en.hero_value }}</dd></div>
                         <div><dt>{{ tpd.hero_label_5 | default: tpd_en.hero_label_5 }}</dt><dd>{{ tpd.hero_value_2 | default: tpd_en.hero_value_2 }}</dd></div>
@@ -314,7 +314,7 @@
                               claim the data cannot support (`countries` may list only the markets
                               PaymentHood handles), and it rots the day the provider adds a market. {% endcomment -%}
                             {%- if d.countries and d.countries.size > 1 %} {{ tpd.fees_rate_countries | default: tpd_en.fees_rate_countries | replace: '[name]', d.name }}{%- endif %}
-                            {%- if d.currencies and d.currencies.size > 1 and on_request == false %}{% assign ph_currencies = d.currencies | join: ', ' %} {{ tpd.fees_rate_currencies | default: tpd_en.fees_rate_currencies | replace: '[currencies]', ph_currencies }}{%- endif %}
+                            {%- if d.currencies and d.currencies.size > 1 and on_request == false %}{% assign ph_currencies = d.currencies | localize_join %} {{ tpd.fees_rate_currencies | default: tpd_en.fees_rate_currencies | replace: '[currencies]', ph_currencies }}{%- endif %}
                             {%- if d.methods and d.methods.size > 1 %} {{ tpd.fees_rate_methods | default: tpd_en.fees_rate_methods }}{%- endif %}</dd>
                     </div>
                     <div class="fact-row">
@@ -433,7 +433,7 @@
         <div class="row gy-4 justify-content-center step-flow">
             <div class="col-lg-4 col-md-6">
                 <div class="how-step">
-                    <div class="how-step-num">1</div>
+                    <div class="how-step-num">{{ '1' | localize_digits }}</div>
                     {%- comment %} A provider whose setup is unlike the generic steps (P2Flux: no account, no key) gives its own
                     first two steps in its strings, setup.heading_1 / text_1 / heading_2 / text_2. {%- endcomment %}
                     {%- if d.setup.heading_1 %}
@@ -450,7 +450,7 @@
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="how-step">
-                    <div class="how-step-num">2</div>
+                    <div class="how-step-num">{{ '2' | localize_digits }}</div>
                     {%- if d.setup.heading_2 %}
                     <h3 class="h5">{{ d.setup.heading_2 }}</h3>
                     <p>{{ d.setup.text_2 }}</p>
@@ -462,7 +462,7 @@
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="how-step">
-                    <div class="how-step-num">3</div>
+                    <div class="how-step-num">{{ '3' | localize_digits }}</div>
                     <h3 class="h5">{{ tpd.setup_heading_4 | default: tpd_en.setup_heading_4 }}</h3>
                     <p>{% if d.sandbox == false %}{{ tpd.setup_step3_text_no_sandbox | default: tpd_en.setup_step3_text_no_sandbox | replace: '[name]', d.name }}{% else %}{{ tpd.setup_step3_text | default: tpd_en.setup_step3_text | replace: '[name]', d.name }}{% endif %}</p>
                 </div>

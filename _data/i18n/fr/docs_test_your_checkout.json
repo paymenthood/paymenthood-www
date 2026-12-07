@@ -1,5 +1,5 @@
 {
-  "meta_title": "Tester votre page de paiement avant la mise en production",
+  "meta_title": "Tester la page de paiement avant le lancement",
   "meta_description": "Payez, refusez et remboursez dans votre application sandbox, vérifiez chaque fois ce qu'affiche votre boutique, puis effectuez un petit paiement réel.",
   "nav_title": "Tester votre page de paiement",
   "answer": "Votre projet comporte deux applications : une application <strong>Sandbox</strong>, qui ne fait circuler aucun argent, et une application <strong>Live</strong>. Votre boutique commence sur l'application sandbox. Payez une fois, refusez une fois et remboursez une fois dans celle-ci, en vérifiant votre boutique à chaque fois. Passez ensuite en production et effectuez un petit paiement réel.",

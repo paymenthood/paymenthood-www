@@ -1,6 +1,6 @@
 {
   "meta_title": "P2Flux USDC Ödeme Geçidi Entegrasyonu",
-  "meta_description": "Tek bir PaymentHood entegrasyonuyla Base üzerinde USDC ödemeleri kabul edin. P2Flux hesabı veya API anahtarı gerekmez, fonlar doğrudan cüzdanınıza gider. Ücretsiz eklentiler, ek ücret yok.",
+  "meta_description": "Tek PaymentHood entegrasyonuyla Base'de USDC kabul edin. P2Flux hesabı, API anahtarı yok; fonlar doğrudan cüzdanınıza gider. Ücretsiz eklentiler, ek ücret yok.",
   "region": "Base üzerinde USDC",
   "summary": "P2Flux, Base ağında doğrudan USDC ödemeleri için gözetimsiz (non-custodial) bir ödeme hizmetidir. Alıcı kendi cüzdanından öder ve para tek bir işlemle doğrudan üye işyerinin cüzdanına gider; bu yüzden açılacak bir P2Flux hesabı ve fonları tutan bir P2Flux bakiyesi yoktur. PaymentHood üzerinden üye işyerinin tüm kurulumu, parayı alan cüzdan adresinden ibarettir; müşteri ise P2Flux'ın barındırılan ödeme sayfasında öder.",
   "coverage": "P2Flux üye işyeri hesabı, başvuru veya onay sırası işletmez; bu yüzden uygun olmanız gereken bir ülke listesi yoktur. Ödemeyi yapanın ve üye işyerinin cüzdanları ABD'nin OFAC yaptırım listesine göre taranır.",

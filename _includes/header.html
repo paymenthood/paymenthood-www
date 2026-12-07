@@ -12,6 +12,9 @@
 {%- if page.lang and page.lang != 'en' -%}{%- capture ph_base %}/{{ page.lang }}{% endcapture -%}{%- assign ph_base_url = page.url | remove_first: ph_base -%}{%- endif -%}
 {%- capture ph_href_lang %}href="{{ ph_base }}/{% endcapture -%}
 {%- assign tc = site.data.i18n[ph_lang].chrome | default: site.data.i18n.en.chrome -%}
+{%- comment -%} ph_floor: the provider claim (_config.yml's provider_floor) in the page's digits, for the
+     copy that states it as [provider_floor] (localize_digits, _plugins/i18n-format.rb). {%- endcomment -%}
+{%- assign ph_floor = site.provider_floor | localize_digits -%}
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang }}" dir="{{ ph_dir }}" class="js" data-theme="light" data-ph-default-theme="system">
 
@@ -214,16 +217,34 @@
     characters, and whatever is appended here eats into the budget of every
     page that uses it — a long suffix silently cut the unique half of ten
     descriptions off the end of the search result.
+
+    seo-tag prints a description as it formats it (markdownify, strip_html,
+    normalize_whitespace, escape_once: an ASCII apostrophe becomes ’, & becomes
+    &amp;), so the replace looks for the description formatted the same way, and
+    formats the full one alike. Matching the raw page.description missed every
+    description with an apostrophe (Turkish "WHMCS'ye"), which kept its suffix off.
     {%- endcomment -%}
     {%- capture ph_seo %}{% seo %}{% endcapture -%}
     {%- assign ph_int = site.data.integrations[page.slug] -%}
     {%- if ph_int -%}{%- assign ph_ik = 'integration_' | append: page.slug | replace: '-', '_' -%}{%- assign ph_int = ph_int | i18n_data: ph_ik -%}{%- endif -%}
     {%- assign ph_product = ph_int.product -%}
-    {%- if ph_product -%}
+    {%- if ph_product and page.description -%}
     {%- assign ph_noun = ph_product.noun | default: tc.integration_noun -%}
-    {%- capture ph_title_full %}{{ page.title }}{% endcapture -%}
     {%- capture ph_desc_full %}{{ page.description }} {{ tc.seo_product_desc_suffix | replace: '[provider_floor]', site.provider_floor | replace: '[noun]', ph_noun }}{% endcapture -%}
-    {%- assign ph_seo = ph_seo | replace: page.title, ph_title_full | replace: page.description, ph_desc_full -%}
+    {%- assign ph_desc_seo = page.description | markdownify | strip_html | normalize_whitespace | escape_once -%}
+    {%- assign ph_desc_full = ph_desc_full | markdownify | strip_html | normalize_whitespace | escape_once -%}
+    {%- assign ph_seo = ph_seo | replace: ph_desc_seo, ph_desc_full -%}
+    {%- endif -%}
+    {%- comment -%}
+      seo-tag writes its JSON-LD from the strings of its meta tags, which markdownify has HTML-escaped: right in an
+      attribute, but a script's text is never decoded, so a search engine read "Funktionsweise &amp; Vorteile". The
+      three escapes markdownify makes (&, <, >) are decoded in the JSON-LD alone, < as JSON's own \u003c so no
+      "</script" can form, and &amp; last, so each is decoded once.
+    {%- endcomment -%}
+    {%- assign ph_seo_ld = ph_seo | split: '<script type="application/ld+json">' -%}
+    {%- if ph_seo_ld.size == 2 -%}
+    {%- assign ph_seo_json = ph_seo_ld[1] | replace: '&lt;', '\u003c' | replace: '&gt;', '>' | replace: '&amp;', '&' -%}
+    {%- capture ph_seo %}{{ ph_seo_ld[0] }}<script type="application/ld+json">{{ ph_seo_json }}{% endcapture -%}
     {%- endif -%}
     {{ ph_seo }}
 

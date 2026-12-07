@@ -55,7 +55,9 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documenta
 - [AI app builders]({{ site.url }}/integrations/ai-builders/): Ready-made prompts that add PaymentHood to an app built with Lovable, Bolt, v0, Replit, Base44 or a coding agent.
 
 ## Provider guides
-{% assign provider_pages = site.pages | where_exp: "p", "p.url contains '/providers/'" | where_exp: "p", "p.noindex != true" | where_exp: "p", "p.title" | sort: "title" %}
+{% comment %} English pages only (a clone of each, in every language, has `lang` stamped by i18n-pages.rb), and
+  not the directory itself, which Product lists. {% endcomment -%}
+{% assign provider_pages = site.pages | where_exp: "p", "p.url contains '/providers/'" | where_exp: "p", "p.lang == nil or p.lang == 'en'" | where_exp: "p", "p.url != '/providers/'" | where_exp: "p", "p.noindex != true" | where_exp: "p", "p.title" | sort: "title" %}
 {%- if provider_pages.size == 0 %}
 _None published yet. Provider pages are drafted under /providers/<slug>/ and appear here once their
 data file has been human-verified and `noindex` removed._

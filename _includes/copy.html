@@ -25,8 +25,8 @@
     {%- assign ph_copy = ph_copy | replace: ph_copy_token, ph_code[1] -%}
   {%- endfor -%}
   {%- comment -%} The site-wide values any string may name, wherever it is rendered: the prices
-       (_data/pricing.yml) and the provider claim (_config.yml), so a FAQ answer from a data file
-       states them as the page copy does. {%- endcomment -%}
-  {%- assign ph_copy = ph_copy | replace: '[free_price]', site.data.pricing.free_price | replace: '[premium_price]', site.data.pricing.premium_price | replace: '[provider_floor]', site.provider_floor -%}
+       (_data/pricing.yml) and the provider claim (_config.yml, in the page's digits: ph_floor, from
+       header.html), so a FAQ answer from a data file states them as the page copy does. {%- endcomment -%}
+  {%- assign ph_copy = ph_copy | replace: '[free_price]', site.data.pricing.free_price | replace: '[premium_price]', site.data.pricing.premium_price | replace: '[provider_floor]', ph_floor -%}
 {%- endif -%}
 {{ ph_copy -}}

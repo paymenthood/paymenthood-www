@@ -92,7 +92,7 @@
       <div class="col-lg-7">
         {%- if prompt_text != '' %}
         <div class="ai-prompt-bar">
-          <span><strong>{{ ai_t.prompt_for | replace: '[name]', ab.name }}</strong> &middot; {% assign ph_words = prompt_text | number_of_words %}{{ ai_t.prompt_words | replace: '[count]', ph_words }}</span>
+          <span><strong>{{ ai_t.prompt_for | replace: '[name]', ab.name }}</strong> &middot; {% assign ph_words = prompt_text | number_of_words | localize_digits %}{{ ai_t.prompt_words | replace: '[count]', ph_words }}</span>
           <button type="button" class="btn btn-green-300 rounded-pill px-4 ai-copy" data-copy-target="prompt-{{ ab.slug }}" data-copy-name="{{ ab.slug }}" data-ph-label-done="{{ ai_t.copy_done }}" data-ph-status-done="{{ ai_t.copy_done_status }}" data-ph-label-blocked="{{ ai_t.copy_blocked }}" data-ph-status-blocked="{{ ai_t.copy_blocked_status }}">
             <span data-copy-label>{{ ai_t.pane_label_4 }}</span>
           </button>

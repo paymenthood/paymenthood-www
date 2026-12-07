@@ -30,7 +30,7 @@ nav_active: home
                                         <h1 class="title title-lg animated" data-animate="fadeInUp" data-delay="0">{{ t.hero_slide1_title }}</h1>
                                     </div>
                                     <div class="cpn-text cpn-text-s3 mb-0">
-                                        <p class="lead lead-s3 animated" data-animate="fadeInUp" data-delay="0.1">{% capture ph_s %}{{ t.hero_slide1_text | replace: '[provider_floor]', site.provider_floor }}{% endcapture %}{% include copy.html s=ph_s %}</p>
+                                        <p class="lead lead-s3 animated" data-animate="fadeInUp" data-delay="0.1">{% capture ph_s %}{{ t.hero_slide1_text | replace: '[provider_floor]', ph_floor }}{% endcapture %}{% include copy.html s=ph_s %}</p>
                                     </div>
                                     {%- comment %} The hero's own sign-up, the header's address: the integration modules under it are where to go next.
                                       data-mcta: the script at the end of this page hides the sections' phone "Start Free" buttons while this one is in view. {% endcomment %}
@@ -157,7 +157,7 @@ nav_active: home
                     </div>
                     <div class="row align-items-center g-6">
                         <div class="col-xl-6 text-center text-xl-start">
-                            <img src="/assets/images/home/paymenthood-chart.webp" alt="" width="635" height="458" loading="lazy" decoding="async" class="animated" data-animate="fadeInLeft" data-duration="2" data-delay=".4"/>
+                            <img src="/assets/images/home/paymenthood-chart.webp" alt="" width="635" height="445" loading="lazy" decoding="async" class="animated" data-animate="fadeInLeft" data-duration="2" data-delay=".4"/>
                         </div>
                         <div class="col-xl-6">
                             <div class="d-flex flex-row gap-4 card card-s3 mb-3 animated" data-animate="fadeInUp" data-delay=".2">
@@ -239,7 +239,7 @@ nav_active: home
                             {%- assign request_names = '' | split: '' -%}
                             {%- for e in site.data.providers -%}{%- if e[1].status == 'on-request' -%}{%- assign request_names = request_names | push: e[1].name -%}{%- endif -%}{%- endfor -%}
                             {%- assign request_last = request_names | last -%}{%- assign request_rest = request_names | pop %}
-                            <p class="animated" data-animate="fadeInUp" data-delay=".7">{% if request_names.size > 1 %}{% assign ph_names = request_rest | join: ", " %}{{ t.providers_note_request_many | replace: '[names]', ph_names | replace: '[last]', request_last }}{% elsif request_names.size == 1 %}{{ t.providers_note_request_one | replace: '[name]', request_last }}{% else %}{{ t.providers_note }}{% endif %}</p>
+                            <p class="animated" data-animate="fadeInUp" data-delay=".7">{% if request_names.size > 1 %}{% assign ph_names = request_rest | localize_join %}{{ t.providers_note_request_many | replace: '[names]', ph_names | replace: '[last]', request_last }}{% elsif request_names.size == 1 %}{{ t.providers_note_request_one | replace: '[name]', request_last }}{% else %}{{ t.providers_note }}{% endif %}</p>
                         </div>
                         <div class="col-lg-6">
                             <ul class="provider-mosaic list-unstyled mb-0 animated" data-animate="fadeInUp" data-delay=".3">
@@ -254,7 +254,7 @@ nav_active: home
                                 <li><a href="{{ ph_base }}/providers/revolut/" aria-label="{{ t.provider_content_wrapper_aria_9 }}"><img src="/assets/images/home/providers-icon/revolut.webp" alt="{{ t.provider_content_wrapper_alt_9 }}" width="136" height="30" loading="lazy" decoding="async"></a></li>
                                 <li><a href="{{ ph_base }}/providers/binance/" aria-label="{{ t.provider_content_wrapper_aria_10 }}"><img src="/assets/images/home/providers-icon/binance.webp" alt="{{ t.provider_content_wrapper_alt_10 }}" width="148" height="30" loading="lazy" decoding="async"></a></li>
                                 <li><a href="{{ ph_base }}/providers/bitpay/" aria-label="{{ t.provider_content_wrapper_aria_11 }}"><img src="/assets/images/home/providers-icon/bitpay.webp" alt="{{ t.provider_content_wrapper_alt_11 }}" width="86" height="30" loading="lazy" decoding="async"></a></li>
-                                <li class="provider-mosaic-more">{% assign ph_more = site.provider_count | minus: 11 %}<a href="{{ ph_base }}/providers/">{{ t.provider_mosaic_more | replace: '[count]', ph_more }}</a></li>
+                                <li class="provider-mosaic-more">{% assign ph_more = site.provider_count | minus: 11 | localize_digits %}<a href="{{ ph_base }}/providers/">{{ t.provider_mosaic_more | replace: '[count]', ph_more }}</a></li>
                             </ul>
                         </div>
                     </div>

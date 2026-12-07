@@ -31,7 +31,9 @@ description: From a new PaymentHood account to a first paid sandbox payment thro
 
           <h2 id="create"><span class="dev-step" aria-hidden="true">3</span>Create a payment</h2>
           <p>Your server creates the payment, with its own reference for the order and the amount read from its own records, never from the buyer's browser:</p>
-<pre class="code-block" tabindex="0"><code>curl -X POST "https://merchant-api.paymenthood.com/v2/apps/$APP_ID/payments" \
+{%- comment -%} email_off: Cloudflare's Email Obfuscation would serve the sample's address as a link to
+  /cdn-cgi/l/email-protection, which a reader without JavaScript, an AI agent among them, copies as the code. {%- endcomment %}
+<!--email_off--><pre class="code-block" tabindex="0"><code>curl -X POST "https://merchant-api.paymenthood.com/v2/apps/$APP_ID/payments" \
   -H "Authorization: Bearer $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -41,7 +43,7 @@ description: From a new PaymentHood account to a first paid sandbox payment thro
     "customer": { "customerId": "customer-42", "email": "buyer@example.com" },
     "order": { "id": "1001", "description": "Order 1001" },
     "returnUrl": "https://shop.example.com/orders/1001"
-  }'</code></pre>
+  }'</code></pre><!--/email_off-->
           <ul>
             <li><code>amount</code> is a decimal string in the currency's major unit: <code>"20.00"</code> is twenty dollars, not cents.</li>
             <li><code>referenceId</code> is yours, 1 to 40 characters and unique in your shop. Sending the same request again creates nothing: it answers with the payment that reference already has (<code>200</code>), so a retried request never makes a second payment. The same reference with another amount is refused (<code>409</code>).</li>

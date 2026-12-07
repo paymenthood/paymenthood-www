@@ -1,6 +1,6 @@
 {
   "meta_title": "Zahlungen in eine v0-App einbauen",
-  "meta_description": "Ein fertiger Prompt, mit dem v0 den PaymentHood-Checkout in Ihre Next.js-App einbaut: Route Handlers auf dem Server, Schlüssel in Umgebungsvariablen, Webhooks verifiziert.",
+  "meta_description": "Ein fertiger Prompt, mit dem v0 den PaymentHood-Checkout in Ihre Next.js-App einbaut: Route Handlers, Schlüssel in Umgebungsvariablen, Webhooks geprüft.",
   "intro_title": "Zahlungen in Ihrer v0-App, in Next.js Route Handlers",
   "intro_desc": "v0 schreibt Next.js-Apps, die auf Vercel bereitgestellt werden. Der Prompt unten sorgt dafür, dass v0 jede Zahlung in einem Route Handler auf dem Server anlegt, die Schlüssel in Umgebungsvariablen ohne das Präfix <code>NEXT_PUBLIC_</code> aufbewahrt und den Rohinhalt des Webhooks liest, damit seine Signatur verifiziert werden kann.",
   "faqs.1.q": "Wo läuft der Zahlungscode in einer v0-App?",

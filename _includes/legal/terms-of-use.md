@@ -18,7 +18,7 @@ You must be at least 18 years old, and the Service is for businesses. If you use
 
 - **Your account is yours.** You are responsible for it, for what your team does in it, and for keeping to these terms.
 - **Your team works for you.** You may add people to your team by their email address, and choose what each may do. Add only people who expect it, and remove those who should no longer get in.
-- **Licenses.** Each license is a pair of apps: a live app for real payments and a sandbox app for tests. The sandbox moves no money; use it only for tests, and its records may be cleared.
+- **Projects.** Each project is a pair of apps: a live app for real payments and a sandbox app for tests. The sandbox moves no money; use it only for tests, and its records may be cleared.
 - **Give true information** about who you are and about your business.
 
 ## You Are the Seller
@@ -48,7 +48,7 @@ We are not a party to your sales. We are not a bank, a payment processor or a mo
 ## Plans and Payment
 
 - **Free.** Every payment feature is free, and we take no fee from any payment. Your payment providers charge their own fees, which you pay to them.
-- **Premium** lets you brand a license's checkout as your own. It is billed for each license that has it, monthly and in advance, plus any taxes, and renews until you cancel it. When you cancel, or a payment for it fails, that license returns to the free plan. What you already paid is not refunded, unless the law requires it.
+- **Premium** lets you brand a project's checkout as your own. It is billed for each project that has it, monthly and in advance, plus any taxes, and renews until you cancel it. When you cancel, or a payment for it fails, that project returns to the free plan. What you already paid is not refunded, unless the law requires it.
 - **Changes.** We may change our plans, our prices and what each plan includes at any time. A new price applies from your next billing period, not to one you have already paid for.
 
 ## Acceptable Use

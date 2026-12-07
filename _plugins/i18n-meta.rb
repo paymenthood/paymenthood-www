@@ -29,6 +29,8 @@ module PhI18nMeta
     # The provider claim is one value for the whole site (_config.yml's provider_floor), so a meta
     # line states it as [provider_floor], as the copy does.
     floor = site.config["provider_floor"].to_s
+    # In the page's digits, as the copy prints it (_plugins/i18n-format.rb): Persian alone writes its own.
+    floor = floor.tr("0123456789%", "۰۱۲۳۴۵۶۷۸۹٪") if lang == "fa"
     title = title.gsub("[provider_floor]", floor) if title
     description = description.gsub("[provider_floor]", floor) if description
     page.data["title"] = title unless title.to_s.empty?

@@ -76,14 +76,19 @@
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--gray-200);
 
+    // A row too long for the screen fades out at its end, so a cut tab reads as "scroll for more"; the padding as
+    // wide as the fade lets the last tab scroll clear of it. A right-to-left page fades the other end
+    // (_languages.scss).
     ul {
         display: flex;
         gap: 4px;
         margin: 0;
-        padding: 10px 0;
+        padding: 10px 32px 10px 0;
         list-style: none;
         overflow-x: auto;
         scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
     }
     ul::-webkit-scrollbar { display: none; }
 
@@ -210,6 +215,15 @@
     color: var(--pp-accent-text, var(--pp-accent, var(--blue-200)));
 
     svg { width: 22px; height: 22px; }
+}
+
+// ── The provider's logo plate ────────────────────────────────── //
+// A provider page's plate (.logo-box, _product-hero.scss) draws its logo 240px wide; a logo near square, such as
+// iDEAL's, would stand 200px tall, so it stops at the tallest wide one's height (OxaPay's, 112px) and keeps its
+// shape. The plate above the spec list is a provider's: a plugin page's keeps its own sizes.
+.logo-box:has(+ .spec-list) img {
+    max-height: 112px;
+    object-fit: contain;
 }
 
 // ── Spec list (dark) ─────────────────────────────────────────── //

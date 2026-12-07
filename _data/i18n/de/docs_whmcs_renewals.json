@@ -1,6 +1,6 @@
 {
   "meta_title": "Automatische Verlängerungen in WHMCS",
-  "meta_description": "Wie PaymentHood Verlängerungsrechnungen in WHMCS über eine gespeicherte Zahlungsart einzieht, welche Anbieter eine speichern können und was passiert, wenn eine Verlängerung fehlschlägt.",
+  "meta_description": "Wie PaymentHood WHMCS-Verlängerungen über eine gespeicherte Zahlungsart einzieht, welche Anbieter eine speichern können und was bei einem Fehlschlag passiert.",
   "nav_title": "WHMCS-Verlängerungen",
   "answer": "Das WHMCS-Modul von PaymentHood zieht eine fällige Verlängerungsrechnung selbstständig ein, mit der Zahlungsart, die der Kunde bei einer früheren Zahlung gespeichert hat. Stripe, Revolut, PayPal, Klarna und Authorize.net können eine speichern. Schlägt die Belastung fehl, bleibt die Rechnung unbezahlt, und der Kunde muss sie mit Ihrer Hilfe bezahlen.",
   "art_alt": "Eine gespeicherte Karte, die jeden Monat erneut belastet wird",

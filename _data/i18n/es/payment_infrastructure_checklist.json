@@ -1,6 +1,6 @@
 {
-  "meta_title": "Lista de verificación para el lanzamiento de una integración de pagos",
-  "meta_description": "Treinta y una comprobaciones para una integración de pagos que pasa a producción: idempotencia, firmas de webhooks, estados desconocidos, reembolsos y los caminos que nadie prueba.",
+  "meta_title": "Lista de verificación para lanzar tus pagos",
+  "meta_description": "52 comprobaciones para una integración de pagos que pasa a producción: idempotencia, firmas de webhook, estados desconocidos, reembolsos y lo que nadie prueba.",
   "intro_eyebrow": "Antes del lanzamiento",
   "intro_title": "Las comprobaciones que solo importan cuando ya tienes clientes reales",
   "intro_desc": "Construir una integración de pagos que funcione es fácil. Lo difícil es una que se comporte correctamente cuando la red falla, cuando un webhook llega dos veces o cuando un proveedor completa el pago y se olvida de avisar: esa es la parte que se descubre en producción, normalmente gracias a un cliente. Esta lista es para quien escribió el código. Si lo que compruebas es la tienda y no la integración, <a href=\"/docs/test-your-checkout/\">prueba tu página de pago antes de salir a producción</a> es la versión para esa tarea.",

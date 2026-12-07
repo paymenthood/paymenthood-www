@@ -1,6 +1,6 @@
 {
-  "meta_title": "Integrazione del gateway di pagamento USDC P2Flux",
-  "meta_description": "Accetta pagamenti in USDC su Base con un'unica integrazione PaymentHood. Nessun account P2Flux né chiave API, i fondi arrivano direttamente nel tuo wallet. Plugin gratuiti, nessun costo aggiuntivo.",
+  "meta_title": "Integrazione gateway di pagamento USDC P2Flux",
+  "meta_description": "Accetta USDC su Base con PaymentHood, senza account P2Flux né chiave API: i fondi arrivano dritti nel tuo wallet. Plugin gratuiti, nessun costo aggiuntivo.",
   "region": "USDC su Base",
   "summary": "P2Flux è un servizio di pagamento non custodial per pagamenti diretti in USDC sulla rete Base. L'acquirente paga dal proprio wallet e il denaro arriva direttamente al wallet dell'esercente in un'unica transazione, quindi non c'è alcun account P2Flux da aprire né alcun saldo P2Flux che trattenga fondi. Tramite PaymentHood, l'intera configurazione dell'esercente è l'indirizzo del wallet che riceve il denaro, e il cliente paga sulla pagina di checkout ospitata di P2Flux.",
   "coverage": "P2Flux non gestisce account esercente, richieste di adesione né code di approvazione, quindi non c'è alcun elenco di paesi in cui rientrare. I wallet del pagatore e dell'esercente vengono controllati rispetto all'elenco delle sanzioni OFAC statunitensi.",

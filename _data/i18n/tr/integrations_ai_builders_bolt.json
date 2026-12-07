@@ -1,6 +1,6 @@
 {
   "meta_title": "Bolt.new Uygulamanıza Ödeme Ekleyin",
-  "meta_description": "Bolt.new ile uygulamanıza PaymentHood ödeme sayfasını ekleyen hazır bir istem: sunucu kodu Supabase veya Netlify fonksiyonlarında, tarayıcıda hiçbir anahtar yok.",
+  "meta_description": "Bolt.new ile uygulamanıza PaymentHood ödeme sayfasını ekleyen hazır bir istem: sunucu kodu Supabase veya Netlify fonksiyonlarında, tarayıcıda anahtar yok.",
   "intro_title": "Bolt.new uygulamanızda ödemeler, tarayıcıdan uzakta",
   "intro_desc": "Bolt.new önizlemesini tarayıcınızda çalıştırır; bu yüzden istemci kodundaki her şeyi herkes okuyabilir. Aşağıdaki istem Bolt'tan ödeme kodunu, projeniz hangisine dağıtılıyorsa Supabase Edge Functions veya Netlify Functions içine yerleştirmesini, anahtarları o hizmetin gizli değerlerinde tutmasını ve bir sipariş ödendi olarak işaretlenmeden önce her webhook'u doğrulamasını ister.",
   "faqs.1.q": "Bolt.new uygulamasında ödeme kodu nerede çalışır?",

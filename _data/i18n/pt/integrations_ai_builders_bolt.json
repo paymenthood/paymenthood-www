@@ -1,6 +1,6 @@
 {
   "meta_title": "Adicionar pagamentos a uma app Bolt.new",
-  "meta_description": "Um prompt pronto a usar para o Bolt.new adicionar o checkout do PaymentHood à sua app, com o código do servidor em funções do Supabase ou do Netlify e nenhuma chave no navegador.",
+  "meta_description": "Um prompt pronto a usar para o Bolt.new adicionar o checkout do PaymentHood à sua app: código do servidor no Supabase ou no Netlify, sem chaves no navegador.",
   "intro_title": "Pagamentos na sua app Bolt.new, fora do navegador",
   "intro_desc": "O Bolt.new executa a pré-visualização no seu navegador, por isso tudo o que estiver no código do cliente pode ser lido por qualquer pessoa. O prompt abaixo leva o Bolt a colocar o código de pagamento em Supabase Edge Functions ou Netlify Functions, consoante o serviço onde o seu projeto é publicado, a guardar as chaves nos segredos desse serviço e a verificar cada webhook antes de uma encomenda ser marcada como paga.",
   "faqs.1.q": "Onde é executado o código de pagamento numa app Bolt.new?",

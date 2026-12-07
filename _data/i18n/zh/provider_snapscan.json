@@ -7,7 +7,7 @@
   "methods.1.label": "二维码",
   "methods.1.detail": "客户在结账时扫码，并在 SnapScan 应用中确认",
   "integration.auth": "商户 API 密钥和 SnapCode，保存在 PaymentHood 服务器端",
-  "integration.webhook": "无需配置。SnapScan 未设置通知地址，因此不会向 PaymentHood 发送支付通知；PaymentHood 会在买家返回结账页面时以及通过定时检查任务，直接从 SnapScan API 读取每笔支付状态。",
+  "integration.webhook": "无。SnapScan 未设置通知地址，因此不会向 PaymentHood 发送支付通知；PaymentHood 会在买家返回结账页面时以及通过定时检查任务，直接从 SnapScan API 读取每笔支付状态。",
   "integration.verification": "履约前通过 SnapScan 商户 API 在服务器端重新核查付款状态",
   "faqs.1.q": "SnapScan 付款在在线结账时如何运作？",
   "faqs.1.a": "客户选择 SnapScan 后，会被转到对应您 SnapCode 的 SnapScan 支付链接，链接中包含订单金额和订单参考号，客户使用 SnapScan 应用完成付款。随后，PaymentHood 会在客户返回时或在下一次计划检查中从 SnapScan 读取该付款。由于金额和订单参考号已包含在链接中，客户无需手动输入任何内容。",

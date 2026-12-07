@@ -1,6 +1,6 @@
 {
   "meta_title": "Lovable Uygulamanıza Ödeme Ekleyin",
-  "meta_description": "Lovable ile uygulamanıza PaymentHood ödeme sayfasını ekleyen hazır bir istem: sunucu kodu Supabase Edge Functions içinde, anahtarlar gizli değerlerde, her webhook doğrulanır.",
+  "meta_description": "Lovable ile uygulamanıza PaymentHood ödeme sayfası ekleyen hazır istem: sunucu kodu Supabase Edge Functions'ta, anahtarlar gizli, webhook'lar doğrulanır.",
   "intro_title": "Lovable uygulamanızda ödemeler, sunucu tarafında",
   "intro_desc": "Lovable, uygulamanızın sunucu kodunu Supabase Edge Functions içine yerleştirir. Aşağıdaki istem ondan her ödemeyi orada oluşturmasını, üç PaymentHood anahtarınızı Supabase'in gizli değerlerinde tutmasını ve bir sipariş ödendi olarak işaretlenmeden önce her webhook'u doğrulamasını ister. Ardından müşterileriniz, konsolda bağladığınız herhangi bir sağlayıcı üzerinden ödeme yapar.",
   "faqs.1.q": "Lovable uygulamasında ödeme kodu nerede çalışır?",

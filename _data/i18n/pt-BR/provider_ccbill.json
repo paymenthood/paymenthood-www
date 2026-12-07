@@ -1,6 +1,6 @@
 {
-  "meta_title": "Integração do gateway de pagamento CCBill mediante solicitação",
-  "meta_description": "O PaymentHood conecta o gateway de pagamento CCBill mediante solicitação — cobrança de assinaturas e de alto risco, com cartões do mundo todo. Plugins grátis, sem taxa extra.",
+  "meta_title": "Gateway de pagamento CCBill sob solicitação",
+  "meta_description": "O PaymentHood conecta o gateway CCBill mediante solicitação — cobrança de assinaturas e alto risco, com cartões do mundo todo. Plugins grátis, sem taxa extra.",
   "region": "Global",
   "summary": "O CCBill é um facilitador de pagamentos para empresas de assinatura e de alto risco. Ele credencia um lojista como subcredenciado na própria conta master do CCBill ou com uma conta de lojista em nome da própria empresa, e aceita segmentos que os processadores tradicionais costumam recusar — entre eles namoro, streaming, plataformas de criadores de conteúdo e conteúdo adulto. Seu faturamento é construído em torno de assinaturas.",
   "coverage": "Pagamentos com cartão são aceitos no mundo todo, mas em um conjunto fixo de moedas, não em uma lista ampla, então a moeda em que você pode cobrar pesa mais aqui do que o país para onde você vende. O ACH é a exceção e se limita aos Estados Unidos e a alguns clientes canadenses. Quais empresas podem fazer o onboarding é decidido pela análise de risco do próprio CCBill, e é aí que está de fato o suporte a segmentos de alto risco.",

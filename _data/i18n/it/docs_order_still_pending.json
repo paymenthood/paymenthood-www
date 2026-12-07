@@ -1,6 +1,6 @@
 {
   "meta_title": "Pagato, ma l'ordine è ancora in sospeso",
-  "meta_description": "Il tuo negozio online segna un ordine come pagato quando lo raggiunge il webhook di PaymentHood. Come trovare il pagamento, vedere se il webhook è arrivato e inviarlo di nuovo.",
+  "meta_description": "Il tuo negozio segna un ordine come pagato quando riceve il webhook di PaymentHood. Come trovare il pagamento, vedere se il webhook è arrivato e reinviarlo.",
   "nav_title": "Ordine ancora in sospeso",
   "answer": "Il tuo negozio online segna un ordine come pagato quando lo raggiunge il webhook di PaymentHood, o quando il pagatore torna sul tuo negozio. Se nella console il pagamento è <strong>Captured</strong> ma l'ordine è ancora in attesa, il tuo negozio non ha accettato il webhook. Scopri perché, risolvi il problema e invialo di nuovo.",
   "art_alt": "Il provider mostra il pagamento come completato, ma il messaggio al negozio online va perso, quindi l'ordine resta in attesa",

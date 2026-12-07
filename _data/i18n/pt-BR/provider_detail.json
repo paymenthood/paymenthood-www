@@ -107,8 +107,8 @@
   "check_rates_private": "[biller] não publica as tarifas: peça a [biller] as do seu contrato. Não citamos números aqui de propósito, porque uma tarifa que mudou sem aviso é pior do que nenhuma tarifa.",
   "orchestration_desc_billed": "Integrar [name] por conta própria via [biller] não é só uma chamada de API. Estas são as partes que toda equipe acaba refazendo — e que o PaymentHood já entrega prontas.",
   "orchestration_desc": "Uma integração direta com [name] não é só uma chamada de API. Estas são as partes que toda equipe acaba refazendo — e que o PaymentHood já entrega prontas.",
-  "setup_step3_text": "Instale o plugin do PaymentHood para sua plataforma e clique em Conectar para vincular sua loja ao projeto no PaymentHood: [name] já vai aparecer como forma de pagamento no checkout. Faça testes no seu app sandbox primeiro e depois ative no seu app em modo de produção.",
-  "setup_step3_text_no_sandbox": "Instale o plugin do PaymentHood para sua plataforma e clique em Conectar para vincular sua loja ao projeto no PaymentHood: [name] já vai aparecer como forma de pagamento no checkout. O PaymentHood não oferece sandbox para [name], então faça o teste com um pagamento real de baixo valor.",
+  "setup_step3_text": "Instale o plugin do PaymentHood para sua plataforma e clique no botão Connect para vincular sua loja ao projeto no PaymentHood: [name] já vai aparecer como forma de pagamento no checkout. Faça testes no seu app sandbox primeiro e depois ative no seu app em modo de produção.",
+  "setup_step3_text_no_sandbox": "Instale o plugin do PaymentHood para sua plataforma e clique no botão Connect para vincular sua loja ao projeto no PaymentHood: [name] já vai aparecer como forma de pagamento no checkout. O PaymentHood não oferece sandbox para [name], então faça o teste com um pagamento real de baixo valor.",
   "methods_one": "forma de pagamento",
   "methods_many": "formas de pagamento",
   "faq_eyebrow": "FAQ"

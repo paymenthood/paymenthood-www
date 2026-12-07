@@ -1,6 +1,6 @@
 {
   "meta_title": "Ajouter les paiements à une application Base44",
-  "meta_description": "Un prompt prêt à l'emploi pour que Base44 ajoute la page de paiement PaymentHood à votre application, avec le code serveur dans ses fonctions backend et les clés dans ses secrets d'application.",
+  "meta_description": "Un prompt prêt à l'emploi : Base44 ajoute la page de paiement PaymentHood à votre application, code serveur dans ses fonctions backend, clés dans ses secrets.",
   "intro_title": "Les paiements dans votre application Base44, dans ses fonctions backend",
   "intro_desc": "Base44 exécute le code serveur de votre application sous forme de fonctions backend, chacune avec sa propre adresse. Le prompt ci-dessous lui demande de créer chaque paiement pour l'utilisateur connecté, de conserver les clés dans les secrets de l'application et de n'accepter un webhook qu'une fois sa signature vérifiée, puisqu'aucun utilisateur n'est connecté quand PaymentHood appelle.",
   "faqs.1.q": "Où s'exécute le code de paiement dans une application Base44 ?",

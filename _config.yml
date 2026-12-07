@@ -20,8 +20,10 @@ author: PaymentHood
 # It is a floor, not a count, so it stays true as providers are added and never
 # needs editing. Google Ads matches ad copy against the landing page, so an exact
 # number that drifts out of sync between pages reads as misrepresentation on review.
-# Only bump this when the real count crosses the next ten: it counts the offered providers,
-# and the ones connected on request come on top. The copy and the meta descriptions read it
+# It counts every provider the site lists, the ones connected on request included (45 today:
+# 39 live and 6 on request), and must stay at or below that number; "40+" stays while 39 are
+# live, and Adyen goes live again once the checkout has its payment form. Bump it only when
+# the listed count crosses the next ten. The copy and the meta descriptions read it
 # as [provider_floor]; a bump also changes `description:` above (no Liquid here) and the
 # share images that print it (assets/images/og-image.jpg, and assets/images/og/: the
 # platforms' and pricing's).

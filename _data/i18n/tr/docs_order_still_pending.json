@@ -1,6 +1,6 @@
 {
   "meta_title": "Ödendi ama sipariş hâlâ beklemede",
-  "meta_description": "Mağazanız, PaymentHood'un webhook'u kendisine ulaştığında siparişi ödendi olarak işaretler. Ödemeyi nasıl bulacağınız, webhook'un ulaşıp ulaşmadığını nasıl göreceğiniz ve onu nasıl yeniden göndereceğiniz.",
+  "meta_description": "Mağazanız, PaymentHood'un webhook'u ulaşınca siparişi ödendi olarak işaretler. Ödemeyi bulma, webhook'un ulaşıp ulaşmadığını görme ve yeniden gönderme.",
   "nav_title": "Sipariş hâlâ beklemede",
   "answer": "Mağazanız, PaymentHood'un webhook'u kendisine ulaştığında ya da ödemeyi yapan mağazanıza geri döndüğünde siparişi ödendi olarak işaretler. Ödeme konsolda <strong>Captured</strong> olduğu halde sipariş hâlâ bekliyorsa mağazanız webhook'u kabul etmemiştir. Nedenini bulun, düzeltin ve webhook'u yeniden gönderin.",
   "art_alt": "Sağlayıcı ödemeyi ödenmiş gösteriyor ama mağazaya giden mesaj kayboluyor, bu yüzden sipariş bekliyor",

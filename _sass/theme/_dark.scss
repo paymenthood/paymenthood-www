@@ -310,6 +310,33 @@
         box-shadow: none;
         color: #fff;
       }
+
+      // The integrations list in the slide-in menu: each platform's logo on a small white tile, as
+      // the desktop menu has them (the logos are drawn for white: J2Commerce's dark red and
+      // VirtueMart's grey were lost on the navy), centred, so WHMCS and Phoca Cart need no pull
+      // to the left; the rows' lines and chevrons in the dark menu's colours.
+      .integration-logo {
+        width: 116px;
+        height: 34px;
+        padding: 4px 10px;
+        background: #fff;
+        border-radius: 8px;
+        justify-content: center;
+      }
+
+      .integration-logo img[alt="WHMCS"],
+      .integration-logo img[alt="Phoca Cart"] {
+        margin-left: 0;
+      }
+
+      .integration-link,
+      .integrations-menu-foot {
+        border-top-color: var(--bs-border-color);
+      }
+
+      .integration-arrow {
+        color: rgba(174, 187, 221, .6);
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta_title": "Renovaciones automáticas en WHMCS",
-  "meta_description": "Cómo cobra PaymentHood las facturas de renovación de WHMCS con un método de pago guardado, qué proveedores pueden guardarlo y qué pasa cuando falla una renovación.",
+  "meta_description": "Cómo cobra PaymentHood las facturas de renovación de WHMCS con un método de pago guardado, qué proveedores pueden guardarlo y qué pasa si falla una renovación.",
   "nav_title": "Renovaciones en WHMCS",
   "answer": "El módulo de PaymentHood para WHMCS cobra por sí solo una factura de renovación cuando vence, con el método de pago que el cliente guardó en un pago anterior. Stripe, Revolut, PayPal, Klarna y Authorize.net pueden guardarlo. Si el cobro falla, la factura se queda impagada y el cliente tiene que pagarla con tu ayuda.",
   "art_alt": "Una tarjeta guardada que se vuelve a cobrar cada mes",

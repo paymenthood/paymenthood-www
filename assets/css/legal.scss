@@ -17,12 +17,15 @@
 .legal-card {
   background: #fff;
   border-radius: 12px;
-  padding: 40px;
+  // 40px on a wide screen, down to 20px on a phone (no @media in a page stylesheet): at 40px, with the container's
+  // padding and a list's indent, a 360px phone left a list's text 219px.
+  padding: clamp(20px, 5vw, 40px);
   box-shadow: 0 2px 8px rgba(18, 24, 58, .1);
 
+  // The text takes the page's size, as a paragraph does (_base.scss): 14px on a phone, 16px from 576px. Set to 16px
+  // here, it left the lists at 16px on a phone, beside 14px paragraphs.
   article {
     color: var(--blue-600);
-    font-size: 16px;
     line-height: 1.7;
   }
 

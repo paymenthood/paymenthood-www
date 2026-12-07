@@ -1,6 +1,6 @@
 {
   "meta_title": "Aggiungere pagamenti a un'app Lovable",
-  "meta_description": "Un prompt già pronto con cui Lovable aggiunge il checkout PaymentHood alla tua app: codice server in Supabase Edge Functions, chiavi nei suoi segreti, ogni webhook verificato.",
+  "meta_description": "Un prompt già pronto con cui Lovable aggiunge il checkout PaymentHood all'app: codice server in Supabase Edge Functions, chiavi nei segreti, webhook verificati.",
   "intro_title": "Pagamenti nella tua app Lovable, lato server",
   "intro_desc": "Lovable mette il codice server della tua app in Supabase Edge Functions. Il prompt qui sotto gli chiede di creare lì ogni pagamento, di custodire le tue tre chiavi PaymentHood nei segreti di Supabase e di verificare ogni webhook prima che un ordine venga segnato come pagato. I tuoi clienti pagano poi tramite qualsiasi provider che colleghi nella console.",
   "faqs.1.q": "Dove viene eseguito il codice di pagamento in un'app Lovable?",

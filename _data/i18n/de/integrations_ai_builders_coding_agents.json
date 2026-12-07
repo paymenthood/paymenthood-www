@@ -1,6 +1,6 @@
 {
   "meta_title": "Zahlungen mit einem Coding-Agenten einbauen",
-  "meta_description": "Ein fertiger Prompt, mit dem Cursor, Windsurf, Claude Code oder GitHub Copilot den PaymentHood-Checkout in Ihr Repository einbaut, im vorhandenen Stack und mit Tests.",
+  "meta_description": "Ein fertiger Prompt, mit dem Cursor, Windsurf, Claude Code oder GitHub Copilot den PaymentHood-Checkout in Ihr Repository einbaut, im eigenen Stack, mit Tests.",
   "intro_title": "Zahlungen in Ihrem eigenen Repository, geschrieben von Ihrem Agenten",
   "intro_desc": "Ein Coding-Agent arbeitet in Ihrem Repository, mit dem Stack, den Sie bereits nutzen. Der Prompt unten schickt ihn zuerst zur Dokumentation von PaymentHood und lässt ihn dann den Checkout im Stil Ihres Projekts einbauen, die Schlüssel in Umgebungsvariablen aufbewahren und Tests für die Teile schreiben, die Geld kosten, wenn sie schiefgehen.",
   "faqs.1.q": "Mit welchen Coding-Agenten funktioniert dieser Prompt?",

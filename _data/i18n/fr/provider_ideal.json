@@ -1,6 +1,6 @@
 {
-  "meta_title": "Intégration de la passerelle de paiement iDEAL",
-  "meta_description": "Acceptez les paiements iDEAL via une seule intégration PaymentHood : le système néerlandais de virement bancaire, en euros. Plugins gratuits, sans frais supplémentaires.",
+  "meta_title": "Passerelle de paiement iDEAL",
+  "meta_description": "Acceptez les paiements iDEAL via une seule intégration PaymentHood : le virement bancaire néerlandais, en euros. Plugins gratuits, sans frais supplémentaires.",
   "region": "Pays-Bas",
   "summary": "iDEAL est le système néerlandais de virement bancaire et le moyen par lequel s'effectuent la plupart des paiements en ligne aux Pays-Bas. Le client choisit sa banque et approuve le paiement auprès d'elle : aucune carte n'intervient, et le marchand n'a aucune donnée de carte à stocker. PaymentHood accède à iDEAL via la Global API de PPRO, sous forme de redirection du navigateur, sur votre propre compte PPRO.",
   "countries.1": "Pays-Bas",

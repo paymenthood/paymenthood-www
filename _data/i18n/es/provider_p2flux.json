@@ -1,6 +1,6 @@
 {
-  "meta_title": "Integración de la pasarela de pago en USDC P2Flux",
-  "meta_description": "Acepta pagos en USDC en Base mediante una sola integración de PaymentHood. Sin cuenta ni clave de API de P2Flux: los fondos van directamente a tu billetera. Plugins gratuitos y sin comisiones adicionales.",
+  "meta_title": "Integración de pasarela de pago USDC P2Flux",
+  "meta_description": "Acepta USDC en Base vía PaymentHood, sin cuenta ni clave de API de P2Flux: los fondos van directo a tu billetera. Plugins gratuitos, sin comisiones adicionales.",
   "region": "USDC en Base",
   "summary": "P2Flux es un servicio de pagos sin custodia para pagos directos en USDC en la red Base. El comprador paga desde su propia billetera y el dinero va directamente a la billetera del comercio en una sola transacción, así que no hay cuenta de P2Flux que abrir ni saldo de P2Flux que retenga fondos. A través de PaymentHood, toda la configuración del comercio es la dirección de la billetera que recibe el dinero, y el cliente paga en la página de pago alojada de P2Flux.",
   "coverage": "P2Flux no gestiona cuentas de comercio, solicitudes ni una cola de aprobación, así que no hay una lista de países en la que tengas que encajar. Las billeteras del pagador y del comercio se cotejan con la lista de sanciones de la OFAC de EE. UU.",

@@ -1,6 +1,6 @@
 {
   "meta_title": "Ajouter les paiements à une application Replit",
-  "meta_description": "Un prompt prêt à l'emploi pour que Replit Agent ajoute la page de paiement PaymentHood au serveur Express, Flask ou FastAPI de votre application, avec les clés dans Replit Secrets.",
+  "meta_description": "Un prompt prêt à l'emploi : Replit Agent ajoute la page de paiement PaymentHood à votre serveur Express, Flask ou FastAPI, clés dans Replit Secrets.",
   "intro_title": "Les paiements dans votre application Replit, sur son propre serveur",
   "intro_desc": "Replit Agent construit un vrai serveur, en Express, Flask ou FastAPI. Le prompt ci-dessous lui demande d'y créer chaque paiement, de conserver les clés dans Replit Secrets, de recevoir le corps du webhook sous forme d'octets bruts pour que sa signature puisse être vérifiée, et d'utiliser votre adresse publiée plutôt que celle de développement.",
   "faqs.1.q": "Où s'exécute le code de paiement dans une application Replit ?",

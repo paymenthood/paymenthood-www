@@ -1,6 +1,6 @@
 {
   "meta_title": "Rinnovi automatici in WHMCS",
-  "meta_description": "Come PaymentHood addebita le fatture di rinnovo di WHMCS con un metodo di pagamento salvato, quali provider possono salvarne uno e cosa succede quando un rinnovo fallisce.",
+  "meta_description": "Come PaymentHood addebita le fatture di rinnovo WHMCS con un metodo di pagamento salvato, quali provider lo salvano e cosa succede se un rinnovo fallisce.",
   "nav_title": "Rinnovi WHMCS",
   "answer": "Il modulo WHMCS di PaymentHood addebita da solo una fattura di rinnovo arrivata a scadenza, con il metodo di pagamento che il cliente ha salvato in un pagamento precedente. Stripe, Revolut, PayPal, Klarna e Authorize.net possono salvarne uno. Se l'addebito fallisce, la fattura resta non pagata e il cliente deve pagarla con il tuo aiuto.",
   "art_alt": "Una carta salvata addebitata di nuovo ogni mese",

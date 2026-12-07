@@ -119,8 +119,13 @@ jobs:
       - name: Check internal links
         run: python3 scripts/check-links.py _site
 
+      # include-hidden-files: the action drops every dot-folder without it, and /.well-known/security.txt
+      # (RFC 9116, the address the disclosure page links and the file names as its Canonical) was a 404.
+      # The build's only dot-entries are .well-known/ and its security.txt (_config.yml's include:).
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
+        with:
+          include-hidden-files: true
 
   deploy:
     needs: build

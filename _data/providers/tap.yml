@@ -13,7 +13,7 @@
 # Set `verification.verified_by` once every field is checked against the sources
 # below, then delete `noindex`/`sitemap: false` from providers/tap/index.html.
 
-name: Tap Payments
+name: Tap
 slug: tap
 status: live
 category: regional

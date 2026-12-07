@@ -1,6 +1,6 @@
 {
-  "meta_title": "Checklist di lancio per l'integrazione dei pagamenti",
-  "meta_description": "Trentuno controlli per un'integrazione di pagamento che va in produzione: idempotenza, firme dei webhook, stati sconosciuti, rimborsi e i percorsi che nessuno testa.",
+  "meta_title": "Checklist di lancio per integrare i pagamenti",
+  "meta_description": "52 controlli per un'integrazione di pagamento che va in produzione: idempotenza, firme dei webhook, stati sconosciuti, rimborsi e i percorsi che nessuno testa.",
   "intro_eyebrow": "Prima del lancio",
   "intro_title": "I controlli che contano solo quando hai clienti veri",
   "intro_desc": "Un'integrazione di pagamento che funziona è facile da costruire. Una che si comporta correttamente quando la rete non funziona, quando un webhook arriva due volte o quando un provider va a buon fine e si dimentica di dirlo: questa è la parte che si scopre in produzione, di solito per mano di un cliente. Questa lista è per chi ha scritto il codice. Se stai controllando il negozio online invece dell'integrazione, <a href=\"/docs/test-your-checkout/\">testa il checkout prima di andare live</a> è la versione pensata per quel lavoro.",

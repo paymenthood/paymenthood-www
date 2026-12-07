@@ -1,6 +1,6 @@
 {
   "meta_title": "Die Zahlungsart fehlt im Checkout",
-  "meta_description": "PaymentHood wird nicht angeboten, oder die Zahlung startet nicht. Prüfen Sie die Einstellungen des Plugins, seine Verbindung und Ihre Gateways in der Währung der Bestellung.",
+  "meta_description": "PaymentHood wird nicht angeboten oder die Zahlung startet nicht. Prüfen Sie Einstellungen und Verbindung des Plugins sowie Ihre Gateways in der Bestellwährung.",
   "nav_title": "Fehlt im Checkout",
   "answer": "PaymentHood bietet nur aktive Gateways in der Währung der Bestellung an. Akzeptiert keines diese Währung, kann die Zahlung nicht starten. Außerdem muss das Plugin aktiviert und mit Ihrem Projekt verbunden sein.",
   "art_alt": "Für die Währung der Bestellung gibt es kein Gateway, also hat der Checkout nichts anzubieten",

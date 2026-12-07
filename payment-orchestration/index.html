@@ -17,7 +17,7 @@ i18n: payment_orchestration
         <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.intro_layer_one_eyebrow }}</span>
         <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.intro_layer_one_title }}</h2>
         <p class="lead animated" data-animate="fadeInUp" data-delay=".3">
-          {% capture ph_s %}{{ t.intro_layer_one_desc | replace: '[provider_floor]', site.provider_floor }}{% endcapture %}{% include copy.html s=ph_s %}
+          {% capture ph_s %}{{ t.intro_layer_one_desc | replace: '[provider_floor]', ph_floor }}{% endcapture %}{% include copy.html s=ph_s %}
         </p>
       </div>
       <div class="row justify-content-center">
@@ -30,21 +30,21 @@ i18n: payment_orchestration
       <div class="row gy-4 justify-content-center mt-4">
         <div class="col-lg-4 col-md-6">
           <div class="how-step animated" data-animate="fadeInUp" data-delay=".4">
-            <div class="how-step-num">1</div>
+            <div class="how-step-num">{{ '1' | localize_digits }}</div>
             <h3 class="h5">{{ t.intro_layer_one_heading }}</h3>
             <p>{{ t.intro_layer_one_text_2 }}</p>
           </div>
         </div>
         <div class="col-lg-4 col-md-6">
           <div class="how-step animated" data-animate="fadeInUp" data-delay=".5">
-            <div class="how-step-num">2</div>
+            <div class="how-step-num">{{ '2' | localize_digits }}</div>
             <h3 class="h5">{{ t.intro_layer_one_heading_2 }}</h3>
             <p>{{ t.intro_layer_one_text_3 }}</p>
           </div>
         </div>
         <div class="col-lg-4 col-md-6">
           <div class="how-step animated" data-animate="fadeInUp" data-delay=".6">
-            <div class="how-step-num">3</div>
+            <div class="how-step-num">{{ '3' | localize_digits }}</div>
             <h3 class="h5">{{ t.intro_layer_one_heading_3 }}</h3>
             <p>{{ t.intro_layer_one_text_4 }}</p>
           </div>

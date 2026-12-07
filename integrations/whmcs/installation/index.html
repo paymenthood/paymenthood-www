@@ -25,7 +25,8 @@ nav_active: integrations
                         {{ t.hero_section_title }}
                     </h2>
                     <p class="lead mb-4 animated" data-animate="fadeInUp" data-delay=".3">
-                        {{ t.hero_section_desc | replace: '[provider_floor]', site.provider_floor }}
+                        {%- assign ph_floor_local = site.provider_floor | localize_digits -%}
+                        {{ t.hero_section_desc | replace: '[provider_floor]', ph_floor_local }}
                     </p>
                     <div class="d-flex flex-wrap gap-3 align-items-center animated" data-animate="fadeInUp" data-delay=".4">
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.WHMCS/releases/latest/download/paymenthood-whmcs.zip"
@@ -40,7 +41,7 @@ nav_active: integrations
                             {{ t.hero_section_link_2 }}
                         </a>
                     </div>
-                    <div class="mt-4 d-flex align-items-center gap-3 animated" data-animate="fadeInUp" data-delay=".5">
+                    <div class="mt-4 d-flex align-items-center gap-3 flex-wrap animated" data-animate="fadeInUp" data-delay=".5">
                         <span class="badge bg-white text-dark px-3 py-2">
                             {{ t.hero_section_label_2 | replace: '[version]', site.data.integrations.whmcs.software.version }}
                         </span>
@@ -50,7 +51,10 @@ nav_active: integrations
                     </div>
                 </div>
                 <div class="col-lg-6 mt-5 mt-lg-0 text-center animated" data-animate="fadeInRight" data-delay=".3">
-                    <img src="{{ '/assets/images/whmcs/whmcs-logo.png' | relative_url }}" class="img-fluid install-hero-logo" alt="" width="284" height="177">
+                    {%- comment %} The file's own white margin is the tile's padding. {% endcomment %}
+                    <span class="logo-wrap p-0 overflow-hidden">
+                        <img src="{{ '/assets/images/whmcs/whmcs-logo.png' | relative_url }}" class="img-fluid install-hero-logo" alt="" width="284" height="177">
+                    </span>
                 </div>
             </div>
         </div>
@@ -68,7 +72,7 @@ nav_active: integrations
 
                     <!-- Step 1 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".2">
-                        <span class="step-number">1</span>
+                        <span class=\"step-number\">{{ '1' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text }}</p>
                         <div class="info-box mt-3">
@@ -79,7 +83,7 @@ nav_active: integrations
 
                     <!-- Step 2 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".3">
-                        <span class="step-number">2</span>
+                        <span class=\"step-number\">{{ '2' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_2 }}</h3>
                         <p class="txt-blue-400 mb-3">{% include copy.html s=t.installation_guide_text_3 %}</p>
                         <div class="code-block">
@@ -93,7 +97,7 @@ nav_active: integrations
 
                     <!-- Step 3 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".4">
-                        <span class="step-number">3</span>
+                        <span class=\"step-number\">{{ '3' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_3 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_6 }}</p>
                         <ol class="txt-blue-400">
@@ -108,7 +112,7 @@ nav_active: integrations
 
                     <!-- Step 4 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".5">
-                        <span class="step-number">4</span>
+                        <span class=\"step-number\">{{ '4' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_4 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_7 }}</p>
                         <div class="screenshot-container">
@@ -118,7 +122,7 @@ nav_active: integrations
 
                     <!-- Step 5 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".6">
-                        <span class="step-number">5</span>
+                        <span class=\"step-number\">{{ '5' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_5 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_8 }}</p>
                         <div class="info-box">
@@ -129,7 +133,7 @@ nav_active: integrations
 
                     <!-- Step 6 -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".7">
-                        <span class="step-number">6</span>
+                        <span class=\"step-number\">{{ '6' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_6 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_10 }}</p>
                         <div class="screenshot-container">

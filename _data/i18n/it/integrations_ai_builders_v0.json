@@ -1,6 +1,6 @@
 {
   "meta_title": "Aggiungere pagamenti a un'app v0",
-  "meta_description": "Un prompt già pronto con cui v0 aggiunge il checkout PaymentHood alla tua app Next.js: Route Handlers sul server, chiavi nelle variabili d'ambiente, webhook verificati.",
+  "meta_description": "Un prompt già pronto con cui v0 aggiunge il checkout PaymentHood alla tua app Next.js: Route Handlers, chiavi nelle variabili d'ambiente, webhook verificati.",
   "intro_title": "Pagamenti nella tua app v0, nei Next.js Route Handlers",
   "intro_desc": "v0 scrive app Next.js che vengono pubblicate su Vercel. Il prompt qui sotto gli chiede di creare ogni pagamento in un Route Handler sul server, di custodire le chiavi in variabili d'ambiente senza il prefisso <code>NEXT_PUBLIC_</code> e di leggere il corpo grezzo del webhook, così che la sua firma possa essere verificata.",
   "faqs.1.q": "Dove viene eseguito il codice di pagamento in un'app v0?",

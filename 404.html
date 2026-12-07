@@ -9,6 +9,40 @@ noindex: true
 {% include header-secondary.html %}
 {% assign ph_lang = page.lang | default: 'en' %}
 {% assign t = site.data.i18n[ph_lang][page.i18n] %}
+{%- comment -%}
+  GitHub Pages answers every missing address with this English page, /404.html, though each language has its own
+  (/de/404.html, ...). Under a language's prefix, this English copy alone fetches that language's page and writes it
+  over itself: the address stays, and so does the 404 status. The page is hidden meanwhile, and shown as it is if the
+  fetch fails or takes over 3 seconds. The languages are _data/i18n/'s, as i18n-pages.rb clones them; the English
+  page's own Analytics queue is dropped, so the written page counts the visit once.
+{%- endcomment -%}
+{%- if ph_lang == 'en' %}
+{%- capture ph_404_langs %}{% for ph_l in site.data.i18n %}{% unless ph_l[0] == 'en' %}{{ ph_l[0] }} {% endunless %}{% endfor %}{% endcapture %}
+<script>
+    (function () {
+        var lang = window.location.pathname.split('/')[1];
+        var langs = {{ ph_404_langs | strip | split: ' ' | jsonify }};
+        var root = document.documentElement;
+        if (!lang || langs.indexOf(lang) < 0 || root.lang !== 'en' || !window.fetch) return;
+        var done = false;
+        function show() { if (!done) { done = true; root.style.visibility = ''; } }
+        root.style.visibility = 'hidden';
+        var timer = window.setTimeout(show, 3000);
+        fetch('/' + lang + '/404.html', { credentials: 'same-origin' })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (html) {
+                if (done || html.indexOf('lang="' + lang + '"') < 0) return show();
+                done = true;
+                window.clearTimeout(timer);
+                window.dataLayer = [];
+                document.open();
+                document.write(html);
+                document.close();
+            })
+            .catch(show);
+    })();
+</script>
+{%- endif %}
 <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
 
 <main id="main-content">

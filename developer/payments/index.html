@@ -24,13 +24,13 @@ description: How a PaymentHood payment moves, its statuses, and capture, cancel,
 
           <h2 id="create">Making a payment</h2>
           <div class="table-responsive">
-            <table class="table">
+            <table class="table doc-table-stack">
               <thead><tr><th scope="col">Request</th><th scope="col">What it makes</th></tr></thead>
               <tbody>
-                <tr><td><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a></td><td>A payment for the hosted payment page. The same <code>referenceId</code> with the same input answers the payment it made (<code>200</code>) and makes nothing, so the request is safe to send again; with other input it is refused (<code>409</code>, <code>referenceConflict</code>).</td></tr>
-                <tr><td><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a> with <code>profileIds</code></td><td>The same, paid only through the gateways you name, by the ids <code>GET /payment-profiles?currency=USD</code> lists.</td></tr>
-                <tr><td><a href="/developer/api/v2/checkout-sessions/#op-CheckoutSessionsV2_Create"><code>POST /payments/{paymentId}/checkout-sessions</code></a></td><td>The payer's link to the payment's checkout page. Making a payment calls no provider: its payer pays through this link.</td></tr>
-                <tr><td><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a> with <code>savedPaymentMethod</code></td><td>A charge of a customer's saved payment method, now, with nobody present.</td></tr>
+                <tr><td><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a></td><td data-label="What it makes">A payment for the hosted payment page. The same <code>referenceId</code> with the same input answers the payment it made (<code>200</code>) and makes nothing, so the request is safe to send again; with other input it is refused (<code>409</code>, <code>referenceConflict</code>).</td></tr>
+                <tr><td><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a> with <code>profileIds</code></td><td data-label="What it makes">The same, paid only through the gateways you name, by the ids <code>GET /payment-profiles?currency=USD</code> lists.</td></tr>
+                <tr><td><a href="/developer/api/v2/checkout-sessions/#op-CheckoutSessionsV2_Create"><code>POST /payments/{paymentId}/checkout-sessions</code></a></td><td data-label="What it makes">The payer's link to the payment's checkout page. Making a payment calls no provider: its payer pays through this link.</td></tr>
+                <tr><td><a href="/developer/api/v2/payments/#op-PaymentsV2_Create"><code>POST /payments</code></a> with <code>savedPaymentMethod</code></td><td data-label="What it makes">A charge of a customer's saved payment method, now, with nobody present.</td></tr>
               </tbody>
             </table>
           </div>

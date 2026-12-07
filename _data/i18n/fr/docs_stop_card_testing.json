@@ -1,6 +1,6 @@
 {
   "meta_title": "Bloquer le test de cartes",
-  "meta_description": "Des fraudeurs essaient des cartes volées sur votre page de paiement avec de nombreux petits paiements. Comment les repérer, et quoi changer dans la console et dans votre boutique.",
+  "meta_description": "Des fraudeurs testent des cartes volées sur votre page de paiement par de nombreux petits paiements. Les repérer et quoi changer dans la console et la boutique.",
   "nav_title": "Bloquer le test de cartes",
   "answer": "Les fraudeurs qui testent des cartes utilisent votre page de paiement pour savoir quelles cartes volées fonctionnent encore : de nombreux petits paiements, la plupart refusés. Bloquez les clients concernés, refusez les VPN et les scores de fraude élevés sur la page de paiement, placez une vérification anti-robot sur les formulaires de votre boutique et ajoutez à votre politique antifraude une règle qui bloque un client après quelques paiements refusés.",
   "art_alt": "Un flot de cartes arrêté par un bouclier, qui ne laisse passer qu'une vraie carte",

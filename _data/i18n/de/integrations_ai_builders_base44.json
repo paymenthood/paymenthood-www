@@ -1,6 +1,6 @@
 {
   "meta_title": "Zahlungen in eine Base44-App einbauen",
-  "meta_description": "Ein fertiger Prompt, mit dem Base44 den PaymentHood-Checkout in Ihre App einbaut, mit dem Servercode in seinen Backend-Funktionen und den Schlüsseln in seinen App-Secrets.",
+  "meta_description": "Ein fertiger Prompt, mit dem Base44 den PaymentHood-Checkout in Ihre App einbaut: Servercode in seinen Backend-Funktionen, Schlüssel in seinen App-Secrets.",
   "intro_title": "Zahlungen in Ihrer Base44-App, in den Backend-Funktionen",
   "intro_desc": "Base44 führt den Servercode Ihrer App als Backend-Funktionen aus, jede mit eigener Adresse. Der Prompt unten sorgt dafür, dass Base44 jede Zahlung für den angemeldeten Benutzer anlegt, die Schlüssel in den Secrets der App aufbewahrt und einen Webhook erst annimmt, wenn seine Signatur stimmt, denn beim Aufruf durch PaymentHood ist kein Benutzer angemeldet.",
   "faqs.1.q": "Wo läuft der Zahlungscode in einer Base44-App?",

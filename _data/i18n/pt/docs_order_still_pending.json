@@ -1,6 +1,6 @@
 {
   "meta_title": "Pago, mas a encomenda continua pendente",
-  "meta_description": "A sua loja marca uma encomenda como paga quando o webhook do PaymentHood lhe chega. Como encontrar o pagamento, ver se o webhook foi entregue e enviá-lo de novo.",
+  "meta_description": "A sua loja marca uma encomenda como paga quando o webhook do PaymentHood lhe chega. Como encontrar o pagamento, ver se o webhook foi entregue e reenviá-lo.",
   "nav_title": "Encomenda ainda pendente",
   "answer": "A sua loja marca uma encomenda como paga quando o webhook do PaymentHood lhe chega, ou quando o pagador regressa à sua loja. Se o pagamento estiver em <strong>Captured</strong> na consola, mas a encomenda continuar à espera, a sua loja não aceitou o webhook. Descubra porquê, corrija o problema e envie-o de novo.",
   "art_alt": "O fornecedor mostra o pagamento como pago, mas a mensagem para a loja perde-se, por isso a encomenda fica à espera",

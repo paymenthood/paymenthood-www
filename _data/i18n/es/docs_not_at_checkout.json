@@ -1,5 +1,5 @@
 {
-  "meta_title": "El método de pago no aparece en la página de pago",
+  "meta_title": "El método de pago no aparece al pagar",
   "meta_description": "PaymentHood no aparece como opción o el pago no se inicia. Comprueba los ajustes del plugin, su conexión y tus pasarelas en la moneda del pedido.",
   "nav_title": "No aparece en la página de pago",
   "answer": "PaymentHood solo ofrece pasarelas activas en la moneda del pedido. Si ninguna acepta esa moneda, el pago no puede iniciarse. Además, el plugin tiene que estar activado y conectado a tu proyecto.",

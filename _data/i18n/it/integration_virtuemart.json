@@ -1,6 +1,6 @@
 {
   "meta_title": "Plugin gateway di pagamento per VirtueMart",
-  "meta_description": "Accetta pagamenti una tantum sul tuo negozio online Joomla con VirtueMart.",
+  "meta_description": "Accetta pagamenti una tantum su Joomla con VirtueMart.",
   "product.requires": "Joomla 4 o 5, VirtueMart 4, PHP 8.0 o successivo",
   "product.native": "Per ogni metodo di pagamento scegli lo stato dell'ordine corrispondente a ciascuno stato del pagamento, e il sistema di aggiornamento di Joomla installa le nuove versioni.",
   "product.works_text_2": "Vai su <em>Sistema → Installa → Estensioni</em> e carica il pacchetto, poi aggiungi un metodo di pagamento in <em>VirtueMart → Negozio → Metodi di Pagamento</em> e seleziona PaymentHood."

@@ -1,6 +1,6 @@
 {
   "meta_title": "Añade pagos a una app de v0",
-  "meta_description": "Un prompt listo para usar con el que v0 añade la página de pago de PaymentHood a tu app de Next.js: Route Handlers en el servidor, claves en variables de entorno y webhooks verificados.",
+  "meta_description": "Un prompt listo para que v0 añada la página de pago de PaymentHood a tu app de Next.js: Route Handlers, claves en variables de entorno y webhooks verificados.",
   "intro_title": "Pagos en tu app de v0, en Next.js Route Handlers",
   "intro_desc": "v0 escribe apps de Next.js que se despliegan en Vercel. El prompt de abajo le pide que cree cada pago en un Route Handler del servidor, que guarde las claves en variables de entorno sin el prefijo <code>NEXT_PUBLIC_</code> y que lea el cuerpo sin procesar del webhook para poder verificar su firma.",
   "faqs.1.q": "¿Dónde se ejecuta el código de pago en una app de v0?",

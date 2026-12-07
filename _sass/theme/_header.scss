@@ -211,6 +211,19 @@
     height: 34px;
   }
 
+  // At this size "All-in-one Checkout" drew 4px letters: the bar shows the hood and the name only,
+  // without the line and the swoosh under them (owner's decision), and the name moves down to the
+  // middle of the hood (y 20 to 180 of the title's 200; its letters, about 32 to 96, by 36). In the
+  // header only: the footer keeps the whole title.
+  .logo .ph-logo-line,
+  .logo .ph-logo-swoosh {
+    display: none;
+  }
+
+  .logo .ph-logo-name {
+    transform: translateY(36px);
+  }
+
   .page-header:not(.has-fixed) .header-wrap {
     padding-left: 12px;
     padding-right: 12px;

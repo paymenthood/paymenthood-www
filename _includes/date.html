@@ -1,7 +1,7 @@
 {%- comment -%}
   A date in the page's language: chrome.json's date_format ("[d] [month] [y]" in English, so
   "7 August 2026") with the month's name from its months list, which a translation reorders and
-  renames as its language writes a date.
+  renames as its language writes a date, in its digits (localize_digits, _plugins/i18n-format.rb).
 
     include date.html date=d.updated
 {%- endcomment -%}
@@ -10,4 +10,4 @@
 {%- assign ph_day = include.date | date: '%-d' -%}
 {%- assign ph_yr = include.date | date: '%Y' -%}
 {%- assign ph_month = ph_months[ph_m] -%}
-{{- tc.date_format | replace: '[d]', ph_day | replace: '[month]', ph_month | replace: '[y]', ph_yr -}}
+{{- tc.date_format | replace: '[d]', ph_day | replace: '[month]', ph_month | replace: '[y]', ph_yr | localize_digits -}}

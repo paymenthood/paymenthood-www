@@ -1,6 +1,6 @@
 {
   "meta_title": "Zahlungen in eine Lovable-App einbauen",
-  "meta_description": "Ein fertiger Prompt, mit dem Lovable den PaymentHood-Checkout in Ihre App einbaut: Servercode in Supabase Edge Functions, Schlüssel in deren Secrets, jeder Webhook verifiziert.",
+  "meta_description": "Ein fertiger Prompt, mit dem Lovable den PaymentHood-Checkout einbaut: Servercode in Supabase Edge Functions, Schlüssel in deren Secrets, Webhooks geprüft.",
   "intro_title": "Zahlungen in Ihrer Lovable-App, serverseitig",
   "intro_desc": "Bei Lovable läuft der Servercode Ihrer App in Supabase Edge Functions. Der Prompt unten sorgt dafür, dass Lovable dort jede Zahlung anlegt, Ihre drei PaymentHood-Schlüssel in den Secrets von Supabase aufbewahrt und jeden Webhook verifiziert, bevor eine Bestellung als bezahlt markiert wird. Ihre Kunden bezahlen dann über jeden Anbieter, den Sie in der Konsole verbinden.",
   "faqs.1.q": "Wo läuft der Zahlungscode in einer Lovable-App?",

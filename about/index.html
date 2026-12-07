@@ -31,9 +31,9 @@ i18n: about
         </div>
         <div class="col-lg-5">
           <ul class="about-stats list-unstyled mb-0 animated" data-animate="fadeInUp" data-delay=".4">
-            <li class="about-stat card card-s3"><span class="about-stat-number txt-blue-200">{{ site.provider_floor }}</span><span class="about-stat-label">{{ t.stat_label }}</span></li>
-            <li class="about-stat card card-s3"><span class="about-stat-number txt-blue-200">{{ site.data.integrations | size }}</span><span class="about-stat-label">{{ t.stat_label_2 }}</span></li>
-            <li class="about-stat card card-s3"><span class="about-stat-number txt-blue-200">{{ site.data.ai_builder_prompts.builders | size }}</span><span class="about-stat-label">{{ t.stat_label_3 }}</span></li>
+            <li class="about-stat card card-s3"><span class="about-stat-number txt-blue-200">{{ ph_floor }}</span><span class="about-stat-label">{{ t.stat_label }}</span></li>
+            <li class="about-stat card card-s3"><span class="about-stat-number txt-blue-200">{{ site.data.integrations | size | localize_digits }}</span><span class="about-stat-label">{{ t.stat_label_2 }}</span></li>
+            <li class="about-stat card card-s3"><span class="about-stat-number txt-blue-200">{{ site.data.ai_builder_prompts.builders | size | localize_digits }}</span><span class="about-stat-label">{{ t.stat_label_3 }}</span></li>
           </ul>
         </div>
       </div>

@@ -1,6 +1,6 @@
 {
-  "meta_title": "Check-list de lancement d'une intégration de paiement",
-  "meta_description": "Trente et un points de contrôle pour une intégration de paiement qui passe en production : idempotence, signatures des webhooks, états inconnus, remboursements et les chemins que personne ne teste.",
+  "meta_title": "Check-list de lancement des paiements en ligne",
+  "meta_description": "52 contrôles avant le lancement d'une intégration de paiement : idempotence, signatures de webhook, états inconnus, remboursements, chemins jamais testés.",
   "intro_eyebrow": "Avant lancement",
   "intro_title": "Les vérifications qui ne comptent qu'une fois que vous avez de vrais clients",
   "intro_desc": "Une intégration de paiement qui fonctionne est facile à construire. Une intégration qui se comporte correctement quand le réseau flanche, quand un webhook arrive deux fois, ou quand un prestataire réussit et oublie de le signaler, c'est la partie que l'on découvre en production, généralement par l'intermédiaire d'un client. Cette liste s'adresse à la personne qui a écrit le code. Si vous vérifiez la boutique plutôt que l'intégration, <a href=\"/docs/test-your-checkout/\">testez votre page de paiement avant la mise en production</a> est la version adaptée à cette tâche.",

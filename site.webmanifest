@@ -1,7 +1,12 @@
+---
+# Liquid only for the description: _config.yml's, the site's tagline, so the two never drift apart again.
+layout: none
+sitemap: false
+---
 {
   "name": "PaymentHood",
   "short_name": "PaymentHood",
-  "description": "Enterprise Payment Orchestration Platform",
+  "description": {{ site.description | jsonify }},
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -1,5 +1,5 @@
 {
-  "meta_title": "Le moyen de paiement n'apparaît pas lors de la commande",
+  "meta_title": "Moyen de paiement absent lors de la commande",
   "meta_description": "PaymentHood n'est pas proposé, ou le paiement ne démarre pas. Vérifiez les paramètres du plugin, sa connexion et vos passerelles dans la devise de la commande.",
   "nav_title": "Moyen de paiement absent",
   "answer": "PaymentHood ne propose que les passerelles actives dans la devise de la commande. Si aucune n'accepte cette devise, le paiement ne peut pas démarrer. Le plugin doit aussi être activé et connecté à votre projet.",

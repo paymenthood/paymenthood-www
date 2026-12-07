@@ -1,6 +1,6 @@
 {
   "meta_title": "Ajouter les paiements avec un agent de code",
-  "meta_description": "Un prompt prêt à l'emploi pour que Cursor, Windsurf, Claude Code ou GitHub Copilot ajoute la page de paiement PaymentHood à votre dépôt, dans sa propre stack, avec des tests.",
+  "meta_description": "Un prompt prêt à l'emploi : Cursor, Windsurf, Claude Code ou GitHub Copilot ajoute la page de paiement PaymentHood à votre dépôt, dans sa stack, tests compris.",
   "intro_title": "Les paiements dans votre propre dépôt, codés par votre agent",
   "intro_desc": "Un agent de code travaille dans votre dépôt, avec la stack que vous utilisez déjà. Le prompt ci-dessous l'oriente d'abord vers la documentation de PaymentHood, puis lui demande d'ajouter la page de paiement en respectant le style de votre projet, de conserver les clés dans des variables d'environnement et d'écrire des tests pour les parties qui coûtent de l'argent en cas d'erreur.",
   "faqs.1.q": "Avec quels agents de code ce prompt fonctionne-t-il ?",

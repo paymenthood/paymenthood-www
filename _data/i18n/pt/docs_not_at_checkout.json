@@ -1,6 +1,6 @@
 {
   "meta_title": "O método de pagamento não aparece no checkout",
-  "meta_description": "O PaymentHood não aparece como opção, ou o pagamento não começa. Verifique as definições do plugin, a respetiva ligação e os seus gateways na moeda da encomenda.",
+  "meta_description": "O PaymentHood não aparece como opção, ou o pagamento não começa. Verifique as definições do plugin, a ligação e os seus gateways na moeda da encomenda.",
   "nav_title": "Não aparece no checkout",
   "answer": "O PaymentHood só apresenta gateways ativos na moeda da encomenda. Se nenhum aceitar essa moeda, o pagamento não pode começar. O plugin também tem de estar ativado e ligado ao seu projeto.",
   "art_alt": "A moeda da encomenda não tem gateway, por isso o checkout não tem nada para oferecer",

@@ -1,6 +1,6 @@
 {
   "meta_title": "Zahlungen in eine Bolt.new-App einbauen",
-  "meta_description": "Ein fertiger Prompt, mit dem Bolt.new den PaymentHood-Checkout in Ihre App einbaut, mit dem Servercode in Supabase- oder Netlify-Funktionen und ohne Schlüssel im Browser.",
+  "meta_description": "Ein fertiger Prompt, mit dem Bolt.new den PaymentHood-Checkout in Ihre App einbaut: Servercode in Supabase- oder Netlify-Funktionen, kein Schlüssel im Browser.",
   "intro_title": "Zahlungen in Ihrer Bolt.new-App, außerhalb des Browsers",
   "intro_desc": "Bolt.new führt seine Vorschau in Ihrem Browser aus, daher kann jeder alles lesen, was im Client-Code steht. Der Prompt unten sorgt dafür, dass Bolt den Zahlungscode in Supabase Edge Functions oder Netlify Functions ablegt (je nachdem, wohin Ihr Projekt bereitgestellt wird), die Schlüssel in den Secrets dieses Dienstes aufbewahrt und jeden Webhook verifiziert, bevor eine Bestellung als bezahlt markiert wird.",
   "faqs.1.q": "Wo läuft der Zahlungscode in einer Bolt.new-App?",

@@ -1,6 +1,6 @@
 {
-  "meta_title": "Ödeme Entegrasyonu Canlıya Geçiş Kontrol Listesi",
-  "meta_description": "Canlıya geçen bir ödeme entegrasyonu için otuz bir kontrol: idempotency, webhook imzaları, bilinmeyen durumlar, iadeler ve kimsenin test etmediği senaryolar.",
+  "meta_title": "Ödemeler İçin Canlıya Geçiş Kontrol Listesi",
+  "meta_description": "Canlıya geçen bir ödeme entegrasyonu için elli iki kontrol: idempotency, webhook imzaları, bilinmeyen durumlar, iadeler ve kimsenin test etmediği senaryolar.",
   "intro_eyebrow": "Canlıya Geçiş Öncesi",
   "intro_title": "Ancak gerçek müşterileriniz olduğunda önem kazanan kontroller",
   "intro_desc": "Çalışan bir ödeme entegrasyonu kurmak kolaydır. Ağ çalışmadığında, bir webhook iki kez geldiğinde ya da bir sağlayıcı başarılı olup bunu söylemeyi unuttuğunda doğru davranan bir entegrasyon ise canlı ortamda, genellikle bir müşteri tarafından keşfedilen kısımdır. Bu liste kodu yazan kişi içindir. Entegrasyonu değil mağazayı kontrol ediyorsanız, o iş için hazırlanmış sürüm <a href=\"/docs/test-your-checkout/\">canlıya geçmeden önce ödeme sayfanızı test edin</a> yazısıdır.",

@@ -1,6 +1,6 @@
 {
-  "meta_title": "Bezahlt, aber die Bestellung ist noch ausstehend",
-  "meta_description": "Ihr Shop markiert eine Bestellung als bezahlt, wenn ihn der Webhook von PaymentHood erreicht. Wie Sie die Zahlung finden, sehen, ob der Webhook angekommen ist, und ihn erneut senden.",
+  "meta_title": "Bezahlt, aber die Bestellung steht noch aus",
+  "meta_description": "Ihr Shop markiert eine Bestellung als bezahlt, wenn der PaymentHood-Webhook ankommt. So finden Sie die Zahlung, prüfen, ob er ankam, und senden ihn erneut.",
   "nav_title": "Bestellung noch ausstehend",
   "answer": "Ihr Shop markiert eine Bestellung als bezahlt, wenn ihn der Webhook von PaymentHood erreicht oder wenn der Zahler in Ihren Shop zurückkehrt. Ist die Zahlung in der Konsole <strong>Captured</strong>, wartet die Bestellung aber noch, hat Ihr Shop den Webhook nicht angenommen. Finden Sie den Grund, beheben Sie ihn und senden Sie den Webhook erneut.",
   "art_alt": "Der Anbieter zeigt die Zahlung als bezahlt, aber die Nachricht an den Shop geht verloren, also wartet die Bestellung",

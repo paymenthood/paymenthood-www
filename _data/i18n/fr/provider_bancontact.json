@@ -1,6 +1,6 @@
 {
-  "meta_title": "Intégration de la passerelle de paiement Bancontact",
-  "meta_description": "Acceptez les paiements Bancontact via une seule intégration PaymentHood : le réseau de cartes de débit belge, en euros. Plugins gratuits, sans frais supplémentaires.",
+  "meta_title": "Passerelle de paiement Bancontact",
+  "meta_description": "Acceptez les paiements Bancontact via une intégration PaymentHood : le réseau de cartes de débit belge, en euros. Plugins gratuits, sans frais supplémentaires.",
   "region": "Belgique",
   "summary": "Bancontact est le réseau de cartes de débit belge. Le client paie sur une page hébergée, avec sa carte Bancontact ou l'application Bancontact : aucune donnée de carte n'atteint donc le marchand. PaymentHood accède à Bancontact via la Global API de PPRO, sous forme de redirection du navigateur, sur votre propre compte PPRO.",
   "countries.1": "Belgique",

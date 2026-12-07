@@ -1,6 +1,6 @@
 {
   "meta_title": "Renouvellements automatiques dans WHMCS",
-  "meta_description": "Comment PaymentHood encaisse les factures de renouvellement WHMCS avec un moyen de paiement enregistré, quels prestataires peuvent en enregistrer un, et ce qui se passe quand un renouvellement échoue.",
+  "meta_description": "Comment PaymentHood encaisse les renouvellements WHMCS sur un moyen de paiement enregistré, quels prestataires le permettent et ce qui se passe en cas d'échec.",
   "nav_title": "Renouvellements WHMCS",
   "answer": "Le module WHMCS de PaymentHood encaisse de lui-même une facture de renouvellement échue, avec le moyen de paiement que le client a enregistré lors d'un paiement précédent. Stripe, Revolut, PayPal, Klarna et Authorize.net peuvent en enregistrer un. Si le débit échoue, la facture reste impayée et le client doit la régler avec votre aide.",
   "art_alt": "Une carte enregistrée débitée à nouveau chaque mois",

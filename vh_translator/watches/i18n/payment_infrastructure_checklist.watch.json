@@ -2,7 +2,7 @@
   "version": 1,
   "items": {
     "meta_title": "Payment Integration Launch Checklist",
-    "meta_description": "Thirty-one checks for a payment integration going into production: idempotency, webhook signatures, unknown states, refunds and the paths nobody tests.",
+    "meta_description": "Fifty-two checks for a payment integration going into production: idempotency, webhook signatures, unknown states, refunds and the paths nobody tests.",
     "intro_eyebrow": "Pre-Launch",
     "intro_title": "The checks that only matter after you have real customers",
     "intro_desc": "A payment integration that works is easy to build. One that behaves correctly when the network does not, when a webhook arrives twice, or when a provider succeeds and forgets to mention it — that is the part discovered in production, usually by a customer. This is the list for whoever wrote the code. If you are checking the store rather than the integration, <a href=\"/docs/test-your-checkout/\">test your checkout before you go live</a> is the version for that job.",

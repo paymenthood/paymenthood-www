@@ -1,6 +1,6 @@
 {
   "meta_title": "v0 Uygulamanıza Ödeme Ekleyin",
-  "meta_description": "v0 ile Next.js uygulamanıza PaymentHood ödeme sayfasını ekleyen hazır bir istem: sunucuda Route Handlers, anahtarlar ortam değişkenlerinde, webhook'lar doğrulanır.",
+  "meta_description": "v0 ile Next.js uygulamanıza PaymentHood ödeme sayfasını ekleyen hazır istem: sunucuda Route Handlers, anahtarlar ortam değişkenlerinde, webhook'lar doğrulanır.",
   "intro_title": "v0 uygulamanızda ödemeler, Next.js Route Handlers içinde",
   "intro_desc": "v0, Vercel'e dağıtılan Next.js uygulamaları yazar. Aşağıdaki istem ondan her ödemeyi sunucudaki bir Route Handler içinde oluşturmasını, anahtarları <code>NEXT_PUBLIC_</code> öneki olmadan ortam değişkenlerinde tutmasını ve imzasının doğrulanabilmesi için webhook'un ham gövdesini okumasını ister.",
   "faqs.1.q": "v0 uygulamasında ödeme kodu nerede çalışır?",

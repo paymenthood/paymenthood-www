@@ -17,14 +17,14 @@
           </ul>
           {%- else %}
           <div class="table-responsive">
-            <table class="table">
+            <table class="table doc-table-stack">
               <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
               <tbody>
                 {%- for field in type.fields %}
                 <tr>
                   <td><code>{{ field.name }}</code>{% if field.required %} <span class="dev-flag">required</span>{% endif %}</td>
-                  <td>{% if field.ref %}<a href="#type-{{ field.ref }}"><code>{{ field.type }}</code></a>{% else %}<code>{{ field.type }}</code>{% endif %}{% if field.nullable %} <span class="dev-flag">or null</span>{% endif %}</td>
-                  <td>{{ field.description }}</td>
+                  <td data-label="Type">{% if field.ref %}<a href="#type-{{ field.ref }}"><code>{{ field.type }}</code></a>{% else %}<code>{{ field.type }}</code>{% endif %}{% if field.nullable %} <span class="dev-flag">or null</span>{% endif %}</td>
+                  <td data-label="Description">{{ field.description }}</td>
                 </tr>
                 {%- endfor %}
               </tbody>

@@ -1,6 +1,6 @@
 {
-  "meta_title": "Intégration de la passerelle de paiement Bizum",
-  "meta_description": "Acceptez les paiements Bizum via une seule intégration PaymentHood : le système de paiement espagnol par application bancaire, en euros. Plugins gratuits, sans frais supplémentaires.",
+  "meta_title": "Passerelle de paiement Bizum",
+  "meta_description": "Acceptez Bizum via une seule intégration PaymentHood : le paiement mobile des banques espagnoles, en euros. Plugins gratuits, sans frais supplémentaires.",
   "region": "Espagne",
   "summary": "Bizum est un système de paiement instantané géré par les banques espagnoles. Le client saisit son numéro de téléphone et confirme le paiement dans sa propre application bancaire plutôt qu'avec une carte : aucune donnée de carte n'atteint donc le marchand. PaymentHood accède à Bizum via la Global API de PPRO, sous forme de redirection du navigateur, sur votre propre compte PPRO.",
   "countries.1": "Espagne",

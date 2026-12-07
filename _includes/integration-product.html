@@ -61,12 +61,12 @@
 {%- capture install_url %}{{ ph_base }}/integrations/{{ include.slug }}/installation/{% endcapture -%}
 {%- capture d_hero_title %}{{ tip.page_text_3 | default: tip_en.page_text_3 | replace: '[platform]', p.platform }}{% endcapture -%}
 {%- assign hero_title = p.hero_title_html | default: d_hero_title -%}
-{%- capture lead %}{{ tip.page_text_4 | default: tip_en.page_text_4 | replace: '[provider_floor]', site.provider_floor | replace: '[store]', store | replace: '[noun]', noun }}{% endcapture -%}
-{%- capture subtitle %}{{ tip.page_text_5 | default: tip_en.page_text_5 | replace: '[provider_floor]', site.provider_floor }}{% endcapture -%}
+{%- capture lead %}{{ tip.page_text_4 | default: tip_en.page_text_4 | replace: '[provider_floor]', ph_floor | replace: '[store]', store | replace: '[noun]', noun }}{% endcapture -%}
+{%- capture subtitle %}{{ tip.page_text_5 | default: tip_en.page_text_5 | replace: '[provider_floor]', ph_floor }}{% endcapture -%}
 {%- capture payments %}{{ tip.facts_payments | default: tip_en.facts_payments | replace: '[audience]', audience }}{% endcapture -%}
 {%- if p.supports_subscriptions -%}
-{%- capture lead %}{{ tip.page_text_8 | default: tip_en.page_text_8 | replace: '[provider_floor]', site.provider_floor | replace: '[platform]', p.platform | replace: '[noun]', noun }}{% endcapture -%}
-{%- capture subtitle %}{{ tip.page_text_9 | default: tip_en.page_text_9 | replace: '[provider_floor]', site.provider_floor }}{% endcapture -%}
+{%- capture lead %}{{ tip.page_text_8 | default: tip_en.page_text_8 | replace: '[provider_floor]', ph_floor | replace: '[platform]', p.platform | replace: '[noun]', noun }}{% endcapture -%}
+{%- capture subtitle %}{{ tip.page_text_9 | default: tip_en.page_text_9 | replace: '[provider_floor]', ph_floor }}{% endcapture -%}
 {%- capture payments %}{{ tip.facts_payments_subscriptions | default: tip_en.facts_payments_subscriptions | replace: '[platform]', p.platform }}{% endcapture -%}
 {%- endif -%}
 
@@ -88,7 +88,8 @@
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
-{%- assign renewers_list = renewers | join: ', ' -%}
+{%- assign renewers_list = renewers | localize_join -%}
+{%- assign ph_live_count = live_count | localize_digits -%}{%- assign ph_request_count = request_count | localize_digits -%}
 
 {%- comment -%}
   `prose-links` (see _sass/components/_provider.scss) gives inline links inside
@@ -216,7 +217,7 @@
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">{{ tip.facts_providers_label | default: tip_en.facts_providers_label }}</dt>
-                        <dd class="fact-value">{% capture ph_s %}{{ tip.facts_providers | default: tip_en.facts_providers | replace: '[live]', live_count | replace: '[request]', request_count }}{% endcapture %}{% include copy.html s=ph_s %}</dd>
+                        <dd class="fact-value">{% capture ph_s %}{{ tip.facts_providers | default: tip_en.facts_providers | replace: '[live]', ph_live_count | replace: '[request]', ph_request_count }}{% endcapture %}{% include copy.html s=ph_s %}</dd>
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">{{ tip.facts_price_label | default: tip_en.facts_price_label }}</dt>
@@ -241,21 +242,21 @@
         <div class="row gy-4 justify-content-center">
             <div class="col-lg-4 col-md-6">
                 <div class="how-step">
-                    <div class="how-step-num">1</div>
+                    <div class="how-step-num">{{ '1' | localize_digits }}</div>
                     <h3 class="h5">{{ tip.works_heading | default: tip_en.works_heading | replace: '[noun_cap]', noun_cap }}</h3>
                     <p>{{ tip.works_text | default: tip_en.works_text | replace: '[ecosystem]', ecosystem | replace: '[noun]', noun }}</p>
                 </div>
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="how-step">
-                    <div class="how-step-num">2</div>
+                    <div class="how-step-num">{{ '2' | localize_digits }}</div>
                     <h3 class="h5">{{ tip.works_heading_2 | default: tip_en.works_heading_2 | replace: '[ecosystem]', ecosystem }}</h3>
                     <p>{{ p.works_text_2 | default: tip.works_text_2 | default: tip_en.works_text_2 | replace: '[install_path]', p.install_path | replace: '[noun]', noun | replace: '[platform]', p.platform }}</p>
                 </div>
             </div>
             <div class="col-lg-4 col-md-6">
                 <div class="how-step">
-                    <div class="how-step-num">3</div>
+                    <div class="how-step-num">{{ '3' | localize_digits }}</div>
                     <h3 class="h5">{{ tip.works_heading_3 | default: tip_en.works_heading_3 }}</h3>
                     <p>{{ tip.works_text_3 | default: tip_en.works_text_3 | replace: '[noun]', noun }}</p>
                 </div>

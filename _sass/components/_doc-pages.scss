@@ -63,10 +63,11 @@
 }
 
 // ── Text ─────────────────────────────────────────────────────────────────────────────────────
+// The text takes the page's size, as a paragraph does (_base.scss): 14px on a phone, 16px from 576px. Set to 16px
+// here, it left a list's items and every other block but a paragraph at 16px on a phone, beside 14px paragraphs.
 .doc-article {
   min-width: 0;
   color: var(--blue-400);
-  font-size: 16px;
   line-height: 1.7;
 
   // a heading jumped to lands below the fixed header
@@ -96,12 +97,14 @@
     font-size: 1rem;
   }
 
-  // A bold label takes its direction from its own words: the console's English labels stay left to right on a
-  // right-to-left page, so "Max refund count (daily)" keeps its bracket at its end; a translated phrase stays right
-  // to left. Nothing changes on a left-to-right page.
+  // A bold label is set apart from the text round it (isolate), in the page's direction: the console's English labels
+  // read left to right inside it, "Max refund count (daily)" with its brackets in place (a pair takes the direction of
+  // the words in and before it), and a colon after a label's words stays at its reading end, after "P2Flux" on a
+  // right-to-left page. Taking its direction from its own words (plaintext) put that colon on the far side, ":P2Flux"
+  // to a reader of Persian or Arabic. Nothing changes on a left-to-right page.
   strong {
     color: var(--blue-600);
-    unicode-bidi: plaintext;
+    unicode-bidi: isolate;
   }
 
   // the theme takes the markers off every list; running text has them back
@@ -197,9 +200,27 @@
   font-size: 1.1rem;
 }
 
+// A table of long values that must stay whole (.doc-table-scroll on its .table-responsive, the webhook test vector)
+// scrolls sideways, and shows that it does: a shadow on each side that has more to show. Two covers in the page's
+// colour scroll with the content and hide each shadow at its end (background-attachment: local). The shadow is the
+// brand's light blue, which shows on the white page and on the dark one.
+.doc-table-scroll {
+  background:
+    linear-gradient(to right, var(--bs-body-bg) 30%, transparent) left center / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--bs-body-bg) 30%, transparent) right center / 40px 100% no-repeat local,
+    linear-gradient(to right, rgba(var(--blue-100-rgb), .35), transparent) left center / 16px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(var(--blue-100-rgb), .35), transparent) right center / 16px 100% no-repeat scroll;
+
+  &:focus-visible {
+    outline: 3px solid var(--blue-100);
+    outline-offset: 2px;
+  }
+}
+
 // A table that compares its rows across columns (.doc-table-stack), on a phone: each row a block, its name on top and
-// each value under its column's name, which each cell carries as data-label. As a table, three columns gave half the
-// width to the names and ran the last one off the screen, with no sign that it scrolled.
+// each value under its column's name, which each cell carries as data-label (a first cell without one is the row's
+// name). As a table, three columns gave half the width to the names and ran the last one off the screen, with no
+// sign that it scrolled.
 @media (max-width: 575px) {
   .doc-article .doc-table-stack {
     // the column names stay for a screen reader; each cell shows its own
@@ -231,6 +252,13 @@
 
     tbody th {
       white-space: normal;
+    }
+
+    // a long name or path breaks rather than running past the screen's edge
+    td:first-child code,
+    td code {
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     td:before {

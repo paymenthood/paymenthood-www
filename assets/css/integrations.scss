@@ -19,22 +19,40 @@
 
   // WHMCS, Phoca Cart & J2Commerce PNGs carry built-in whitespace, so a
   // fixed height makes them look small/uneven. Size each so the visible
-  // marks land at a consistent size across the cards.
-  img[alt="WHMCS"] {
+  // marks land at a consistent size across the cards. Picked by file: the
+  // logos are decorative (alt=""), as the card's heading names the platform,
+  // and the alt selectors these were written with had matched nothing since.
+  img[src*="/whmcs/"] {
     height: auto;
     max-height: 140px;
     max-width: 200px;
   }
 
-  img[alt="Phoca Cart"] {
+  img[src*="/phocacart/"] {
     height: auto;
     max-height: 140px;
     max-width: 180px;
   }
 
-  img[alt="J2Commerce"] {
+  img[src*="/j2commerce/"] {
     height: auto;
     max-height: 56px;
     max-width: 200px;
+  }
+}
+
+// ── Dark theme ──────────────────────────────────────────────────────────────────────────────
+// html[data-theme="dark"]. See _sass/theme/_dark.scss for how it works: only hard-coded colours need a rule, mirrored
+// behind :where() so each one ties with the rule it overrides and wins by coming last.
+@media screen {
+  :where(html[data-theme="dark"]) {
+    // The logos are drawn for white: on the navy card J2Commerce's dark red vanished, VirtueMart's grey faded and the
+    // other three showed their files' white boxes. Each sits on a white plate, as the menu's logos do.
+    .integration-card-logo {
+      align-self: flex-start;
+      padding: 0 16px;
+      background: #fff;
+      border-radius: 12px;
+    }
   }
 }

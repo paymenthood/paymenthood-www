@@ -19,7 +19,7 @@
   "methods.5.label": "二维码",
   "methods.5.detail": "扫码支付，限 Paystack 提供该方式的市场",
   "integration.auth": "私密密钥，保存在 PaymentHood 服务器端，从不暴露给商店前端",
-  "integration.webhook": "无需配置。无需向 Paystack 提供通知地址，因此 PaymentHood 不会接收通知；系统会在买家返回时以及通过自身的定时检查，直接从 Paystack 的 API 读取每笔支付状态",
+  "integration.webhook": "无。无需向 Paystack 提供通知地址，因此 PaymentHood 不会接收通知；系统会在买家返回时以及通过自身的定时检查，直接从 Paystack 的 API 读取每笔支付状态",
   "integration.verification": "履约前通过 Paystack API 在服务器端重新验证交易",
   "faqs.1.q": "哪些国家可以通过 PaymentHood 使用 Paystack？",
   "faqs.1.a": "Paystack 为在尼日利亚、加纳、南非、肯尼亚和科特迪瓦注册的企业提供服务。通过 PaymentHood，您可以在前四个国家使用它：PaymentHood 不以西非法郎（XOF）收款，而这是科特迪瓦账户的币种。您需在注册所在国自行开设 Paystack 账户，然后将其连接到 PaymentHood。PaymentHood 不转售，也不介入资金流转。",

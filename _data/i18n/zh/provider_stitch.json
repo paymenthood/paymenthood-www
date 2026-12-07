@@ -7,7 +7,7 @@
   "methods.1.label": "银行 API",
   "methods.1.detail": "银行直付：客户在 Stitch 页面上选择自己的银行，并从自己的账户授权付款",
   "integration.auth": "OAuth 客户端 ID 和客户端密钥（用于换取访问令牌），以及收款银行账户（账户名、银行和账号），均保存在 PaymentHood 服务器端",
-  "integration.webhook": "无需配置。系统不会向 Stitch 提供通知地址，因此 PaymentHood 不会接收通知；而是在买家返回时以及通过定时检查，直接从 Stitch 的 API 查询每笔支付的状态。",
+  "integration.webhook": "无。系统不会向 Stitch 提供通知地址，因此 PaymentHood 不会接收通知；而是在买家返回时以及通过定时检查，直接从 Stitch 的 API 查询每笔支付的状态。",
   "integration.verification": "履约前通过 Stitch 在服务器端重新核查付款状态",
   "faqs.1.q": "Stitch 能做到哪些普通银行卡支付网关做不到的事？",
   "faqs.1.a": "Stitch 直接连接南非银行的 API。通过 PaymentHood，客户以银行直付方式付款：在 Stitch 的页面上选择自己的银行，并从自己的账户授权付款，而无需输入银行卡信息。Stitch 的其他支付方式，如银行卡、Capitec Pay 和 Absa Pay，不属于 PaymentHood 的 Stitch 连接。",

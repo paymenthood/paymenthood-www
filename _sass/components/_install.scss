@@ -14,8 +14,11 @@
     .lead { color: #1a1a1a; }
     // White pills need an edge to read as pills on this white hero.
     .badge.bg-white { border: 1px solid var(--gray-200); }
+    // The white tile under a logo, in both themes (logos are drawn for white). Never wider than its column: with its
+    // padding round a 280px logo it ran 6px past a 360px phone's edge.
     .logo-wrap {
         display: inline-block;
+        max-width: 100%;
         background: #fff;
         border: 1px solid var(--gray-200);
         border-radius: 18px;
@@ -23,7 +26,7 @@
         box-shadow: 0 10px 30px rgba(25, 64, 176, .08);
     }
 }
-.install-hero-logo { max-width: 280px; }
+.install-hero-logo { max-width: min(280px, 100%); }
 
 // Bare screenshot variant — no card chrome, narrow and centered.
 // Modifies the master .screenshot-container from style.css.
