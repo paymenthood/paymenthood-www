@@ -62,7 +62,7 @@ i18n: about
         {%- assign ab_t = t[ab_t] %}
         <div class="col-md-6 col-lg-3 animated" data-animate="fadeInUp" data-delay=".{{ forloop.index | plus: 1 }}">
           <div class="card card-s3 card-lift p-4 h-100">
-            <span class="about-feature-icon mb-3">{% include feature-icon.html key=ab_icon %}</span>
+            <span class="about-feature-icon text-white mb-3">{% include feature-icon.html key=ab_icon %}</span>
             <h3 class="txt-blue-600 h5">{{ t[ab_h] }}</h3>
             <p class="txt-blue-400 small mb-0">{% include copy.html s=ab_t %}</p>
           </div>
@@ -97,7 +97,7 @@ i18n: about
         {%- assign ab_href = ab_hrefs[forloop.index0] %}
         <div class="col-md-6 col-lg-3 animated" data-animate="fadeInUp" data-delay=".{{ forloop.index | plus: 1 }}">
           <div class="card card-s3 card-lift p-4 h-100 d-flex flex-column">
-            <span class="about-feature-icon mb-3">{% include feature-icon.html key=ab_icon %}</span>
+            <span class="about-feature-icon text-white mb-3">{% include feature-icon.html key=ab_icon %}</span>
             <h3 class="txt-blue-600 h5">{{ t[ab_h] }}</h3>
             <p class="txt-blue-400 small mb-3">{{ t[ab_t] }}</p>
             <a href="{{ ab_href }}" class="link-arrow mt-auto"{% if forloop.last %} target="_blank" rel="noopener"{% endif %}>{{ t[ab_l] }} <em class="ti ti-arrow-right" aria-hidden="true"></em></a>

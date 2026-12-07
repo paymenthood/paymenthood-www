@@ -4,19 +4,6 @@
 // Page stylesheet for /about/ only. Cards, colours and both themes come from the site's
 // .card-s3 and txt-* classes; this file only lays out what is particular to the page.
 
-// ── Feature icon ──────────────────────────────────────────────────────────────
-.about-feature-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background: var(--blue-200);
-  color: #fff;
-  font-size: 1.4rem;
-}
-
 // ── Numbers beside the story ──────────────────────────────────────────────────
 .about-stats {
   display: grid;

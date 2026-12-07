@@ -115,12 +115,10 @@
   padding-top: 10px;
 }
 
-// The footer's column headings, on its brand blue in both themes: the brand's brighter green (the -rgb twin)
-// lightened a quarter toward white measures 4.88:1 there, where --green-300 measured 2.74:1. A browser without
-// color-mix keeps the twin itself, 4.13:1.
+// The footer's column headings are white on its brand blue in both themes, set apart from the links by weight
+// (owner, 2026-12-06: the light green headings didn't look good; a darker green is unreadable on the blue).
 .tc-light .wgs-title {
-  color: rgb(var(--green-300-rgb));
-  color: color-mix(in srgb, rgb(var(--green-300-rgb)) 75%, #fff);
+  color: #fff;
 }
 
 .wgs-logo {
