@@ -10,10 +10,10 @@
   "integration.auth": "معرّف التاجر ومعرّف حساب التاجر والمفتاح العام والمفتاح الخاص، محفوظة من جهة الخادم في PaymentHood",
   "integration.webhook": "لا يوجد. لا تستقبل PaymentHood أي Webhook من Braintree، لذا لا يمكن لأي رسالة واردة أن تجعل الدفعة مدفوعة؛ بل تُقرأ حالة كل معاملة من واجهة Braintree API",
   "integration.verification": "إعادة تحقق من جهة الخادم من حالة المعاملة عبر واجهة Braintree API قبل تنفيذ الطلب",
-  "faqs.1.q": "بماذا يختلف Braintree عن استخدام PayPal مباشرة؟",
-  "faqs.1.a": "Braintree منصة PayPal لقبول البطاقات وPayPal عبر تكامل واحد. وعبر PaymentHood، يقبل Braintree البطاقات فقط، وPayPal مزوّد دفع مستقل بذاته.",
+  "faqs.1.q": "بماذا تختلف Braintree عن استخدام PayPal مباشرة؟",
+  "faqs.1.a": "Braintree منصة PayPal لقبول البطاقات وPayPal عبر تكامل واحد. وعبر PaymentHood، تقبل Braintree البطاقات فقط، وPayPal مزوّد دفع مستقل بذاته.",
   "faqs.2.q": "هل يقبل حساب Braintree عدة عملات تلقائيًا؟",
   "faqs.2.a": "لا. يعرض حساب Braintree الأسعار ويُسوّي بعملته الأساسية، وكل عملة إضافية حساب تاجر مستقل يجب أن توافق عليه Braintree. وتقبل كل بوابة في PaymentHood عملة واحدة وتحدد معرّف حساب تاجر واحدًا (merchant account ID)، لذا فكل عملة إضافية بوابة مستقلة، بمعرّف حساب التاجر الذي منحته Braintree لتلك العملة.",
   "faqs.3.q": "Braintree أم Stripe؟",
-  "faqs.3.a": "عبر PaymentHood يقبل كلاهما البطاقات، ويدعم Stripe أيضًا الدفع عبر Apple Pay وGoogle Pay؛ ولا يقبل أي منهما PayPal أو Venmo أو طرق الدفع المحلية الخاصة بـ Stripe. يُعدّ PayPal مزوّد دفع مستقلًا بذاته في PaymentHood، وكذلك Alipay عبر Stripe، ومع PaymentHood لن تكون مقيدًا بهذا القرار أبدًا."
+  "faqs.3.a": "عبر PaymentHood تقبل كلتاهما البطاقات، وتدعم Stripe أيضًا الدفع عبر Apple Pay وGoogle Pay؛ ولا تقبل أي منهما PayPal أو Venmo أو طرق الدفع المحلية الخاصة بـ Stripe. تُعدّ PayPal مزوّد دفع مستقلًا بذاته في PaymentHood، وكذلك Alipay عبر Stripe، ومع PaymentHood لن تكون مقيدًا بهذا القرار أبدًا."
 }
