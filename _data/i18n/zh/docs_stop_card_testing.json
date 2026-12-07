@@ -18,7 +18,7 @@
   "set3_title": "持续关注",
   "set3_text": "控制台 <strong>Dashboard</strong> 上的 <strong>Fraud activities (last 30 days)</strong> 图表会显示攻击是否已经停止。",
   "guests": "在 WooCommerce、VirtueMart、Phoca Cart 或 J2Commerce 中，访客的每笔订单都会对应一个新客户，因此封禁或按单个客户统计支付的规则，都无法作用于访客的下一笔订单。在这种情况下，防火墙和商店中的检查最为重要。",
-  "rules_note": "用于防范盗卡测试的规则会统计单个客户在一天内交易被拒的次数：在 <strong>Fraud policies</strong> 中打开相应策略，点击 <strong>Fraud rules</strong> 下方的 <strong>Add rule</strong>，将 <strong>Rule type</strong> 设为 Declined payments，<strong>Limit</strong> 设为 3，周期设为 1 day。新建应用默认的唯一规则，是在某个客户一天内已用 1,000 张不同的银行卡付款后才拒绝其支付，盗卡测试者根本达不到这个数量。",
+  "rules_note": "用于防范盗卡测试的规则会统计单个客户在一天内交易被拒的次数：在 <strong>Fraud policies</strong> 中打开相应策略，点击 <strong>Fraud rules</strong> 下方的 <strong>Add rule</strong>，将 <strong>Rule type</strong> 设为 Declined payments，<strong>Limit</strong> 设为 3，周期设为 1 day。新建应用默认的唯一规则，是在某个客户一天内使用了 1,000 张不同的银行卡后才拒绝其支付，盗卡测试者根本达不到这个数量。",
   "store_title": "商店中需要做的更改",
   "store_1": "在结账和注册表单上加入人机验证，例如 Cloudflare Turnstile 或 reCAPTCHA。",
   "store_2": "在支付完成之前不要交付任何东西：以银行卡验证为门槛的免费试用会招来盗卡测试者。",

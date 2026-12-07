@@ -90,13 +90,14 @@ Content-Type: application/json
             <table class="table">
               <thead><tr><th scope="col">Status</th><th scope="col">When</th></tr></thead>
               <tbody>
-                <tr><td><code>400</code></td><td>A request PaymentHood refuses: a body or a parameter that is not valid, a field the API does not know included (<code>invalidRequest</code>), an app whose project is unpaid or closed (<code>appInactive</code>), a currency no gateway of the app takes (<code>invalidPaymentProfile</code>).</td></tr>
+                <tr><td><code>400</code></td><td>A request PaymentHood refuses: a body or a parameter that is not valid, a field the API does not know included (<code>invalidRequest</code>), an app whose project is unpaid or closed (<code>appInactive</code>), a currency no gateway of the app takes (<code>invalidPaymentProfile</code>), a refund where the payment's provider takes none (<code>providerCapability</code>).</td></tr>
                 <tr><td><code>401</code></td><td>No key, or one that is not valid (<code>unauthenticated</code>).</td></tr>
                 <tr><td><code>403</code></td><td>The key may not do this: its shop's scopes leave it out, or it is not a shop's key (<code>forbidden</code>).</td></tr>
-                <tr><td><code>404</code></td><td>What the path names is not there, or is another shop's.</td></tr>
-                <tr><td><code>409</code></td><td>A conflict with what exists: a reference used with other input (<code>referenceConflict</code>), a payment whose status does not take the action, as a captured one canceled.</td></tr>
+                <tr><td><code>404</code></td><td>What the path names is not there, or is another shop's (<code>notFound</code>).</td></tr>
+                <tr><td><code>409</code></td><td>A conflict with what exists: a reference used with other input (<code>referenceConflict</code>), a payment whose status does not take the action, as a captured one canceled (<code>invalidPaymentState</code>), one no more open to pay (<code>paymentNotOpen</code>), a saved method whose gateway takes another currency (<code>currencyMismatch</code>), a record another request made at the same moment (<code>conflict</code>), a cancel its provider refuses as the payment stands there (<code>cancelRefused</code>).</td></tr>
                 <tr><td><code>412</code></td><td>The payment changed since the read whose <code>ETag</code> was sent as <code>If-Match</code> (<code>revisionMismatch</code>).</td></tr>
-                <tr><td><code>500</code></td><td>A fault of PaymentHood's (<code>internalError</code>), with no detail of its cause: send its <code>traceId</code> to support.</td></tr>
+                <tr><td><code>413</code></td><td>A body larger than the API takes (<code>requestTooLarge</code>).</td></tr>
+                <tr><td><code>500</code></td><td>A fault of PaymentHood's (<code>internalError</code>), or a call to a payment provider that failed (<code>providerFault</code>), with no detail of its cause: send its <code>traceId</code> to support.</td></tr>
               </tbody>
             </table>
           </div>

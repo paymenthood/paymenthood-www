@@ -1,0 +1,159 @@
+---
+layout: none
+i18n: providers_stripe_installation
+nav_active: providers
+# The Stripe App's live public install link (Stripe Dashboard, the app's page, Install links, Live mode link). Stripe's
+# review asks for an install page on our site that starts it ("Marketplace install URL"); Stripe returns the merchant to
+# the console API's callback, which tells them to finish in the console.
+stripe_install_url: https://marketplace.stripe.com/oauth/v2/authorize?client_id=ca_VkSgmAXrCPF7CboicOsIF3vhRYaqPP8N&redirect_uri=https://console-api.paymenthood.com/api/stripe-connect/callback
+---
+
+{% include header-secondary.html %}
+{% assign ph_lang = page.lang | default: 'en' %}
+{% assign t_en = site.data.i18n.en[page.i18n] %}
+{% assign t = site.data.i18n[ph_lang][page.i18n] | default: t_en %}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}">
+{% include breadcrumb.html %}
+
+<main id="main-content">
+
+    <!-- Hero Section -->
+    <section class="install-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="mb-3">
+                        <span class="plugin-hero-badge animated" data-animate="fadeInUp" data-delay=".1">
+                            <i class="fab fa-stripe-s me-1" aria-hidden="true"></i> {{ t.hero_section_label }}
+                        </span>
+                    </div>
+                    <h2 class="display-4 fw-bold mb-4 animated" data-animate="fadeInUp" data-delay=".2">
+                        {{ t.hero_section_title }}
+                    </h2>
+                    <p class="lead mb-4 animated" data-animate="fadeInUp" data-delay=".3">
+                        {{ t.hero_section_desc }}
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 align-items-center animated" data-animate="fadeInUp" data-delay=".4">
+                        <a href="{{ page.stripe_install_url }}" class="vh-btn btn-xl btn-green-300 no-change">
+                            <i class="fas fa-plug me-2" aria-hidden="true"></i>
+                            {{ t.hero_section_link }}
+                        </a>
+                        <a href="https://console.paymenthood.com/" class="vh-btn btn-xl btn-green-300 vh-btn-outline no-change">
+                            <i class="fas fa-sign-in-alt me-2" aria-hidden="true"></i>
+                            {{ t.hero_section_link_2 }}
+                        </a>
+                    </div>
+                    <div class="mt-4 d-flex flex-wrap align-items-center gap-3 animated" data-animate="fadeInUp" data-delay=".5">
+                        <span class="badge bg-white text-dark px-3 py-2">{{ t.hero_section_label_2 }}</span>
+                        <span class="badge bg-white text-dark px-3 py-2">{{ t.hero_section_label_3 }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-5 mt-5 mt-lg-0 text-center animated" data-animate="fadeInRight" data-delay=".3">
+                    <img src="{{ '/assets/images/providers/stripe.svg' | relative_url }}" class="img-fluid install-hero-logo" alt="" width="360" height="150">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation steps -->
+    <section class="section bg-blue-30">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="section-head text-center mb-5">
+                        <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">{{ t.installation_steps_title }}</h2>
+                        <p class="txt-blue-400 animated" data-animate="fadeInUp" data-delay=".2">{{ t.installation_steps_desc }}</p>
+                    </div>
+
+                    <!-- Step 1: Install the app on Stripe -->
+                    <div class="step-card animated" data-animate="fadeInUp" data-delay=".2">
+                        <span class="step-number">1</span>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.step_1_heading }}</h3>
+                        <p class="txt-blue-400 mb-3">{{ t.step_1_text }}</p>
+                        <a href="{{ page.stripe_install_url }}" class="vh-btn btn-green-300 no-change">
+                            <i class="fas fa-plug me-2" aria-hidden="true"></i>
+                            {{ t.step_1_link }}
+                        </a>
+                        <div class="info-box mt-3">
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
+                            {{ t.step_1_info }}
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Sign in to the console -->
+                    <div class="step-card animated" data-animate="fadeInUp" data-delay=".3">
+                        <span class="step-number">2</span>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.step_2_heading }}</h3>
+                        <p class="txt-blue-400 mb-3">{{ t.step_2_text }}</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="https://console.paymenthood.com/" class="vh-btn btn-green-300 no-change">
+                                <i class="fas fa-sign-in-alt me-2" aria-hidden="true"></i>
+                                {{ t.step_2_link }}
+                            </a>
+                            <a href="{{ site.signup_url }}" class="vh-btn btn-green-300 vh-btn-outline no-change">
+                                <i class="fas fa-user-plus me-2" aria-hidden="true"></i>
+                                {{ t.step_2_link_2 }}
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Add a Stripe gateway -->
+                    <div class="step-card animated" data-animate="fadeInUp" data-delay=".4">
+                        <span class="step-number">3</span>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.step_3_heading }}</h3>
+                        <p class="txt-blue-400 mb-3">{{ t.step_3_text }}</p>
+                        <div class="screenshot-container">
+                            <img src="{{ '/assets/images/stripe-app/1-connect-with-stripe.png' | relative_url }}" alt="{{ t.step_3_alt }}" loading="lazy" width="2560" height="1720">
+                        </div>
+                        <div class="info-box mt-3">
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
+                            {{ t.step_3_info }}
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Check the connection -->
+                    <div class="step-card animated" data-animate="fadeInUp" data-delay=".5">
+                        <span class="step-number">4</span>
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.step_4_heading }}</h3>
+                        <p class="txt-blue-400 mb-3">{{ t.step_4_text }}</p>
+                        <div class="screenshot-container">
+                            <img src="{{ '/assets/images/stripe-app/2-connected-gateway.png' | relative_url }}" alt="{{ t.step_4_alt }}" loading="lazy" width="2560" height="1720">
+                        </div>
+                        <div class="success-box">
+                            <i class="fas fa-check-circle me-2" aria-hidden="true"></i>
+                            {{ t.step_4_success }}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section bg-blue-200 tc-light">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="mb-4 animated" data-animate="fadeInUp" data-delay=".1">{{ t.cta_section_title }}</h2>
+                    <p class="lead mb-4 animated" data-animate="fadeInUp" data-delay=".2">
+                        {{ t.cta_section_desc }}
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center animated" data-animate="fadeInUp" data-delay=".3">
+                        <a href="{{ page.stripe_install_url }}" class="vh-btn btn-xl btn-green-300 no-change">
+                            <i class="fas fa-plug me-2" aria-hidden="true"></i>
+                            {{ t.cta_section_link }}
+                        </a>
+                        <a href="{{ ph_base }}/providers/stripe/" class="vh-btn btn-xl btn-outline-light no-change">
+                            {{ t.cta_section_link_2 }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+{% include footer.html %}
