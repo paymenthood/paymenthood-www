@@ -2,7 +2,13 @@
 layout: none
 i18n: about
 ---
-
+{%- comment -%}
+  A marketing page, not a legal one (owner, 2026-12-06: "it is a marketing page, not legal page"):
+  why PaymentHood exists, what it stands for, who it is for, and the company behind it with a way
+  to reach it. The contract's facts (who you contract with, governing law, data roles, liability)
+  live in the Terms of Use and the Privacy Policy, never here again. Each number is read from the
+  data it counts, so it stays true: the provider claim, the plugins, the AI builder prompts.
+{%- endcomment -%}
 {% include header-secondary.html %}
 {% assign ph_lang = page.lang | default: 'en' %}
 {% assign t = site.data.i18n[ph_lang][page.i18n] %}
@@ -11,91 +17,110 @@ i18n: about
 
 <main id="main-content" class="overflow-hidden">
 
-  <!-- Why PaymentHood, and what it stands for -->
+  <!-- Why we built it, beside the numbers -->
   <section class="section">
     <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-9">
-          <div class="section-head text-center">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-7">
+          <div class="section-head pdb-0 mb-0">
             <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.story_eyebrow }}</span>
             <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.story_title }}</h2>
-            {% capture ph_story %}{{ t.story_desc | replace: '[provider_floor]', site.provider_floor }}{% endcapture %}
-            <p class="animated" data-animate="fadeInUp" data-delay=".3">{% include copy.html s=ph_story %}</p>
+            <p class="lead animated" data-animate="fadeInUp" data-delay=".3">{{ t.story_desc }}</p>
+            <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.story_desc_2 }}</p>
           </div>
         </div>
-      </div>
-
-      <div class="row g-4 justify-content-center">
-        <div class="col-md-4 animated" data-animate="fadeInUp" data-delay=".2">
-          <div class="card card-s3 card-lift p-4 h-100">
-            <span class="about-feature-icon mb-3"><em class="ti ti-key" aria-hidden="true"></em></span>
-            <h3 class="txt-blue-600 h5">{{ t.principle_heading }}</h3>
-            <p class="txt-blue-400 small mb-0">{{ t.principle_text }}</p>
-          </div>
-        </div>
-        <div class="col-md-4 animated" data-animate="fadeInUp" data-delay=".3">
-          <div class="card card-s3 card-lift p-4 h-100">
-            <span class="about-feature-icon mb-3"><em class="ti ti-lock" aria-hidden="true"></em></span>
-            <h3 class="txt-blue-600 h5">{{ t.principle_heading_2 }}</h3>
-            <p class="txt-blue-400 small mb-0">{% include copy.html s=t.principle_text_2 %}</p>
-          </div>
-        </div>
-        <div class="col-md-4 animated" data-animate="fadeInUp" data-delay=".4">
-          <div class="card card-s3 card-lift p-4 h-100">
-            <span class="about-feature-icon mb-3"><em class="ti ti-layout-grid2" aria-hidden="true"></em></span>
-            <h3 class="txt-blue-600 h5">{{ t.principle_heading_3 }}</h3>
-            <p class="txt-blue-400 small mb-0">{% include copy.html s=t.principle_text_3 %}</p>
-          </div>
+        <div class="col-lg-5">
+          <ul class="about-stats list-unstyled mb-0 animated" data-animate="fadeInUp" data-delay=".4">
+            <li class="about-stat card card-s3"><span class="about-stat-number txt-blue-200">{{ site.provider_floor }}</span><span class="about-stat-label">{{ t.stat_label }}</span></li>
+            <li class="about-stat card card-s3"><span class="about-stat-number txt-blue-200">{{ site.data.integrations | size }}</span><span class="about-stat-label">{{ t.stat_label_2 }}</span></li>
+            <li class="about-stat card card-s3"><span class="about-stat-number txt-blue-200">{{ site.data.ai_builder_prompts.builders | size }}</span><span class="about-stat-label">{{ t.stat_label_3 }}</span></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- The company behind it: your agreement at a glance -->
+  <!-- What we stand for -->
+  <section class="section bg-blue-30">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="section-head text-center">
+            <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.principles_eyebrow }}</span>
+            <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.principles_title }}</h2>
+            <p class="animated" data-animate="fadeInUp" data-delay=".3">{% include copy.html s=t.principles_desc %}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        {%- assign ab_icons = 'bank,wallet,lock,refresh' | split: ',' %}
+        {%- for ab_icon in ab_icons %}
+        {%- if forloop.first %}{% assign ab_n = '' %}{% else %}{% assign ab_n = '_' | append: forloop.index %}{% endif %}
+        {%- assign ab_h = 'principles_heading' | append: ab_n %}
+        {%- assign ab_t = 'principles_text' | append: ab_n %}
+        {%- assign ab_t = t[ab_t] %}
+        <div class="col-md-6 col-lg-3 animated" data-animate="fadeInUp" data-delay=".{{ forloop.index | plus: 1 }}">
+          <div class="card card-s3 card-lift p-4 h-100">
+            <span class="about-feature-icon mb-3">{% include about-icon.html key=ab_icon %}</span>
+            <h3 class="txt-blue-600 h5">{{ t[ab_h] }}</h3>
+            <p class="txt-blue-400 small mb-0">{% include copy.html s=ab_t %}</p>
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section class="section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="section-head text-center">
+            <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.audience_eyebrow }}</span>
+            <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.audience_title }}</h2>
+            <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.audience_desc }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        {%- assign ab_icons = 'server,cart,sparkles,code' | split: ',' %}
+        {%- capture ab_hrefs %}{{ ph_base }}/integrations/hosting/,{{ ph_base }}/integrations/,{{ ph_base }}/integrations/ai-builders/,/developer/{% endcapture %}
+        {%- assign ab_hrefs = ab_hrefs | split: ',' %}
+        {%- for ab_icon in ab_icons %}
+        {%- if forloop.first %}{% assign ab_n = '' %}{% else %}{% assign ab_n = '_' | append: forloop.index %}{% endif %}
+        {%- assign ab_h = 'audience_heading' | append: ab_n %}
+        {%- assign ab_t = 'audience_text' | append: ab_n %}
+        {%- assign ab_l = 'audience_link' | append: ab_n %}
+        {%- assign ab_href = ab_hrefs[forloop.index0] %}
+        <div class="col-md-6 col-lg-3 animated" data-animate="fadeInUp" data-delay=".{{ forloop.index | plus: 1 }}">
+          <div class="card card-s3 card-lift p-4 h-100 d-flex flex-column">
+            <span class="about-feature-icon mb-3">{% include about-icon.html key=ab_icon %}</span>
+            <h3 class="txt-blue-600 h5">{{ t[ab_h] }}</h3>
+            <p class="txt-blue-400 small mb-3">{{ t[ab_t] }}</p>
+            <a href="{{ ab_href }}" class="link-arrow mt-auto"{% if forloop.last %} target="_blank" rel="noopener"{% endif %}>{{ t[ab_l] }} <em class="ti ti-arrow-right" aria-hidden="true"></em></a>
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we are, and how to reach us -->
   <section class="section bg-blue-30">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-10">
-          <div class="section-head wide-sm text-center">
-            <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.agreement_glance_eyebrow }}</span>
-            <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.agreement_glance_title }}</h2>
-            <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.agreement_glance_desc }}</p>
+          <div class="about-company card card-s3 animated" data-animate="fadeInUp" data-delay=".1">
+            <div class="section-head pdb-0 mb-0">
+              <span>{{ t.company_eyebrow }}</span>
+              <h2 class="txt-blue-600">{{ t.company_title }}</h2>
+              <p class="mb-0">{{ t.company_desc }}</p>
+            </div>
+            <a href="{{ ph_base }}/contact-us/" class="btn btn-outline-primary btn-lg px-4 rounded-pill fw-semibold flex-shrink-0">{{ t.company_link }}</a>
           </div>
-
-          <dl class="fact-table animated" data-animate="fadeInUp" data-delay=".4">
-            <div class="fact-row">
-              <dt class="fact-label">{{ t.agreement_glance_label }}</dt>
-              <dd class="fact-value">{% include copy.html s=t.agreement_glance_value %}</dd>
-            </div>
-            <div class="fact-row">
-              <dt class="fact-label">{{ t.agreement_glance_label_2 }}</dt>
-              <dd class="fact-value">{{ t.agreement_glance_value_2 }}</dd>
-            </div>
-            <div class="fact-row">
-              <dt class="fact-label">{{ t.agreement_glance_label_3 }}</dt>
-              <dd class="fact-value">{{ t.agreement_glance_value_3 }}</dd>
-            </div>
-            <div class="fact-row">
-              <dt class="fact-label">{{ t.agreement_glance_label_4 }}</dt>
-              <dd class="fact-value">{% include copy.html s=t.agreement_glance_value_4 %}</dd>
-            </div>
-            <div class="fact-row">
-              <dt class="fact-label">{{ t.agreement_glance_label_5 }}</dt>
-              <dd class="fact-value">{% include copy.html s=t.agreement_glance_value_5 %}</dd>
-            </div>
-            <div class="fact-row">
-              <dt class="fact-label">{{ t.agreement_glance_label_6 }}</dt>
-              <dd class="fact-value">{% include copy.html s=t.agreement_glance_value_6 %}</dd>
-            </div>
-            <div class="fact-row">
-              <dt class="fact-label">{{ t.agreement_glance_label_7 }}</dt>
-              <dd class="fact-value">{% include copy.html s=t.agreement_glance_value_7 %}</dd>
-            </div>
-            <div class="fact-row">
-              <dt class="fact-label">{{ t.agreement_glance_label_8 }}</dt>
-              <dd class="fact-value">{% include copy.html s=t.agreement_glance_value_8 %}</dd>
-            </div>
-          </dl>
         </div>
       </div>
     </div>
@@ -108,8 +133,8 @@ i18n: about
         <h2 class="h3 fw-bold mb-2">{{ t.cta_title }}</h2>
         <p class="mb-4">{{ t.cta_desc }}</p>
         <div class="d-flex flex-wrap gap-3 justify-content-center">
-          <a href="{{ ph_base }}/contact-us/" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ t.cta_link }}</a>
-          <a href="/legal/terms-of-use/" class="btn btn-outline-light btn-lg px-4 rounded-pill">{{ t.cta_link_2 }}</a>
+          <a href="{{ site.signup_url }}" class="btn btn-green-300 btn-lg px-4 rounded-pill">{{ t.cta_link }}</a>
+          <a href="{{ ph_base }}/providers/" class="btn btn-outline-light btn-lg px-4 rounded-pill">{{ t.cta_link_2 }}</a>
         </div>
       </div>
     </div>

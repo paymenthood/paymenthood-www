@@ -1,9 +1,8 @@
 ---
 ---
 
-// Page stylesheet for /about/ only. The legal/commercial reference rows use the
-// shared .fact-table component from _sass/components/_shared.scss, so the only
-// page-unique piece here is the card icon.
+// Page stylesheet for /about/ only. Cards, colours and both themes come from the site's
+// .card-s3 and txt-* classes; this file only lays out what is particular to the page.
 
 // ── Feature icon ──────────────────────────────────────────────────────────────
 .about-feature-icon {
@@ -16,4 +15,43 @@
   background: var(--blue-200);
   color: #fff;
   font-size: 1.4rem;
+}
+
+// ── Numbers beside the story ──────────────────────────────────────────────────
+.about-stats {
+  display: grid;
+  gap: 16px;
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+}
+
+.about-stat-number {
+  flex: 0 0 4.5rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.about-stat-label {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+// ── The company, beside its contact button ────────────────────────────────────
+.about-company {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding: 40px;
+
+  .section-head { flex: 1 1 24rem; }
 }
