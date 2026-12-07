@@ -76,7 +76,7 @@ module PhLegacyRedirects
     "/terms.html" => "/legal/terms-of-use/",  # legal/terms-of-use/index.html
     "/terms/" => "/legal/terms-of-use/",  # legal/terms-of-use/index.html
     "/thank-you.html" => "/thank-you/",  # thank-you.html
-    "/trust-center/shared-responsibility.html" => "/trust-center/shared-responsibility/",  # trust-center/shared-responsibility.html
+    "/trust-center/shared-responsibility.html" => "/trust-center/",  # trust-center/index.html
     "/virtuemart/" => "/integrations/virtuemart/",  # integrations/virtuemart/index.html
     "/virtuemart/installation/" => "/integrations/virtuemart/installation/",  # integrations/virtuemart/installation/index.html
     "/whmcs-plugin.html" => "/integrations/whmcs/",  # integrations/whmcs/index.html
@@ -116,9 +116,17 @@ module PhLegacyRedirects
       end
 
       # The Sub-processors page, removed on 2026-12-01 (the Terms of Use name the kinds of providers and an
-      # account's owner may ask which they are, as VpnHood.www's): every language lands on its Trust Center.
+      # account's owner may ask which they are, as VpnHood.www's): every language lands on its Security page.
       emit(site, taken, "/sub-processors/", "/trust-center/", "en")
       languages.each { |lang| emit(site, taken, "/#{lang}/sub-processors/", "/#{lang}/trust-center/", lang) }
+
+      # The shared-responsibility page, removed on 2026-12-06 with the Security page's rewrite as a marketing page (its
+      # public list of what PaymentHood lacks went with it; a vendor's review is answered privately): every language
+      # lands on its Security page.
+      emit(site, taken, "/trust-center/shared-responsibility/", "/trust-center/", "en")
+      languages.each do |lang|
+        emit(site, taken, "/#{lang}/trust-center/shared-responsibility/", "/#{lang}/trust-center/", lang)
+      end
 
       # The payment failover page, removed on 2026-12-01 with every claim of automatic failover, which PaymentHood
       # does not do: every language lands on its payment infrastructure guide, which still explains failover as a job.

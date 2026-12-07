@@ -76,7 +76,7 @@ data file has been human-verified and `noindex` removed._
 
 ## Trust & compliance
 
-- [Trust center]({{ site.url }}/trust-center/): Security posture, where card data goes, and the shared responsibility model.
+- [Security]({{ site.url }}/trust-center/): Where card data goes (to the merchant's payment provider, never to PaymentHood), how merchant accounts and provider keys are protected, the fraud tools, and how to ask for a vendor security review.
 - [Responsible disclosure]({{ site.url }}/disclosure/): How to report a security issue.
 - [Terms of use]({{ site.url }}/legal/terms-of-use/) · [Privacy policy]({{ site.url }}/legal/privacy-policy/)
 

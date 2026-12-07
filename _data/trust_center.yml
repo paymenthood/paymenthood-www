@@ -1,24 +1,15 @@
-# FAQ entries for /trust-center/.
-# Rendered by _includes/faq.html, which emits both the accordion and the
-# FAQPage JSON-LD from this one source.
+# SCOPE (.docs/seo-page-ownership.md): /trust-center/, the Security page, owns "is PaymentHood safe to use": how a
+# card payment flows, so card details never reach PaymentHood; how a merchant's account and provider keys are
+# protected; the fraud tools in short; how to reach us for a vendor review or a vulnerability. It links once to each
+# page that owns a neighbouring topic and does not restate it: PCI for a store (/docs/pci-compliance/), setting up
+# the fraud rules (/docs/stop-card-testing/), checking a webhook's signature (/developer/webhooks/signing/), the
+# disclosure policy (/disclosure/).
 #
-# Every answer here must stay consistent with the fact table and the
-# tokenization diagram on the same page. Do not add a claim here that is not
-# already stated and true elsewhere on the page.
-
-# faqs: copy in _data/i18n/en/trust_center.json (faqs.N.a, faqs.N.q)
-
-# Compliance badges rendered in the #compliance section of /trust-center/.
+# It claims no certification, audit or attestation, and lists nothing PaymentHood lacks: a vendor's questionnaire is
+# answered privately, under NDA where it needs to be (owner, 2026-12-03, when the CSA STAR listing was withdrawn).
+# Its certifications list went with its compliance section on 2026-12-06: a badge comes back only for something
+# actually granted and publicly verifiable, and only on the owner's word.
 #
-# A badge here is a public compliance claim that a merchant's security review may
-# rely on, so list ONLY certifications, attestations or registry listings that
-# PaymentHood has actually been granted. Add an entry when it is awarded and
-# publicly verifiable — never when it is planned, in progress, or applied for.
-# `url` should point at the issuing body's own listing so a reviewer can confirm
-# it independently; omit it only if the issuer publishes no public record.
-#
-# The CSA STAR Level 1 self-assessment, listed 2026-08-08, was withdrawn on 2026-12-03 (owner): an honest one would
-# publish internal detail, and a company PaymentHood's size answers a security questionnaire privately instead (the
-# compliance text's offer). Don't bring it back without asking.
-# description, url_label: copy in _data/i18n/en/trust_center.json (certifications.N.<field>)
-certifications: []
+# FAQ entries, rendered by _includes/faq.html, which emits both the accordion and the FAQPage JSON-LD. Each answers
+# a question the page's sections leave, never one they answer.
+# faqs: copy in _data/i18n/en/trust_center.json (faqs.N.q, faqs.N.a)
