@@ -1,6 +1,6 @@
 {
-  "meta_title": "Adyen 支付网关集成",
-  "meta_description": "通过一次 PaymentHood 集成接受 Adyen 付款，适用地区：欧洲 / 全球。免费插件，不收取 PaymentHood 交易手续费。",
+  "meta_title": "Adyen 支付网关集成（应要求开通）",
+  "meta_description": "PaymentHood 可应要求接入 Adyen，适用地区：欧洲 / 全球。免费插件，不收取 PaymentHood 交易手续费。",
   "region": "欧洲 / 全球",
   "summary": "Adyen 是一个企业级支付平台，在一份合同中整合了支付网关、风控和收单，因此商户只需对接一个交易对手，而无需将支付网关与单独的收单机构拼接在一起。它为大规模、多市场的交易量而设计，定价也与此相应。",
   "coverage": "覆盖全球，并在欧洲、北美、亚太和拉丁美洲的主要市场持有本地收单牌照。Adyen 设有最低账单金额，具体取决于行业或业务模式，因此更适合已有规模的商户，而非新开的商店。",
@@ -17,9 +17,9 @@
   "integration.webhook": "每条支付通知都必须携带您在 Adyen Webhook 上设置的 Basic 认证用户名和密码，以及可用该 Webhook 的 HMAC 密钥验证的 HMAC 签名；未通过的通知会被拒绝，通过的通知则被视为 Adyen 对付款状态的确认",
   "integration.verification": "购物者返回时，PaymentHood 会在履约前从 Adyen 的 Checkout API 读取会话结果；通过 Webhook 校验的支付通知会自行设定该付款的状态",
   "faqs.1.q": "Adyen 适合小型商店吗？",
-  "faqs.1.a": "通常不适合。Adyen 的定价和入驻面向规模化业务，并设有取决于行业或业务模式的最低账单金额。如果您刚刚起步，没有交易量门槛的支付服务商是更好的首选；而借助 PaymentHood，日后迁移到 Adyen 只需在控制台中更改设置，无需重新集成。",
+  "faqs.1.a": "通常不适合。Adyen 的定价和入驻面向规模化业务，并设有取决于行业或业务模式的最低账单金额。如果您刚刚起步，没有交易量门槛的支付服务商是更好的首选。",
   "faqs.2.q": "Adyen 的本地收单实际能为我带来什么？",
   "faqs.2.a": "当 Adyen 在本地收单而非跨境路由时，对发卡行而言这笔交易就是境内交易。这通常意味着在该市场有更高的授权通过率和更低的卡组织费用，这也是大型多市场商户选择它的主要原因。",
-  "faqs.3.q": "我可以在部分市场使用 Adyen，在其他市场使用另一家支付服务商吗？",
-  "faqs.3.a": "可以，按币种划分。PaymentHood 中的每个网关只对应一种币种，因此 Adyen 可以处理您为其添加的币种，另一家支付服务商处理其余币种，这些都在 PaymentHood 控制台中设置，而非在您的结账流程中。"
+  "faqs.3.q": "如何通过 PaymentHood 使用 Adyen？",
+  "faqs.3.a": "请提出申请：PaymentHood 可应要求接入 Adyen。在我们的联系表单中<a href=\"/contact-us/?provider=adyen\">申请接入 Adyen</a>（表单会为您自动填入 Adyen），并告诉我们您的商店所使用的平台。"
 }

@@ -1,6 +1,6 @@
 {
-  "meta_title": "Adyen Payment Gateway Integration",
-  "meta_description": "Accept Adyen payments through one PaymentHood integration — Europe / Global. Free plugins, no PaymentHood transaction fee.",
+  "meta_title": "Adyen Payment Gateway Integration on Request",
+  "meta_description": "PaymentHood connects Adyen on request — Europe / Global. Free plugins, no PaymentHood transaction fee.",
   "region": "Europe / Global",
   "summary": "Adyen is an enterprise payment platform that combines gateway, risk and acquiring in one contract, so a merchant deals with a single counterparty instead of stitching together a gateway and a separate acquirer. It is built for large, multi-market volume and prices accordingly.",
   "coverage": "Global, with local acquiring licences in key markets across Europe, North America, Asia-Pacific and Latin America. Adyen sets a minimum invoice that depends on industry or business model, so it suits established merchants rather than new stores.",
@@ -17,9 +17,9 @@
   "integration.webhook": "Each notification must carry the Basic authentication user name and password set on your Adyen webhook and an HMAC signature that verifies with that webhook's HMAC key; one that fails is refused, and one that passes is taken as Adyen's word on the payment's state",
   "integration.verification": "When the shopper returns, PaymentHood reads the session's result from Adyen's Checkout API before fulfilment; a notification that passes the webhook checks sets the payment's state on its own",
   "faqs.1.q": "Is Adyen a good fit for a small store?",
-  "faqs.1.a": "Usually not. Adyen prices and onboards for scale, and sets a minimum invoice that depends on industry or business model. If you are starting out, a provider with no volume floor is a better first choice — and PaymentHood makes moving to Adyen later a change in the console rather than a re-integration.",
+  "faqs.1.a": "Usually not. Adyen prices and onboards for scale, and sets a minimum invoice that depends on industry or business model. If you are starting out, a provider with no volume floor is a better first choice.",
   "faqs.2.q": "What does Adyen's local acquiring actually buy me?",
   "faqs.2.a": "When Adyen acquires locally rather than routing cross-border, the transaction looks domestic to the issuing bank. That typically means a higher authorisation rate and lower scheme fees in that market — the main reason large multi-market merchants choose it.",
-  "faqs.3.q": "Can I use Adyen for some markets and another provider elsewhere?",
-  "faqs.3.a": "Yes, by currency. Each gateway in PaymentHood takes one currency, so Adyen can take the currencies you add it for while another provider takes the rest, and that is set in the PaymentHood console rather than in your checkout."
+  "faqs.3.q": "How do I get Adyen through PaymentHood?",
+  "faqs.3.a": "Ask for it: PaymentHood connects Adyen on request. <a href=\"/contact-us/?provider=adyen\">Request Adyen</a> on our contact form, which names Adyen for you, and tell us the platform your store runs on."
 }

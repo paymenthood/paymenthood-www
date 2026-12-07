@@ -1,6 +1,6 @@
 {
-  "meta_title": "Integración de la pasarela de pago Adyen",
-  "meta_description": "Acepta pagos con Adyen mediante una sola integración de PaymentHood (Europa / global). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
+  "meta_title": "Integración de la pasarela de pago Adyen bajo solicitud",
+  "meta_description": "PaymentHood conecta Adyen bajo solicitud (Europa / global). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
   "region": "Europa / global",
   "summary": "Adyen es una plataforma de pagos empresarial que combina pasarela, gestión del riesgo y adquirencia en un solo contrato, de modo que el comercio trata con una única contraparte en lugar de combinar una pasarela y un adquirente por separado. Está pensada para grandes volúmenes en varios mercados, y sus precios lo reflejan.",
   "coverage": "Global, con licencias de adquirencia local en mercados clave de Europa, Norteamérica, Asia-Pacífico y Latinoamérica. Adyen fija una factura mínima que depende del sector o del modelo de negocio, por lo que encaja con comercios consolidados más que con tiendas nuevas.",
@@ -17,9 +17,9 @@
   "integration.webhook": "Cada notificación debe llevar el usuario y la contraseña de autenticación Basic configurados en tu webhook de Adyen y una firma HMAC que se verifique con la clave HMAC de ese webhook; la que no lo cumple se rechaza, y la que lo cumple se toma como la palabra de Adyen sobre el estado del pago",
   "integration.verification": "Cuando el comprador vuelve, PaymentHood lee el resultado de la sesión en la Checkout API de Adyen antes de entregar el pedido; una notificación que supera las comprobaciones del webhook fija por sí sola el estado del pago",
   "faqs.1.q": "¿Encaja Adyen con una tienda pequeña?",
-  "faqs.1.a": "Normalmente no. Adyen fija sus precios y su proceso de alta pensando en la escala, y establece una factura mínima que depende del sector o del modelo de negocio. Si estás empezando, un proveedor sin volumen mínimo es mejor primera opción, y con PaymentHood pasar a Adyen más adelante es un cambio en la consola, no una nueva integración.",
+  "faqs.1.a": "Normalmente no. Adyen fija sus precios y su proceso de alta pensando en la escala, y establece una factura mínima que depende del sector o del modelo de negocio. Si estás empezando, un proveedor sin volumen mínimo es mejor primera opción.",
   "faqs.2.q": "¿Qué me aporta realmente la adquirencia local de Adyen?",
   "faqs.2.a": "Cuando Adyen hace la adquirencia localmente en lugar de enrutar el pago de forma transfronteriza, el banco emisor ve la transacción como nacional. Eso suele traducirse en una tasa de autorización más alta y en comisiones de red más bajas en ese mercado, y es el principal motivo por el que lo eligen los grandes comercios presentes en varios mercados.",
-  "faqs.3.q": "¿Puedo usar Adyen en algunos mercados y otro proveedor en los demás?",
-  "faqs.3.a": "Sí, por moneda. Cada pasarela en PaymentHood acepta una moneda, así que Adyen puede aceptar las monedas para las que lo añadas mientras otro proveedor acepta el resto, y eso se configura en la consola de PaymentHood, no en tu página de pago."
+  "faqs.3.q": "¿Cómo consigo Adyen a través de PaymentHood?",
+  "faqs.3.a": "Solicítalo: PaymentHood conecta Adyen bajo solicitud. <a href=\"/contact-us/?provider=adyen\">Solicita Adyen</a> en nuestro formulario de contacto, que ya indica Adyen por ti, y dinos en qué plataforma funciona tu tienda."
 }

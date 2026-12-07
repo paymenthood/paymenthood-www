@@ -21,7 +21,7 @@
   "faqs.5.q": "Alipay 付款会被发起争议吗？",
   "faqs.5.a": "Stripe 表示，由于客户对每笔付款都进行身份验证，Alipay 没有可能产生拒付的争议流程。如果客户向 Alipay 提出问题，Alipay 可能会引导客户联系您解决。",
   "faqs.6.q": "我可以对 Alipay 付款进行退款吗？",
-  "faqs.6.a": "是的。在 PaymentHood 中发起的退款将退还全额款项（扣除已在 Stripe 管理平台中退款的金额）。Stripe 支持在原始付款后 90 天内发起 Alipay 退款，退款处理为异步结算，因此最终状态会在几分钟后更新。部分退款可在您的 Stripe 管理平台中操作，PaymentHood 暂不支持。在 Stripe 中完成的退款不会自动同步：您可以在 PaymentHood 控制台中通过 <strong>Mark as refund</strong> 记录，系统会先向 Stripe 验证该笔支付状态。",
+  "faqs.6.a": "是的。在 PaymentHood 中发起的退款将退还全额款项（扣除已在 Stripe 管理平台中退款的金额）。Stripe 支持在原始付款后 90 天内发起 Alipay 退款，退款处理为异步结算，因此最终状态会在几分钟后更新。部分退款需在您的 Stripe 管理平台中操作，无法在 PaymentHood 中发起。在 Stripe 中完成的退款不会自动同步：您可以在 PaymentHood 控制台中通过 <strong>Mark as refund</strong> 记录，系统会先向 Stripe 验证该笔支付状态。",
   "faqs.7.q": "我可以将 Alipay 用于订阅或已保存的支付方式吗？",
   "faqs.7.a": "不能。PaymentHood 的 Alipay 连接仅接受一次性付款：不会保存任何信息用于后续扣款，因此每张账单（包括续费账单）都由客户在到期时通过 Alipay 支付。"
 }

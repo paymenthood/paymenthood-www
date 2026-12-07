@@ -10,7 +10,7 @@
   "methods.2.label": "电子钱包",
   "methods.2.detail": "Apple Pay 和 Google Pay：在 PaymentHood 结账页面上一键支付，也可在 Stripe 结账页面上使用，均作为银行卡处理",
   "integration.auth": "在 PaymentHood 控制台中一步连接 Stripe：通过 PaymentHood 的 Stripe App，其一小时有效的访问权限由 PaymentHood 自动续期；或使用私密密钥（标准或受限，需允许读取扣款、余额和争议），保存在 PaymentHood 服务器端，从不暴露给商店前端；另加 Stripe 银行卡表单和钱包按钮所需的可发布密钥",
-  "integration.webhook": "使用手动填写的密钥时，PaymentHood 会在您的 Stripe 账户中自动注册专属 Webhook 端点；通过 Stripe Connect 连接时，通知则通过 PaymentHood 的 Stripe 端点接收。无论采用哪种方式，缺少有效 Stripe-Signature 的通知都会被拒绝；即使签名有效，通知中也仅包含支付标识，其实际状态由 PaymentHood 直接向 Stripe 查询核实",
+  "integration.webhook": "使用手动填写的密钥时，PaymentHood 会在您的 Stripe 账户中自动注册专属 Webhook 端点；通过 Connect with Stripe 连接时，通知则通过 PaymentHood 的 Stripe 端点接收。无论采用哪种方式，缺少有效 Stripe-Signature 的通知都会被拒绝；即使签名有效，通知中也仅包含支付标识，其实际状态由 PaymentHood 直接向 Stripe 查询核实",
   "integration.verification": "履约前通过 Stripe API 在服务器端重新核查 PaymentIntent 状态",
   "faqs.1.q": "哪些国家可以注册 Stripe 账户？",
   "faqs.1.a": "Stripe 只接受指定国家列表中的企业入驻，这份列表远短于 Stripe 可接受银行卡的地区列表。请将您的注册成立国家与 Stripe 的最新列表核对，而不要想当然。",
@@ -19,5 +19,5 @@
   "faqs.3.q": "PaymentHood 支持 Stripe 的本地支付方式吗？",
   "faqs.3.a": "不支持。PaymentHood 的 Stripe 连接仅处理银行卡。Apple Pay 和 Google Pay 作为银行卡处理：在 PaymentHood 结账页面上一键支付，以及在 Stripe 的结账页面上支付。Stripe 的其他支付方式，例如 SEPA Direct Debit、iDEAL、Klarna 或 Link，即使您的 Stripe 账户已开启，也不会通过它提供。Alipay 是例外：它在同一个 Stripe 账户上作为一个独立的支付服务商运行。",
   "faqs.4.q": "我可以用我的 Stripe 账户接受 Alipay 吗？",
-  "faqs.4.a": "支持。Alipay 在 PaymentHood 中作为独立的服务商提供，基于您的 Stripe 账户运行，需要手动填写该账户的 Secret Key，Connect with Stripe 暂不支持此方式。有关适用对象、支持币种及退款规则，请参阅 <a href=\"/providers/alipay/\">Alipay through Stripe</a>。"
+  "faqs.4.a": "支持。Alipay 在 PaymentHood 中作为独立的服务商提供，基于您的 Stripe 账户运行，需要手动填写该账户的 Secret Key，Connect with Stripe 不涵盖此方式。有关适用对象、支持币种及退款规则，请参阅 <a href=\"/providers/alipay/\">Alipay through Stripe</a>。"
 }

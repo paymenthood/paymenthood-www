@@ -314,7 +314,7 @@
                               claim the data cannot support (`countries` may list only the markets
                               PaymentHood handles), and it rots the day the provider adds a market. {% endcomment -%}
                             {%- if d.countries and d.countries.size > 1 %} {{ tpd.fees_rate_countries | default: tpd_en.fees_rate_countries | replace: '[name]', d.name }}{%- endif %}
-                            {%- if d.currencies and d.currencies.size > 1 %}{% assign ph_currencies = d.currencies | join: ', ' %} {{ tpd.fees_rate_currencies | default: tpd_en.fees_rate_currencies | replace: '[currencies]', ph_currencies }}{%- endif %}
+                            {%- if d.currencies and d.currencies.size > 1 and on_request == false %}{% assign ph_currencies = d.currencies | join: ', ' %} {{ tpd.fees_rate_currencies | default: tpd_en.fees_rate_currencies | replace: '[currencies]', ph_currencies }}{%- endif %}
                             {%- if d.methods and d.methods.size > 1 %} {{ tpd.fees_rate_methods | default: tpd_en.fees_rate_methods }}{%- endif %}</dd>
                     </div>
                     <div class="fact-row">
@@ -456,7 +456,7 @@
                     <p>{{ d.setup.text_2 }}</p>
                     {%- else %}
                     <h3 class="h5">{{ tpd.setup_heading_3 | default: tpd_en.setup_heading_3 }}</h3>
-                    <p>{{ tpd.setup_text_3 | default: tpd_en.setup_text_3 | replace: '[biller]', biller }}</p>
+                    <p>{{ tpd.setup_text_3 | default: tpd_en.setup_text_3 | replace: '[biller]', biller | replace: '[name]', d.name }}</p>
                     {%- endif %}
                 </div>
             </div>

@@ -71,10 +71,10 @@
   color: var(--green-300);
 }
 
-// Green text on a light grey panel, where --green-300 is 2.75:1: this is 4.11:1 on --gray-200, enough for a
-// heading. The dark theme draws it in --green-300 (_dark.scss), as this one is 2.7:1 on the dark panels.
+// Green text on a light grey panel, where --green-300 is 2.75:1: this is 4.87:1 on --gray-200 (5.65:1 on white),
+// AA for body-size text too, as the heading is 16.8px on a phone. The dark theme draws a brighter green (_dark.scss).
 .txt-green-400 {
-  color: var(--green-400);
+  color: #187556;
 }
 
 // ---------- Backgrounds ----------

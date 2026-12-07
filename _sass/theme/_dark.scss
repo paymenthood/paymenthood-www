@@ -105,9 +105,10 @@
       color: var(--blue-200) !important;
     }
 
-    // The darker green reads on light panels only; on the dark ones the brighter one does (4.09:1 on --gray-200).
+    // The darker green reads on light panels only; on the dark ones a brighter one does: 5.57:1 on --gray-200
+    // (--green-300 was 4.09:1, short of AA for the phone's smaller heading).
     .txt-green-400 {
-      color: var(--green-300);
+      color: #2fbf8c;
     }
 
     .wgs-links li a,

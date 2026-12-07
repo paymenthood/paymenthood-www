@@ -1,6 +1,6 @@
 {
-  "meta_title": "Adyen Ödeme Geçidi Entegrasyonu",
-  "meta_description": "Tek bir PaymentHood entegrasyonuyla Adyen ödemeleri kabul edin — Avrupa / Küresel. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
+  "meta_title": "Talep Üzerine Adyen Ödeme Geçidi Entegrasyonu",
+  "meta_description": "PaymentHood, Adyen bağlantısını talep üzerine kurar — Avrupa / Küresel. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
   "region": "Avrupa / Küresel",
   "summary": "Adyen; ödeme geçidini, risk yönetimini ve acquiring'i tek bir sözleşmede birleştiren kurumsal bir ödeme platformudur. Böylece üye işyeri, bir ödeme geçidini ve ayrı bir acquirer'ı bir araya getirmek yerine tek bir muhatapla çalışır. Büyük, çok pazarlı hacimler için kurulmuştur ve fiyatlandırması da buna göredir.",
   "coverage": "Küresel; Avrupa, Kuzey Amerika, Asya-Pasifik ve Latin Amerika'daki kilit pazarlarda yerel acquiring lisanslarına sahiptir. Adyen sektöre veya iş modeline göre değişen asgari bir fatura tutarı belirlediği için yeni mağazalardan çok yerleşik üye işyerlerine uygundur.",
@@ -17,9 +17,9 @@
   "integration.webhook": "Her bildirim, Adyen webhook'unuzda tanımlı Basic authentication kullanıcı adını ve parolasını, ayrıca o webhook'un HMAC anahtarıyla doğrulanan bir HMAC imzasını taşımalıdır. Kontrolü geçemeyen bildirim reddedilir; geçen bildirim ise ödemenin durumu hakkında Adyen'in sözü olarak kabul edilir",
   "integration.verification": "Alışveriş yapan kişi geri döndüğünde PaymentHood, sipariş teslim edilmeden önce oturumun sonucunu Adyen'in Checkout API'sinden okur; webhook kontrollerini geçen bir bildirim ödemenin durumunu tek başına belirler",
   "faqs.1.q": "Adyen küçük bir mağaza için uygun mu?",
-  "faqs.1.a": "Genellikle hayır. Adyen fiyatlandırmasını ve başvuru sürecini ölçeğe göre kurgular ve sektöre veya iş modeline göre değişen asgari bir fatura tutarı belirler. Yeni başlıyorsanız asgari hacim şartı olmayan bir sağlayıcı daha iyi bir ilk tercihtir; PaymentHood sayesinde de ileride Adyen'e geçmek yeniden entegrasyon değil, konsolda yapılan bir değişiklik olur.",
+  "faqs.1.a": "Genellikle hayır. Adyen fiyatlandırmasını ve başvuru sürecini ölçeğe göre kurgular ve sektöre veya iş modeline göre değişen asgari bir fatura tutarı belirler. Yeni başlıyorsanız asgari hacim şartı olmayan bir sağlayıcı daha iyi bir ilk tercihtir.",
   "faqs.2.q": "Adyen'in yerel acquiring'i bana gerçekte ne kazandırır?",
   "faqs.2.a": "Adyen sınır ötesi yönlendirme yerine yerel acquiring yaptığında, işlem kartı çıkaran bankaya yurt içi işlem gibi görünür. Bu genellikle o pazarda daha yüksek provizyon onay oranı ve daha düşük kart şeması ücretleri demektir; birden fazla pazarda faaliyet gösteren büyük üye işyerlerinin Adyen'i seçmesinin ana nedeni de budur.",
-  "faqs.3.q": "Bazı pazarlar için Adyen'i, diğerlerinde başka bir sağlayıcıyı kullanabilir miyim?",
-  "faqs.3.a": "Evet, para birimine göre. PaymentHood'daki her ödeme geçidi tek bir para birimi alır; böylece Adyen onu eklediğiniz para birimlerini, başka bir sağlayıcı da geri kalanını alabilir. Bu, ödeme sayfanızda değil PaymentHood konsolunda ayarlanır."
+  "faqs.3.q": "Adyen'i PaymentHood üzerinden nasıl kullanabilirim?",
+  "faqs.3.a": "Talep edin: PaymentHood, Adyen bağlantısını talep üzerine kurar. İletişim formumuzda <a href=\"/contact-us/?provider=adyen\">Adyen Talep Edin</a> (form sağlayıcıyı sizin için Adyen olarak doldurur) ve mağazanızın çalıştığı platformu bize bildirin."
 }

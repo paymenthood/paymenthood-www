@@ -170,6 +170,14 @@
     text-align: left;
   }
 
+  // The home page's prompt preview is not code: it is the page's own words, translated, so it reads
+  // the page's way and in the page's font.
+  pre.home-ai-prompt-body {
+    direction: rtl;
+    text-align: right;
+    font-family: inherit;
+  }
+
   // An arrow points the way the reader goes. The glyph turns, not its box: the box's padding (the
   // gap to the text, already mirrored) stays where it is.
   .ti-arrow-right:before,

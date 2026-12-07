@@ -1,6 +1,6 @@
 {
-  "meta_title": "Integrazione del gateway di pagamento Adyen",
-  "meta_description": "Accetta pagamenti Adyen con un'unica integrazione PaymentHood — Europa / Globale. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
+  "meta_title": "Integrazione del gateway di pagamento Adyen su richiesta",
+  "meta_description": "PaymentHood collega Adyen su richiesta — Europa / Globale. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
   "region": "Europa / Globale",
   "summary": "Adyen è una piattaforma di pagamento enterprise che riunisce gateway, gestione del rischio e acquiring in un unico contratto, così l'esercente tratta con un'unica controparte invece di mettere insieme un gateway e un acquirer separato. È pensata per volumi elevati su più mercati e ha prezzi di conseguenza.",
   "coverage": "Globale, con licenze di acquiring locale nei mercati chiave in Europa, Nord America, Asia-Pacifico e America Latina. Adyen fissa una fatturazione minima che dipende dal settore o dal modello di business, quindi è adatto a esercenti affermati più che a negozi online appena aperti.",
@@ -17,9 +17,9 @@
   "integration.webhook": "Ogni notifica deve contenere il nome utente e la password di autenticazione Basic impostati sul tuo webhook Adyen e una firma HMAC verificabile con la chiave HMAC di quel webhook; una notifica che non supera i controlli viene rifiutata, e una che li supera viene considerata la conferma di Adyen sullo stato del pagamento",
   "integration.verification": "Quando l'acquirente ritorna, PaymentHood legge il risultato della sessione dalla Checkout API di Adyen prima dell'evasione dell'ordine; una notifica che supera i controlli del webhook imposta da sola lo stato del pagamento",
   "faqs.1.q": "Adyen è adatto a un piccolo negozio online?",
-  "faqs.1.a": "Di solito no. Adyen definisce prezzi e onboarding pensando ai grandi volumi e fissa una fatturazione minima che dipende dal settore o dal modello di business. Se stai iniziando, un provider senza volume minimo è una prima scelta migliore, e con PaymentHood passare ad Adyen in seguito è una modifica nella console anziché una nuova integrazione.",
+  "faqs.1.a": "Di solito no. Adyen definisce prezzi e onboarding pensando ai grandi volumi e fissa una fatturazione minima che dipende dal settore o dal modello di business. Se stai iniziando, un provider senza volume minimo è una prima scelta migliore.",
   "faqs.2.q": "Cosa mi dà davvero l'acquiring locale di Adyen?",
   "faqs.2.a": "Quando Adyen fa acquiring locale anziché instradare il pagamento all'estero, la transazione appare nazionale alla banca emittente. Di solito questo significa un tasso di autorizzazione più alto e commissioni di circuito più basse in quel mercato: è il motivo principale per cui la scelgono i grandi esercenti presenti su più mercati.",
-  "faqs.3.q": "Posso usare Adyen per alcuni mercati e un altro provider altrove?",
-  "faqs.3.a": "Sì, per valuta. In PaymentHood ogni gateway accetta una sola valuta, quindi Adyen può accettare le valute per cui lo aggiungi mentre un altro provider accetta le altre, e lo imposti nella console di PaymentHood anziché nel checkout."
+  "faqs.3.q": "Come ottengo Adyen tramite PaymentHood?",
+  "faqs.3.a": "Richiedilo: PaymentHood collega Adyen su richiesta. <a href=\"/contact-us/?provider=adyen\">Richiedi Adyen</a> dal nostro modulo di contatto, che indica già Adyen per te, e dicci su quale piattaforma gira il tuo negozio online."
 }
