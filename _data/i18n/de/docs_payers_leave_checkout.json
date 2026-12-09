@@ -5,15 +5,15 @@
   "answer": "Von Ihrem Shop gelangen Zahler zum Checkout von PaymentHood, wählen eine Zahlungsart und werden oft zur Seite des Anbieters weitergeleitet. Mit jeder neuen Seite gehen einige verloren. Zeigen Sie ihnen Ihren Namen, bieten Sie die Zahlungsarten an, die sie erwarten, und sagen Sie ihnen, wohin es geht.",
   "art_alt": "Zwischen Shop und Zahlungsseite kehren einige Zahler um",
   "see_title": "Sehen, wo sie abbrechen",
-  "see_text": "Bleibt eine Zahlung in <strong>Payments</strong> in der Konsole auf <strong>Created</strong> und schlägt eine Stunde später fehl, hat der Zahler abgebrochen. Haben viele dieser Zahler dasselbe Gateway gewählt, sehen Sie sich die Seite dieses Anbieters an.",
+  "see_text": "Bleibt eine Zahlung in <strong>Zahlungen</strong> in der Konsole auf <strong>Created</strong> und schlägt eine Stunde später fehl, hat der Zahler abgebrochen. Haben viele dieser Zahler dasselbe Gateway gewählt, sehen Sie sich die Seite dieses Anbieters an.",
   "path_alt": "Der Shop, der Checkout von PaymentHood und die Seite des Anbieters, dazwischen kehren Zahler um",
   "path_caption": "Jede neue Seite ist eine Gelegenheit zum Umkehren. Eine Wallet-Schaltfläche im Checkout von PaymentHood, etwa für Apple Pay oder Google Pay, überspringt die Seite des Anbieters.",
   "help_title": "Was hilft",
   "help_1": "<strong>Ein Hinweis vorab.</strong> Sagen Sie auf der Checkout-Seite Ihres Shops, dass die Zahlung auf einer sicheren Zahlungsseite erfolgt.",
   "help_2": "<strong>Weniger Seiten.</strong> Mit einem Karten-Gateway von Stripe, Braintree oder Revolut gibt der Zahler die Karte im Checkout von PaymentHood ein und wird nicht auf eine weitere Seite weitergeleitet.",
   "help_3": "<strong>Die Zahlungsarten, die sie kennen.</strong> Zahler im Ausland suchen ihre eigene lokale Zahlungsart. Fügen Sie in ihrer Währung ein Gateway hinzu, das diese Zahlungsart anbietet.",
-  "help_4": "<strong>Ihr Name und Ihr Erscheinungsbild.</strong> Mit <a href=\"/pricing/\">Premium</a> zeigt der Checkout Ihr Logo, Ihre Farbe und Ihre Texte, unter Ihrer eigenen Domain: <strong>App settings</strong>, <strong>Checkout customization</strong>.",
-  "help_5": "<strong>Wer Sie sind.</strong> In jedem Tarif kann der Fuß des Checkouts und des Kundenpanels Ihren Firmennamen, Ihre Postanschrift und Ihre Kontakt-E-Mail zeigen, dazu Links zu Ihrer Datenschutzerklärung, Ihren AGB und Ihrer Rückerstattungsrichtlinie: <strong>App settings</strong>, <strong>Business details</strong>. Jede Angabe ist optional, und eine leere wird nicht gezeigt.",
+  "help_4": "<strong>Ihr Name und Ihr Erscheinungsbild.</strong> Mit <a href=\"/pricing/\">Premium</a> zeigt der Checkout Ihr Logo, Ihre Farbe und Ihre Texte, unter Ihrer eigenen Domain: <strong>App-Einstellungen</strong>, <strong>Checkout-Anpassung</strong>.",
+  "help_5": "<strong>Wer Sie sind.</strong> In jedem Tarif kann der Fuß des Checkouts und des Kundenpanels Ihren Firmennamen, Ihre Postanschrift und Ihre Kontakt-E-Mail zeigen, dazu Links zu Ihrer Datenschutzerklärung, Ihren AGB und Ihrer Rückerstattungsrichtlinie: <strong>App-Einstellungen</strong>, <strong>Unternehmensangaben</strong>. Jede Angabe ist optional, und eine leere wird nicht gezeigt.",
   "bank_title": "Die Prüfung der Bank",
   "bank_text": "Manche Zahler werden von ihrer Bank gebeten, die Zahlung mit einem Code oder in ihrer Banking-App zu bestätigen. Wann, entscheiden Ihr Anbieter und ihre Bank; in PaymentHood gibt es dafür nichts einzustellen. Ein Zahler, der dort aufgibt, sieht die Zahlung fehlschlagen und kann es erneut versuchen."
 }

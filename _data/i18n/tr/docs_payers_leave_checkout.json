@@ -5,15 +5,15 @@
   "answer": "Ödemeyi yapanlar mağazanızdan PaymentHood'un ödeme sayfasına gider, bir yöntem seçer ve çoğu zaman oradan sağlayıcının sayfasına yönlendirilir. Her yeni sayfada birkaçını kaybedersiniz. Onlara adınızı gösterin, bekledikleri yöntemleri sunun ve nereye gittiklerini söyleyin.",
   "art_alt": "Mağaza ile ödeme sayfası arasında ödemeyi yapanların bir kısmı geri dönüyor",
   "see_title": "Nerede vazgeçtiklerini görün",
-  "see_text": "Konsolun <strong>Payments</strong> sayfasında <strong>Created</strong> durumunda kalan ve bir saat sonra başarısız olan bir ödeme, vazgeçen birine aittir. Bunların çoğu aynı ödeme geçidini seçtiyse o sağlayıcının sayfasına bakın.",
+  "see_text": "Konsolun <strong>Ödemeler</strong> sayfasında <strong>Created</strong> durumunda kalan ve bir saat sonra başarısız olan bir ödeme, vazgeçen birine aittir. Bunların çoğu aynı ödeme geçidini seçtiyse o sağlayıcının sayfasına bakın.",
   "path_alt": "Mağaza, PaymentHood'un ödeme sayfası ve sağlayıcının sayfası; aralarında geri dönen ödemeyi yapanlar",
   "path_caption": "Her yeni sayfa, geri dönülebilecek bir yerdir. PaymentHood'un ödeme sayfasındaki Apple Pay veya Google Pay gibi bir dijital cüzdan düğmesi, sağlayıcının sayfasını atlar.",
   "help_title": "Neler işe yarar?",
   "help_1": "<strong>Gitmeden önce kısa bir not.</strong> Mağazanızın ödeme sayfasında, ödemenin güvenli bir ödeme sayfasında yapıldığını belirtin.",
   "help_2": "<strong>Daha az sayfa.</strong> Stripe, Braintree veya Revolut'un kart ödeme geçidiyle ödemeyi yapan, kartını PaymentHood'un ödeme sayfasında girer ve başka bir sayfaya yönlendirilmez.",
   "help_3": "<strong>Tanıdıkları yöntemler.</strong> Yurt dışındaki ödemeyi yapanlar kendi yerel yöntemlerini arar. Bu yöntemi sunan bir ödeme geçidini onların para biriminde ekleyin.",
-  "help_4": "<strong>Adınız ve görünümünüz.</strong> <a href=\"/pricing/\">Premium</a> ile ödeme sayfası kendi alan adınızda logonuzu, renginizi ve metinlerinizi gösterir: <strong>App settings</strong>, <strong>Checkout customization</strong>.",
-  "help_5": "<strong>Kim olduğunuz.</strong> Her planda, ödeme sayfasının ve müşteri panelinin alt kısmı işletmenizin adını, posta adresinizi ve iletişim e-postanızı, ayrıca gizlilik politikanızın, koşullarınızın ve iade politikanızın bağlantılarını gösterebilir: <strong>App settings</strong>, <strong>Business details</strong>. Her biri isteğe bağlıdır ve boş bırakılan gösterilmez.",
+  "help_4": "<strong>Adınız ve görünümünüz.</strong> <a href=\"/pricing/\">Premium</a> ile ödeme sayfası kendi alan adınızda logonuzu, renginizi ve metinlerinizi gösterir: <strong>Uygulama ayarları</strong>, <strong>Ödeme sayfası özelleştirme</strong>.",
+  "help_5": "<strong>Kim olduğunuz.</strong> Her planda, ödeme sayfasının ve müşteri panelinin alt kısmı işletmenizin adını, posta adresinizi ve iletişim e-postanızı, ayrıca gizlilik politikanızın, koşullarınızın ve iade politikanızın bağlantılarını gösterebilir: <strong>Uygulama ayarları</strong>, <strong>İşletme bilgileri</strong>. Her biri isteğe bağlıdır ve boş bırakılan gösterilmez.",
   "bank_title": "Bankanın kontrolü",
   "bank_text": "Bazı durumlarda banka, ödemeyi yapandan işlemi bir kodla veya bankacılık uygulamasında onaylamasını ister. Bunun ne zaman isteneceğine sağlayıcınız ve ödemeyi yapanın bankası karar verir; PaymentHood'da ayarlanacak bir şey yoktur. Bu adımda vazgeçen ödemeyi yapan, ödemenin başarısız olduğunu görür ve yeniden deneyebilir."
 }

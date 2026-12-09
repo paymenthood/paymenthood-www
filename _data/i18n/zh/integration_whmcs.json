@@ -5,7 +5,7 @@
   "product.noun": "模块",
   "product.hero_title_html": "您的 <span class=\"txt-blue-50\">WHMCS</span> 值得拥有的<br>支付网关",
   "product.requires": "WHMCS 8.0 或更高版本，运行于 PHP 8.0 或更高版本",
-  "product.refunds": "全额退款，在 WHMCS 中通过账单上的 Refund 操作，前提是已在 PaymentHood 中为该商店开启 <strong>Refund payments</strong>。在商店的每日退款限额以内，退款会立即执行；超出限额时，退款会在 <strong>Shops</strong> 页面等待您批准，账单也会随之更新。如果服务商无法退款，请在服务商处退款，并在控制台中使用 <strong>Mark as refund</strong>。",
+  "product.refunds": "全额退款，在 WHMCS 中通过账单上的 Refund 操作，前提是已在 PaymentHood 中为该商店开启 <strong>为支付退款</strong>。在商店的每日退款限额以内，退款会立即执行；超出限额时，退款会在 <strong>商店</strong> 页面等待您批准，账单也会随之更新。如果服务商无法退款，请在服务商处退款，并在控制台中使用 <strong>标记为已退款</strong>。",
   "product.native": "后台每个订单上都有 View in PaymentHood 按钮，另有 PaymentHood 交易报表，以及记录服务商、支付状态和退款（如有）的账单备注。付款进行期间，账单会隐藏您的其他网关和 Apply Credit，因此绝不会被重复支付。",
   "product.works_text_2": "将安装包中的文件夹上传到 WHMCS 根目录，然后进入 <em>Apps &amp; Integrations</em>，找到 PaymentHood 并激活。"
 }

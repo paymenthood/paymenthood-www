@@ -30,11 +30,11 @@
   "setup1_title": "Sağlayıcıda bir hesap açın",
   "setup1_text": "Sağlayıcının canlı ödeme kabul etmesi için kontrollerini tamamlayın.",
   "setup2_title": "Ödeme geçidi olarak ekleyin",
-  "setup2_text": "<strong>Gateways</strong>, <strong>Add</strong>, ardından sağlayıcıyı seçip anahtarlarını girin. Tabloda ABD doları yazıyorsa ABD doları cinsinden ekleyin.",
+  "setup2_text": "<strong>Ödeme geçitleri</strong>, <strong>Ekle</strong>, ardından sağlayıcıyı seçip anahtarlarını girin. Tabloda ABD doları yazıyorsa ABD doları cinsinden ekleyin.",
   "setup3_title": "Deneyin",
   "setup3_text": "BitPay, OxaPay ve P2Flux'ın test hesapları vardır: önce sandbox uygulamanıza bunlardan birini ekleyin. Binance Pay'in test hesabı yoktur; onu küçük bir canlı ödemeyle deneyin.",
   "know_title": "Bilmenizde fayda var",
   "know_1": "Kripto sağlayıcısı ödemeyi yapanlara, tutarın kısa bir süre için sabitlendiği kendi sayfasını gösterir.",
-  "know_2": "Parayı geri vermek için sağlayıcıdaki hesabınızdan veya cüzdanınızdan gönderin, ardından kayıtlarınızın tutması için ödemede <strong>Mark as refund</strong> seçeneğini kullanın. P2Flux'ta asla <strong>Refund</strong> kullanmayın: ödeme <strong>Refunding</strong> durumunda kalır.",
-  "know_3": "OxaPay'de eksik veya fazla gelen bir ödeme <strong>CapturedHold</strong> olarak bekletilir ve mağazanızdaki sipariş, siz <strong>Unhold</strong> seçeneğini seçene kadar bekler. Fazla ödenen tutarı OxaPay'den geri gönderin. BitPay ise bunu kendi hesabında halleder."
+  "know_2": "Parayı geri vermek için sağlayıcıdaki hesabınızdan veya cüzdanınızdan gönderin, ardından kayıtlarınızın tutması için ödemede <strong>İade olarak işaretle</strong> seçeneğini kullanın. P2Flux'ta asla <strong>İade et</strong> kullanmayın: ödeme <strong>Refunding</strong> durumunda kalır.",
+  "know_3": "OxaPay'de eksik veya fazla gelen bir ödeme <strong>CapturedHold</strong> olarak bekletilir ve mağazanızdaki sipariş, siz <strong>Serbest bırak</strong> seçeneğini seçene kadar bekler. Fazla ödenen tutarı OxaPay'den geri gönderin. BitPay ise bunu kendi hesabında halleder."
 }

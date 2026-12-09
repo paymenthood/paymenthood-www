@@ -5,15 +5,15 @@
   "answer": "付款人从您的商店进入 PaymentHood 的结账页面，选择支付方式，然后往往还会被转到服务商的页面。每多一个新页面，就会流失一部分付款人。请向他们展示您的名称，提供他们期望的支付方式，并告诉他们将前往哪里。",
   "art_alt": "在商店和支付页面之间，一些付款人折返离开",
   "see_title": "查看他们在哪里离开",
-  "see_text": "在控制台的 <strong>Payments</strong> 中，一直停留在 <strong>Created</strong> 并在一小时后失败的支付，就代表一位离开的付款人。如果其中很多人选择了同一个网关，请查看该服务商的页面。",
+  "see_text": "在控制台的 <strong>支付</strong> 中，一直停留在 <strong>Created</strong> 并在一小时后失败的支付，就代表一位离开的付款人。如果其中很多人选择了同一个网关，请查看该服务商的页面。",
   "path_alt": "商店、PaymentHood 的结账页面和服务商的页面，付款人在它们之间折返离开",
   "path_caption": "每个新页面都是一个可能折返的地方。PaymentHood 结账页面上的电子钱包按钮（如 Apple Pay 或 Google Pay）会跳过服务商的页面。",
   "help_title": "有效的做法",
   "help_1": "<strong>离开前提示一句。</strong>在您商店的结账页面上说明，付款将在安全的支付页面上完成。",
   "help_2": "<strong>减少页面。</strong>使用 Stripe、Braintree 或 Revolut 的银行卡网关时，付款人会在 PaymentHood 结账页面上输入卡号，不会再被转到其他页面。",
   "help_3": "<strong>熟悉的支付方式。</strong>海外付款人会寻找他们当地的支付方式。请添加一个以其币种提供该方式的网关。",
-  "help_4": "<strong>您的名称和外观。</strong>使用<a href=\"/pricing/\">高级版</a>时，结账页面会在您自己的域名下显示您的标志、颜色和文字：<strong>App settings</strong>、<strong>Checkout customization</strong>。",
-  "help_5": "<strong>您是谁。</strong>在任何套餐下，结账页面和客户面板的底部都可以显示您的商家名称、邮寄地址和联系邮箱，以及您的隐私政策、条款和退款政策的链接：<strong>App settings</strong>、<strong>Business details</strong>。每一项都是可选的，留空的不会显示。",
+  "help_4": "<strong>您的名称和外观。</strong>使用<a href=\"/pricing/\">高级版</a>时，结账页面会在您自己的域名下显示您的标志、颜色和文字：<strong>应用设置</strong>、<strong>结账页面自定义</strong>。",
+  "help_5": "<strong>您是谁。</strong>在任何套餐下，结账页面和客户面板的底部都可以显示您的商家名称、邮寄地址和联系邮箱，以及您的隐私政策、条款和退款政策的链接：<strong>应用设置</strong>、<strong>商家信息</strong>。每一项都是可选的，留空的不会显示。",
   "bank_title": "银行验证",
   "bank_text": "部分付款人会被其银行要求通过验证码或在手机银行中确认付款。何时需要验证由您的服务商和付款人的银行决定；PaymentHood 中没有需要设置的内容。在这一步放弃的付款人会看到支付失败，并可以重新尝试。"
 }

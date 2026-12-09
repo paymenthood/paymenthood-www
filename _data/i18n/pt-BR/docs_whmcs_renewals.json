@@ -13,7 +13,7 @@
   "how3_text": "Quando o provedor recebe o pagamento, o WHMCS o registra e marca a fatura como <strong>Paid</strong>.",
   "cycle_alt": "Um cartão salvo, três faturas mensais e a cobrança que paga a fatura ou a deixa em aberto",
   "cycle_caption": "O primeiro pagamento salva a forma de pagamento. Cada renovação é cobrada com ela e paga a fatura ou a deixa em aberto.",
-  "how_scope": "Só produtos de hospedagem são renovados assim. As faturas de domínios e de addons ficam para o cliente pagar. A lista <strong>Gateways</strong> do console mostra quais dos seus gateways podem salvar uma forma de pagamento, na coluna <strong>Supports auto-pay</strong>.",
+  "how_scope": "Só produtos de hospedagem são renovados assim. As faturas de domínios e de addons ficam para o cliente pagar. A lista <strong>Gateways</strong> do console mostra quais dos seus gateways podem salvar uma forma de pagamento, na coluna <strong>Aceita pagamento automático</strong>.",
   "fails_title": "Quando uma renovação falha",
   "fails_text": "A fatura continua <strong>Unpaid</strong>, e o WHMCS envia ao cliente seu e-mail “Invoice Payment Failed”. O módulo não tenta de novo, e essa fatura não pode mais ser paga online pelo PaymentHood: entre em contato com o cliente e receba o pagamento de outra forma. O motivo está no pagamento, no console: veja <a href=\"/docs/payment-declined/\">por que um pagamento foi recusado</a>.",
   "first": "Todas as outras faturas são diferentes: a de um primeiro pedido, a de um domínio ou a de um addon. Quando o pagamento dela falha, ou o cliente começa a pagar e deixa expirar, o WHMCS cancela a fatura e qualquer pedido pendente.",

@@ -13,7 +13,7 @@
   "how3_text": "Cuando el proveedor cobra el pago, WHMCS lo registra y marca la factura como <strong>Paid</strong>.",
   "cycle_alt": "Una tarjeta guardada, tres facturas mensuales y el cobro, que paga la factura o la deja impagada",
   "cycle_caption": "El primer pago guarda el método. Cada renovación se cobra con él y paga la factura o la deja impagada.",
-  "how_scope": "Solo los productos de hosting se renuevan así. Las facturas de dominios y de complementos quedan para que las pague el cliente. La lista <strong>Gateways</strong> de la consola muestra cuáles de tus pasarelas pueden guardar un método, en su columna <strong>Supports auto-pay</strong>.",
+  "how_scope": "Solo los productos de hosting se renuevan así. Las facturas de dominios y de complementos quedan para que las pague el cliente. La lista <strong>Pasarelas</strong> de la consola muestra cuáles de tus pasarelas pueden guardar un método, en su columna <strong>Admite pago automático</strong>.",
   "fails_title": "Cuando falla una renovación",
   "fails_text": "La factura se queda en <strong>Unpaid</strong> y WHMCS envía al cliente tu correo «Invoice Payment Failed». El módulo no vuelve a intentarlo, y esa factura ya no se puede pagar online a través de PaymentHood: contacta con el cliente y cobra el pago de otra forma. El motivo aparece en el pago, en la consola: consulta <a href=\"/docs/payment-declined/\">por qué se rechazó un pago</a>.",
   "first": "Cualquier otra factura es distinta: la de un primer pedido, la de un dominio o la de un complemento. Cuando su pago falla, o el cliente empieza a pagar y deja que caduque, WHMCS cancela la factura y cualquier pedido pendiente.",

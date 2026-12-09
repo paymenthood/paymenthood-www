@@ -5,15 +5,15 @@
   "answer": "Desde tu tienda, los pagadores van a la página de pago de PaymentHood, eligen un método y, a menudo, se les envía a la página del proveedor. Con cada página nueva se pierden algunos. Muéstrales tu nombre, ofrece los métodos que esperan y diles adónde van.",
   "art_alt": "Entre la tienda y la página de pago, algunos pagadores se dan la vuelta",
   "see_title": "Mira dónde abandonan",
-  "see_text": "En <strong>Payments</strong>, en la consola, un pago que se queda en <strong>Created</strong> y falla una hora después es un pagador que se fue. Si muchos eligieron la misma pasarela, revisa la página de ese proveedor.",
+  "see_text": "En <strong>Pagos</strong>, en la consola, un pago que se queda en <strong>Created</strong> y falla una hora después es un pagador que se fue. Si muchos eligieron la misma pasarela, revisa la página de ese proveedor.",
   "path_alt": "La tienda, la página de pago de PaymentHood y la página del proveedor, con pagadores que se dan la vuelta entre ellas",
   "path_caption": "Cada página nueva es un lugar donde darse la vuelta. Un botón de billetera digital como Apple Pay o Google Pay, en la página de pago de PaymentHood, se salta la página del proveedor.",
   "help_title": "Qué ayuda",
   "help_1": "<strong>Unas palabras antes de que se vayan.</strong> En la página de pago de tu tienda, indica que el pago se hace en una página de pago segura.",
   "help_2": "<strong>Menos páginas.</strong> Con una pasarela de tarjetas de Stripe, Braintree o Revolut, el pagador escribe la tarjeta en la página de pago de PaymentHood y no se le envía a otra página.",
   "help_3": "<strong>Los métodos que conocen.</strong> Los pagadores de otros países buscan su propio método local. Añade una pasarela que lo ofrezca, en su moneda.",
-  "help_4": "<strong>Tu nombre y tu imagen.</strong> Con <a href=\"/pricing/\">Premium</a>, la página de pago muestra tu logotipo, tu color y tus textos, en tu propio dominio: <strong>App settings</strong>, <strong>Checkout customization</strong>.",
-  "help_5": "<strong>Quién eres.</strong> En cualquier plan, el pie de la página de pago y del panel del cliente puede mostrar el nombre de tu empresa, tu dirección postal y tu correo de contacto, y enlaces a tu política de privacidad, tus términos y tu política de reembolso: <strong>App settings</strong>, <strong>Business details</strong>. Cada dato es opcional, y el que se deja vacío no se muestra.",
+  "help_4": "<strong>Tu nombre y tu imagen.</strong> Con <a href=\"/pricing/\">Premium</a>, la página de pago muestra tu logotipo, tu color y tus textos, en tu propio dominio: <strong>Configuración de la aplicación</strong>, <strong>Personalización de la página de pago</strong>.",
+  "help_5": "<strong>Quién eres.</strong> En cualquier plan, el pie de la página de pago y del panel del cliente puede mostrar el nombre de tu empresa, tu dirección postal y tu correo de contacto, y enlaces a tu política de privacidad, tus términos y tu política de reembolso: <strong>Configuración de la aplicación</strong>, <strong>Datos de la empresa</strong>. Cada dato es opcional, y el que se deja vacío no se muestra.",
   "bank_title": "La verificación del banco",
   "bank_text": "A algunos pagadores su banco les pide que confirmen el pago con un código o en su app bancaria. Tu proveedor y su banco deciden cuándo; no hay nada que configurar en PaymentHood. Un pagador que abandona en ese punto ve que el pago falla y puede volver a intentarlo."
 }

@@ -5,7 +5,7 @@
   "answer": "O banco do pagador ou o seu fornecedor recusou o pagamento. A consola mostra o motivo indicado pelo fornecedor. A maioria das recusas cabe ao pagador resolver: outro cartão, ou um telefonema para o banco.",
   "art_alt": "O banco do pagador recusa o cartão e indica um motivo",
   "find_title": "Encontrar o motivo",
-  "find_text": "Na consola, abra <strong>Payments</strong> e o pagamento. <strong>Last error</strong> mostra o motivo, nas palavras do fornecedor, e <strong>State logs</strong> mostra cada passo com o respetivo erro. No formulário de cartão da Stripe, um cartão recusado não termina o pagamento: este fica em <strong>Created</strong> enquanto o pagador tenta outro cartão, e só falha se o pagador sair.",
+  "find_text": "Na consola, abra <strong>Pagamentos</strong> e o pagamento. <strong>Último erro</strong> mostra o motivo, nas palavras do fornecedor, e <strong>Histórico de estados</strong> mostra cada passo com o respetivo erro. No formulário de cartão da Stripe, um cartão recusado não termina o pagamento: este fica em <strong>Created</strong> enquanto o pagador tenta outro cartão, e só falha se o pagador sair.",
   "reasons_title": "Motivos comuns",
   "why_h1": "O motivo diz",
   "why_h2": "O que significa",
@@ -21,10 +21,10 @@
   "why_5_2": "O pagador não passou na verificação do banco, como um código ou uma confirmação na app do banco. Pode tentar de novo.",
   "why_6_1": "Your payment account has been suspended",
   "why_6_2": "Este cliente está bloqueado: por si, na consola, ou por uma regra da sua política antifraude.",
-  "firewall": "Quando a firewall da sua política antifraude trava um pagamento por causa do endereço IP, do país ou da VPN do pagador, ou da pontuação do email ou do telefone, o motivo está em <strong>Firewall error</strong>; quando é uma das regras da política, está em <strong>Last error</strong>. Um endereço IP recusado não faz falhar o pagamento: o pagador pode pagar a partir de outra rede.",
+  "firewall": "Quando a firewall da sua política antifraude trava um pagamento por causa do endereço IP, do país ou da VPN do pagador, ou da pontuação do email ou do telefone, o motivo está em <strong>Erro da firewall</strong>; quando é uma das regras da política, está em <strong>Último erro</strong>. Um endereço IP recusado não faz falhar o pagamento: o pagador pode pagar a partir de outra rede.",
   "tell_title": "O que dizer ao cliente",
   "tell_text": "Diga que o pagamento não foi concluído e sugira outro cartão ou método de pagamento. Não mencione suspeitas de fraude.",
   "many_title": "Quando muitos pagamentos falham ao mesmo tempo",
   "many_1": "Do mesmo cliente: provavelmente <a href=\"/docs/stop-card-testing/\">ataques de teste de cartões</a>.",
-  "many_2": "De todos, no mesmo gateway: um problema no fornecedor, ou nas chaves do gateway ou na sua conta junto dele. O PaymentHood envia um email aos <strong>Alert emails</strong> da sua app (em <strong>App settings</strong>; por predefinição, a pessoa que criou a app) quando o fornecedor recusa as chaves do gateway ou não pode ser contactado, e a página do gateway na consola mostra o que o fornecedor respondeu. Consulte a página de estado do fornecedor. Se persistir, desative o gateway: os cartões introduzidos no checkout passam então para o seu outro gateway de cartões nessa moeda, se tiver um."
+  "many_2": "De todos, no mesmo gateway: um problema no fornecedor, ou nas chaves do gateway ou na sua conta junto dele. O PaymentHood envia um email aos <strong>Emails de alerta</strong> da sua app (em <strong>Definições da app</strong>; por predefinição, a pessoa que criou a app) quando o fornecedor recusa as chaves do gateway ou não pode ser contactado, e a página do gateway na consola mostra o que o fornecedor respondeu. Consulte a página de estado do fornecedor. Se persistir, desative o gateway: os cartões introduzidos no checkout passam então para o seu outro gateway de cartões nessa moeda, se tiver um."
 }

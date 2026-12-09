@@ -32,7 +32,7 @@
   "installation_steps_1_text_8": "PaymentHood 控制台随即打开。登录或创建账户，选择您的一个项目或创建第一个项目，然后点击 <strong>Connect</strong>。随后您将返回 WooCommerce，页面会显示商店所连接的项目。",
   "installation_steps_1_text_9": "<strong>在 localhost 上运行？那里不提供 PaymentHood。</strong>如果您的 WordPress 网站运行在 <strong>localhost / 私有网络 URL</strong> 上，PaymentHood 无法向其送达支付事件，而且只注册 <strong>https</strong> 地址，因此插件不会在结账时提供 PaymentHood。请将商店部署到<strong>公网 https 域名</strong>，或使用 <strong>Cloudflare Tunnel</strong> 或 <strong>ngrok</strong> 等隧道公开您的本地站点，并通过隧道地址进行连接；插件在此警告中直接提供了我们的 Cloudflare Tunnel 指南链接。",
   "installation_steps_1_heading_7": "配置您的网关",
-  "installation_steps_1_text_10": "您的项目有两个应用，各有一张卡片：<strong>Sandbox</strong> 用于测试，<strong>Live</strong> 用于真实付款。沙箱应用自带 <strong>Test Provider</strong>，因此其卡片会立即显示 <strong>Setup complete</strong>。<strong>Complete setup in Live</strong> 按钮会在 PaymentHood 控制台中打开正式应用，您可以在那里添加支付服务商。",
+  "installation_steps_1_text_10": "您的项目有两个应用，各有一张卡片：<strong>沙箱</strong> 用于测试，<strong>正式</strong> 用于真实付款。沙箱应用自带 <strong>Test Provider</strong>，因此其卡片会立即显示 <strong>Setup complete</strong>。<strong>Complete setup in Live</strong> 按钮会在 PaymentHood 控制台中打开正式应用，您可以在那里添加支付服务商。",
   "installation_steps_1_text_11": "<strong>我们强烈建议：</strong>正式上线前，先在沙箱应用中全面测试：用其 Test Provider 完成付款、拒绝和退款，具体做法见<a href=\"/docs/test-your-checkout/\">测试结账流程</a>。",
   "installation_steps_1_alt_6": "已连接到项目的 PaymentHood，显示 Sandbox 和 Live 配置卡片",
   "installation_steps_1_heading_8": "在结账时启用 PaymentHood",

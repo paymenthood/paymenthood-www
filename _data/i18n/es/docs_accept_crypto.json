@@ -30,11 +30,11 @@
   "setup1_title": "Abre una cuenta con el proveedor",
   "setup1_text": "Completa sus verificaciones para que acepte pagos reales.",
   "setup2_title": "Añádelo como pasarela",
-  "setup2_text": "<strong>Gateways</strong>, <strong>Add</strong>, el proveedor y luego sus claves. Añádelo en dólares estadounidenses donde lo indica la tabla.",
+  "setup2_text": "<strong>Pasarelas</strong>, <strong>Añadir</strong>, el proveedor y luego sus claves. Añádelo en dólares estadounidenses donde lo indica la tabla.",
   "setup3_title": "Pruébalo",
   "setup3_text": "BitPay, OxaPay y P2Flux tienen cuentas de prueba: añade primero una en tu aplicación sandbox. Binance Pay no tiene, así que pruébalo con un pequeño pago real.",
   "know_title": "A tener en cuenta",
   "know_1": "Un proveedor de criptomonedas muestra a los pagadores su propia página, con el importe fijado durante poco tiempo.",
-  "know_2": "Para devolver dinero, envíalo desde tu cuenta o tu billetera en el proveedor y después usa <strong>Mark as refund</strong> en el pago para que tus registros coincidan. Con P2Flux, nunca uses <strong>Refund</strong>: el pago se quedaría en <strong>Refunding</strong>.",
-  "know_3": "Con OxaPay, un pago que llega por debajo o por encima del importe queda retenido como <strong>CapturedHold</strong>, y el pedido de tu tienda espera hasta que elijas <strong>Unhold</strong>. Devuelve cualquier exceso desde OxaPay. BitPay lo gestiona en su propia cuenta."
+  "know_2": "Para devolver dinero, envíalo desde tu cuenta o tu billetera en el proveedor y después usa <strong>Marcar como reembolso</strong> en el pago para que tus registros coincidan. Con P2Flux, nunca uses <strong>Reembolsar</strong>: el pago se quedaría en <strong>Refunding</strong>.",
+  "know_3": "Con OxaPay, un pago que llega por debajo o por encima del importe queda retenido como <strong>CapturedHold</strong>, y el pedido de tu tienda espera hasta que elijas <strong>Liberar</strong>. Devuelve cualquier exceso desde OxaPay. BitPay lo gestiona en su propia cuenta."
 }

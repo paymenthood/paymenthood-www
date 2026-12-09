@@ -18,7 +18,7 @@
     "set2_title": "Refuse what card testers hide behind",
     "set2_text": "In <strong>Fraud policies</strong>, open the policy and its <strong>Firewall</strong>: set <strong>VPN</strong> to Refused, and set an <strong>IP fraud score</strong> and an <strong>Email fraud score</strong>. The firewall checks every visit to the checkout, guests' too.",
     "set3_title": "Keep watching",
-    "set3_text": "The <strong>Fraud activities (last 30 days)</strong> chart on the console's <strong>Dashboard</strong> shows whether the attack has stopped.",
+    "set3_text": "The <strong>Payments the fraud rules blocked, by day</strong> chart on the console's <strong>Overview</strong>, under <strong>Declined and fraud</strong>, shows whether the attack has stopped.",
     "guests": "A guest's order in WooCommerce, VirtueMart, Phoca Cart or J2Commerce comes with a new customer each time, so a block, or a rule that counts one customer's payments, never reaches a guest's next order. There, the firewall and the checks in your store matter most.",
     "rules_note": "The rule that stops card testing counts one customer's declined payments over a day: in <strong>Fraud policies</strong>, open the policy, choose <strong>Add rule</strong> under <strong>Fraud rules</strong>, and set the <strong>Rule type</strong> to Declined payments, the <strong>Limit</strong> to 3 and the period to 1 day. A new app's only rule refuses a customer's payment after 1,000 different cards in a day, which a card tester never reaches.",
     "store_title": "What to change in your store",

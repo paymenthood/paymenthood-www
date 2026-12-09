@@ -13,7 +13,7 @@
   "how3_text": "服务商收款后，WHMCS 会记录这笔付款，并将账单标记为 <strong>Paid</strong>。",
   "cycle_alt": "一张已保存的银行卡、三张月度账单，每次扣款要么付清账单，要么使其保持未付款",
   "cycle_caption": "首次付款时保存支付方式。每次续费都用它扣款，结果要么付清账单，要么账单保持未付款。",
-  "how_scope": "只有主机产品会以这种方式续费。域名和附加服务的账单留给客户自行支付。控制台的 <strong>Gateways</strong> 列表会在 <strong>Supports auto-pay</strong> 列中显示您的哪些网关可以保存支付方式。",
+  "how_scope": "只有主机产品会以这种方式续费。域名和附加服务的账单留给客户自行支付。控制台的 <strong>网关</strong> 列表会在 <strong>支持自动付款</strong> 列中显示您的哪些网关可以保存支付方式。",
   "fails_title": "续费失败时",
   "fails_text": "账单保持 <strong>Unpaid</strong>，WHMCS 会向客户发送您的“Invoice Payment Failed”邮件。该模块不会重试，而且该账单无法再通过 PaymentHood 在线支付：请联系客户，并通过其他方式收款。失败原因显示在控制台中的该支付上，详见<a href=\"/docs/payment-declined/\">支付为何被拒</a>。",
   "first": "其他账单则不同：首次订单、域名或附加服务的账单。当其支付失败，或客户开始付款后任其过期时，WHMCS 会取消该账单及任何待处理的订单。",

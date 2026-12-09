@@ -5,15 +5,15 @@
   "answer": "Da sua loja, os pagadores passam para o checkout do PaymentHood, escolhem um método e muitas vezes seguem para a página do fornecedor. Em cada nova página, perdem-se alguns. Mostre-lhes o seu nome, ofereça os métodos que esperam e diga-lhes para onde vão.",
   "art_alt": "Entre a loja e a página de pagamento, alguns pagadores voltam para trás",
   "see_title": "Ver onde desistem",
-  "see_text": "Em <strong>Payments</strong>, na consola, um pagamento que fica em <strong>Created</strong> e falha uma hora depois é um pagador que desistiu. Se muitos deles escolheram o mesmo gateway, veja a página desse fornecedor.",
+  "see_text": "Em <strong>Pagamentos</strong>, na consola, um pagamento que fica em <strong>Created</strong> e falha uma hora depois é um pagador que desistiu. Se muitos deles escolheram o mesmo gateway, veja a página desse fornecedor.",
   "path_alt": "A loja, o checkout do PaymentHood e a página do fornecedor, com pagadores a voltar para trás entre eles",
   "path_caption": "Cada nova página é um ponto onde se pode voltar para trás. Um botão de carteira digital no checkout do PaymentHood, como o Apple Pay ou o Google Pay, evita a página do fornecedor.",
   "help_title": "O que ajuda",
   "help_1": "<strong>Uma palavra antes de saírem.</strong> Na página de checkout da sua loja, indique que o pagamento é feito numa página de pagamento segura.",
   "help_2": "<strong>Menos páginas.</strong> Com um gateway de cartões da Stripe, do Braintree ou da Revolut, o pagador introduz o cartão no checkout do PaymentHood e não é enviado para outra página.",
   "help_3": "<strong>Os métodos que conhecem.</strong> Os pagadores de outros países procuram o respetivo método local. Adicione um gateway que o ofereça, na moeda deles.",
-  "help_4": "<strong>O seu nome e a sua imagem.</strong> Com o <a href=\"/pricing/\">Premium</a>, o checkout mostra o seu logótipo, a sua cor e os seus textos, no seu próprio domínio: <strong>App settings</strong>, <strong>Checkout customization</strong>.",
-  "help_5": "<strong>Quem é.</strong> Em qualquer plano, o rodapé do checkout e do painel do cliente pode mostrar o nome da sua empresa, a sua morada postal e o seu e-mail de contacto, e ligações para a sua política de privacidade, os seus termos e a sua política de reembolso: <strong>App settings</strong>, <strong>Business details</strong>. Cada um é opcional, e o que ficar vazio não é mostrado.",
+  "help_4": "<strong>O seu nome e a sua imagem.</strong> Com o <a href=\"/pricing/\">Premium</a>, o checkout mostra o seu logótipo, a sua cor e os seus textos, no seu próprio domínio: <strong>Definições da app</strong>, <strong>Personalização do checkout</strong>.",
+  "help_5": "<strong>Quem é.</strong> Em qualquer plano, o rodapé do checkout e do painel do cliente pode mostrar o nome da sua empresa, a sua morada postal e o seu e-mail de contacto, e ligações para a sua política de privacidade, os seus termos e a sua política de reembolso: <strong>Definições da app</strong>, <strong>Dados da empresa</strong>. Cada um é opcional, e o que ficar vazio não é mostrado.",
   "bank_title": "A verificação do banco",
   "bank_text": "A alguns pagadores, o banco pede que confirmem o pagamento com um código ou na app do banco. O seu fornecedor e o banco do pagador decidem quando; não há nada a configurar no PaymentHood. Um pagador que desiste nesse passo vê o pagamento falhar e pode tentar de novo."
 }

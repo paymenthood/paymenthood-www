@@ -10,15 +10,15 @@
   "step2_title": "Sağlayıcıda yanıtlayın",
   "step2_text": "Sağlayıcının panelinde satışı kanıtlayanları gönderin: sipariş, teslimat veya kullanım kaydı, müşteriyle yazışmalarınız, koşullarınız. Sağlayıcının son tarihinden önce yanıtlayın.",
   "step3_title": "Konsolda işaretleyin",
-  "step3_text": "Diğer sağlayıcılarda ödemeyi açın ve kayıtlarınızla mağazanızın uyuşması için <strong>Mark as dispute</strong> seçeneğini kullanın.",
+  "step3_text": "Diğer sağlayıcılarda ödemeyi açın ve kayıtlarınızla mağazanızın uyuşması için <strong>İtiraz olarak işaretle</strong> seçeneğini kullanın.",
   "step4_title": "Nasıl sonuçlandığını görün",
-  "step4_text": "Stripe, PayPal ve Adyen'de kazandığınız bir itiraz, ödemeyi yeniden <strong>Captured</strong> durumuna getirir.",
+  "step4_text": "Stripe, PayPal ve Adyen'de kazandığınız bir itiraz, ödemeyi yeniden <strong>Tahsil edilen</strong> durumuna getirir.",
   "whmcs": "WHMCS bir itiraz için faturayı değiştirmez: ödemeye konsoldan bakın.",
   "prevent_title": "En yaygın olanı önleyin: “Bunu tanımıyorum”",
   "prevent_1": "Ekstrede görünen adı, yani ödemeyi yapanın kart ekstresindeki adı, her sağlayıcının panelinde ayarlayın: mağazanızın adı veya alan adı. PaymentHood bunu ayarlamaz; bu yüzden yeni bir sağlayıcı kendi varsayılanıyla başlar.",
   "prevent_2": "Ödemenin ekstrede nasıl görüneceğini makbuzunuzda belirtin.",
   "prevent_3": "Size ulaşmayı ve iade almayı kolaylaştırın: sizden iade alan bir müşterinin bankasına ihtiyacı kalmaz.",
-  "prevent_4": "Ödeme sırasında kim olduğunuzu gösterin: işletmenizin adını, iletişim e-postanızı ve iade politikanızı ödeme sayfasının ve müşteri panelinin alt kısmında, her planda, konsolda <strong>App settings</strong>, <strong>Business details</strong> altında.",
+  "prevent_4": "Ödeme sırasında kim olduğunuzu gösterin: işletmenizin adını, iletişim e-postanızı ve iade politikanızı ödeme sayfasının ve müşteri panelinin alt kısmında, her planda, konsolda <strong>Uygulama ayarları</strong>, <strong>İşletme bilgileri</strong> altında.",
   "refund_title": "İade mi, savunma mı?",
   "refund_text": "Müşteri haklıysa itiraz açılmadan önce <a href=\"/docs/refunds/\">iade edin</a>. Bir itiraz, kazansanız bile genellikle bir ücrete mal olur ve çok sayıda itiraz sağlayıcı hesabınızı riske atar."
 }

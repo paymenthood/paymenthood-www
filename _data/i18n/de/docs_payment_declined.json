@@ -5,7 +5,7 @@
   "answer": "Die Bank des Zahlers oder Ihr Anbieter hat die Zahlung abgelehnt. Die Konsole zeigt den Grund, den der Anbieter angegeben hat. Die meisten Ablehnungen muss der Zahler selbst lösen: mit einer anderen Karte oder einem Anruf bei seiner Bank.",
   "art_alt": "Die Bank des Zahlers lehnt die Karte ab und nennt einen Grund",
   "find_title": "Den Grund finden",
-  "find_text": "Öffnen Sie in der Konsole <strong>Payments</strong> und die Zahlung. Der <strong>Last error</strong> der Zahlung ist der Grund, in den Worten des Anbieters, und ihre <strong>State logs</strong> zeigen jeden Schritt mit seinem Fehler. Im Kartenformular von Stripe beendet eine abgelehnte Karte die Zahlung nicht: Die Zahlung bleibt <strong>Created</strong>, während der Zahler eine andere Karte versucht, und schlägt erst fehl, wenn er den Checkout verlässt.",
+  "find_text": "Öffnen Sie in der Konsole <strong>Zahlungen</strong> und die Zahlung. Der <strong>Letzter Fehler</strong> der Zahlung ist der Grund, in den Worten des Anbieters, und ihre <strong>Statusverlauf</strong> zeigen jeden Schritt mit seinem Fehler. Im Kartenformular von Stripe beendet eine abgelehnte Karte die Zahlung nicht: Die Zahlung bleibt <strong>Created</strong>, während der Zahler eine andere Karte versucht, und schlägt erst fehl, wenn er den Checkout verlässt.",
   "reasons_title": "Häufige Gründe",
   "why_h1": "Der Grund lautet",
   "why_h2": "Was er bedeutet",
@@ -21,10 +21,10 @@
   "why_5_2": "Der Zahler hat die Prüfung seiner Bank nicht bestanden, etwa einen Code oder eine Bestätigung in seiner Banking-App. Er kann es erneut versuchen.",
   "why_6_1": "Your payment account has been suspended",
   "why_6_2": "Dieser Kunde ist gesperrt: von Ihnen in der Konsole oder durch eine Regel Ihrer Betrugsrichtlinie.",
-  "firewall": "Stoppt die Firewall Ihrer Betrugsrichtlinie eine Zahlung, wegen der IP-Adresse, des Landes oder des VPN des Zahlers oder wegen des Scores seiner E-Mail-Adresse oder Telefonnummer, steht der Grund in <strong>Firewall error</strong>; stoppt sie eine Regel der Richtlinie, steht er in <strong>Last error</strong>. Eine abgelehnte Adresse lässt die Zahlung nicht fehlschlagen: Der Zahler kann aus einem anderen Netzwerk bezahlen.",
+  "firewall": "Stoppt die Firewall Ihrer Betrugsrichtlinie eine Zahlung, wegen der IP-Adresse, des Landes oder des VPN des Zahlers oder wegen des Scores seiner E-Mail-Adresse oder Telefonnummer, steht der Grund in <strong>Firewall-Fehler</strong>; stoppt sie eine Regel der Richtlinie, steht er in <strong>Letzter Fehler</strong>. Eine abgelehnte Adresse lässt die Zahlung nicht fehlschlagen: Der Zahler kann aus einem anderen Netzwerk bezahlen.",
   "tell_title": "Was Sie dem Kunden sagen",
   "tell_text": "Sagen Sie, dass die Zahlung nicht durchgegangen ist, und schlagen Sie eine andere Karte oder Zahlungsart vor. Erwähnen Sie keinen Betrugsverdacht.",
   "many_title": "Wenn viele Zahlungen auf einmal fehlschlagen",
   "many_1": "Von einem Kunden: wahrscheinlich <a href=\"/docs/stop-card-testing/\">Kartentests</a>.",
-  "many_2": "Von allen, über ein Gateway: ein Problem beim Anbieter oder mit den Schlüsseln des Gateways oder Ihrem Konto dort. PaymentHood schreibt an die <strong>Alert emails</strong> Ihrer App (in <strong>App settings</strong>; standardmäßig die Person, die die App angelegt hat), wenn der Anbieter die Schlüssel des Gateways ablehnt oder nicht erreichbar ist, und die Seite des Gateways in der Konsole zeigt, was der Anbieter geantwortet hat. Prüfen Sie die Statusseite des Anbieters. Hält es an, schalten Sie das Gateway aus: Im Checkout eingegebene Karten gehen dann an Ihr anderes Karten-Gateway in dieser Währung, falls Sie eines haben."
+  "many_2": "Von allen, über ein Gateway: ein Problem beim Anbieter oder mit den Schlüsseln des Gateways oder Ihrem Konto dort. PaymentHood schreibt an die <strong>Warnungs-E-Mails</strong> Ihrer App (in <strong>App-Einstellungen</strong>; standardmäßig die Person, die die App angelegt hat), wenn der Anbieter die Schlüssel des Gateways ablehnt oder nicht erreichbar ist, und die Seite des Gateways in der Konsole zeigt, was der Anbieter geantwortet hat. Prüfen Sie die Statusseite des Anbieters. Hält es an, schalten Sie das Gateway aus: Im Checkout eingegebene Karten gehen dann an Ihr anderes Karten-Gateway in dieser Währung, falls Sie eines haben."
 }

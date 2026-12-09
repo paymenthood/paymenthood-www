@@ -5,7 +5,7 @@
   "answer": "La banca del pagatore o il tuo provider ha rifiutato il pagamento. La console mostra il motivo indicato dal provider. Nella maggior parte dei casi tocca al pagatore risolvere: con un'altra carta o con una telefonata alla sua banca.",
   "art_alt": "La banca del pagatore rifiuta la carta e indica un motivo",
   "find_title": "Trova il motivo",
-  "find_text": "Nella console, apri <strong>Payments</strong> e poi il pagamento. Il suo <strong>Last error</strong> è il motivo, con le parole del provider, e i suoi <strong>State logs</strong> mostrano ogni passaggio con il relativo errore. Nel modulo carta di Stripe, una carta rifiutata non chiude il pagamento: resta <strong>Created</strong> mentre il pagatore prova un'altra carta, e fallisce solo se se ne va.",
+  "find_text": "Nella console, apri <strong>Pagamenti</strong> e poi il pagamento. Il suo <strong>Ultimo errore</strong> è il motivo, con le parole del provider, e i suoi <strong>Cronologia degli stati</strong> mostrano ogni passaggio con il relativo errore. Nel modulo carta di Stripe, una carta rifiutata non chiude il pagamento: resta <strong>Created</strong> mentre il pagatore prova un'altra carta, e fallisce solo se se ne va.",
   "reasons_title": "Motivi comuni",
   "why_h1": "Motivo indicato",
   "why_h2": "Cosa significa",
@@ -21,10 +21,10 @@
   "why_5_2": "Il pagatore non ha superato la verifica della sua banca, come un codice o una conferma nell'app della banca. Può riprovare.",
   "why_6_1": "Your payment account has been suspended",
   "why_6_2": "Questo cliente è bloccato: da te nella console, o da una regola della tua policy antifrode.",
-  "firewall": "Quando il firewall della tua policy antifrode ferma un pagamento, per l'indirizzo IP, il paese o la VPN del pagatore, o per il punteggio della sua email o del suo telefono, il motivo è in <strong>Firewall error</strong>; quando lo ferma una delle sue regole, è in <strong>Last error</strong>. Un indirizzo rifiutato non fa fallire il pagamento: il pagatore può pagare da un'altra rete.",
+  "firewall": "Quando il firewall della tua policy antifrode ferma un pagamento, per l'indirizzo IP, il paese o la VPN del pagatore, o per il punteggio della sua email o del suo telefono, il motivo è in <strong>Errore del firewall</strong>; quando lo ferma una delle sue regole, è in <strong>Ultimo errore</strong>. Un indirizzo rifiutato non fa fallire il pagamento: il pagatore può pagare da un'altra rete.",
   "tell_title": "Cosa dire al cliente",
   "tell_text": "Spiega che il pagamento non è andato a buon fine e suggerisci un'altra carta o un altro metodo di pagamento. Non accennare a sospetti di frode.",
   "many_title": "Quando molti pagamenti falliscono insieme",
   "many_1": "Da un solo cliente: probabilmente <a href=\"/docs/stop-card-testing/\">card testing</a>.",
-  "many_2": "Da tutti, su un solo gateway: un problema presso il provider, o con le chiavi del gateway o il tuo account presso di lui. PaymentHood scrive alle <strong>Alert emails</strong> della tua app (in <strong>App settings</strong>; per impostazione predefinita, la persona che ha creato l'app) quando il provider rifiuta le chiavi del gateway o non è raggiungibile, e la pagina del gateway nella console mostra cosa ha risposto il provider. Controlla la pagina di stato del provider. Se il problema persiste, disattiva il gateway: le carte inserite nel checkout andranno allora al tuo altro gateway per le carte in quella valuta, se ne hai uno."
+  "many_2": "Da tutti, su un solo gateway: un problema presso il provider, o con le chiavi del gateway o il tuo account presso di lui. PaymentHood scrive alle <strong>Email di avviso</strong> della tua app (in <strong>Impostazioni app</strong>; per impostazione predefinita, la persona che ha creato l'app) quando il provider rifiuta le chiavi del gateway o non è raggiungibile, e la pagina del gateway nella console mostra cosa ha risposto il provider. Controlla la pagina di stato del provider. Se il problema persiste, disattiva il gateway: le carte inserite nel checkout andranno allora al tuo altro gateway per le carte in quella valuta, se ne hai uno."
 }

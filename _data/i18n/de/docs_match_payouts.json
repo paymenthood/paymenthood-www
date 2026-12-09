@@ -14,9 +14,9 @@
   "match1_title": "Den Auszahlungsbericht des Anbieters öffnen",
   "match1_text": "Er listet die Zahlungen der Auszahlung auf, jede mit ihrer Gebühr.",
   "match2_title": "Dieselben Zahlungen in der Konsole finden",
-  "match2_text": "Öffnen Sie <strong>Payments</strong> und filtern Sie nach <strong>Gateways</strong>, <strong>Begin</strong> und <strong>End</strong>; der unter End gewählte Tag selbst ist nicht enthalten. <strong>Search</strong> findet eine Zahlung über Ihre Bestellnummer, die E-Mail-Adresse des Zahlers oder den Betrag und bei PayPal, Braintree, Adyen und Authorize.net über die ID des Anbieters.",
+  "match2_text": "Öffnen Sie <strong>Zahlungen</strong> und filtern Sie nach <strong>Gateways</strong>, <strong>Begin</strong> und <strong>End</strong>; der unter End gewählte Tag selbst ist nicht enthalten. <strong>Search</strong> findet eine Zahlung über Ihre Bestellnummer, die E-Mail-Adresse des Zahlers oder den Betrag und bei PayPal, Braintree, Adyen und Authorize.net über die ID des Anbieters.",
   "match3_title": "Den Rest zuordnen",
-  "match3_text": "Zahlungen mit <strong>Captured</strong> sind Ihre Umsätze. Zahlungen mit <strong>Refunded</strong> und <strong>Disputed</strong> erklären zurückgeholtes Geld, und der Bericht des Anbieters zeigt seine Gebühren und die Umrechnung.",
+  "match3_text": "Zahlungen mit <strong>Erfasst</strong> sind Ihre Umsätze. Zahlungen mit <strong>Refunded</strong> und <strong>Disputed</strong> erklären zurückgeholtes Geld, und der Bericht des Anbieters zeigt seine Gebühren und die Umrechnung.",
   "currency_title": "In einer anderen Währung ausgezahlt",
   "currency_text": "Wenn Sie in Euro verkaufen und Ihr Anbieter Ihnen in Dollar auszahlt, verliert jede Auszahlung etwas durch die Umrechnung. Fragen Sie Ihren Anbieter nach einem Konto, das Euro hält oder auszahlt, oder fügen Sie ein Gateway für Euro bei einem Anbieter hinzu, der in Euro auszahlt: PaymentHood schickt jede Zahlung an ein Gateway in ihrer eigenen Währung.",
   "export": "Die Konsole hat keinen Export: Die Berichte Ihrer Anbieter sind die Grundlage für Ihre Buchhaltung."

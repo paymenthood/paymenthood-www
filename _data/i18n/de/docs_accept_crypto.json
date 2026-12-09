@@ -30,11 +30,11 @@
   "setup1_title": "Ein Konto beim Anbieter eröffnen",
   "setup1_text": "Schließen Sie seine Prüfungen ab, damit er Live-Zahlungen annimmt.",
   "setup2_title": "Als Gateway hinzufügen",
-  "setup2_text": "<strong>Gateways</strong>, <strong>Add</strong>, der Anbieter, dann seine Schlüssel. Fügen Sie ihn in US-Dollar hinzu, wo die Tabelle das vorsieht.",
+  "setup2_text": "<strong>Gateways</strong>, <strong>Hinzufügen</strong>, der Anbieter, dann seine Schlüssel. Fügen Sie ihn in US-Dollar hinzu, wo die Tabelle das vorsieht.",
   "setup3_title": "Ausprobieren",
   "setup3_text": "BitPay, OxaPay und P2Flux bieten Testkonten: Fügen Sie zuerst eines in Ihrer Sandbox-App hinzu. Binance Pay hat keines, also testen Sie es mit einer kleinen Live-Zahlung.",
   "know_title": "Gut zu wissen",
   "know_1": "Ein Krypto-Anbieter zeigt Zahlern seine eigene Seite, mit einem für kurze Zeit festen Betrag.",
-  "know_2": "Um Geld zurückzugeben, senden Sie es von Ihrem Konto oder Ihrer Wallet beim Anbieter und nutzen dann <strong>Mark as refund</strong> bei der Zahlung, damit Ihre Unterlagen übereinstimmen. Nutzen Sie bei P2Flux nie <strong>Refund</strong>: Die Zahlung bliebe auf <strong>Refunding</strong>.",
-  "know_3": "Bei OxaPay wird eine Zahlung, die zu niedrig oder zu hoch eingeht, als <strong>CapturedHold</strong> zurückgehalten, und die Bestellung in Ihrem Shop wartet, bis Sie <strong>Unhold</strong> wählen. Senden Sie einen etwaigen Überschuss von OxaPay aus zurück. BitPay regelt das in seinem eigenen Konto."
+  "know_2": "Um Geld zurückzugeben, senden Sie es von Ihrem Konto oder Ihrer Wallet beim Anbieter und nutzen dann <strong>Als erstattet markieren</strong> bei der Zahlung, damit Ihre Unterlagen übereinstimmen. Nutzen Sie bei P2Flux nie <strong>Erstatten</strong>: Die Zahlung bliebe auf <strong>Refunding</strong>.",
+  "know_3": "Bei OxaPay wird eine Zahlung, die zu niedrig oder zu hoch eingeht, als <strong>CapturedHold</strong> zurückgehalten, und die Bestellung in Ihrem Shop wartet, bis Sie <strong>Freigeben</strong> wählen. Senden Sie einen etwaigen Überschuss von OxaPay aus zurück. BitPay regelt das in seinem eigenen Konto."
 }

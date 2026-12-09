@@ -30,11 +30,11 @@
   "setup1_title": "Ouvrir un compte chez le prestataire",
   "setup1_text": "Terminez ses vérifications, pour qu'il accepte les paiements en production.",
   "setup2_title": "L'ajouter comme passerelle",
-  "setup2_text": "<strong>Gateways</strong>, <strong>Add</strong>, le prestataire, puis ses clés. Ajoutez-le en dollars américains lorsque le tableau l'indique.",
+  "setup2_text": "<strong>Passerelles</strong>, <strong>Ajouter</strong>, le prestataire, puis ses clés. Ajoutez-le en dollars américains lorsque le tableau l'indique.",
   "setup3_title": "L'essayer",
   "setup3_text": "BitPay, OxaPay et P2Flux proposent des comptes de test : ajoutez-en un d'abord dans votre application sandbox. Binance Pay n'en a pas : essayez-le donc avec un petit paiement en production.",
   "know_title": "Bon à savoir",
   "know_1": "Un prestataire crypto présente aux payeurs sa propre page, avec un montant fixé pour une courte durée.",
-  "know_2": "Pour rendre l'argent, envoyez-le depuis votre compte ou votre portefeuille chez le prestataire, puis utilisez <strong>Mark as refund</strong> sur le paiement pour que vos registres concordent. Avec P2Flux, n'utilisez jamais <strong>Refund</strong> : le paiement resterait à l'état <strong>Refunding</strong>.",
-  "know_3": "Avec OxaPay, un paiement reçu en moins ou en trop est retenu à l'état <strong>CapturedHold</strong>, et la commande de votre boutique attend que vous choisissiez <strong>Unhold</strong>. Renvoyez tout excédent depuis OxaPay. BitPay gère ce cas dans son propre compte."
+  "know_2": "Pour rendre l'argent, envoyez-le depuis votre compte ou votre portefeuille chez le prestataire, puis utilisez <strong>Marquer comme remboursé</strong> sur le paiement pour que vos registres concordent. Avec P2Flux, n'utilisez jamais <strong>Rembourser</strong> : le paiement resterait à l'état <strong>Refunding</strong>.",
+  "know_3": "Avec OxaPay, un paiement reçu en moins ou en trop est retenu à l'état <strong>CapturedHold</strong>, et la commande de votre boutique attend que vous choisissiez <strong>Libérer</strong>. Renvoyez tout excédent depuis OxaPay. BitPay gère ce cas dans son propre compte."
 }

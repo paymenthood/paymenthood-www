@@ -5,7 +5,7 @@
   "answer": "Ödemeyi yapanın bankası veya sağlayıcınız ödemeyi reddetti. Konsol, sağlayıcının verdiği nedeni gösterir. Retlerin çoğunu ödemeyi yapan çözer: başka bir kartla ya da bankasını arayarak.",
   "art_alt": "Ödemeyi yapanın bankası kartı reddediyor ve bir neden belirtiyor",
   "find_title": "Nedeni bulun",
-  "find_text": "Konsolda <strong>Payments</strong> sayfasını, ardından ödemeyi açın. <strong>Last error</strong> alanı nedeni sağlayıcının kendi ifadesiyle gösterir; <strong>State logs</strong> ise her adımı hatasıyla birlikte gösterir. Stripe kart formunda reddedilen bir kart ödemeyi sonlandırmaz: ödemeyi yapan başka bir kart denerken ödeme <strong>Created</strong> durumunda kalır ve yalnızca o ayrılırsa başarısız olur.",
+  "find_text": "Konsolda <strong>Ödemeler</strong> sayfasını, ardından ödemeyi açın. <strong>Son hata</strong> alanı nedeni sağlayıcının kendi ifadesiyle gösterir; <strong>Durum kayıtları</strong> ise her adımı hatasıyla birlikte gösterir. Stripe kart formunda reddedilen bir kart ödemeyi sonlandırmaz: ödemeyi yapan başka bir kart denerken ödeme <strong>Created</strong> durumunda kalır ve yalnızca o ayrılırsa başarısız olur.",
   "reasons_title": "Yaygın nedenler",
   "why_h1": "Belirtilen neden",
   "why_h2": "Anlamı",
@@ -21,10 +21,10 @@
   "why_5_2": "Ödemeyi yapan, bir kod veya bankacılık uygulamasında onay gibi bankasının kontrolünü geçemedi. Yeniden deneyebilir.",
   "why_6_1": "Your payment account has been suspended",
   "why_6_2": "Bu müşteri engellenmiş: ya sizin tarafınızdan konsolda ya da dolandırıcılık politikanızın bir kuralıyla.",
-  "firewall": "Dolandırıcılık politikanızın güvenlik duvarı, ödemeyi yapanın IP adresi, ülkesi veya VPN'i ya da e-posta veya telefon puanı nedeniyle bir ödemeyi durdurduğunda neden <strong>Firewall error</strong> alanındadır; politikanın kurallarından biri durdurduğunda ise <strong>Last error</strong> alanındadır. Reddedilen bir IP adresi ödemeyi başarısız kılmaz: ödemeyi yapan başka bir ağdan ödeme yapabilir.",
+  "firewall": "Dolandırıcılık politikanızın güvenlik duvarı, ödemeyi yapanın IP adresi, ülkesi veya VPN'i ya da e-posta veya telefon puanı nedeniyle bir ödemeyi durdurduğunda neden <strong>Güvenlik duvarı hatası</strong> alanındadır; politikanın kurallarından biri durdurduğunda ise <strong>Son hata</strong> alanındadır. Reddedilen bir IP adresi ödemeyi başarısız kılmaz: ödemeyi yapan başka bir ağdan ödeme yapabilir.",
   "tell_title": "Müşteriye ne söylemeli?",
   "tell_text": "Ödemenin gerçekleşmediğini söyleyin ve başka bir kart veya ödeme yöntemi önerin. Dolandırıcılık şüphesinden söz etmeyin.",
   "many_title": "Birçok ödeme aynı anda başarısız olduğunda",
   "many_1": "Tek bir müşteriden: büyük olasılıkla <a href=\"/docs/stop-card-testing/\">kart testi saldırısı</a>.",
-  "many_2": "Herkesten, tek bir ödeme geçidinde: sağlayıcıda, ödeme geçidinin anahtarlarında ya da oradaki hesabınızda bir sorun var. Sağlayıcı ödeme geçidinin anahtarlarını reddettiğinde veya ona ulaşılamadığında PaymentHood, uygulamanızın <strong>Alert emails</strong> adreslerine (<strong>App settings</strong> içinde; varsayılan olarak uygulamayı oluşturan kişi) e-posta gönderir ve konsoldaki ödeme geçidi sayfası sağlayıcının ne yanıt verdiğini gösterir. Sağlayıcının durum sayfasını kontrol edin. Sorun sürerse ödeme geçidini kapatın: ödeme sayfasında girilen kartlar o zaman, varsa, o para birimindeki diğer kart ödeme geçidinize gider."
+  "many_2": "Herkesten, tek bir ödeme geçidinde: sağlayıcıda, ödeme geçidinin anahtarlarında ya da oradaki hesabınızda bir sorun var. Sağlayıcı ödeme geçidinin anahtarlarını reddettiğinde veya ona ulaşılamadığında PaymentHood, uygulamanızın <strong>Uyarı e-postaları</strong> adreslerine (<strong>Uygulama ayarları</strong> içinde; varsayılan olarak uygulamayı oluşturan kişi) e-posta gönderir ve konsoldaki ödeme geçidi sayfası sağlayıcının ne yanıt verdiğini gösterir. Sağlayıcının durum sayfasını kontrol edin. Sorun sürerse ödeme geçidini kapatın: ödeme sayfasında girilen kartlar o zaman, varsa, o para birimindeki diğer kart ödeme geçidinize gider."
 }

@@ -13,7 +13,7 @@
   "how3_text": "Sağlayıcı ödemeyi aldığında WHMCS ödemeyi kaydeder ve faturayı <strong>Paid</strong> olarak işaretler.",
   "cycle_alt": "Kayıtlı bir kart, üç ayın faturaları ve faturayı ya ödeyen ya da ödenmemiş bırakan tahsilat",
   "cycle_caption": "İlk ödeme yöntemi kaydeder. Her yenileme bu yöntemle tahsil edilir ve faturayı ya öder ya da ödenmemiş bırakır.",
-  "how_scope": "Bu şekilde yalnızca hosting ürünleri yenilenir. Alan adı ve addon faturalarının ödenmesi müşteriye bırakılır. Konsoldaki <strong>Gateways</strong> listesi, ödeme geçitlerinizden hangilerinin yöntem kaydedebildiğini <strong>Supports auto-pay</strong> sütununda gösterir.",
+  "how_scope": "Bu şekilde yalnızca hosting ürünleri yenilenir. Alan adı ve addon faturalarının ödenmesi müşteriye bırakılır. Konsoldaki <strong>Ödeme geçitleri</strong> listesi, ödeme geçitlerinizden hangilerinin yöntem kaydedebildiğini <strong>Otomatik ödemeyi destekler</strong> sütununda gösterir.",
   "fails_title": "Bir yenileme başarısız olduğunda",
   "fails_text": "Fatura <strong>Unpaid</strong> olarak kalır ve WHMCS müşteriye “Invoice Payment Failed” e-postanızı gönderir. Modül yeniden denemez ve o fatura artık PaymentHood üzerinden online ödenemez: müşteriyle iletişime geçin ve ödemeyi başka bir yolla alın. Nedeni konsolda ödemenin üzerinde yer alır; bkz. <a href=\"/docs/payment-declined/\">reddedilen ödemeler</a>.",
   "first": "Diğer tüm faturalar farklıdır: ilk siparişin, bir alan adının veya bir addon'un faturası. Bunların ödemesi başarısız olduğunda ya da müşteri ödemeye başlayıp süresinin dolmasına izin verdiğinde WHMCS faturayı ve varsa bekleyen siparişi iptal eder.",
