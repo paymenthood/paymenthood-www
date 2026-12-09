@@ -5,7 +5,7 @@
   "answer": "El banco del pagador o tu proveedor rechazó el pago. La consola muestra el motivo que dio el proveedor. La mayoría de los rechazos los tiene que resolver el pagador: con otra tarjeta o con una llamada a su banco.",
   "art_alt": "El banco del pagador rechaza la tarjeta y da un motivo",
   "find_title": "Encuentra el motivo",
-  "find_text": "En la consola, abre <strong>Pagos</strong> y el pago. Su <strong>Último error</strong> es el motivo, en palabras del proveedor, y sus <strong>Historial de estados</strong> muestran cada paso con su error. En el formulario de tarjeta de Stripe, una tarjeta rechazada no termina el pago: sigue en <strong>Created</strong> mientras el pagador prueba otra tarjeta, y solo falla si se va.",
+  "find_text": "En la consola, abre <strong>Pagos</strong> y el pago. Su <strong>Último error</strong> es el motivo, en palabras del proveedor, y sus <strong>Historial de estados</strong> muestran cada paso con su error. En el formulario de tarjeta de Stripe, una tarjeta rechazada no termina el pago: sigue en <strong>Creado</strong> mientras el pagador prueba otra tarjeta, y solo falla si se va.",
   "reasons_title": "Motivos habituales",
   "why_h1": "El motivo dice",
   "why_h2": "Qué significa",

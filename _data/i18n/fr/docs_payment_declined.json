@@ -5,7 +5,7 @@
   "answer": "La banque du payeur ou votre prestataire a refusé le paiement. La console affiche le motif donné par le prestataire. La plupart des refus se règlent du côté du payeur : une autre carte, ou un appel à sa banque.",
   "art_alt": "La banque du payeur refuse la carte et donne un motif",
   "find_title": "Trouver le motif",
-  "find_text": "Dans la console, ouvrez <strong>Paiements</strong>, puis le paiement. Son <strong>Dernière erreur</strong> donne le motif, dans les termes du prestataire, et ses <strong>Historique des états</strong> montrent chaque étape avec son erreur. Sur le formulaire de carte Stripe, une carte refusée ne met pas fin au paiement : il reste à l'état <strong>Created</strong> pendant que le payeur essaie une autre carte, et n'échoue que si le payeur s'en va.",
+  "find_text": "Dans la console, ouvrez <strong>Paiements</strong>, puis le paiement. Son <strong>Dernière erreur</strong> donne le motif, dans les termes du prestataire, et ses <strong>Historique des états</strong> montrent chaque étape avec son erreur. Sur le formulaire de carte Stripe, une carte refusée ne met pas fin au paiement : il reste à l'état <strong>Créé</strong> pendant que le payeur essaie une autre carte, et n'échoue que si le payeur s'en va.",
   "reasons_title": "Motifs courants",
   "why_h1": "Le motif indique",
   "why_h2": "Ce que cela signifie",

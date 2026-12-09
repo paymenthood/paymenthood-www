@@ -35,6 +35,6 @@
   "setup3_text": "A BitPay, a OxaPay e a P2Flux têm contas de teste: adicione primeiro uma delas na sua app de sandbox. O Binance Pay não tem, por isso experimente-o com um pequeno pagamento real.",
   "know_title": "Convém saber",
   "know_1": "Um fornecedor de criptomoedas mostra aos pagadores uma página própria, com o montante fixo durante pouco tempo.",
-  "know_2": "Para devolver dinheiro, envie-o a partir da sua conta ou carteira no fornecedor e depois use <strong>Marcar como reembolsado</strong> no pagamento, para que os seus registos batam certo. Com a P2Flux, nunca use <strong>Reembolsar</strong>: o pagamento ficaria em <strong>Refunding</strong>.",
-  "know_3": "Com a OxaPay, um pagamento que chega abaixo ou acima do montante fica retido como <strong>CapturedHold</strong>, e a encomenda da sua loja fica à espera até escolher <strong>Libertar</strong>. Devolva qualquer excesso a partir da OxaPay. A BitPay trata disso na própria conta BitPay."
+  "know_2": "Para devolver dinheiro, envie-o a partir da sua conta ou carteira no fornecedor e depois use <strong>Marcar como reembolsado</strong> no pagamento, para que os seus registos batam certo. Com a P2Flux, nunca use <strong>Reembolsar</strong>: o pagamento ficaria em <strong>A reembolsar</strong>.",
+  "know_3": "Com a OxaPay, um pagamento que chega abaixo ou acima do montante fica retido como <strong>Capturado e retido</strong>, e a encomenda da sua loja fica à espera até escolher <strong>Libertar</strong>. Devolva qualquer excesso a partir da OxaPay. A BitPay trata disso na própria conta BitPay."
 }

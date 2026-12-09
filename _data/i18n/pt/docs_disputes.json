@@ -6,7 +6,7 @@
   "art_alt": "Um pagador não reconhece uma linha do extrato e contesta-a",
   "steps_title": "Tratar uma disputa",
   "step1_title": "Veja a disputa",
-  "step1_text": "O seu fornecedor envia-lhe um email. Com a Stripe e a Adyen, e com o PayPal numa app de produção, o pagamento passa também a <strong>Disputed</strong> na consola, com o motivo do fornecedor em <strong>Motivo</strong>, e a sua loja é avisada: o WooCommerce marca a encomenda como falhada e envia-lhe um email.",
+  "step1_text": "O seu fornecedor envia-lhe um email. Com a Stripe e a Adyen, e com o PayPal numa app de produção, o pagamento passa também a <strong>Em disputa</strong> na consola, com o motivo do fornecedor em <strong>Motivo</strong>, e a sua loja é avisada: o WooCommerce marca a encomenda como falhada e envia-lhe um email.",
   "step2_title": "Responda-lhe no fornecedor",
   "step2_text": "No painel do fornecedor, envie o que prova a venda: a encomenda, o registo de entrega ou de utilização, as suas mensagens com o cliente, os seus termos. Responda dentro do prazo do fornecedor.",
   "step3_title": "Marque-a na consola",

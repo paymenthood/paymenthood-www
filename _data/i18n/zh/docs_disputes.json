@@ -6,7 +6,7 @@
   "art_alt": "付款人认不出账单上的一笔记录，于是提出争议",
   "steps_title": "处理争议",
   "step1_title": "查看争议",
-  "step1_text": "服务商会给您发送邮件。对于 Stripe 和 Adyen，以及正式应用中的 PayPal，该支付在控制台中还会变为 <strong>Disputed</strong>，并附上服务商给出的 <strong>原因</strong>；您的商店也会得知：WooCommerce 会将订单标记为失败，并给您发送邮件。",
+  "step1_text": "服务商会给您发送邮件。对于 Stripe 和 Adyen，以及正式应用中的 PayPal，该支付在控制台中还会变为 <strong>有争议</strong>，并附上服务商给出的 <strong>原因</strong>；您的商店也会得知：WooCommerce 会将订单标记为失败，并给您发送邮件。",
   "step2_title": "在服务商处回应",
   "step2_text": "在服务商后台中，提交能证明这笔交易的材料：订单、交付或使用记录、您与客户的往来消息、您的条款。请在服务商规定的截止日期前回应。",
   "step3_title": "在控制台中标记",

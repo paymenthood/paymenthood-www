@@ -5,7 +5,7 @@
   "answer": "Da sua loja, os pagadores passam para o checkout do PaymentHood, escolhem um método e muitas vezes seguem para a página do fornecedor. Em cada nova página, perdem-se alguns. Mostre-lhes o seu nome, ofereça os métodos que esperam e diga-lhes para onde vão.",
   "art_alt": "Entre a loja e a página de pagamento, alguns pagadores voltam para trás",
   "see_title": "Ver onde desistem",
-  "see_text": "Em <strong>Pagamentos</strong>, na consola, um pagamento que fica em <strong>Created</strong> e falha uma hora depois é um pagador que desistiu. Se muitos deles escolheram o mesmo gateway, veja a página desse fornecedor.",
+  "see_text": "Em <strong>Pagamentos</strong>, na consola, um pagamento que fica em <strong>Criado</strong> e falha uma hora depois é um pagador que desistiu. Se muitos deles escolheram o mesmo gateway, veja a página desse fornecedor.",
   "path_alt": "A loja, o checkout do PaymentHood e a página do fornecedor, com pagadores a voltar para trás entre eles",
   "path_caption": "Cada nova página é um ponto onde se pode voltar para trás. Um botão de carteira digital no checkout do PaymentHood, como o Apple Pay ou o Google Pay, evita a página do fornecedor.",
   "help_title": "O que ajuda",

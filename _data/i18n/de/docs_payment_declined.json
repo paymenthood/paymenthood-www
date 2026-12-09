@@ -5,7 +5,7 @@
   "answer": "Die Bank des Zahlers oder Ihr Anbieter hat die Zahlung abgelehnt. Die Konsole zeigt den Grund, den der Anbieter angegeben hat. Die meisten Ablehnungen muss der Zahler selbst lösen: mit einer anderen Karte oder einem Anruf bei seiner Bank.",
   "art_alt": "Die Bank des Zahlers lehnt die Karte ab und nennt einen Grund",
   "find_title": "Den Grund finden",
-  "find_text": "Öffnen Sie in der Konsole <strong>Zahlungen</strong> und die Zahlung. Der <strong>Letzter Fehler</strong> der Zahlung ist der Grund, in den Worten des Anbieters, und ihre <strong>Statusverlauf</strong> zeigen jeden Schritt mit seinem Fehler. Im Kartenformular von Stripe beendet eine abgelehnte Karte die Zahlung nicht: Die Zahlung bleibt <strong>Created</strong>, während der Zahler eine andere Karte versucht, und schlägt erst fehl, wenn er den Checkout verlässt.",
+  "find_text": "Öffnen Sie in der Konsole <strong>Zahlungen</strong> und die Zahlung. Der <strong>Letzter Fehler</strong> der Zahlung ist der Grund, in den Worten des Anbieters, und ihre <strong>Statusverlauf</strong> zeigen jeden Schritt mit seinem Fehler. Im Kartenformular von Stripe beendet eine abgelehnte Karte die Zahlung nicht: Die Zahlung bleibt <strong>Erstellt</strong>, während der Zahler eine andere Karte versucht, und schlägt erst fehl, wenn er den Checkout verlässt.",
   "reasons_title": "Häufige Gründe",
   "why_h1": "Der Grund lautet",
   "why_h2": "Was er bedeutet",

@@ -5,7 +5,7 @@
   "answer": "La banca del pagatore o il tuo provider ha rifiutato il pagamento. La console mostra il motivo indicato dal provider. Nella maggior parte dei casi tocca al pagatore risolvere: con un'altra carta o con una telefonata alla sua banca.",
   "art_alt": "La banca del pagatore rifiuta la carta e indica un motivo",
   "find_title": "Trova il motivo",
-  "find_text": "Nella console, apri <strong>Pagamenti</strong> e poi il pagamento. Il suo <strong>Ultimo errore</strong> è il motivo, con le parole del provider, e i suoi <strong>Cronologia degli stati</strong> mostrano ogni passaggio con il relativo errore. Nel modulo carta di Stripe, una carta rifiutata non chiude il pagamento: resta <strong>Created</strong> mentre il pagatore prova un'altra carta, e fallisce solo se se ne va.",
+  "find_text": "Nella console, apri <strong>Pagamenti</strong> e poi il pagamento. Il suo <strong>Ultimo errore</strong> è il motivo, con le parole del provider, e i suoi <strong>Cronologia degli stati</strong> mostrano ogni passaggio con il relativo errore. Nel modulo carta di Stripe, una carta rifiutata non chiude il pagamento: resta <strong>Creato</strong> mentre il pagatore prova un'altra carta, e fallisce solo se se ne va.",
   "reasons_title": "Motivi comuni",
   "why_h1": "Motivo indicato",
   "why_h2": "Cosa significa",

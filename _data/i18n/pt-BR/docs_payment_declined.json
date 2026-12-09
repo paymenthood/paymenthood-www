@@ -5,7 +5,7 @@
   "answer": "O banco do pagador ou seu provedor recusou o pagamento. O console mostra o motivo que o provedor deu. A maioria das recusas cabe ao pagador resolver: outro cartão ou uma ligação para o banco dele.",
   "art_alt": "O banco do pagador recusa o cartão e informa um motivo",
   "find_title": "Encontre o motivo",
-  "find_text": "No console, abra <strong>Pagamentos</strong> e o pagamento. O <strong>Último erro</strong> dele é o motivo, nas palavras do provedor, e os <strong>Histórico de status</strong> mostram cada etapa com o erro dela. No formulário de cartão da Stripe, um cartão recusado não encerra o pagamento: ele fica em <strong>Created</strong> enquanto o pagador tenta outro cartão, e só falha se o pagador sair.",
+  "find_text": "No console, abra <strong>Pagamentos</strong> e o pagamento. O <strong>Último erro</strong> dele é o motivo, nas palavras do provedor, e os <strong>Histórico de status</strong> mostram cada etapa com o erro dela. No formulário de cartão da Stripe, um cartão recusado não encerra o pagamento: ele fica em <strong>Criado</strong> enquanto o pagador tenta outro cartão, e só falha se o pagador sair.",
   "reasons_title": "Motivos comuns",
   "why_h1": "O motivo diz",
   "why_h2": "O que significa",

@@ -14,7 +14,7 @@
   "check2_title": "一笔失败的支付",
   "check2_text": "再下一笔订单，选择 <strong>Decline Payment</strong>。该支付会变为 <strong>被拒</strong>，错误信息为“Payment declined by user”，并且订单不得显示为已付款。",
   "check3_title": "一笔退款",
-  "check3_text": "从 WooCommerce 或 WHMCS 为已付款的订单退款，或在控制台中打开该支付并选择 <strong>退款</strong>。该支付会变为 <strong>Refunded</strong>，您商店中的订单也会随之更新。",
+  "check3_text": "从 WooCommerce 或 WHMCS 为已付款的订单退款，或在控制台中打开该支付并选择 <strong>退款</strong>。该支付会变为 <strong>已退款</strong>，您商店中的订单也会随之更新。",
   "check4_title": "邮件",
   "check4_text": "检查您的商店发送了什么：已付款的订单应有一封确认邮件，被拒的订单则不应有任何表示已付款的邮件。",
   "live_title": "然后进行一笔真实支付",

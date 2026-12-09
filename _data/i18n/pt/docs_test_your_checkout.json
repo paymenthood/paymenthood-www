@@ -14,7 +14,7 @@
   "check2_title": "Um pagamento que falha",
   "check2_text": "Faça outra encomenda e escolha <strong>Decline Payment</strong>. O pagamento passa a <strong>Recusado</strong>, com o erro «Payment declined by user», e a encomenda não pode aparecer como paga.",
   "check3_title": "Um reembolso",
-  "check3_text": "Reembolse a encomenda paga a partir do WooCommerce ou do WHMCS, ou abra o pagamento na consola e escolha <strong>Reembolsar</strong>. O pagamento passa a <strong>Refunded</strong>, e a encomenda da sua loja é atualizada.",
+  "check3_text": "Reembolse a encomenda paga a partir do WooCommerce ou do WHMCS, ou abra o pagamento na consola e escolha <strong>Reembolsar</strong>. O pagamento passa a <strong>Reembolsado</strong>, e a encomenda da sua loja é atualizada.",
   "check4_title": "Os emails",
   "check4_text": "Verifique o que a sua loja enviou: uma confirmação para a encomenda paga, e nada que dê a encomenda recusada como paga.",
   "live_title": "Depois, um pagamento real",

@@ -35,6 +35,6 @@
   "setup3_text": "BitPay, OxaPay e P2Flux hanno account di test: aggiungine prima uno nella tua app sandbox. Binance Pay non ne ha, quindi provalo con un piccolo pagamento live.",
   "know_title": "Buono a sapersi",
   "know_1": "Un provider di criptovalute mostra ai pagatori una propria pagina, con l'importo bloccato per un breve periodo.",
-  "know_2": "Per restituire denaro, invialo dal tuo account o wallet presso il provider, poi usa <strong>Segna come rimborsato</strong> sul pagamento, così i tuoi registri coincidono. Con P2Flux non usare mai <strong>Rimborsa</strong>: il pagamento resterebbe <strong>Refunding</strong>.",
-  "know_3": "Con OxaPay, un pagamento che arriva in difetto o in eccesso viene trattenuto come <strong>CapturedHold</strong>, e l'ordine nel tuo negozio online resta in attesa finché non scegli <strong>Sblocca</strong>. Restituisci l'eventuale eccedenza da OxaPay. BitPay gestisce questi casi nel proprio account."
+  "know_2": "Per restituire denaro, invialo dal tuo account o wallet presso il provider, poi usa <strong>Segna come rimborsato</strong> sul pagamento, così i tuoi registri coincidono. Con P2Flux non usare mai <strong>Rimborsa</strong>: il pagamento resterebbe <strong>In rimborso</strong>.",
+  "know_3": "Con OxaPay, un pagamento che arriva in difetto o in eccesso viene trattenuto come <strong>Incassato, trattenuto</strong>, e l'ordine nel tuo negozio online resta in attesa finché non scegli <strong>Sblocca</strong>. Restituisci l'eventuale eccedenza da OxaPay. BitPay gestisce questi casi nel proprio account."
 }

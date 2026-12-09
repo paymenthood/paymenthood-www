@@ -5,7 +5,7 @@
   "answer": "Ödemeyi yapanın bankası veya sağlayıcınız ödemeyi reddetti. Konsol, sağlayıcının verdiği nedeni gösterir. Retlerin çoğunu ödemeyi yapan çözer: başka bir kartla ya da bankasını arayarak.",
   "art_alt": "Ödemeyi yapanın bankası kartı reddediyor ve bir neden belirtiyor",
   "find_title": "Nedeni bulun",
-  "find_text": "Konsolda <strong>Ödemeler</strong> sayfasını, ardından ödemeyi açın. <strong>Son hata</strong> alanı nedeni sağlayıcının kendi ifadesiyle gösterir; <strong>Durum kayıtları</strong> ise her adımı hatasıyla birlikte gösterir. Stripe kart formunda reddedilen bir kart ödemeyi sonlandırmaz: ödemeyi yapan başka bir kart denerken ödeme <strong>Created</strong> durumunda kalır ve yalnızca o ayrılırsa başarısız olur.",
+  "find_text": "Konsolda <strong>Ödemeler</strong> sayfasını, ardından ödemeyi açın. <strong>Son hata</strong> alanı nedeni sağlayıcının kendi ifadesiyle gösterir; <strong>Durum kayıtları</strong> ise her adımı hatasıyla birlikte gösterir. Stripe kart formunda reddedilen bir kart ödemeyi sonlandırmaz: ödemeyi yapan başka bir kart denerken ödeme <strong>Oluşturuldu</strong> durumunda kalır ve yalnızca o ayrılırsa başarısız olur.",
   "reasons_title": "Yaygın nedenler",
   "why_h1": "Belirtilen neden",
   "why_h2": "Anlamı",

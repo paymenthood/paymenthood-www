@@ -16,7 +16,7 @@
   "match2_title": "Retrouver les mêmes paiements dans la console",
   "match2_text": "Ouvrez <strong>Paiements</strong> et filtrez par <strong>Passerelles</strong>, <strong>Begin</strong> et <strong>End</strong> ; le jour choisi dans End n'est pas inclus. <strong>Search</strong> trouve un paiement par votre numéro de commande, l'e-mail du payeur ou le montant, et par l'identifiant du prestataire avec PayPal, Braintree, Adyen et Authorize.net.",
   "match3_title": "Expliquer le reste",
-  "match3_text": "Les paiements <strong>Capturés</strong> sont vos ventes. Les paiements <strong>Refunded</strong> et <strong>Disputed</strong> expliquent l'argent repris, et le rapport du prestataire indique ses frais et le change.",
+  "match3_text": "Les paiements <strong>Capturé</strong> sont vos ventes. Les paiements <strong>Remboursé</strong> et <strong>Contesté</strong> expliquent l'argent repris, et le rapport du prestataire indique ses frais et le change.",
   "currency_title": "Versé dans une autre devise",
   "currency_text": "Si vous vendez en euros et que votre prestataire vous paie en dollars, chaque versement perd un peu au change. Demandez à votre prestataire un compte qui conserve ou verse des euros, ou ajoutez une passerelle en euros chez un prestataire qui verse en euros : PaymentHood envoie chaque paiement vers une passerelle dans sa propre devise.",
   "export": "La console ne propose pas d'export : les rapports de vos prestataires font foi pour votre comptabilité."

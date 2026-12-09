@@ -16,7 +16,7 @@
   "match2_title": "在控制台中找到相同的支付",
   "match2_text": "打开 <strong>支付</strong>，按 <strong>网关</strong>、<strong>Begin</strong> 和 <strong>End</strong> 筛选；End 当天本身不包含在内。<strong>Search</strong> 可以按您的订单号、付款人邮箱或金额查找支付；对于 PayPal、Braintree、Adyen 和 Authorize.net，还可以按服务商的 ID 查找。",
   "match3_title": "核对剩余差额",
-  "match3_text": "<strong>已请款</strong> 状态的支付是您的销售额。<strong>Refunded</strong> 和 <strong>Disputed</strong> 状态的支付说明了被扣回的款项，服务商的报告则会显示其手续费和汇兑。",
+  "match3_text": "<strong>已请款</strong> 状态的支付是您的销售额。<strong>已退款</strong> 和 <strong>有争议</strong> 状态的支付说明了被扣回的款项，服务商的报告则会显示其手续费和汇兑。",
   "currency_title": "以其他币种打款",
   "currency_text": "如果您以欧元销售，而服务商以美元向您打款，每笔打款都会在汇兑中损失一部分。请向服务商申请一个可持有欧元或以欧元打款的账户，或者用一家以欧元打款的服务商添加一个欧元网关：PaymentHood 会把每笔支付发送到与其币种相同的网关。",
   "export": "控制台不提供导出功能：您的账目以各服务商的报告为准。"

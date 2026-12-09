@@ -6,7 +6,7 @@
   "art_alt": "Ein Zahler erkennt eine Buchung auf seinem Kontoauszug nicht und ficht sie an",
   "steps_title": "Eine Anfechtung bearbeiten",
   "step1_title": "Davon erfahren",
-  "step1_text": "Ihr Anbieter schickt Ihnen eine E-Mail. Bei Stripe und Adyen sowie bei PayPal in einer Live-App wechselt die Zahlung in der Konsole außerdem zu <strong>Disputed</strong>, mit dem <strong>Grund</strong> des Anbieters, und Ihr Shop erfährt davon: WooCommerce markiert die Bestellung als fehlgeschlagen und schickt Ihnen eine E-Mail.",
+  "step1_text": "Ihr Anbieter schickt Ihnen eine E-Mail. Bei Stripe und Adyen sowie bei PayPal in einer Live-App wechselt die Zahlung in der Konsole außerdem zu <strong>Angefochten</strong>, mit dem <strong>Grund</strong> des Anbieters, und Ihr Shop erfährt davon: WooCommerce markiert die Bestellung als fehlgeschlagen und schickt Ihnen eine E-Mail.",
   "step2_title": "Beim Anbieter antworten",
   "step2_text": "Senden Sie im Dashboard des Anbieters, was den Verkauf belegt: die Bestellung, den Liefer- oder Nutzungsnachweis, Ihre Nachrichten mit dem Kunden, Ihre AGB. Antworten Sie vor Ablauf der Frist des Anbieters.",
   "step3_title": "In der Konsole markieren",

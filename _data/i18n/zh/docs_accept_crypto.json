@@ -35,6 +35,6 @@
   "setup3_text": "BitPay、OxaPay 和 P2Flux 提供测试账户：请先在您的沙箱应用中添加。Binance Pay 没有测试账户，因此请用一笔小额正式支付进行测试。",
   "know_title": "注意事项",
   "know_1": "加密货币服务商会向付款人展示其自己的页面，金额在短时间内保持锁定。",
-  "know_2": "如需退还款项，请从您在该服务商的账户或钱包中转出，然后对该支付使用 <strong>标记为已退款</strong>，使您的记录保持一致。使用 P2Flux 时，切勿使用 <strong>退款</strong>：否则该支付会一直停留在 <strong>Refunding</strong>。",
-  "know_3": "使用 OxaPay 时，少付或多付的支付会被置为 <strong>CapturedHold</strong>，您商店中的订单会一直等待，直到您选择 <strong>放行</strong>。多付的款项请从 OxaPay 退回。BitPay 则在其自身账户中处理这种情况。"
+  "know_2": "如需退还款项，请从您在该服务商的账户或钱包中转出，然后对该支付使用 <strong>标记为已退款</strong>，使您的记录保持一致。使用 P2Flux 时，切勿使用 <strong>退款</strong>：否则该支付会一直停留在 <strong>退款中</strong>。",
+  "know_3": "使用 OxaPay 时，少付或多付的支付会被置为 <strong>已请款（暂扣）</strong>，您商店中的订单会一直等待，直到您选择 <strong>放行</strong>。多付的款项请从 OxaPay 退回。BitPay 则在其自身账户中处理这种情况。"
 }
