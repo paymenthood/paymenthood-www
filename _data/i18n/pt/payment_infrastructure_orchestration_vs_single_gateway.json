@@ -73,6 +73,5 @@
   "faqs.4.a": "Não, fica acima dos seus gateways e coordena-os. Mantém as suas contas e as tarifas que negociou com cada fornecedor, e o dinheiro continua a passar por eles. O que muda é que a sua aplicação deixa de estar ligada a qualquer um deles em particular.",
   "faqs.5.q": "Uma camada de orquestração torna o meu checkout mais lento?",
   "faqs.5.a": "Muito pouco. O PaymentHood acrescenta apenas uma página — o seu checkout —, onde o cliente escolhe a forma de pagamento e conclui a transação aí ou na página do próprio fornecedor. As etapas mais lentas de qualquer checkout são a página do fornecedor e a decisão do próprio cliente, que existem sempre, com ou sem esta camada adicional.",
-  "faq_eyebrow": "Perguntas frequentes sobre a comparação",
-  "cost_item_3": "<strong>Taxa de aprovação</strong> — uma pequena percentagem de pagamentos legítimos recusados por motivos de encaminhamento, o que é silencioso e se vai acumulando."
+  "faq_eyebrow": "Perguntas frequentes sobre a comparação"
 }

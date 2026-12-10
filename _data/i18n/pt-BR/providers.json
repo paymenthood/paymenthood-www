@@ -30,8 +30,5 @@
   "faqs.4.a": "Comece considerando onde seus clientes realmente estão, e não apenas a tabela de tarifas. O provedor que liquida na moeda dos seus compradores e oferece as formas de pagamento que eles já utilizam costuma trazer mais resultados do que uma opção mais barata que eles não conseguem usar. Como uma migração futura exige apenas ajustes no console em vez de uma nova integração, a escolha inicial é muito menos crítica do que em integrações diretas.",
   "faqs.5.q": "Qual é a diferença entre um gateway de pagamento e a orquestração de pagamentos?",
   "faqs.5.a": "Um gateway de pagamento transmite uma transação do seu checkout até o banco. A orquestração de pagamentos reúne vários gateways por trás de uma única integração: o checkout disponibiliza as opções, e cada resultado é confirmado com o respectivo provedor e registrado de forma padronizada, independentemente do gateway utilizado. Você ainda precisa de pelo menos um gateway; a orquestração é o que evita reconstruir tudo ao adicionar o segundo.",
-  "faq_eyebrow": "Perguntas frequentes sobre provedores",
-  "all_payment_providers_desc_request": "O PaymentHood se integra a [live] provedores de pagamento no mundo todo e conecta mais [request] mediante solicitação, indicados abaixo. Conecte-se a processadores globais, provedores regionais e redes de cripto por uma API única e unificada.",
-  "all_payment_providers_aria_2": "Gateway de pagamento [name], disponível mediante solicitação",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponível mediante solicitação</span>"
+  "faq_eyebrow": "Perguntas frequentes sobre provedores"
 }

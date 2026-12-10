@@ -30,8 +30,5 @@
   "faqs.4.a": "Parti da dove si trovano i tuoi clienti, anziché guardare solo le tabelle delle commissioni. Un provider che liquida i pagamenti nella valuta dei tuoi clienti e supporta i metodi che usano abitualmente offre risultati migliori rispetto a uno più economico con cui però non possono pagare. Dato che cambiare in seguito richiede solo una modifica nella console e non una nuova integrazione, la prima scelta è molto meno vincolante rispetto a un'integrazione diretta.",
   "faqs.5.q": "Qual è la differenza tra un gateway di pagamento e l'orchestrazione dei pagamenti?",
   "faqs.5.a": "Un gateway di pagamento trasmette una singola transazione dal tuo checkout alla banca. L'orchestrazione dei pagamenti unisce più gateway dietro un'unica integrazione: un solo checkout li propone tutti, e ogni esito viene verificato con il rispettivo provider e registrato nello stesso modo, indipendentemente dal gateway che lo ha gestito. Avrai comunque bisogno di almeno un gateway; l'orchestrazione è ciò che ti evita di dover riprogrammare tutto quando ne aggiungi un secondo.",
-  "faq_eyebrow": "Domande frequenti sui provider",
-  "all_payment_providers_desc_request": "PaymentHood si integra con [live] provider di pagamento in tutto il mondo e ne collega altri [request] su richiesta, contrassegnati qui sotto. Collegati a processori globali, provider regionali e reti crypto tramite un'unica API unificata.",
-  "all_payment_providers_aria_2": "Gateway di pagamento [name], disponibile su richiesta",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponibile su richiesta</span>"
+  "faq_eyebrow": "Domande frequenti sui provider"
 }

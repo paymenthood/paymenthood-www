@@ -30,8 +30,5 @@
   "faqs.4.a": "Empieza pensando en la ubicación y los hábitos de tus clientes antes que en una tabla de comisiones. Un proveedor que liquide en su moneda local y admita los métodos que ya utilizan suele ser más rentable que uno más barato con el que no puedan pagar. Además, como cambiar de proveedor más adelante solo requiere un ajuste en la consola y no una integración nueva, tu primera decisión no es definitiva.",
   "faqs.5.q": "¿Qué diferencia hay entre una pasarela de pago y la orquestación de pagos?",
   "faqs.5.a": "Una pasarela de pago traslada una transacción desde tu proceso de pago hasta el banco. La orquestación de pagos reúne varias pasarelas bajo una única integración: una sola página de pago las ofrece y cada resultado se confirma con su proveedor y se registra de la misma manera, sin importar qué pasarela lo haya procesado. Seguirás necesitando al menos una pasarela; la orquestación te evita tener que reprogramarlo todo al añadir la segunda.",
-  "faq_eyebrow": "Preguntas frecuentes sobre proveedores",
-  "all_payment_providers_desc_request": "PaymentHood se integra con [live] proveedores de pagos de todo el mundo y conecta [request] más bajo solicitud, marcados a continuación. Conéctate a procesadores globales, proveedores regionales y redes de criptomonedas con una única API unificada.",
-  "all_payment_providers_aria_2": "Pasarela de pago [name], disponible bajo solicitud",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponible bajo solicitud</span>"
+  "faq_eyebrow": "Preguntas frecuentes sobre proveedores"
 }

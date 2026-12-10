@@ -30,8 +30,5 @@
   "faqs.4.a": "Komisyon tablosundan ziyade müşterilerinizin gerçekte nerede olduğuna odaklanarak başlayın. Müşterilerinizin para biriminde ödeme alan ve halihazırda kullandıkları yöntemleri destekleyen bir sağlayıcı, müşterilerinizin ödeme yapamadığı daha ucuz bir sağlayıcıdan her zaman daha avantajlıdır. Daha sonra değişiklik yapmak yeni bir entegrasyon yerine konsoldan kolayca halledilebildiğinden, ilk tercih doğrudan entegrasyona kıyasla çok daha az risk taşır.",
   "faqs.5.q": "Ödeme geçidi ile ödeme orkestrasyonu arasındaki fark nedir?",
   "faqs.5.a": "Bir ödeme geçidi, bir işlemi ödeme sayfanızdan bankaya iletir. Ödeme orkestrasyonu ise birden fazla ödeme geçidini tek bir entegrasyonun arkasında toplar: Tek bir ödeme sayfası tüm yöntemleri sunar ve hangi geçit kullanılırsa kullanılsın her sonuç kendi sağlayıcısıyla doğrulanıp aynı biçimde kaydedilir. Yine de en az bir ödeme geçidine ihtiyacınız vardır; orkestrasyon, ikinci bir geçit eklediğinizde sistemi sıfırdan kurma zahmetini ortadan kaldırır.",
-  "faq_eyebrow": "Sağlayıcı SSS",
-  "all_payment_providers_desc_request": "PaymentHood dünya genelinde [live] ödeme sağlayıcısıyla entegredir ve aşağıda işaretli [request] sağlayıcıyı daha talep üzerine bağlar. Küresel ödeme işlemcilerine, bölgesel sağlayıcılara ve kripto ağlarına tek, birleşik bir API ile bağlanın.",
-  "all_payment_providers_aria_2": "[name] ödeme geçidi, talep üzerine sunulur",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Talep üzerine sunulur</span>"
+  "faq_eyebrow": "Sağlayıcı SSS"
 }

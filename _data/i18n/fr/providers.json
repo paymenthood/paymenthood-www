@@ -30,8 +30,5 @@
   "faqs.4.a": "Focalisez-vous d'abord sur la localisation réelle de vos clients plutôt que sur une grille tarifaire. Le prestataire qui règle dans la devise de vos clients et prend en charge les moyens qu'ils utilisent déjà sera toujours plus performant qu'une solution moins chère qu'ils ne peuvent pas utiliser. Comme tout changement ultérieur s'opère directement dans la console sans nouvelle intégration, ce premier choix a beaucoup moins d'impact qu'avec une intégration directe.",
   "faqs.5.q": "Quelle est la différence entre une passerelle de paiement et l'orchestration des paiements ?",
   "faqs.5.a": "Une passerelle de paiement achemine une transaction de votre page de paiement vers une banque. L'orchestration des paiements rassemble plusieurs passerelles derrière une seule intégration : une même page de paiement les propose toutes, et chaque résultat fait l'objet d'une confirmation auprès de son prestataire avant d'être consigné de manière identique, quelle que soit la passerelle utilisée. Vous avez toujours besoin d'au moins une passerelle ; l'orchestration vous évite simplement d'avoir à tout redévelopper au moment d'ajouter la deuxième.",
-  "faq_eyebrow": "FAQ sur les prestataires",
-  "all_payment_providers_desc_request": "PaymentHood s'intègre à [live] prestataires de paiement dans le monde et en connecte [request] autres sur demande, signalés ci-dessous. Connectez-vous à des processeurs internationaux, des prestataires régionaux et des réseaux crypto via une API unique et unifiée.",
-  "all_payment_providers_aria_2": "Passerelle de paiement [name], disponible sur demande",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponible sur demande</span>"
+  "faq_eyebrow": "FAQ sur les prestataires"
 }
