@@ -97,8 +97,7 @@ contact_form_down: false
             Formspree's captcha page, then Formspree's own confirmation page. On the free plan
             that page cannot redirect to /thank-you/, so the conversion is not counted.
             If that script fails to load, the form still posts normally and Formspree shows its
-            own confirmation page. (With JavaScript off entirely the theme's .animated wrappers
-            never become visible, so the whole form is hidden; that is site-wide, not this form.)
+            own confirmation page, as it does with JavaScript off entirely.
 
             Spam defence: the `_gotcha` honeypot below (Formspree silently drops any
             submission that fills it) plus Formspree's own filtering.

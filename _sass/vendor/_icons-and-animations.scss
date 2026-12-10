@@ -124,7 +124,14 @@ button::-moz-focus-inner { padding: 0; border: 0; }
 
 .ti-email:before { content: "\e75a"; }
 
-.animated { animation-duration: 0.6s; z-index: 9; visibility: hidden; animation-fill-mode: both; }
+// A block waits for its reveal at opacity 0, never visibility: hidden, so the browser's find
+// (Ctrl+F) still matches its text and scrolls to it, which reveals it. Only where scripts run:
+// without them nothing would reveal it, so it shows from the start. scripts.js sets opacity 1.
+.animated { animation-duration: 0.6s; z-index: 9; animation-fill-mode: both; }
+
+@media (scripting: enabled) {
+  .animated { opacity: 0; }
+}
 
 @-webkit-keyframes fadeIn { from { opacity: 0; }
   to { opacity: 1; } }

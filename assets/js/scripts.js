@@ -43,10 +43,12 @@
     }
 
     // ---- Scroll-reveal animations ----------------------------------------
-    // Elements ship with class .animated (visibility:hidden by default) plus a
-    // data-animate keyframe name. We add the keyframe class + reveal as each
-    // element enters the viewport. Without IntersectionObserver (or JS), we
-    // reveal everything immediately so nothing stays hidden.
+    // Elements ship with class .animated (opacity 0 where scripts run, so the
+    // browser's find still matches their text) plus a data-animate keyframe
+    // name. We add the keyframe class + reveal as each element enters the
+    // viewport; a find that scrolls to one reveals it the same way. Without
+    // IntersectionObserver we reveal everything at once; without JS the CSS
+    // never hides them.
     var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function reveal(el) {
@@ -56,14 +58,14 @@
         if (typ) el.classList.add(typ);
         if (dur) el.style.animationDuration = dur + 's';
         if (dly) el.style.animationDelay = dly + 's';
-        el.style.visibility = 'visible';
+        el.style.opacity = '1'; // the keyframes still start it at 0, as an animation outranks an inline style
     }
 
     function initScrollReveal() {
         var items = document.querySelectorAll('.animated[data-animate]');
         if (!items.length) return;
 
-        // No IntersectionObserver (or JS) -> reveal everything so nothing stays hidden.
+        // No IntersectionObserver -> reveal everything so nothing stays hidden.
         if (!('IntersectionObserver' in window)) {
             Array.prototype.forEach.call(items, reveal);
             return;
