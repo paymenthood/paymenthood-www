@@ -15,18 +15,11 @@
 
 name: Kuda
 slug: kuda
-status: on-request      # live | on-request | development; see the STATUS note in paystack.yml
-# Available on request since 2026-11-27 (decision 25 of PaymentHood's plan), after a few hours
-# taken off the site: Kuda's adapter refuses every payment before anything is sent, as Kuda
-# has no hosted checkout and its Pay-with-Transfer needs a page that shows the payer an account
-# number, which PaymentHood does not have. So PaymentHood does not offer it as built and
-# connects it on request. Its page and its five integrations/*/kuda/ pages are built with the
-# "Available on request" badge and a request link, and say nothing of how PaymentHood's
-# integration behaves; the `integration:` block is gone, as no payment runs through it. It is
-# back, marked on request, in the Nigeria list of
-# payment-infrastructure/global-payments/index.html. To offer it once that page exists:
-# `status: live`, one more `provider_count` in _config.yml, an `integration:` block written
-# from the adapter, the FAQ on asking for it replaced, and that list's "on request" dropped.
+status: live            # live | development; see the STATUS note in paystack.yml
+# Read like every other provider since 2026-12-08 (owner: no "on request" on the website; the console's
+# Add gateway asks PaymentHood's team for it). The adapter still refuses a payment before anything is sent
+# (KudaProvider.CreateSaleForHostedPage: Kuda has no hosted checkout, and PaymentHood no page that shows the payer
+# Pay with Transfer's account number).
 category: regional
 # region: copy in _data/i18n/en/provider_kuda.json
 logo: /assets/images/home/providers-icon/kuda-light.webp
@@ -52,6 +45,12 @@ platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 links:
   website: https://www.kuda.com/
   docs: https://www.kuda.com/business/open-api/
+
+# What PaymentHood does on the merchant's behalf — keep accurate to the actual
+# implementation, not to the provider's own marketing.
+# 2026-12-08: written from PaymentHood.Providers/Adapters/Kuda (the account's email and API key; no notices,
+# ProviderNoticeRoute.None; the transaction read back; no refund, its RefundRefusalReason, so the refund FAQ).
+# integration: copy in _data/i18n/en/provider_kuda.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_kuda.json (faqs.N.a, faqs.N.q)
 

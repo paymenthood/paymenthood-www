@@ -38,9 +38,9 @@ const only = args.filter((a) => !a.startsWith('--'));
 const REQUIRED = ['name', 'slug', 'status', 'category', 'region', 'logo',
                   'accent', 'accent_rgb', 'accent_text', 'summary'];
 
-// `status` (the STATUS note in _data/providers/paystack.yml): `live` is offered, `on-request` is
-// listed and built with the "Available on request" badge, `development` is not built at all.
-const STATUSES = ['live', 'on-request', 'development'];
+// `status` (the STATUS note in _data/providers/paystack.yml): `live` is listed and built, `development`
+// is not built at all. There is no third: the site never marks a provider "on request" (owner, 2026-12-08).
+const STATUSES = ['live', 'development'];
 
 // Claims that rot. Kept in sync with the "never assert a count" rule.
 const BANNED = [
@@ -136,8 +136,8 @@ for (const file of files) {
   for (const k of REQUIRED) if (!d[k]) issues.push(`missing required field: ${k}`);
   if (d.status && !STATUSES.includes(d.status)) issues.push(`status is not one of ${STATUSES.join(' | ')}: ${d.status}`);
 
-  // Only a `development` provider's stubs carry `published: false`: on a live or on-request
-  // one that line would silently take a listed page off the site.
+  // Only a `development` provider's stubs carry `published: false`: on a live one that line
+  // would silently take a listed page off the site.
   if (STATUSES.includes(d.status)) {
     const stubs = [path.join('providers', d.slug ?? '', 'index.html'),
       ...(d.platforms || '').replace(/[[\]]/g, '').split(',').map((s) => s.trim()).filter(Boolean)
@@ -216,8 +216,6 @@ for (const file of files) {
     // A provider in development is taken off the site: `status: development` in its data file
     // and `published: false` on its stubs, so Jekyll builds none of its pages.
     takenDown: /^published:\s*false/m.test(fm),
-    // Listed and built, marked "Available on request" (the STATUS note in paystack.yml).
-    onRequest: /^status:\s*on-request/m.test(data),
     published: !/^noindex:\s*true/m.test(fm),
     // `[^\S\n]*` not `\s*`: \s matches newlines, so `\s*\S` happily skipped an
     // empty `verified_by:` and matched the first character of the NEXT line —
@@ -244,12 +242,9 @@ if (!only.length) {
 const down = pages.filter((p) => p.takenDown);
 const live = pages.filter((p) => !p.takenDown && p.published);
 const held = pages.filter((p) => !p.takenDown && !p.published);
-const requested = live.filter((p) => p.onRequest);
 console.log('\nPUBLICATION STATUS');
 console.log(`  published (indexable) : ${live.length}` +
             (live.length ? `  ${live.map((p) => p.slug).join(', ')}` : ''));
-console.log(`    of which on request : ${requested.length}` +
-            (requested.length ? `  ${requested.map((p) => p.slug).join(', ')}` : ''));
 console.log(`  taken down (not built): ${down.length}` +
             (down.length ? `  ${down.map((p) => p.slug).join(', ')}` : ''));
 console.log(`  held back (noindex)   : ${held.length}`);

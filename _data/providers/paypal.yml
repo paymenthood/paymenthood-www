@@ -33,9 +33,9 @@ accent_text: "#003087"   # computed: 11.85 on white, 11.24 on bg-light
 # coverage: copy in _data/i18n/en/provider_paypal.json
 # coverage_short: copy in _data/i18n/en/provider_paypal.json
 
-# The currencies PaymentHood seeds for PayPal (AppDbSeeder.cs, PayPal), 2026-12-05. HUF takes whole amounts
-# only (PayPalMoney.cs: PayPal refuses decimals in HUF, JPY and TWD); JPY and TWD are not seeded.
-currencies: [USD, EUR, GBP, AUD, CAD, CHF, CZK, DKK, HUF, MXN, NOK, NZD, PLN, SEK]
+# The currencies PayPalRegistration lists. HUF and JPY take whole amounts only (PayPalMoney.cs: PayPal
+# refuses decimals in HUF, JPY and TWD); TWD is no currency PaymentHood has.
+currencies: [USD, EUR, GBP, AUD, CAD, CHF, CZK, DKK, HUF, MXN, NOK, NZD, PLN, SEK, JPY]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_paypal.json (methods.N.<field>)
@@ -60,6 +60,8 @@ links:
 # 2026-12-05: checked again: 14 seeded currencies, no webhook (GetOrderReferenceFromWebhook throws), authorize then
 # capture, whole refunds of what is left, Connect with PayPal (off in Console.Api's appsettings until PayPal approves
 # PaymentHood as a partner) beside a REST app's keys.
+# 2026-12-08: Connect with PayPal works in sandbox apps only until PayPal approves PaymentHood (owner): a live app pastes
+# the REST app's client ID and secret (integration.auth, and the switch-providers guide's step 3).
 # integration: copy in _data/i18n/en/provider_paypal.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_paypal.json (faqs.N.a, faqs.N.q)

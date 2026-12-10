@@ -1,6 +1,6 @@
 {
-  "meta_title": "Adyen Payment Gateway Integration on Request",
-  "meta_description": "PaymentHood connects Adyen on request — Europe / Global. Free plugins, no PaymentHood transaction fee.",
+  "meta_title": "Adyen Payment Gateway Integration",
+  "meta_description": "Accept Adyen payments through one PaymentHood integration — Europe / Global. Free plugins, no PaymentHood transaction fee.",
   "region": "Europe / Global",
   "summary": "Adyen is an enterprise payment platform that combines gateway, risk and acquiring in one contract, so a merchant deals with a single counterparty instead of stitching together a gateway and a separate acquirer. It is built for large, multi-market volume and prices accordingly.",
   "coverage": "Global, with local acquiring licences in key markets across Europe, North America, Asia-Pacific and Latin America. Adyen sets a minimum invoice that depends on industry or business model, so it suits established merchants rather than new stores.",
@@ -14,12 +14,12 @@
   "methods.4.label": "Bank payments",
   "methods.4.detail": "SEPA Direct Debit and local bank payment rails",
   "integration.auth": "API key and merchant account, held server-side in PaymentHood, plus the client key and country code Adyen's payment form uses and, for live payments, your live endpoint prefix",
-  "integration.webhook": "Each notification must carry the Basic authentication user name and password set on your Adyen webhook and an HMAC signature that verifies with that webhook's HMAC key; one that fails is refused, and one that passes is taken as Adyen's word on the payment's state",
+  "integration.webhook": "Adyen sends them to the notification address the console shows on your gateway, once you add it as a webhook in your Adyen account. Each notification must carry the Basic authentication user name and password set on that webhook and an HMAC signature that verifies with its HMAC key; one that fails is refused, and one that passes is taken as Adyen's word on the payment's state",
   "integration.verification": "When the shopper returns, PaymentHood reads the session's result from Adyen's Checkout API before fulfilment; a notification that passes the webhook checks sets the payment's state on its own",
   "faqs.1.q": "Is Adyen a good fit for a small store?",
   "faqs.1.a": "Usually not. Adyen prices and onboards for scale, and sets a minimum invoice that depends on industry or business model. If you are starting out, a provider with no volume floor is a better first choice.",
   "faqs.2.q": "What does Adyen's local acquiring actually buy me?",
   "faqs.2.a": "When Adyen acquires locally rather than routing cross-border, the transaction looks domestic to the issuing bank. That typically means a higher authorisation rate and lower scheme fees in that market — the main reason large multi-market merchants choose it.",
-  "faqs.3.q": "How do I get Adyen through PaymentHood?",
-  "faqs.3.a": "Ask for it: PaymentHood connects Adyen on request. <a href=\"/contact-us/?provider=adyen\">Request Adyen</a> on our contact form, which names Adyen for you, and tell us the platform your store runs on."
+  "faqs.3.q": "Can I refund an Adyen payment from PaymentHood?",
+  "faqs.3.a": "No. PaymentHood sends Adyen no refund: refund the payment in your Adyen Customer Area, then use <strong>Mark as refund</strong> on it in the PaymentHood console, so your records and your store agree."
 }

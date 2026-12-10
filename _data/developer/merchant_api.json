@@ -1264,7 +1264,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "Your id of the customer, unique in your shop."
+          "description": "Your id of the customer, 1 to 100 characters, unique in your shop."
         },
         {
           "name": "givenName",
@@ -1272,7 +1272,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Their given name."
+          "description": "Their given name, 100 characters at most."
         },
         {
           "name": "familyName",
@@ -1280,7 +1280,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Their family name."
+          "description": "Their family name, 100 characters at most."
         },
         {
           "name": "email",
@@ -1288,7 +1288,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Their e-mail."
+          "description": "Their e-mail, 254 characters at most."
         },
         {
           "name": "telephone",
@@ -1296,7 +1296,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Their telephone, in E.164 (as <code>+14155550123</code>)."
+          "description": "Their telephone, in E.164 (as <code>+14155550123</code>), 50 characters at most."
         },
         {
           "name": "blocked",
@@ -1520,7 +1520,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "Your id of the customer, unique in your shop, taken exactly as sent: their account's id, never an e-mail."
+          "description": "Your id of the customer, 1 to 100 characters, unique in your shop, taken exactly as sent: their account's id, never an e-mail."
         },
         {
           "name": "givenName",
@@ -1528,7 +1528,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Their given name."
+          "description": "Their given name, 100 characters at most."
         },
         {
           "name": "familyName",
@@ -1536,7 +1536,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Their family name."
+          "description": "Their family name, 100 characters at most."
         },
         {
           "name": "email",
@@ -1544,7 +1544,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Their e-mail address."
+          "description": "Their e-mail address, 254 characters at most."
         },
         {
           "name": "telephone",
@@ -1552,7 +1552,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Their telephone number in E.164, as <code>+14155550123</code>."
+          "description": "Their telephone number in E.164, as <code>+14155550123</code>, 50 characters at most."
         }
       ]
     },
@@ -1600,7 +1600,7 @@
           "ref": "Money",
           "nullable": false,
           "required": true,
-          "description": "The gateway's fee, an estimate until the gateway tells it."
+          "description": "The gateway's fee, an estimate until the gateway tells it, which may be a little after the capture."
         },
         {
           "name": "net",
@@ -1616,7 +1616,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "True once the gateway told its fee."
+          "description": "True once the gateway told its fee. It may turn true after the capture: the fee and what is left change and the payment's revision moves, with no event, as the order has nothing to do."
         }
       ]
     },
@@ -1888,7 +1888,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Your id of the order, taken exactly as sent; several payments of one order share it."
+          "description": "Your id of the order, 50 characters at most, taken exactly as sent; several payments of one order share it."
         },
         {
           "name": "description",
@@ -1896,7 +1896,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "What the payer is shown."
+          "description": "What the payer is shown, 300 characters at most."
         }
       ]
     },
@@ -2097,6 +2097,14 @@
           "nullable": true,
           "required": false,
           "description": "Why a failed, canceled or expired payment ended."
+        },
+        {
+          "name": "closeReason",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "How a failed, canceled or expired payment ended: <code>expired</code> (its payer never paid before its time ran out), <code>canceled</code> (by a person or by your shop), <code>declined</code> (its gateway or the payer's bank refused the payer), <code>blocked</code> (your fraud rules or firewall refused it) or <code>failed</code> (an error ended it); none otherwise."
         },
         {
           "name": "readyForFulfillment",

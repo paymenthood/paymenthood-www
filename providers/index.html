@@ -19,13 +19,12 @@ nav_active: providers
 
       <div class="section-head wide text-center">
         <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".1">{{ t.all_payment_providers_title }}</h2>
-        {%- assign live_count = 0 -%}{%- assign request_count = 0 -%}
+        {%- assign live_count = 0 -%}
         {%- for e in site.data.providers -%}
-          {%- if e[1].status == "live" -%}{%- assign live_count = live_count | plus: 1 -%}
-          {%- elsif e[1].status == "on-request" -%}{%- assign request_count = request_count | plus: 1 -%}{%- endif -%}
+          {%- if e[1].status == "live" -%}{%- assign live_count = live_count | plus: 1 -%}{%- endif -%}
         {%- endfor %}
-        {%- assign ph_live = live_count | localize_digits -%}{%- assign ph_request = request_count | localize_digits %}
-        <p class="lead animated" data-animate="fadeInUp" data-delay=".2">{% if request_count > 0 %}{{ t.all_payment_providers_desc_request | replace: '[live]', ph_live | replace: '[request]', ph_request }}{% else %}{{ t.all_payment_providers_desc | replace: '[live]', ph_live }}{% endif %}</p>
+        {%- assign ph_live = live_count | localize_digits %}
+        <p class="lead animated" data-animate="fadeInUp" data-delay=".2">{{ t.all_payment_providers_desc | replace: '[live]', ph_live }}</p>
       </div>
 
       <div class="d-flex justify-content-center flex-wrap gap-3 mb-5 animated" data-animate="fadeInUp" data-delay=".2">
@@ -42,8 +41,7 @@ nav_active: providers
         markup, `provider_count` in _config.yml and a data file, in three places.
         Now the data file is the only declaration: `status: live` is what puts a
         provider on this page and what allows its /providers/<slug>/ page to exist.
-        `status: on-request` puts it here too, after every live one, its card marked
-        with the "Available on request" badge; it is not counted with the live ones.
+        Every card is the same (owner, 2026-12-08: no "on request" on the website).
 
         Two Liquid constraints shape this loop. A `for` collection cannot contain a
         filter, so the category order is assigned first; and site.data.providers is a
@@ -51,29 +49,19 @@ nav_active: providers
         Jekyll already yields data hashes in key order, which is why no sort is needed.
       {% endcomment -%}
       {%- assign groups = "global,regional,crypto" | split: "," -%}
-      {%- assign statuses = "live,on-request" | split: "," -%}
       <div class="providers-grid">
 {%- assign delay = 25 -%}
-{%- for status in statuses -%}
 {%- for group in groups -%}
 {%- for entry in site.data.providers -%}
 {%- assign ph_pk = 'provider_' | append: entry[1].slug | replace: '-', '_' -%}
 {%- assign prov = entry[1] | i18n_data: ph_pk -%}
-{%- if prov.status == status and prov.category == group -%}
-{%- assign delay = delay | plus: 5 -%}
-{%- if status == "live" %}
+{%- if prov.status == "live" and prov.category == group -%}
+{%- assign delay = delay | plus: 5 %}
         <a href="{{ ph_base }}/providers/{{ prov.slug }}/" class="provider-card text-decoration-none animated" data-animate="fadeInUp" data-delay=".{{ delay }}" data-category="{{ prov.category }}" aria-label="{{ t.all_payment_providers_aria | replace: '[name]', prov.name }}">
           <img src="{{ prov.logo | relative_url }}" alt="{{ prov.name }}" class="provider-logo" loading="lazy" decoding="async">
           <span class="provider-category category-{{ prov.category }}">{{ prov.region }}</span>
         </a>
-{%- else %}
-        <a href="{{ ph_base }}/providers/{{ prov.slug }}/" class="provider-card text-decoration-none animated" data-animate="fadeInUp" data-delay=".{{ delay }}" data-category="{{ prov.category }}" aria-label="{{ t.all_payment_providers_aria_2 | replace: '[name]', prov.name }}">
-          <img src="{{ prov.logo | relative_url }}" alt="{{ prov.name }}" class="provider-logo" loading="lazy" decoding="async">
-          {{ t.all_payment_providers_link | replace: '[category]', prov.category | replace: '[region]', prov.region }}
-        </a>
 {%- endif -%}
-{%- endif -%}
-{%- endfor -%}
 {%- endfor -%}
 {%- endfor %}
       </div>

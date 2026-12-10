@@ -312,46 +312,6 @@ a.how-step {
     font-weight: 600;
 }
 
-// ── "Available on request" badge ─────────────────────────────── //
-// Marks a provider whose data file says `status: on-request`: listed and given
-// its pages, but connected by PaymentHood only when a merchant asks. Shown on
-// its provider and platform pages, on its card in the providers directory and
-// on the per-platform provider grids.
-//
-// The amber of the review banner above, for the same reason: "not in the self-
-// serve list", not "broken". #6b5312 on #fff8e6 measures 6.90:1. Not .badge:
-// style.css forces white text on every .badge (see the post tag badge above).
-//
-// --plate keeps the light look in both themes, for a badge that sits on
-// something that stays light or brand blue in dark mode: the product hero and
-// the white provider cards of providers.html. The dark theme turns every other
-// badge translucent (_dark.scss).
-.on-request-badge {
-    display: inline-flex;
-    align-items: center;
-    background: #fff8e6;
-    border: 1px solid rgba(217, 158, 11, .45);
-    border-radius: 50px;
-    padding: 4px 12px;
-    color: #6b5312;
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: calc(.05em * var(--ph-tracking));
-    line-height: 1.3;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-// The hero's size, beside its .hero-badge, whose line height it takes so the two match.
-.on-request-badge--hero {
-    font-size: .8rem;
-    letter-spacing: calc(.06em * var(--ph-tracking));
-    line-height: inherit;
-    padding: 6px 16px;
-    margin-bottom: 24px;
-    vertical-align: top;
-}
-
 // ── Source note ──────────────────────────────────────────────── //
 // The "checked against X on DATE" line under fact blocks. Small, quiet, and
 // the reason a reader trusts the numbers above it.

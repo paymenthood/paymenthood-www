@@ -1,6 +1,6 @@
 {
-  "meta_title": "Monnify Payment Gateway Integration",
-  "meta_description": "Accept Monnify payments through one PaymentHood integration — Nigeria. Free plugins, no PaymentHood transaction fee.",
+  "meta_title": "Monnify (Moniepoint) Payment Gateway Integration",
+  "meta_description": "Accept Monnify payments, Moniepoint's payment gateway, through one PaymentHood integration — Nigeria. Free plugins, no PaymentHood transaction fee.",
   "region": "Nigeria",
   "summary": "Monnify is Moniepoint's payment gateway for Nigerian merchants, built around bank transfer: each transaction gets its own account number, the customer transfers to it from any bank app, and the payment is confirmed automatically. Cards, USSD and cash at Moniepoint agents sit alongside it.",
   "countries.1": "Nigeria",
@@ -16,5 +16,7 @@
   "faqs.2.q": "What happens if the customer pays after the account expires?",
   "faqs.2.a": "PaymentHood takes the outcome from Monnify's API. If Monnify reports a payment paid after PaymentHood closed it as expired, the payment is kept and held for your review until a person on your team releases it. A transfer short of the amount or above it is held the same way.",
   "faqs.3.q": "Can customers pay in cash?",
-  "faqs.3.a": "PaymentHood's Monnify checkout offers card and bank transfer; Monnify's cash payment at Moniepoint agent locations is not one of its methods."
+  "faqs.3.a": "PaymentHood's Monnify checkout offers card and bank transfer; Monnify's cash payment at Moniepoint agent locations is not one of its methods.",
+  "faqs.4.q": "How does Monnify relate to Moniepoint?",
+  "faqs.4.a": "Monnify is Moniepoint's payment gateway: the online collection service of Moniepoint, the Nigerian business banking and payments group best known for its point-of-sale and agent network. Taking Moniepoint payments online means taking them through Monnify, with your Monnify account's API key, secret key and contract code."
 }

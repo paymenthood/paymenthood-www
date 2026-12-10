@@ -14,10 +14,10 @@
   "match1_title": "Open the provider's payout report",
   "match1_text": "It lists the payments in the payout, each with its fee.",
   "match2_title": "Find the same payments in the console",
-  "match2_text": "Open <strong>Payments</strong> and filter by <strong>Gateways</strong>, <strong>Begin</strong> and <strong>End</strong>; the End day itself is not included. <strong>Search</strong> finds a payment by your order number, the payer's email or the amount, and by the provider's id with PayPal, Braintree, Adyen and Authorize.net.",
+  "match2_text": "Open <strong>Payments</strong> and filter by <strong>Gateways</strong>, <strong>Begin</strong> and <strong>End</strong>; the End day itself is not included. <strong>Search</strong> finds a payment by your order number, the payer's email, the amount or the provider's id for it.",
   "match3_title": "Account for what's left",
   "match3_text": "<strong>Captured</strong> payments are your sales. <strong>Refunded</strong> and <strong>Disputed</strong> ones explain money taken back, and the provider's report shows its fees and exchange.",
   "currency_title": "Paid out in another currency",
   "currency_text": "If you sell in euros and your provider pays you in dollars, every payout loses something to exchange. Ask your provider for an account that holds or pays out euros, or add a gateway for euros with a provider that pays out in them: PaymentHood sends each payment to a gateway in its own currency.",
-  "export": "The console has no export: your providers' reports are the record for your accounts."
+  "export": "<strong>Export CSV</strong> on <strong>Payments</strong> downloads every payment that matches your filters, to set beside a payout report; your providers' reports stay the record for your accounts."
 }

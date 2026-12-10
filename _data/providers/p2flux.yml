@@ -27,7 +27,7 @@
 
 name: P2Flux
 slug: p2flux
-status: live                 # live | on-request | development; see the STATUS note in paystack.yml
+status: live                 # live | development; see the STATUS note in paystack.yml
 category: crypto
 # region: copy in _data/i18n/en/provider_p2flux.json
 logo: /assets/images/home/providers-icon/p2flux.webp

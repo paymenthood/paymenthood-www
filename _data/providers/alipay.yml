@@ -26,7 +26,7 @@
 
 name: Alipay
 slug: alipay
-status: live                 # live | on-request | development; see the STATUS note in paystack.yml
+status: live                 # live | development; see the STATUS note in paystack.yml
 category: regional
 # region: copy in _data/i18n/en/provider_alipay.json
 # Alipay runs ONLY on the merchant's own Stripe account, so Stripe is who bills, onboards and
@@ -45,10 +45,10 @@ accent_text: "#146deb"   # 4.75:1 on white, 4.51:1 on #f8f9fa — WCAG AA; see _
 # coverage_short: copy in _data/i18n/en/provider_alipay.json
 
 # CHANGED (1 of 3): the draft listed Stripe's twelve Alipay currencies. PaymentHood's connection
-# charges in these nine (payment-service currency seed and the provider's own minimum-amount
-# table). CNY, HKD and JPY are Stripe Alipay currencies too, but PaymentHood does not support
-# them yet, so they are not claimed here.
-currencies: [USD, EUR, GBP, AUD, CAD, CHF, NZD, SGD, MYR]
+# charges in these ten (StripeAliPayRegistration and the provider's own minimum-amount table; JPY
+# for a Japanese Stripe account). CNY and HKD are Stripe Alipay currencies too, but PaymentHood has
+# no currency of them, so they are not claimed here.
+currencies: [USD, EUR, GBP, AUD, CAD, CHF, NZD, SGD, MYR, JPY]
 
 # One method: Stripe lists Alipay as one wallet, paid on the web or a mobile device (docs.stripe.com/payments/alipay);
 # "Web and mobile" was no method of its own (2026-12-05).

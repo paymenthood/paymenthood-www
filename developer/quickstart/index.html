@@ -21,13 +21,14 @@ description: From a new PaymentHood account to a first paid sandbox payment thro
         <article class="col-lg-9 doc-article">
 
           <p class="doc-lead">Six steps, all in a sandbox app: no provider account and no real money. You need a way to send an HTTP request, such as <code>curl</code>, and a browser.</p>
+          <p>Building with an AI builder or a coding agent? <a href="/integrations/ai-builders/">A ready-made prompt</a> has it do these steps in your app, and the same instructions are <a href="/developer/ai-integration.txt">one plain-text page</a> for an agent that reads links.</p>
 
           <h2 id="account"><span class="dev-step" aria-hidden="true">1</span>An account and a project</h2>
-          <p><a href="{{ site.signup_url }}">Create an account in the console</a>. It makes your first project, with its two apps, a sandbox app and a live app, and opens its <strong>Sandbox</strong> app: its settings page shows its <strong>App ID</strong>, which every path of the API names.</p>
-          <p>A new sandbox app has one gateway, <strong>Test Provider</strong>, which takes US dollars. Its payment page has an Approve and a Decline button, so this first payment needs no provider account.</p>
+          <p><a href="{{ site.signup_url }}">Create an account in the console</a>. It makes your first project, with its two apps, a sandbox app and a live app, and opens its live app. Switch to the sandbox app with the <strong>Sandbox</strong> chip at the top: its <strong>App settings</strong> page, in the account menu at the top right, shows its <strong>App ID</strong>, which every path of the API names.</p>
+          <p>A new sandbox app has one gateway, <strong>Test Provider</strong>, in US dollars; for another currency, add a Test Provider gateway in it under Gateways, Add gateway. Its payment page has an Approve and a Decline button, so this first payment needs no provider account.</p>
 
           <h2 id="key"><span class="dev-step" aria-hidden="true">2</span>A key</h2>
-          <p>In the sandbox app, open <strong>Shops</strong>, the <strong>Keys</strong> button of the <strong>Default</strong> shop, and <strong>New key</strong>. Copy the key the console shows once, <code>ph_sandbox_…</code>. Keep it on your server, never in a page or an app a buyer can read. Below, the app's id is <code>$APP_ID</code> and the key <code>$API_KEY</code>.</p>
+          <p>In the sandbox app, open the account menu at the top right, then <strong>Shops</strong> and the <strong>Default</strong> shop, and press <strong>New key</strong> on its <strong>Keys</strong> card. Copy the key the console shows once, <code>ph_sandbox_…</code>. Keep it on your server, never in a page or an app a buyer can read. Below, the app's id is <code>$APP_ID</code> and the key <code>$API_KEY</code>.</p>
 
           <h2 id="create"><span class="dev-step" aria-hidden="true">3</span>Create a payment</h2>
           <p>Your server creates the payment, with its own reference for the order and the amount read from its own records, never from the buyer's browser:</p>
@@ -45,7 +46,7 @@ description: From a new PaymentHood account to a first paid sandbox payment thro
     "returnUrl": "https://shop.example.com/orders/1001"
   }'</code></pre><!--/email_off-->
           <ul>
-            <li><code>amount</code> is a decimal string in the currency's major unit: <code>"20.00"</code> is twenty dollars, not cents.</li>
+            <li><code>amount</code> is a decimal string in the currency's major unit: <code>"20.00"</code> is twenty dollars, not cents. Write it with the currency's own decimals: none for the yen, <code>"2000"</code>.</li>
             <li><code>referenceId</code> is yours, 1 to 40 characters and unique in your shop. Sending the same request again creates nothing: it answers with the payment that reference already has (<code>200</code>), so a retried request never makes a second payment. The same reference with another amount is refused (<code>409</code>).</li>
             <li><code>captureMode</code> <code>automatic</code>, the default, takes the money as soon as the payer's payment is authorized.</li>
             <li><code>returnUrl</code> is where the checkout sends the payer when they are done, an <code>https</code> address.</li>
@@ -79,7 +80,7 @@ description: From a new PaymentHood account to a first paid sandbox payment thro
           <p>Its <code>status</code> is now <code>captured</code> and its <code>readyForFulfillment</code> true: the money is taken. By your reference, <code>GET /v2/apps/$APP_ID/payments?referenceId=order-1001</code> lists it. Mark the order paid on <code>readyForFulfillment</code> only; <a href="/developer/payments/#states">a payment's status</a> says what the others mean. A payment you leave unpaid expires 15 minutes after its last change.</p>
 
           <h2 id="webhook"><span class="dev-step" aria-hidden="true">6</span>Hear of it by event</h2>
-          <p>Your server should not have to ask. In the console's <strong>Shops</strong> page, the shop's <strong>Events</strong> button sets its events address, such as <code>https://shop.example.com/paymenthood/events</code>, and <strong>Send a test event</strong> tries it; your server can set it too, with its key, as <a href="/developer/v2/#events">Version 2</a> shows. PaymentHood then posts to it at each change of your shop's payments, a CloudEvent with the payment's id:</p>
+          <p>Your server should not have to ask. In the console, the shop's <strong>Events</strong> card (account menu, <strong>Shops</strong>, the shop) sets its events address, such as <code>https://shop.example.com/paymenthood/events</code>, by the pencil of <strong>Events address</strong>, and <strong>Send a test event</strong> tries it; your server can set it too, with its key, as <a href="/developer/v2/#events">Version 2</a> shows. PaymentHood then posts to it at each change of your shop's payments, a CloudEvent with the payment's id:</p>
 <pre class="code-block" tabindex="0"><code>{
   "specversion": "1.0",
   "id": "5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11",

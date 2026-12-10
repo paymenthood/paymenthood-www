@@ -36,7 +36,7 @@
 
 name: Nexi XPay
 slug: nexi-xpay
-status: live                 # live | on-request | development — the review gate below, not this field, is what keeps the page unpublished
+status: live                 # live | development — the review gate below, not this field, is what keeps the page unpublished
 category: regional
 # region: copy in _data/i18n/en/provider_nexi_xpay.json
 # 2026-12-05: a merchant gets XPay from Nexi directly (online, nexi.it's FAQ) or through a

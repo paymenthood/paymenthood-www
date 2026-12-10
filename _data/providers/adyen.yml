@@ -15,12 +15,7 @@
 
 name: Adyen
 slug: adyen
-status: on-request      # live | on-request | development; see the STATUS note in paystack.yml
-# Available on request since 2026-12-05 (website review), as Kuda: PaymentHood's checkout has no page
-# for Adyen's payment form. The adapter sends the payer to the checkout with Adyen's session
-# (AdyenProvider.CreateAuthorizeForHostedPage), and the checkout's Adyen placeholder page went in
-# PaymentHood.Checkout.UI aebccba, so no Adyen payment can be made. Live again once the checkout
-# has Adyen's payment form (Work board Inbox), with provider_count in _config.yml.
+status: live            # live | development; see the STATUS note in paystack.yml
 category: global
 # region: copy in _data/i18n/en/provider_adyen.json
 logo: /assets/images/home/providers-icon/adyen.webp
@@ -39,7 +34,7 @@ accent_text: "#008433"   # computed: 4.83 on white, 4.58 on bg-light
 # coverage_short: copy in _data/i18n/en/provider_adyen.json
 
 # The currencies an Adyen gateway takes in the console (AppDbSeeder.SeedPaymentProviderTypeCurrencies), checked 2026-12-05.
-currencies: [USD, EUR, GBP, AUD, CAD, AED, CZK, DKK, HUF, MXN, NZD, NOK, PLN, RON, SEK, CHF]
+currencies: [USD, EUR, GBP, AUD, CAD, AED, CZK, DKK, HUF, MXN, NZD, NOK, PLN, RON, SEK, CHF, JPY]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_adyen.json (methods.N.<field>)
@@ -58,6 +53,8 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Adyen (every credential named; Basic auth and HMAC on notices, which set the state; routing by currency).
+# 2026-12-08: checked again against AdyenRegistration (its notices RegisteredByMerchant, at the address the console shows on
+# the gateway; Refunds None, so the refund FAQ).
 # integration: copy in _data/i18n/en/provider_adyen.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_adyen.json (faqs.N.a, faqs.N.q)

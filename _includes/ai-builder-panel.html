@@ -26,7 +26,9 @@
 
 {{ ab.adapter | strip }}
 
+{{ ac.secrets | strip }}
 {% if ab.agent %}{{ ac.secrets_agent | strip }}{% else %}{{ ac.secrets_app | strip }}{% endif %}
+{{ ac.secrets_where | strip }}
 
 {{ ac.create | strip }}
 
@@ -99,11 +101,6 @@
         </div>
         <pre class="code-block ai-prompt" id="prompt-{{ ab.slug }}" tabindex="0" aria-label="{{ ai_t.prompt_for | replace: '[name]', ab.name }}">{{ prompt_text | escape }}</pre>
         <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
-        {%- else %}
-        <div class="ai-waiting">
-          <strong>{{ ai_t.pane_strong | replace: '[name]', ab.name }}</strong>
-          <span>{{ ai_t.pane_label_5 }}</span>
-        </div>
         {%- endif %}
       </div>
     </div>

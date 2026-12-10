@@ -14,6 +14,7 @@ joomla_update:
   folder: vmpayment
   element: paymenthood
   targetplatform: '(4|5)\.[0-9]+'
+  php_minimum: '8.0'                       # the plugin's README; no PHP 8.1 syntax in its code
   sha256: 171f1560a728b74156659729c05b2c6187f860237a86e955b3b4a767d9a76aef
 
 # `product` drives the whole product page via _includes/integration-product.html.

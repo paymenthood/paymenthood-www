@@ -351,24 +351,6 @@ a.ai-tile {
     opacity: 0;
 }
 
-.ai-waiting {
-    min-height: 260px;
-    display: grid;
-    place-content: center;
-    text-align: center;
-    gap: 8px;
-    padding: 32px;
-    border: 2px dashed var(--blue-50);
-    border-radius: 18px;
-    background: var(--blue-30);
-    color: var(--blue-400);
-
-    strong {
-        color: var(--blue-600);
-        font-size: 1.1rem;
-    }
-}
-
 // ── Rules grid ───────────────────────────────────────────────────── //
 .ai-rule {
     height: 100%;

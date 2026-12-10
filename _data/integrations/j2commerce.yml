@@ -2,7 +2,7 @@
 # `software` drives the SoftwareApplication JSON-LD (via _includes/software-application.html);
 software:
   name: PaymentHood J2Commerce Plugin
-  operating_system: Joomla 4.0+
+  operating_system: Joomla 6.0+
   version: "1.2.2"
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.J2Commerce/releases/latest/download/paymenthood-j2commerece.zip
 
@@ -14,13 +14,14 @@ joomla_update:
   folder: j2commerce
   element: payment_paymenthood
   targetplatform: '(4|5|6)\.[0-9]+'
+  php_minimum: '8.1'                       # script.php's preflight refuses an older PHP
   sha256: be41432180b7f2504b64f61b97e8c24bff1795cd68dccf45a9ef24002393fc14
 
 # `product` drives the whole product page via _includes/integration-product.html.
 product:
   platform: J2Commerce
-  compat_name: Joomla                      # chip shows "Joomla 4.0+"
-  compat: "4.0+"
+  compat_name: Joomla                      # chip shows "Joomla 6.0+": J2Commerce 6, the plugin's, is for Joomla 6
+  compat: "6.0+"
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.J2Commerce/releases/latest/download/paymenthood-j2commerece.zip
   repo: PaymentHood.Plugins.J2Commerce
   logo: { src: /assets/images/j2commerce/j2commerce-logo.webp, width: 669, height: 180 }

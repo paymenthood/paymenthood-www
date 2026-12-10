@@ -26,7 +26,7 @@
 
 name: Tpay
 slug: tpay
-status: live                 # live | on-request | development; see the STATUS note in paystack.yml
+status: live                 # live | development; see the STATUS note in paystack.yml
 category: regional
 # region: copy in _data/i18n/en/provider_tpay.json
 logo: /assets/images/home/providers-icon/tpay-light.webp

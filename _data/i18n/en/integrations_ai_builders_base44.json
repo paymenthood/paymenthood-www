@@ -4,9 +4,9 @@
   "intro_title": "Payments in your Base44 app, in its backend functions",
   "intro_desc": "Base44 runs your app's server code as backend functions, each with its own address. The prompt below has it create each payment for the signed-in user, keep the keys in the app's secrets, and accept a webhook only after its signature checks out, since no user is signed in when PaymentHood calls.",
   "faqs.1.q": "Where does the payment code run in a Base44 app?",
-  "faqs.1.a": "In Base44's backend functions, which run on Deno. Each one has its own address, and the webhook function's address is the one PaymentHood calls.",
+  "faqs.1.a": "In Base44's backend functions, which run on Deno. Each one has its own address on your app's base44.app domain, and the webhook function's address is the one PaymentHood calls.",
   "faqs.2.q": "How does the webhook update an order when no user is signed in?",
   "faqs.2.a": "It uses the service role, because PaymentHood's call comes with no Base44 user. That makes the signature check the only check on the caller, so it must never be removed.",
   "faqs.3.q": "Where do the PaymentHood keys go?",
-  "faqs.3.a": "In the app's secrets, read inside the function's handler rather than when it loads. Base44's documentation shows two ways to read a secret, so check that each one is defined before the first payment."
+  "faqs.3.a": "In the app's secrets (Dashboard, then Secrets), read inside the function's handler with <code>secrets.get</code> rather than when it loads. A webhook runs the function as last published, with the secrets it had then, so publish again after adding or changing one."
 }

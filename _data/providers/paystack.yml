@@ -14,26 +14,19 @@
 # from providers/paystack/index.html. Until then the page builds but stays out
 # of the index.
 #
-# STATUS, for every file in this folder: `live | on-request | development`.
-#   live        PaymentHood offers it as built: listed in the providers directory,
-#               its page and its integrations/<platform>/<slug>/ pages built, and
-#               counted in `provider_count` in _config.yml.
-#   on-request  PaymentHood connects it only when a merchant asks: no adapter, or one
-#               known to fail every payment (decision 25 of PaymentHood's plan,
-#               2026-11-27). Listed and its pages built, each marked "Available on
-#               request" with a request link to the contact form named after it
-#               (contact-us.html?provider=<slug>), after the live ones wherever
-#               providers are listed; not counted in `provider_count`. Its pages keep
-#               what the provider is and offers, and say nothing of how PaymentHood's
-#               integration behaves: `integration:` is not rendered, nor any setup or
-#               billing step, and the note under its `status:` says why it is not
-#               offered. Never "coming soon", "soon" or a date.
+# STATUS, for every file in this folder: `live | development`.
+#   live        Listed in the providers directory, its page built, and counted in
+#               `provider_count` in _config.yml. Every listed provider reads the same:
+#               the website never says "on request" (owner, 2026-12-08), as a provider
+#               PaymentHood's team sets up is asked for in the console's Add gateway,
+#               which tells the team which providers merchants need. Never "coming
+#               soon", "soon" or a date.
 #   development Neither listed nor built: its stubs carry `published: false`.
 # ─────────────────────────────────────────────────────────────────────────────
 
 name: Paystack
 slug: paystack
-status: live                 # live | on-request | development; see the STATUS note above
+status: live                 # live | development; see the STATUS note above
 category: regional
 # region: copy in _data/i18n/en/provider_paystack.json
 logo: /assets/images/home/providers-icon/paystack-light.webp

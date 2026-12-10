@@ -1,0 +1,23 @@
+{
+  "meta_title": "Gate Pay Payment Gateway Integration",
+  "meta_description": "Add the Gate Pay crypto gateway to WooCommerce, WHMCS and more with one free PaymentHood plugin — no extra transaction fee.",
+  "region": "Global",
+  "summary": "Gate Pay is the merchant payment service of Gate, the crypto exchange formerly known as Gate.io. A buyer pays on Gate Pay's page from their Gate account, scanning its QR code with the Gate app or confirming on the page with their password, so it reaches people who already hold crypto at Gate.",
+  "coverage": "Offered to businesses internationally, though Gate restricts or prohibits its services in some regions, listed on its own Restricted Locations page, and may change that list without notice. Confirm Gate Pay is available to your business and your buyers before relying on it.",
+  "coverage_short": "Global",
+  "methods.1.label": "Gate account",
+  "methods.1.detail": "The buyer pays from their Gate account, confirming on Gate Pay's page with their password",
+  "methods.2.label": "QR code",
+  "methods.2.detail": "Scan-to-pay with the Gate app",
+  "integration.auth": "Client ID and Payment API secret key from your Gate Pay merchant account, held server-side in PaymentHood; the secret key signs every request PaymentHood sends (HMAC-SHA512)",
+  "integration.webhook": "None. Gate Pay is given no notification address, so no notice reaches PaymentHood; it reads each order from Gate Pay's API when the payer returns and on its own scheduled checks",
+  "integration.verification": "Server-side order status re-check against the Gate Pay API before fulfilment",
+  "faqs.1.q": "Who can pay with Gate Pay?",
+  "faqs.1.a": "People with a Gate account: they pay from it on Gate Pay's page, by scanning its QR code with the Gate app or by confirming on the page with their password. Offer it beside cards, as an extra way to pay for buyers who already use Gate.",
+  "faqs.2.q": "Which currency can I charge in, and what do I receive?",
+  "faqs.2.a": "US dollars. PaymentHood creates each Gate Pay order for the same amount in USDT, one USDT per dollar, so no exchange rate is involved, and Gate Pay settles it to your Gate account in USDT, a dollar stablecoin, less its fee. Holding or converting it is up to you.",
+  "faqs.3.q": "How long does a buyer have to pay?",
+  "faqs.3.a": "Up to an hour, Gate Pay's limit for an order. Each order ends when its payment does, and at most an hour after it opens; an order left unpaid expires, and the checkout makes a new one if the buyer comes back to pay.",
+  "faqs.4.q": "Can I refund a Gate Pay payment from PaymentHood?",
+  "faqs.4.a": "Yes, the whole payment. PaymentHood asks Gate Pay to refund the order's full amount, then reads the refund back until Gate Pay has made it. Gate Pay can't cancel a refund once it starts."
+}

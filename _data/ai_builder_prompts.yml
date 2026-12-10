@@ -11,6 +11,11 @@
 # A builder that has a `prompt:` of its own uses that as written and skips the assembly. That
 # is how a hand-written prompt goes in: pasted unchanged, not assembled.
 #
+# The same contract, without a tool's notes, is /developer/ai-integration.txt, one plain-text page
+# for an agent or an assistant that reads links (listed in llms.txt). The prompts carry the text
+# itself, not a link to it: a hosted builder does not reliably open a link, and the rules that
+# keep money right (major units, the raw body, the read-back) work only in the text it reads.
+#
 # EVERY CONTRACT DETAIL is the merchant API version 2's, the only one, checked on 2026-12-02
 # against its developer page (/developer/v2/) and the reference data made from its OpenAPI
 # document (_data/developer/merchant_api.json; the API serves the document at
@@ -22,15 +27,22 @@
 # made by GrayMint.Webhooks' own signing code and computed independently in Python and in Node,
 # all three agreeing. If the vector on that page changes, recompute it.
 #
-# NOTE: the per-tool adapters come from each vendor's own docs where they could be read and
-# from third-party guides where they could not (see `basis`). None of these prompts has been
-# run end to end inside the tool it is written for. Do that once per tool, in sandbox, before
-# the page leaves its review gate. `unverified` records what each tool's notes rest on and is
-# not shown on the page.
+# NOTE: the per-tool adapters come from each vendor's own docs (see `sources` and `basis`), all
+# five re-read on 2026-12-09: Lovable's two stacks (TanStack Start since 2026-05-13, Supabase
+# Edge Functions before), Bolt's help center (server functions, Secrets, JWT off for a webhook),
+# v0's and Vercel's (the preview reads only Development variables; deployment protection),
+# Replit's publishing (Public access, the published app's own secrets) and Base44's (secrets.get,
+# the function address, publish after a change). The coding-agents prompt was run on 2026-12-09
+# in Claude Code and Codex, each in an empty folder against stage's sandbox: both built a working
+# payment flow (Stripe's test card paid, a decline failed, signed events verified); the https
+# returnUrl, the session url's host and the empty-repository lines came from that run. The five
+# hosted builders' prompts are not run inside their tools: the owner chose their docs over a run
+# (2026-12-09). `unverified` records what each tool's notes rest on and is not shown on the page.
 
 docs:
   # note, title: copy in _data/i18n/en/integrations_ai_builders.json (docs.N.<field>)
-  - url: https://www.paymenthood.com/developer/
+  # The documentation home is the section's own link above the cards, so it has no card.
+  - url: https://www.paymenthood.com/developer/ai-integration.txt
   - url: https://www.paymenthood.com/developer/quickstart/
   - url: https://www.paymenthood.com/developer/payments/
   - url: https://www.paymenthood.com/developer/webhooks/signing/
@@ -43,9 +55,9 @@ docs:
 
 contract:
   opening_app: |
-    Add PaymentHood checkout to this app. PaymentHood is a hosted checkout: I create a payment on the server, send the customer to a PaymentHood page where they pay, and PaymentHood reports the result to my server by webhook. Card details never touch my app. Reference: https://www.paymenthood.com/developer/quickstart/
+    Add PaymentHood checkout to this app. PaymentHood is a hosted checkout: I create a payment on the server, send the customer to a PaymentHood page where they pay, and PaymentHood reports the result to my server by webhook. Card details never touch my app. Call PaymentHood's API from server code; do not use this platform's built-in payments or Stripe integration. Reference: https://www.paymenthood.com/developer/quickstart/
   opening_agent: |
-    Add PaymentHood checkout to this repository, using its existing stack and conventions. PaymentHood is a hosted checkout: the server creates a payment, the customer pays on a PaymentHood page, and PaymentHood reports the result to the server by webhook. Card details never touch this code.
+    Add PaymentHood checkout to this repository, using its existing stack and conventions. If the repository is empty, first make a small app in a stack you choose, with sign-in, the orders table below and a page that creates an order and pays it, so the whole flow can be tried. PaymentHood is a hosted checkout: the server creates a payment, the customer pays on a PaymentHood page, and PaymentHood reports the result to the server by webhook. Card details never touch this code.
 
     Read these first: https://www.paymenthood.com/developer/quickstart/, https://www.paymenthood.com/developer/v2/, https://www.paymenthood.com/developer/payments/ and https://www.paymenthood.com/developer/webhooks/signing/. The OpenAPI spec at https://merchant-api.paymenthood.com/openapi/v1.json (the merchant API version 2; "v1" is only the document's name) is the contract if anything disagrees.
   build: |
@@ -54,15 +66,17 @@ contract:
     2. paymenthood-webhook (server, public): receives PaymentHood's events and updates the order.
     3. A return page at /checkout/return. It shows "Confirming your payment" and re-reads the order from my own database until it is paid, failed, or about a minute has passed. It never marks anything paid itself.
     4. An orders table: id (uuid), user id, amount, currency, status (pending, paid, failed, refunded), paymenthood_payment_id (text), updated_at.
+  # The SECRETS block is `secrets`, then the app's or the agent's own line, then `secrets_where`;
+  # the plain-text page (developer/ai-integration.txt) has `secrets` and `secrets_where` alone.
+  secrets: |
+    SECRETS
+    - Three server-only secrets: PAYMENTHOOD_APP_ID, PAYMENTHOOD_API_KEY, PAYMENTHOOD_WEBHOOK_SECRET. Never put them in frontend code, in a public build variable such as VITE_ or NEXT_PUBLIC_, in the repository, or in a log line.
   secrets_app: |
-    SECRETS
-    - Three server-only secrets: PAYMENTHOOD_APP_ID, PAYMENTHOOD_API_KEY, PAYMENTHOOD_WEBHOOK_SECRET. Never put them in frontend code, in a VITE_ or NEXT_PUBLIC_ variable, in the repository, or in a log line. Do not ask me to paste them into this chat: tell me which are missing and let me add them through the platform's secure secrets form.
-    - Where I get them, in my app in the PaymentHood Console (https://console.paymenthood.com): the App ID is on its settings page; the API key is a shop's key from its Shops page (the shop's Keys button, then New key), ph_sandbox_... in a sandbox app and ph_live_... in a live one; the webhook secret is that shop's signing secret, whsec_ and base64, from the same page (New signing secret). https://www.paymenthood.com/developer/webhooks/signing/#secret says more.
-    - Sandbox and live are separate PaymentHood apps with separate credentials. Start with sandbox.
+    - Do not ask me to paste them into this chat: tell me which are missing and let me add them through the platform's secure secrets form.
   secrets_agent: |
-    SECRETS
-    - Three server-only secrets: PAYMENTHOOD_APP_ID, PAYMENTHOOD_API_KEY, PAYMENTHOOD_WEBHOOK_SECRET. Read them from environment variables. Add them to .env.example with empty values, make sure .env is git-ignored, and never print them or put them in client code.
-    - Where I get them, in my app in the PaymentHood Console (https://console.paymenthood.com): the App ID is on its settings page; the API key is a shop's key from its Shops page (the shop's Keys button, then New key), ph_sandbox_... in a sandbox app and ph_live_... in a live one; the webhook secret is that shop's signing secret, whsec_ and base64, from the same page (New signing secret). https://www.paymenthood.com/developer/webhooks/signing/#secret says more.
+    - Read them from environment variables. Add them to .env.example with empty values and make sure .env is git-ignored.
+  secrets_where: |
+    - Where I get them, in my app in the PaymentHood Console (https://console.paymenthood.com): the App ID is on its App settings page, in the account menu at the top right; the API key is a shop's key, made with New key on the shop's Keys card (account menu, Shops, then the shop), ph_sandbox_... in a sandbox app and ph_live_... in a live one; the webhook secret is that shop's signing secret, whsec_ and base64, made with New signing secret on the same shop's Events card. https://www.paymenthood.com/developer/webhooks/signing/#secret says more.
     - Sandbox and live are separate PaymentHood apps with separate credentials. Start with sandbox.
   create: |
     CREATE THE PAYMENT
@@ -75,13 +89,14 @@ contract:
       "customer": { "customerId": "<my user id>" },
       "returnUrl": "https://<my deployed domain>/checkout/return?order=<order id>"
     }
-    - amount.value is a decimal STRING in MAJOR units: "20.00" means twenty dollars. Do not convert to cents or multiply by 100, which is the Stripe habit and would charge 100 times too much, and do not send a number.
+    - amount.value is a decimal STRING in MAJOR units: "20.00" means twenty dollars. Do not convert to cents or multiply by 100, which is the Stripe habit and would charge 100 times too much, and do not send a number. Write it with the currency's own decimals: two for USD, none for JPY ("2000"); a value with more decimals is refused (400).
+    - returnUrl must be an absolute https address. An http one, localhost included, is refused (400).
     - Success is 201 Created with the payment. Save its paymentId, a string, on the order.
     - referenceId is the idempotency key and is unique per shop. The same request sent again answers 200 with the payment it made, so a retry is safe. The same referenceId with another amount, currency or customer answers 409 with "code": "referenceConflict": never send an order's referenceId with a changed amount.
     - A refusal is application/problem+json: branch on its status and code; its detail is for the logs.
     THEN SEND THE CUSTOMER TO PAY
     POST https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments/{paymentId}/checkout-sessions with the same headers and the body {}
-    - Success is 201 Created. Redirect the browser to the url in the response, PaymentHood's checkout page for the payment.
+    - Success is 201 Created. Redirect the browser to the url in the response exactly as given. It is a PaymentHood address that forwards to the payment's checkout page, which may be on another host or on my own checkout domain, so never check it against a fixed host.
     - A session lasts a day. A payment still created or pending takes a new one each time the customer comes back to pay; a paid or ended one answers 409 with "code": "paymentNotOpen": read the payment back (see the webhook steps) and set the order from it instead.
   webhook: |
     WEBHOOK (do these steps in this order)
@@ -95,7 +110,7 @@ contract:
     7. GET https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments/{data.paymentId} with the same bearer header. Find the order by the payment's referenceId, and set it from that response, never from the event body.
     8. Answer 200 once the order is updated. Keep all of this to a few seconds, because serverless functions can be stopped the moment the response is sent. If the read-back or the update fails, answer 500 so PaymentHood retries.
     The endpoint must not require a login, session or token from the caller. PaymentHood sends none; the signature is the authentication.
-    PaymentHood posts only to my shop's events address, which I set in the PaymentHood Console (the Shops page, the shop's Events button); it is not sent with the payment.
+    PaymentHood posts only to my shop's events address, which I set in the PaymentHood Console (account menu, Shops, the shop, then Events address on its Events card); it is not sent with the payment.
   states: |
     ORDER STATES
     - Mark an order paid only when the read-back payment's readyForFulfillment is true (its status is then captured). Mark it refunded once the payment's refundedAmount equals its capturedAmount. A status of failed, canceled or expired means it ended unpaid, the reason in failureReason: mark the order failed.
@@ -109,10 +124,10 @@ contract:
     With secret whsec_TLuI2PYn+dZhuxsBf/1DBQD6OJIf6boLr4Lp/zk9GC0=, webhook-id msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60, webhook-timestamp 1795000000 and body {"specversion":"1.0","id":"5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11","source":"/v2/apps/3f6c1f0e-8a52-4d2b-9a3e-5b1c7d9e2f40_sandbox","type":"payment.updated","subject":"payments/06ABQ3Z1M8K2XRWD","time":"2026-11-18T11:06:39.6829715Z","datacontenttype":"application/json","data":{"paymentId":"06ABQ3Z1M8K2XRWD","revision":"639305967996812340"}}, the correct webhook-signature is v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=. Use this as a test; its timestamp is in the past, so skip the 300-second check for it.
   finish_app: |
     WHEN YOU ARE DONE
-    List the secrets I still need to add, and give me the one URL PaymentHood will call, so I can set it as my shop's events address in the PaymentHood Console (the Shops page, the shop's Events button) and test on the deployed app.
+    List the secrets I still need to add, and give me the one URL PaymentHood will call, so I can set it as my shop's events address in the PaymentHood Console (account menu, Shops, the shop, then Events address on its Events card) and test on the deployed app.
   finish_agent: |
     WHEN YOU ARE DONE
-    Summarise what you changed, which secrets I still need to set, and the one URL PaymentHood will call, which I set as my shop's events address in the PaymentHood Console (the Shops page, the shop's Events button).
+    Summarise what you changed, which secrets I still need to set, and the one URL PaymentHood will call, which I set as my shop's events address in the PaymentHood Console (account menu, Shops, the shop, then Events address on its Events card).
 
 builders:
   # also, backend, basis, fits, gotchas, kind, unverified, and coding-agents' name: copy in
@@ -123,41 +138,48 @@ builders:
       - lovable.svg
     sources:
       # label: copy in _data/i18n/en/integrations_ai_builders.json (sources.N.<field>)
-      - url: https://docs.lovable.dev/integrations/stripe
-      - url: https://supabase.com/docs/guides/functions/auth
+      - url: https://docs.lovable.dev/features/hosting
+      - url: https://docs.lovable.dev/features/secrets
+      - url: https://supabase.com/docs/guides/functions/function-configuration
     adapter: |
       PLATFORM NOTES (Lovable)
-      - Put both server functions in Supabase Edge Functions (supabase/functions/), written for Deno. Nothing that calls PaymentHood may run in the browser, and no secret may sit in a VITE_ variable or in any client file.
-      - Store the three secrets as Supabase Edge Function secrets, and read them with Deno.env.get. When you need a secret from me, ask for it through Lovable's secure secret form. I will not paste it into this chat.
-      - Supabase rejects any call without a valid JWT by default, and PaymentHood's webhook has none. Turn JWT verification off for the webhook function only, with verify_jwt = false for that function in supabase/config.toml, and rely on the signature check. Keep verification on for the function that creates the payment, and require the signed-in user there.
-      - In the webhook function read the raw body with await req.text() before anything else, verify the signature on that string, and only then call JSON.parse.
-      - Create an orders table with row level security on. A signed-in user can read only their own rows and can never write the status. Only the webhook function, using the service role key, changes the status.
-      - The webhook URL is the deployed function URL, https://<project-ref>.supabase.co/functions/v1/<webhook-function-name>. The editor preview is not reachable by PaymentHood, so test on the published app.
+      - First check this project's stack in package.json. A newer Lovable app runs on TanStack Start and keeps its server code in the app; an older one is React and Vite, with its server code in Supabase Edge Functions. Use the server side this project already has, and do not add the other.
+      - On TanStack Start: create-checkout is a server function and the webhook a server route, for example /api/paymenthood/webhook. On Edge Functions: both are functions in supabase/functions/, written for Deno. Supabase refuses a call without a valid JWT by default, and PaymentHood's webhook has none, so turn JWT verification off for the webhook function only (verify_jwt = false for it in supabase/config.toml) and rely on the signature check. Keep it on for create-checkout, which requires the signed-in user.
+      - Nothing that calls PaymentHood may run in the browser, and no secret may sit in a VITE_ variable or in any client file. Keep the three as Lovable secrets and read them only in server code. When you need one, ask for it through Lovable's secure secret form. I will not paste it into this chat.
+      - In the webhook read the raw body as text before anything else, verify the signature on that string, and only then call JSON.parse.
+      - Keep orders in the project's database with row level security on. A signed-in user can read only their own rows and can never write the status; only the webhook's server code changes it.
+      - The events address is the webhook's public URL. On TanStack Start that is the published app's address plus the route, live once I publish. On Edge Functions it is the function's URL, which Lovable shows under Database, Edge functions, Copy URL. The editor preview is not public, so returnUrl uses the published address and the test runs on the published app.
   - slug: bolt
     name: "Bolt.new"
     logos:
       - bolt.svg
-    sources: []
+    sources:
+      # label: copy in _data/i18n/en/integrations_ai_builders.json (sources.N.<field>)
+      - url: https://support.bolt.new/bolt-cloud/database/secrets
+      - url: https://support.bolt.new/troubleshooting/integrations-issues
     adapter: |
       PLATFORM NOTES (Bolt)
-      - Bolt previews run in the browser, so anything in client code can be read by anyone. Put both server functions in Supabase Edge Functions or Netlify Functions, whichever this project deploys to, and keep the three secrets in that service's server-side secrets or environment settings. Not in client code and not in a file the browser can read.
-      - The deployed site needs its own copy of every secret. A variable that works in the preview but is missing on the deployed site is the usual reason server routes fail after deploying.
-      - If you use Supabase: it rejects calls without a valid JWT by default, so turn JWT verification off for the webhook function only and rely on the signature check. Also turn row level security on for the orders table, with users able to read only their own rows and never write status.
-      - The webhook URL must be the deployed function URL. A preview URL inside the editor is not reachable by PaymentHood.
+      - Bolt's preview runs in my browser, so anything in client code can be read by anyone. Put both server pieces in Bolt server functions, the Supabase Edge Functions behind Bolt Database (or my own Supabase project). Nothing that calls PaymentHood may run in the browser.
+      - Keep the three in Bolt's Secrets (the database icon, then Secrets), which only server functions can read. Never put them in .env, whose values reach the browser. Ask me to add each one there; do not ask me to paste it into this chat.
+      - Server functions expect a signed-in user's token by default, and PaymentHood's webhook has none. Turn JWT verification off for the webhook function only and rely on the signature check. Keep it on for create-checkout, which requires the signed-in user.
+      - In the webhook function read the raw body with await req.text() before anything else, verify the signature on that string, and only then call JSON.parse.
+      - Keep orders in Bolt Database with row level security on. A signed-in user can read only their own rows and can never write the status; only the webhook function changes it.
+      - The events address is the webhook function's URL, https://<project-ref>.supabase.co/functions/v1/<function-name>. Publish the app (bolt.host or my own domain) and use that address for returnUrl: the preview cannot be reached from outside.
   - slug: v0
     name: "v0"
     logos:
       - v0.svg
     sources:
       # label: copy in _data/i18n/en/integrations_ai_builders.json (sources.N.<field>)
-      - url: https://v0.app/docs/security
+      - url: https://v0.app/docs/external-apis
       - url: https://vercel.com/docs/environment-variables/managing-environment-variables
+      - url: https://vercel.com/docs/deployment-protection
     adapter: |
       PLATFORM NOTES (v0)
-      - Use Next.js App Router Route Handlers: app/api/checkout/route.ts and app/api/paymenthood/webhook/route.ts, with export const runtime = "nodejs".
-      - In the webhook handler read the body with await request.text(). Never call request.json() first.
-      - Keep the three secrets in the project's environment variables without a NEXT_PUBLIC_ prefix, set for Production and Preview. Changes only apply to new deployments, so redeploy after adding them. Keep the PaymentHood calls out of client components. If you use a server action, put "use server" at the top of the file.
-      - PaymentHood must reach the webhook on the production URL. A preview deployment can sit behind deployment protection, which would turn every webhook into a 401.
+      - Use Next.js App Router Route Handlers: app/api/checkout/route.ts and app/api/paymenthood/webhook/route.ts, on the default Node.js runtime (add no runtime export). Keep the PaymentHood calls out of client components. If you use a server action, put "use server" at the top of the file.
+      - In the webhook handler read the body with await request.text(). Never call request.json() first. No middleware, proxy or sign-in check may run on the webhook's path.
+      - Keep the three secrets as environment variables without a NEXT_PUBLIC_ prefix, which I add in v0's project settings (the project menu, Settings, Environment Variables); they belong to the connected Vercel project. Set them for Production and Preview, and for Development too if the v0 preview should create payments, as that is the only set the preview reads. A change applies only to new deployments, so redeploy after it.
+      - PaymentHood must reach the webhook on the production domain, published with public visibility. A preview deployment sits behind Vercel's deployment protection, which turns every webhook away.
       - Store orders in the database this project already uses.
   - slug: replit
     name: "Replit Agent"
@@ -166,13 +188,15 @@ builders:
     sources:
       # label: copy in _data/i18n/en/integrations_ai_builders.json (sources.N.<field>)
       - url: https://docs.replit.com/core-concepts/project-editor/app-setup/secrets
-      - url: https://docs.replit.com/build/troubleshooting
+      - url: https://docs.replit.com/features/publishing/overview
     adapter: |
       PLATFORM NOTES (Replit)
-      - This is a real server (Express, or Flask or FastAPI). Put the three secrets in Replit Secrets and read them from environment variables. Secrets added while developing do not carry over to the published app, so add all three again in the publishing settings.
+      - This app has a real server (Express, Flask, FastAPI or whatever it already uses); put both server pieces in it, listening on 0.0.0.0. Put the three secrets in Replit Secrets and read them from environment variables.
+      - The published app keeps its own secrets. Before the first payment, tell me to check that all three are among the published app's secrets in the publishing settings and to add any that are missing, and to publish again after changing one.
+      - Publish as Autoscale (or Reserved VM) with access set to Public. A private app answers PaymentHood's webhook with a Replit sign-in, and static publishing runs no server.
       - For the webhook route with Express, use express.raw({ type: "application/json" }) on that route only, so the body stays as bytes. With Flask use request.get_data(). Do not put express.json() in front of it.
-      - Use the published URL (replit.app or my custom domain) for returnUrl and for the events address. The development URL changes and is not stable enough for webhooks.
-      - Store orders in the project's database.
+      - Use the published URL (replit.app or my custom domain), read from one setting, for returnUrl and for the events address. The development URL is private, changes, and works only while I am in the workspace.
+      - Store orders in the project's database, never in files: a published app's file system resets on every publish.
   - slug: base44
     name: "Base44"
     logos:
@@ -180,11 +204,16 @@ builders:
     sources:
       # label: copy in _data/i18n/en/integrations_ai_builders.json (sources.N.<field>)
       - url: https://docs.base44.com/developers/backend/resources/backend-functions/overview
+      - url: https://docs.base44.com/Integrations/managing-app-secrets
+      - url: https://docs.base44.com/Building-your-app/your-apps-api-page
     adapter: |
       PLATFORM NOTES (Base44)
-      - Use backend functions (Deno) for both server pieces. Each deployed function has its own HTTP endpoint, and that endpoint is the webhook URL.
-      - Store the three values as app secrets and read them inside the handler.
-      - A webhook call has no signed-in Base44 user, so inside paymenthood-webhook use the service role to update the order. The signature check is then the only check on who is calling, so it must not be skipped. create-checkout runs as the signed-in user.
+      - Use backend functions (Deno) for both server pieces, create-checkout and paymenthood-webhook. A function's address is https://<my app>.base44.app/functions/<function name>, on base44.app even with a custom domain, and the webhook's address is the events address.
+      - Store the three values as app secrets (Dashboard, then Secrets) and read them inside the handler with secrets.get from "base44:runtime". Never read them at the top of the module, where they come back undefined.
+      - Keep orders in an Order entity whose permissions let a user read only their own records and never write the status.
+      - A webhook call has no signed-in Base44 user, so paymenthood-webhook takes createClientFromRequest(req) and updates the order through base44.asServiceRole. The signature check is then the only check on who is calling, so it must not be skipped. create-checkout runs as the signed-in user.
+      - In the webhook read the raw body with await req.text() before anything else, verify the signature on that string, and only then call JSON.parse.
+      - A webhook runs the function as last published, with the secrets it had then, so publish again after adding the secrets or changing the code.
   - slug: coding-agents
     agent: true
     logos:
@@ -198,5 +227,6 @@ builders:
     adapter: |
       PLATFORM NOTES
       - Follow the stack, folder layout and error-handling style already in this repository.
+      - PaymentHood needs public https addresses: returnUrl must be https, and events go only to a public https events address. To try the flow on my own computer, serve the app through an https tunnel and use that address for both; until events can reach it, the order stays pending. The shop's Events card in the Console then has Send a test event, which checks the signature end to end.
       - Write tests for: (1) the known-answer signature below, (2) a stale timestamp is rejected, (3) a tampered body is rejected, (4) a read-back that shows the payment not yet captured, after the order was marked paid, does not move the order back, (5) an amount of 20.00 reaches the API as the string "20.00" and not 2000.
       - Check your verification code against PaymentHood's own receivers (Node, PHP, Python and C#) at https://www.paymenthood.com/developer/webhooks/verification-samples/ rather than inventing a scheme.

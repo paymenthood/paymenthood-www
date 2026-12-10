@@ -2,6 +2,6 @@
   "meta_title": "Phoca Cart Payment Gateway Plugin",
   "meta_description": "Accept one-time payments on your Joomla store through Phoca Cart.",
   "product.hero_title_html": "The Payment Gateway<br>Built for <span class=\"txt-blue-50\">Joomla Stores</span>",
-  "product.requires": "Joomla 4 or 5, Phoca Cart 4, PHP 8.1 or later",
-  "product.native": "Status changes go through Phoca Cart's own, so it sends its emails as for any payment, and you choose the order status each payment state sets."
+  "product.requires": "Joomla 4 or 5, Phoca Cart 4 or later, PHP 8.1 or later",
+  "product.native": "Status changes go through Phoca Cart's own, so it sends its emails as for any payment; you choose the order status each payment state sets, and Joomla's updater installs new versions."
 }

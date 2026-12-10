@@ -15,18 +15,9 @@
 
 name: Quidax
 slug: quidax
-status: on-request      # live | on-request | development; see the STATUS note in paystack.yml
-# Available on request since 2026-11-27 (decision 25 of PaymentHood's plan), after a few hours
-# taken off the site: Quidax's adapter calls endpoints Quidax's docs don't have, so PaymentHood
-# does not offer it as built and connects it on request. Its page and its five
-# integrations/*/quidax/ pages are built with the "Available on request" badge and a request
-# link, and say nothing of how PaymentHood's integration behaves; the `integration:` block is
-# gone, as nothing showed it true of that adapter. It is back, marked on request, in the crypto
-# lines of payment-infrastructure/global-payments/index.html, integrations/hosting/index.html,
-# _data/hosting.yml and _data/global_payments.yml. To offer it once the adapter is rebuilt from
-# Quidax's docs: `status: live`, one more `provider_count` in _config.yml, an `integration:`
-# block written from that adapter (Quidax also offers no sandbox, so `sandbox: false`), the FAQ
-# on asking for it replaced, and those lines' "on request" dropped.
+status: live            # live | development; see the STATUS note in paystack.yml
+# Read like every other provider since 2026-12-08 (owner: no "on request" on the website; the console's
+# Add gateway asks PaymentHood's team for it).
 category: crypto
 # region: copy in _data/i18n/en/provider_quidax.json
 logo: /assets/images/home/providers-icon/quidax-light.webp
@@ -40,8 +31,8 @@ accent_text: "#3d5afe"   # computed: 5.13 on white, 4.87 on bg-light
 
 # countries: copy in _data/i18n/en/provider_quidax.json (countries.N)
 
-# 2026-12-05: XAF and XOF dropped, as Quidax's pages name USD, NGN, GHS, ZAR and KES only (quidax.io/c/stablecoin-api/).
-currencies: [NGN, GHS, ZAR, KES, USD]
+# The currency QuidaxRegistration declares, 2026-12-08 (Quidax's own, USD, NGN, GHS, ZAR and KES, are named in faqs.2).
+currencies: [NGN]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_quidax.json (methods.N.<field>)
@@ -50,12 +41,22 @@ methods:
 
 platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
 
+# PaymentHood offers no Quidax sandbox (QuidaxRegistration has no sandbox config, and QuidaxProvider refuses one: Quidax
+# documents no sandbox), so the setup steps say to test live (2026-12-08).
+sandbox: false
+
 # The provider publishes no rates: each merchant's are quoted to them (website review 2026-12-05).
 rates_private: true
 links:
   website: https://quidax.io/
   docs: https://docs.quidax.io/
   pricing: https://quidax.io/   # no public business pricing page: quidax.io/business names no fees
+
+# What PaymentHood does on the merchant's behalf — keep accurate to the actual
+# implementation, not to the provider's own marketing.
+# 2026-12-08: written from PaymentHood.Providers/Adapters/Quidax (the secret key; no notices, ProviderNoticeRoute.None; the
+# payment read back; a refund of the whole payment from PaymentHood, read back until Quidax makes it).
+# integration: copy in _data/i18n/en/provider_quidax.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_quidax.json (faqs.N.a, faqs.N.q)
 

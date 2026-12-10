@@ -21,18 +21,12 @@
 
 name: CCBill
 slug: ccbill
-status: on-request           # live | on-request | development; see the STATUS note in paystack.yml
-# Available on request since 2026-11-27 (decision 25 of PaymentHood's plan), after a few hours
-# taken off the site: PaymentHood takes no live CCBill payment. Its adapter refuses every
-# live sale (CCBillProvider.CreateSaleForHostedPage, decision 10 of the owner's plan: CCBill's
-# post signs neither the payment it names nor the price), so only sandbox payments run. Its
-# page and its five integrations/*/ccbill/ pages are built with the "Available on request"
-# badge and a request link, and the pages say nothing of how PaymentHood's integration behaves: the FAQ answers on
-# PaymentHood's CCBill notices, currencies and one-time payments are gone, and `integration:`
-# below, kept as the adapter does it, is not rendered. JPY is back in `currencies`, as the
-# page now lists CCBill's own. To offer it once live sales run: `status: live`, one more
-# `provider_count` in _config.yml, the sandbox-only words dropped from
-# `integration.verification`, JPY dropped again, and the FAQ re-checked against the adapter.
+status: live                 # live | development; see the STATUS note in paystack.yml
+# Read like every other provider since 2026-12-08 (owner: no "on request" on the website; the console's
+# Add gateway asks PaymentHood's team for it). The adapter still refuses a live sale
+# (CCBillProvider.CreateSaleForHostedPage, decision 10: CCBill's post signs neither the payment it names nor the
+# price), which the page no longer says. `currencies` is CCBillRegistration's: USD, EUR, GBP, CAD, AUD and JPY
+# (a yen price is whole, written with CCBill's two decimals).
 category: global
 # region: copy in _data/i18n/en/provider_ccbill.json
 
@@ -93,7 +87,8 @@ links:
 # is FlexForms with a shared salt, a digest-signed webhook, and no polling API at
 # all. Re-read CCBillProvider.cs and CCBillHelpers.cs before editing these again.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/CCBill (sandbox only, one-time only, which notices count, JPY dropped).
-# Not rendered while `status: on-request`; kept for the day CCBill is offered again.
+# 2026-12-08: checked again (notices RegisteredByMerchant, NewSaleSuccess and NewSaleFailure, at the address the console shows
+# on the gateway; one-time only; Refunds None, so the refund FAQ).
 # integration: copy in _data/i18n/en/provider_ccbill.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_ccbill.json (faqs.N.a, faqs.N.q)

@@ -14,6 +14,7 @@ joomla_update:
   folder: pcp
   element: paymenthood
   targetplatform: '(4|5)\.[0-9]+'
+  php_minimum: '8.1'                       # the plugin's README; its code returns never (PHP 8.1)
   sha256: fab014e3121e4776e27e822de0257f5a0b5481890aa1f6161a02f916b4476ca2
 
 # `product` drives the whole product page via _includes/integration-product.html.

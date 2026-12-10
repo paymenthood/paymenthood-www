@@ -15,16 +15,10 @@
 
 name: Square
 slug: square
-status: on-request      # live | on-request | development; see the STATUS note in paystack.yml
-# Available on request since 2026-11-27 (decision 25 of PaymentHood's plan), after a few hours
-# taken off the site: PaymentHood has no Square adapter (nothing in
-# PaymentHood.Providers/Adapters, nor anywhere else in its code), so it does not offer Square
-# as built and connects it on request. Its page and its five integrations/*/square/ pages are
-# built with the "Available on request" badge and a request link, and say nothing of how
-# PaymentHood's integration behaves; the `integration:` block is gone, as it described
-# nothing that exists. To offer it once an adapter exists: `status: live`, one more
-# `provider_count` in _config.yml, an `integration:` block written from that adapter, and the
-# FAQ on asking for it replaced.
+status: live            # live | development; see the STATUS note in paystack.yml
+# Read like every other provider since 2026-12-08 (owner: no "on request" on the website; PaymentHood is adding
+# Square as a provider type). Its adapter is not in PaymentHood's develop yet, so it has no `integration:` lines,
+# whose rows the page leaves out until they are written from that adapter, with `sandbox:` if it has no sandbox.
 category: global
 # region: copy in _data/i18n/en/provider_square.json
 logo: /assets/images/home/providers-icon/square.webp
@@ -41,7 +35,8 @@ accent_text: "#3e4348"   # computed: 9.99 on white, 9.48 on bg-light
 # coverage: copy in _data/i18n/en/provider_square.json
 # coverage_short: copy in _data/i18n/en/provider_square.json
 
-currencies: [USD, CAD, AUD, JPY, GBP, EUR]
+# The currencies of the Square provider type PaymentHood is adding (owner, 2026-12-08).
+currencies: [USD, CAD, GBP, EUR, AUD, JPY]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_square.json (methods.N.<field>)
@@ -76,7 +71,8 @@ verification:
     - https://developer.squareup.com/docs/international-development
     - https://developer.squareup.com/docs/payment-card-support-by-country
   # 2026-12-05: checked again against the two developer pages above: the eight countries, card
-  # brands, wallets and Afterpay/Clearpay per seller country; Cash App Pay is US only. Still no
-  # Square anywhere in PaymentHood's code (no PaymentProviderType, adapter, lookup or seeder row).
+  # brands, wallets and Afterpay/Clearpay per seller country; Cash App Pay is US only.
+  # 2026-12-08: "Payments are processed in the seller's currency, specified by their location"
+  # (developer.squareup.com/docs/international-development), for faqs.3.
   # NOTE: The country list is stated as membership, not as a total, so Square adding a
   # market makes it incomplete rather than wrong. No re-check needed on a schedule.

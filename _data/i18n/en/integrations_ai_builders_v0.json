@@ -4,9 +4,9 @@
   "intro_title": "Payments in your v0 app, in Next.js Route Handlers",
   "intro_desc": "v0 writes Next.js apps that deploy on Vercel. The prompt below has it create each payment in a Route Handler on the server, keep the keys in environment variables without the <code>NEXT_PUBLIC_</code> prefix, and read the webhook's raw body so its signature can be verified.",
   "faqs.1.q": "Where does the payment code run in a v0 app?",
-  "faqs.1.a": "In two Next.js Route Handlers on the server, <code>app/api/checkout</code> and <code>app/api/paymenthood/webhook</code>, on the Node.js runtime. The calls to PaymentHood stay out of client components.",
+  "faqs.1.a": "In two Next.js Route Handlers on the server, <code>app/api/checkout</code> and <code>app/api/paymenthood/webhook</code>, on Next.js's default Node.js runtime. The calls to PaymentHood stay out of client components.",
   "faqs.2.q": "I added the keys, but the app does not see them. Why?",
-  "faqs.2.a": "A change to environment variables applies only to new deployments, so redeploy after adding them. Keep them without the <code>NEXT_PUBLIC_</code> prefix, which would send them to the browser.",
-  "faqs.3.q": "Why do PaymentHood's webhooks get a 401 on a preview deployment?",
-  "faqs.3.a": "Deployment protection can put a preview behind a sign-in, and a webhook carries none. Use the production address as your shop's events address."
+  "faqs.2.a": "A change to environment variables applies only to new deployments, so redeploy after adding them. The v0 preview reads only the Development set, so add them there too if you try payments in the preview. Keep them without the <code>NEXT_PUBLIC_</code> prefix, which would send them to the browser.",
+  "faqs.3.q": "Why do PaymentHood's webhooks fail on a preview deployment?",
+  "faqs.3.a": "Vercel's deployment protection puts preview deployments behind a Vercel sign-in, and a webhook carries none. Use the production domain, published with public visibility, as your shop's events address."
 }

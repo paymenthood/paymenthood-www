@@ -46,6 +46,9 @@ links:
 # What PaymentHood does on the merchant's behalf — keep accurate to the actual
 # implementation, not to the provider's own marketing.
 # 2026-11-27: checked against PaymentHood.Providers/Adapters/Monnify (card and transfer only; contract code named; no signature check; late-payment answer).
+# 2026-12-08: the Moniepoint page folded into this one (owner): one adapter, PaymentHood.Providers/Adapters/Moniepoint, serves
+# both the Monnify and the Moniepoint provider types through Monnify's API, NGN only, so the site lists Monnify alone and
+# names Moniepoint in its title, summary and faqs.4; /providers/moniepoint/ redirects here (_plugins/legacy-redirects.rb).
 # integration: copy in _data/i18n/en/provider_monnify.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_monnify.json (faqs.N.a, faqs.N.q)
@@ -65,3 +68,4 @@ verification:
   sources:
     - https://developers.monnify.com/docs/collections/payment-methods
     - https://monnify.com/products/accept-payments
+    - https://moniepoint.com/blog/how-we-made-monnify-the-faster-and-better-payment-gateway-in-nigeria

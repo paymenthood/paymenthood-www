@@ -71,11 +71,11 @@
 {%- endif -%}
 
 {%- comment %}
-  The providers, counted and named from _data/providers/, never written: the live and
-  on-request ones this platform's plugin reaches, and, on a platform that bills renewals,
-  the live ones whose adapter charges a renewal with nobody present (`renewals`).
+  The providers, counted and named from _data/providers/, never written: the live ones this
+  platform's plugin reaches, and, on a platform that bills renewals, the ones whose adapter
+  charges a renewal with nobody present (`renewals`).
 {% endcomment -%}
-{%- assign live_count = 0 -%}{%- assign request_count = 0 -%}
+{%- assign live_count = 0 -%}
 {%- assign renewers = '' | split: '' -%}
 {%- for entry in site.data.providers -%}
   {%- assign prov = entry[1] -%}
@@ -83,13 +83,11 @@
     {%- if prov.status == 'live' -%}
       {%- assign live_count = live_count | plus: 1 -%}
       {%- if prov.renewals -%}{%- capture ph_link %}<a href="{{ ph_base }}/providers/{{ prov.slug }}/">{{ prov.name }}</a>{% endcapture %}{%- assign renewers = renewers | push: ph_link -%}{%- endif -%}
-    {%- elsif prov.status == 'on-request' -%}
-      {%- assign request_count = request_count | plus: 1 -%}
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
 {%- assign renewers_list = renewers | localize_join -%}
-{%- assign ph_live_count = live_count | localize_digits -%}{%- assign ph_request_count = request_count | localize_digits -%}
+{%- assign ph_live_count = live_count | localize_digits -%}
 
 {%- comment -%}
   `prose-links` (see _sass/components/_provider.scss) gives inline links inside
@@ -217,7 +215,7 @@
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">{{ tip.facts_providers_label | default: tip_en.facts_providers_label }}</dt>
-                        <dd class="fact-value">{% capture ph_s %}{{ tip.facts_providers | default: tip_en.facts_providers | replace: '[live]', ph_live_count | replace: '[request]', ph_request_count }}{% endcapture %}{% include copy.html s=ph_s %}</dd>
+                        <dd class="fact-value">{% capture ph_s %}{{ tip.facts_providers | default: tip_en.facts_providers | replace: '[live]', ph_live_count }}{% endcapture %}{% include copy.html s=ph_s %}</dd>
                     </div>
                     <div class="fact-row">
                         <dt class="fact-label">{{ tip.facts_price_label | default: tip_en.facts_price_label }}</dt>

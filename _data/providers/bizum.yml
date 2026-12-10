@@ -15,7 +15,7 @@
 
 name: Bizum
 slug: bizum
-status: live            # live | on-request | development; see the STATUS note in paystack.yml
+status: live            # live | development; see the STATUS note in paystack.yml
 # Flipped to live on 2026-08-16 once bizum-light.png landed. Bancontact is still
 # `development` on the same rule: while it says `development` the provider is kept
 # off the /providers grid and out of the count, which is what stops a card from

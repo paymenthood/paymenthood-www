@@ -26,7 +26,7 @@
 
 name: Flutterwave
 slug: flutterwave
-status: live                 # live | on-request | development; see the STATUS note in paystack.yml
+status: live                 # live | development; see the STATUS note in paystack.yml
 category: regional
 # region: copy in _data/i18n/en/provider_flutterwave.json
 logo: /assets/images/home/providers-icon/flutterwave-light.webp

@@ -4,8 +4,9 @@ i18n: docs_accept_crypto
 nav_active: docs
 ---
 {%- comment -%}
-  Help: Accept crypto payments. Facts: the Binance Pay, OxaPay, BitPay and P2Flux adapters (currencies, what the
-  merchant receives, refunds) and their status on the providers pages; Quidax on request. The frame and the parts
+  Help: Accept crypto payments. Facts: the Binance Pay, BitPay, Gate Pay, OxaPay, P2Flux and Quidax adapters
+  (currencies, what the merchant receives, refunds, sandbox) and their providers pages. The rows show in the providers'
+  order by name; their keys keep the order they were added in (Gate Pay and Quidax are 5 and 6). The frame and the parts
   are _includes/docs-*.html; the rules are .claude/rules/docs-pages.md.
 {%- endcomment -%}
 {% include docs-article-start.html slug='accept-crypto' %}
@@ -35,6 +36,12 @@ nav_active: docs
                   <td>{% include docs-s.html k='prov_2_4' %}</td>
                 </tr>
                 <tr>
+                  <th scope="row">{% include docs-s.html k='prov_5_1' %}</th>
+                  <td>{% include docs-s.html k='prov_5_2' %}</td>
+                  <td>{% include docs-s.html k='prov_5_3' %}</td>
+                  <td>{% include docs-s.html k='prov_5_4' %}</td>
+                </tr>
+                <tr>
                   <th scope="row">{% include docs-s.html k='prov_3_1' %}</th>
                   <td>{% include docs-s.html k='prov_3_2' %}</td>
                   <td>{% include docs-s.html k='prov_3_3' %}</td>
@@ -46,10 +53,16 @@ nav_active: docs
                   <td>{% include docs-s.html k='prov_4_3' %}</td>
                   <td>{% include docs-s.html k='prov_4_4' %}</td>
                 </tr>
+                <tr>
+                  <th scope="row">{% include docs-s.html k='prov_6_1' %}</th>
+                  <td>{% include docs-s.html k='prov_6_2' %}</td>
+                  <td>{% include docs-s.html k='prov_6_3' %}</td>
+                  <td>{% include docs-s.html k='prov_6_4' %}</td>
+                </tr>
               </tbody>
             </table>
           </div>
-          <p>{% include docs-s.html k='quidax' %}</p>
+          <p>{% include docs-s.html k='details' %}</p>
 
           <h2 id="setup">{% include docs-s.html k='setup_title' %}</h2>
           {% include docs-steps.html prefix='setup' count=3 %}

@@ -29,5 +29,6 @@
         <maintainer>PaymentHood</maintainer>
         <maintainerurl>{{ site.url }}</maintainerurl>
         <targetplatform name="joomla" version="{{ update.targetplatform }}"/>
+        <php_minimum>{{ update.php_minimum }}</php_minimum>
     </update>
 </updates>

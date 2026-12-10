@@ -20,14 +20,13 @@ author: PaymentHood
 # It is a floor, not a count, so it stays true as providers are added and never
 # needs editing. Google Ads matches ad copy against the landing page, so an exact
 # number that drifts out of sync between pages reads as misrepresentation on review.
-# It counts every provider the site lists, the ones connected on request included (45 today:
-# 39 live and 6 on request), and must stay at or below that number; "40+" stays while 39 are
-# live, and Adyen goes live again once the checkout has its payment form. Bump it only when
-# the listed count crosses the next ten. The copy and the meta descriptions read it
-# as [provider_floor]; a bump also changes `description:` above (no Liquid here) and the
-# share images that print it (assets/images/og-image.jpg, and assets/images/og/: the
+# It counts every provider the site lists (45 on 2026-12-08, when the six once marked "on request"
+# became like the rest, Moniepoint folded into Monnify and Gate Pay was added), and must stay at or
+# below that number. Bump it only when the listed count crosses the next ten. The copy and the meta
+# descriptions read it as [provider_floor]; a bump also changes `description:` above (no Liquid
+# here) and the share images that print it (assets/images/og-image.jpg, and assets/images/og/: the
 # platforms' and pricing's).
-provider_count: 39
+provider_count: 45
 provider_floor: "40+"
 
 # Console sign-up destination. The integration plugins are useless without an
@@ -86,7 +85,6 @@ include:
 exclude:
   - README.md
   - .tmp/
-  - idx.html       # an app shell committed by mistake (6c3d02a): its scripts are not in the site, and it was in the sitemap
   - CLAUDE.md
   - .gitignore
   - .git/

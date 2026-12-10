@@ -21,12 +21,11 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documenta
 ## Product
 
 - [Home]({{ site.url }}/): What PaymentHood does and who it is for.
-- [Payment orchestration]({{ site.url }}/payment-orchestration/): How the orchestration layer works — one checkout for several providers, idempotency, verification, one payments list.
-- [Payment infrastructure for SaaS]({{ site.url }}/payment-infrastructure/): What the payment layer of a product has to do, and where it ends and billing begins.
+- [Payment orchestration]({{ site.url }}/payment-orchestration/): How the orchestration layer works — one checkout for several providers, idempotency, verification, one payments list — and where payments end and billing begins.
 - [Orchestration vs a single gateway]({{ site.url }}/payment-infrastructure/orchestration-vs-single-gateway/): When one provider stops being enough, and the four honest alternatives.
 - [Accepting global payments]({{ site.url }}/payment-infrastructure/global-payments/): Local methods by market, and the difference between presentment, processing and settlement currency.
 - [Payment integration launch checklist]({{ site.url }}/payment-infrastructure/checklist/): Engineering checks before a payment integration goes to production.
-- [Pricing]({{ site.url }}/pricing/): Free, with every payment feature; Premium, a monthly fee per project, puts the merchant's own logo, colours, wording and domain on the checkout page. PaymentHood takes no cut of transactions at any volume.
+- [Pricing]({{ site.url }}/pricing/): Free, with every payment feature; Premium, a monthly fee per project, puts the merchant's own logo, brand colour, wording and domain on the checkout page. PaymentHood takes no cut of transactions at any volume.
 - [Payment providers]({{ site.url }}/providers/): Every supported provider, filterable by global, regional and crypto.
 - [Integrations]({{ site.url }}/integrations/): The e-commerce and billing platforms with a ready-made PaymentHood plugin.
 
@@ -38,6 +37,7 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documenta
 - [API version 2]({{ site.url }}/developer/v2/): The merchant API's version 2: a shop's key, payments made once by their reference, the payer's checkout link, events, refunds, customers and saved methods, and errors as problem details.
 - [Webhook signing]({{ site.url }}/developer/webhooks/signing/): The event PaymentHood posts (a CloudEvent), its Standard Webhooks signature, a test vector, and its retries.
 - [Verification samples]({{ site.url }}/developer/webhooks/verification-samples/): Signature checks in PHP, Node.js, Python and C#.
+- [Instructions for an AI that adds PaymentHood]({{ site.url }}/developer/ai-integration.txt): Plain text, the same instructions every AI builder's prompt carries: create the payment on the server, send the customer to pay, verify the signed event, read the payment back before an order is paid.
 - [API reference]({{ site.url }}/developer/api/): Every endpoint of the merchant API a shop calls, by version and resource.
 {%- for version in site.data.developer.api_reference %}{% for entry in version.pages %}
   - [{{ entry.title }}, {{ version.title | downcase }}]({{ site.url }}{{ entry.url }}): {% for op in entry.operations %}{{ op.method }} {{ op.short_path }}{% unless forloop.last %}; {% endunless %}{% endfor %}.

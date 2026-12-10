@@ -1,6 +1,6 @@
 {
-  "meta_title": "Kuda Payment Gateway Integration on Request",
-  "meta_description": "PaymentHood connects Kuda on request — Nigeria. Free plugins, no PaymentHood transaction fee.",
+  "meta_title": "Kuda Payment Gateway Integration",
+  "meta_description": "Accept Kuda payments through one PaymentHood integration — Nigeria. Free plugins, no PaymentHood transaction fee.",
   "region": "Nigeria",
   "summary": "Kuda is a licensed Nigerian digital bank whose Business Open API gives merchants virtual accounts, transfers and instant settlement. It is a banking API rather than a card gateway — the distinction matters, because card acceptance is not what it is for.",
   "countries.1": "Nigeria",
@@ -8,12 +8,15 @@
   "methods.1.detail": "A dedicated account number per customer or per transaction",
   "methods.2.label": "Bank transfer",
   "methods.2.detail": "Collection and instant settlement over Nigerian bank rails",
+  "integration.auth": "The email address and API key of your Kuda Business account, held server-side in PaymentHood",
+  "integration.webhook": "None. Kuda is given no notification address, so no notice reaches PaymentHood; it reads each transaction from Kuda's API when the shopper returns and on its own scheduled checks",
+  "integration.verification": "Server-side transaction status re-check against the Kuda API before fulfilment",
   "faqs.1.q": "Can I accept card payments through Kuda?",
   "faqs.1.a": "No — and this is the thing to get straight before choosing it. The Kuda Open API is built around bank transfers and virtual accounts, not card acquiring. If you need cards, pair it with a card provider.",
   "faqs.2.q": "What is Kuda actually best at?",
   "faqs.2.a": "Collections and payouts over Nigerian bank rails, from a bank licensed by the Central Bank of Nigeria. Collection accounts per customer make reconciliation straightforward, and the same API makes bulk transfers.",
   "faqs.3.q": "Why does bank transfer matter so much in Nigeria?",
   "faqs.3.a": "Many Nigerian customers pay by bank transfer rather than by card. A checkout offering a one-time account number lets the customer transfer from any bank app, and the payment is confirmed once the transfer arrives.",
-  "faqs.4.q": "How do I get Kuda through PaymentHood?",
-  "faqs.4.a": "Ask for it: PaymentHood connects Kuda on request. <a href=\"/contact-us/?provider=kuda\">Request Kuda</a> on our contact form, which names Kuda for you, and tell us the platform your store runs on."
+  "faqs.4.q": "Can I refund a Kuda payment from PaymentHood?",
+  "faqs.4.a": "No. Kuda's Business API has no refund: refund the payer with a transfer from your Kuda Business account, then use <strong>Mark as refund</strong> on the payment in the PaymentHood console, so your records and your store agree."
 }

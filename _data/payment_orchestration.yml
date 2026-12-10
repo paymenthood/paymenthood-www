@@ -2,9 +2,10 @@
 # _includes/faq.html.
 #
 # SCOPE (see .docs/seo-page-ownership.md): this page owns "how PaymentHood's
-# orchestration layer works" - routing, several providers at one checkout (no
-# automatic failover: none exists), idempotency, verification, reconciliation, and the definition of payment orchestration since the blog went
-# (2026-12-01). It must NOT describe named providers, and must NOT
+# orchestration layer works" - several providers at one checkout, the payer
+# choosing (no routing rules and no automatic failover: none exists), idempotency, verification, one payments list (no
+# reconciliation), the definition of payment orchestration since the blog went (2026-12-01), and where payments end and
+# billing begins, since /payment-infrastructure/ was folded in here (2026-12-08). It must NOT describe named providers, and must NOT
 # answer platform setup questions. Every answer here is about behaviour of the
 # layer itself.
 

@@ -75,7 +75,7 @@ nav_active: integrations
 
                     <!-- Step 1: Download -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".2">
-                        <span class=\"step-number\">{{ '1' | localize_digits }}</span>
+                        <span class="step-number">{{ '1' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading }}</h3>
                         <p class="txt-blue-400 mb-3">{% include copy.html s=t.installation_guide_text %}</p>
                         <a href="https://github.com/paymenthood/PaymentHood.Plugins.VirtueMart/releases/latest/download/paymenthood-virtuemart.zip"
@@ -91,7 +91,7 @@ nav_active: integrations
 
                     <!-- Step 2: Upload & Install -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".3">
-                        <span class=\"step-number\">{{ '2' | localize_digits }}</span>
+                        <span class="step-number">{{ '2' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_2 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_3 }}</p>
                         <div class="screenshot-container">
@@ -99,9 +99,9 @@ nav_active: integrations
                         </div>
                     </div>
 
-                    <!-- Step 3: Confirm installed & enabled -->
+                    <!-- Step 3: Confirm installed -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".4">
-                        <span class=\"step-number\">{{ '3' | localize_digits }}</span>
+                        <span class="step-number">{{ '3' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_3 }}</h3>
                         <p class="txt-blue-400 mb-3">{% include copy.html s=t.installation_guide_text_4 %}</p>
                         <div class="screenshot-container">
@@ -109,9 +109,9 @@ nav_active: integrations
                         </div>
                     </div>
 
-                    <!-- Step 4: Open the plugin -->
+                    <!-- Step 4: Enable the plugin and open it -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".5">
-                        <span class=\"step-number\">{{ '4' | localize_digits }}</span>
+                        <span class="step-number">{{ '4' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_4 }}</h3>
                         <p class="txt-blue-400 mb-3">{% include copy.html s=t.installation_guide_text_5 %}</p>
                         <div class="screenshot-container">
@@ -121,7 +121,7 @@ nav_active: integrations
 
                     <!-- Step 5: Connect to PaymentHood (with the localhost warning) -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".6">
-                        <span class=\"step-number\">{{ '5' | localize_digits }}</span>
+                        <span class="step-number">{{ '5' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_5 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_6 }}</p>
                         <div class="screenshot-container">
@@ -142,7 +142,7 @@ nav_active: integrations
 
                     <!-- Step 6: The project's Sandbox and Live apps -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".7">
-                        <span class=\"step-number\">{{ '6' | localize_digits }}</span>
+                        <span class="step-number">{{ '6' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_6 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_9 }}</p>
                         <div class="warning-box">
@@ -156,7 +156,7 @@ nav_active: integrations
 
                     <!-- Step 7: Add gateways on PaymentHood's console -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".8">
-                        <span class=\"step-number\">{{ '7' | localize_digits }}</span>
+                        <span class="step-number">{{ '7' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_7 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_11 }}</p>
                         <div class="screenshot-container">
@@ -170,7 +170,7 @@ nav_active: integrations
 
                     <!-- Step 8: Define a VirtueMart payment method -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay=".9">
-                        <span class=\"step-number\">{{ '8' | localize_digits }}</span>
+                        <span class="step-number">{{ '8' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_8 }}</h3>
                         <p class="txt-blue-400 mb-3">{% include copy.html s=t.installation_guide_text_13 %}</p>
                         <div class="screenshot-container">
@@ -184,7 +184,7 @@ nav_active: integrations
 
                     <!-- Step 9: Checkout and its result -->
                     <div class="step-card animated" data-animate="fadeInUp" data-delay="1">
-                        <span class=\"step-number\">{{ '9' | localize_digits }}</span>
+                        <span class="step-number">{{ '9' | localize_digits }}</span>
                         <h3 class="txt-blue-600 mb-3 h4">{{ t.installation_guide_heading_9 }}</h3>
                         <p class="txt-blue-400 mb-3">{{ t.installation_guide_text_15 }}</p>
                         <div class="screenshot-container">
@@ -193,6 +193,12 @@ nav_active: integrations
                         <div class="screenshot-container mt-3">
                             <img src="{{ '/assets/images/virtuemart/checkout-result.png' | relative_url }}" alt="{{ t.installation_guide_alt_10 }}" loading="lazy" width="860" height="630">
                         </div>
+                    </div>
+
+                    <!-- Afterwards: another project, or a disconnect -->
+                    <div class="step-card animated" data-animate="fadeInUp" data-delay=".2">
+                        <h3 class="txt-blue-600 mb-3 h4">{{ t.disconnect_heading }}</h3>
+                        <p class="txt-blue-400 mb-0">{{ t.disconnect_text }}</p>
                     </div>
 
                 </div>

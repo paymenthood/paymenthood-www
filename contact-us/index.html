@@ -112,17 +112,7 @@ contact_form_down: false
             {{ t.main_content_text_2 }}
           </div>
           {%- endif %}
-          {%- comment -%}
-            A provider PaymentHood connects on request (`status: on-request` in _data/providers/)
-            links here as contact-us.html?provider=<slug>. This map, slug to name, is what
-            assets/js/contact-form.js reads to name that provider in the message and the subject;
-            a slug not in it fills in nothing.
-          {%- endcomment -%}
-          {%- capture request_providers -%}
-            {%- for e in site.data.providers -%}{%- if e[1].status == 'on-request' -%}{{ e[1].slug | jsonify }}:{{ e[1].name | jsonify }},{%- endif -%}{%- endfor -%}
-          {%- endcapture -%}
-          {%- assign request_providers = request_providers | prepend: '{' | append: '}' | replace: ',}', '}' %}
-          <form id="contact-form" action="https://formspree.io/f/xrpbjjrk" method="POST" data-request-providers="{{ request_providers | escape }}" data-ph-success="{{ ph_base }}/thank-you/" data-ph-request-message="{{ t.form_request_message }}" data-ph-sending="{{ t.form_sending }}" data-ph-field-name="{{ t.form_field_name }}" data-ph-field-email="{{ t.form_field_email }}" data-ph-field-message="{{ t.form_field_message }}" data-ph-and="{{ t.form_fields_and }}" data-ph-check="{{ t.form_check }}" data-ph-kept="{{ t.form_kept }}" data-ph-retry="{{ t.form_retry }}" data-ph-failed="{{ t.form_failed }}" data-ph-unreachable="{{ t.form_unreachable }}">
+          <form id="contact-form" action="https://formspree.io/f/xrpbjjrk" method="POST" data-ph-success="{{ ph_base }}/thank-you/" data-ph-sending="{{ t.form_sending }}" data-ph-field-name="{{ t.form_field_name }}" data-ph-field-email="{{ t.form_field_email }}" data-ph-field-message="{{ t.form_field_message }}" data-ph-and="{{ t.form_fields_and }}" data-ph-check="{{ t.form_check }}" data-ph-kept="{{ t.form_kept }}" data-ph-retry="{{ t.form_retry }}" data-ph-failed="{{ t.form_failed }}" data-ph-unreachable="{{ t.form_unreachable }}">
             <fieldset{% if page.contact_form_down %} disabled{% endif %}>
             <!-- Name Field -->
             <div class="mb-4 animated" data-animate="fadeInUp" data-delay=".3">

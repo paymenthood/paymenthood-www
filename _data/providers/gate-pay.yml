@@ -1,0 +1,82 @@
+# Single source of truth for /providers/gate-pay/.
+#
+# RULE: every factual claim rendered on the provider page comes from this file,
+# and every field traces to a URL in `verification.sources`. Nothing is written
+# from memory. `fees` is deliberately absent from the schema — provider pricing
+# changes without notice, so the template links to the provider's own pricing
+# page rather than restating a number that will go stale.
+#
+# accent_text is computed, not chosen: it is `accent` darkened until it clears
+# WCAG AA (4.5:1) on white and on .bg-light. Use it for text and small icons;
+# `accent` stays the true brand colour for fills and gradients.
+
+name: Gate Pay
+slug: gate-pay
+status: live            # live | development; see the STATUS note in paystack.yml
+category: crypto
+# region: copy in _data/i18n/en/provider_gate_pay.json
+# The logos: Gate's horizontal colour logo from its media kit, www.gate.com/media-kit (gate-horizontal-color.svg, 2026-12-08),
+# its blank margin cut; the small one drawn from it 120px tall.
+logo: /assets/images/home/providers-icon/gate-pay.webp
+hero_logo: /assets/images/providers/gate-pay.svg
+accent: "#0068ff"
+accent_rgb: "0,104,255"
+accent_text: "#0063f0"   # computed: 5.19 on white, 4.93 on bg-light
+
+# Lead paragraph, written to be lifted verbatim as a featured snippet or an
+# LLM citation: definition first, no marketing wind-up.
+# summary: copy in _data/i18n/en/provider_gate_pay.json
+
+# No `countries` list: coverage is too broad to render as chips, so the
+# template falls back to this sentence. The two fields are exclusive.
+# coverage: copy in _data/i18n/en/provider_gate_pay.json
+# coverage_short: copy in _data/i18n/en/provider_gate_pay.json
+
+# The currency GatePayRegistration declares: the order is priced in USD and settled in USDT.
+currencies: [USD]
+
+methods:
+  # detail, label: copy in _data/i18n/en/provider_gate_pay.json (methods.N.<field>)
+  - icon: wallet
+  - icon: qr
+
+platforms: [woocommerce, whmcs, virtuemart, phoca-cart, j2commerce]
+
+# PaymentHood offers no Gate Pay sandbox (GatePayRegistration has no sandbox config, and GatePayProvider refuses one), so
+# the setup steps say to test live.
+sandbox: false
+
+links:
+  website: https://www.gate.com/pay
+  docs: https://www.gate.com/docs/gatepay/web_payment/en/
+  pricing: https://www.gate.com/pay   # its fee is on the product page itself
+
+# What PaymentHood does on the merchant's behalf — keep accurate to the actual
+# implementation, not to the provider's own marketing.
+# 2026-12-08: written from PaymentHood.Providers/Adapters/GatePay (PaymentProviderType 52): client ID and Payment API secret
+# key, every call signed with HMAC-SHA512; the web payment order (v1/pay/transactions/native) priced in USD for the same
+# amount in USDT, settled in USDT; the order ends with its payment and at most an hour after it opens, the checkout making a
+# new one after it; no notices (ProviderNoticeRoute.None), the order read back; a refund of the whole order from PaymentHood,
+# read back until Gate Pay makes it; live only.
+# integration: copy in _data/i18n/en/provider_gate_pay.json (integration.auth, integration.verification, integration.webhook)
+
+# faqs: copy in _data/i18n/en/provider_gate_pay.json (faqs.N.a, faqs.N.q)
+
+verification:
+  verified_on: 2026-12-08
+  verified_by: >-
+    PaymentHood, 2026-12-08. Scope of this sign-off, stated precisely:
+      - PaymentHood's OWN claims (credentials, how it learns of a payment, currencies,
+        capture, refunds, saved methods, sandbox, setup) are checked against the code
+        as built, PaymentHood.Providers/Adapters.
+      - The provider's coverage, methods and onboarding are checked against its own
+        current pages, listed under `sources`, where they could be opened; what could
+        not be confirmed was made less specific or removed. They remain the provider's
+        statements to make and to keep current.
+      - Machine-checked the same day by scripts/check-provider-data.mjs.
+  sources:
+    - https://www.gate.com/pay
+    - https://www.gate.com/docs/gatepay/web_payment/en/
+    - https://www.gate.com/help/guide/faq/40959/restricted-locations
+    - https://www.gate.com/media-kit
+    - https://www.gate.com/announcements/article/45055

@@ -25,11 +25,11 @@ description: Version 2 of PaymentHood's merchant API - a shop's key, payments ma
 <pre class="code-block" tabindex="0"><code>Authorization: Bearer ph_live_…</code></pre>
           <ul>
             <li>Every id is a string: a payment's is 16 characters, as <code>06ABQ3Z1M8K2XRWD</code>.</li>
-            <li>Money is an object, its value a decimal string with no more decimals than its currency has: <code>{ "value": "12.50", "currency": "USD" }</code>.</li>
+            <li>Money is an object, its value a decimal string with no more decimals than its currency has: <code>{ "value": "12.50", "currency": "USD" }</code>, and for the yen, which has none, <code>{ "value": "1250", "currency": "JPY" }</code>. A value written with more decimals is refused, <code>"1250.00"</code> in yen too.</li>
             <li>Times are RFC 3339 with their offset, as <code>2026-12-31T09:30:00Z</code>; a time without an offset is refused.</li>
             <li>A refusal is a problem (RFC 9457), below.</li>
           </ul>
-          <p>A key sees its own shop's payments alone: another shop's answers <code>404</code>. The merchant API takes a shop's key alone: a person's sign-in is the console's, and gets <code>403</code> here.</p>
+          <p>A key sees its own shop's payments alone: another shop's answers <code>404</code>. The merchant API takes a shop's key alone: a person's sign-in is the console's, and gets <code>401</code> here; an app's other tokens get <code>403</code>.</p>
           <p><code>GET /v2/apps/{appId}</code> answers the app and your key: <code>isActive</code> (false while its project is unpaid or closed, when it takes no payment), <code>isSandbox</code>, <code>projectEndTime</code>, <code>isSetupCompleted</code> (a gateway connected and a payment taken), and in <code>client</code> your key's <code>shopId</code> and <code>scopes</code>. Check it before you offer PaymentHood at your checkout.</p>
 
           <h2 id="create">Make a payment</h2>
@@ -150,14 +150,14 @@ Content-Type: application/merge-patch+json
   "data": { "paymentId": "06ABQ3Z1M8K2XRWD", "revision": "639010134724410000" }
 }</code></pre>
           <p>Read the payment back by its id and act on what it says: an event tells that something changed, and the payment tells what. An event comes at least once and, now and then, out of order, so act on the payment's current <code>status</code> and <code>readyForFulfillment</code>, which are safe to act on twice. Ship an order only when <code>readyForFulfillment</code> is <code>true</code>. A store that missed events reads several steps at once, such as a payment captured and refunded in full before it heard of either: treat that as a payment that did not go through, and ship nothing. Answer <code>2xx</code> within 15 seconds; another answer, or none in time, is tried again for 10 days (15 minutes in a sandbox app). Skip an event type you don't know: more will come. The body is CloudEvents' JSON format, sent as <code>application/json</code>.</p>
-          <p>An event is signed per <a href="https://www.standardwebhooks.com/">Standard Webhooks</a> with your shop's signing secret (<code>whsec_…</code>), the one the connect answered or the console's Shops page made: check its <code>webhook-id</code>, <code>webhook-timestamp</code> and <code>webhook-signature</code> headers as <a href="/developer/webhooks/verification-samples/">the samples</a> do.</p>
-          <p>Set the address in the console, on the Shops page, with the shop's <strong>Events</strong> button, or with your shop's key, as a store does when it is installed:</p>
+          <p>An event is signed per <a href="https://www.standardwebhooks.com/">Standard Webhooks</a> with your shop's signing secret (<code>whsec_…</code>), the one the connect answered or the shop's <strong>Events</strong> card in the console made: check its <code>webhook-id</code>, <code>webhook-timestamp</code> and <code>webhook-signature</code> headers as <a href="/developer/webhooks/verification-samples/">the samples</a> do.</p>
+          <p>Set the address in the console, on the shop's <strong>Events</strong> card (the account menu at the top right, <strong>Shops</strong>, the shop), by the pencil of <strong>Events address</strong>, or with your shop's key, as a store does when it is installed:</p>
 <pre class="code-block" tabindex="0"><code>PUT https://console-api.paymenthood.com/api/apps/{appId}/shops/{shopId}/event-subscription
 Authorization: Bearer ph_live_…
 Content-Type: application/json
 
 { "url": "https://shop.example.com/paymenthood/events", "authorizationHeaderScheme": "Bearer", "authorizationHeaderParameter": "a token your server checks" }</code></pre>
-          <p>The address and its header are set together: the header goes to that address alone, and an address sent without one has none. A <code>url</code> of none ends the events. The key needs its <strong>Set its webhook</strong> scope, on by default, and reaches its own shop alone. <code>POST …/event-subscription/test</code> sends a <code>test</code> event; <code>GET …/event-subscription/deliveries</code> lists the events sent, the newest first, each with its delivery and attempts, and <code>POST …/deliveries/{messageId}/retry</code> sends a failed one again.</p>
+          <p>The address and its header are set together: the header goes to that address alone, and an address sent without one has none. A <code>url</code> of none ends the events. The key needs its <strong>Set its webhook</strong> scope, on by default, and reaches its own shop alone. <code>POST …/event-subscription/test</code> sends a <code>test</code> event; <code>GET …/event-subscription/deliveries</code> lists the events sent, the newest first, a page at a time, each with its delivery's status, its count of attempts and the last answer (a status code or an error); <code>GET …/deliveries/{messageId}/attempts</code> lists one event's attempts, and <code>POST …/deliveries/{messageId}/retry</code> sends a failed one again.</p>
 
           <h2 id="errors">Errors</h2>
           <p>A refusal is <code>application/problem+json</code> (RFC 9457):</p>

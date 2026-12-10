@@ -33,7 +33,7 @@ accent_text: "#113375"   # computed: 11.97 on white, 11.36 on bg-light
 # coverage: copy in _data/i18n/en/provider_bitpay.json
 # coverage_short: copy in _data/i18n/en/provider_bitpay.json
 
-currencies: [USD, EUR, GBP]
+currencies: [USD, EUR, GBP, JPY]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_bitpay.json (methods.N.<field>)

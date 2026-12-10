@@ -32,7 +32,7 @@ accent_text: "#2774c7"   # computed: 4.76 on white, 4.52 on bg-light
 # The currencies AppDbSeeder.cs offers for Razorpay: INR since system review 2 (0.23), and the
 # foreign ones. Its INR methods (UPI, netbanking, wallets) are back with it (2026-12-05); EMI is
 # left out, as its terms are Razorpay's to set per account.
-currencies: [INR, USD, EUR, GBP, AED, AUD, CAD, CHF, CZK, DKK, HUF, MXN, NOK, NZD, SEK]
+currencies: [INR, USD, EUR, GBP, AED, AUD, CAD, CHF, CZK, DKK, HUF, MXN, NOK, NZD, SEK, JPY]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_razorpay.json (methods.N.<field>)

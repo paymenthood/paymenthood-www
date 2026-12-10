@@ -1,9 +1,11 @@
 ---
 layout: none
 i18n: payment_infrastructure_orchestration_vs_single_gateway
+breadcrumb_parent: payment-orchestration
 ---
 {% comment %}
-  Cluster page under the /payment-infrastructure/ pillar. Originally briefed as
+  Cluster page under /payment-infrastructure/ (the hub that was there was folded into /payment-orchestration/ on 2026-12-08, and its address redirects there;
+  this page keeps its own, and its breadcrumb goes through the orchestration page: breadcrumb_parent). Originally briefed as
   "Best Stripe Alternatives for AI Startups"; reframed because a page whose
   answer to "alternatives to Stripe" is "us" ranks for nothing and converts
   nobody. The searcher's real question is whether to leave one gateway at all.
@@ -221,7 +223,6 @@ i18n: payment_infrastructure_orchestration_vs_single_gateway
           <ul class="check-list list-unstyled p-0 mb-4 animated" data-animate="fadeInUp" data-delay=".2">
             <li>{{ t.cost_item }}</li>
             <li>{{ t.cost_item_2 }}</li>
-            <li>{% include copy.html s=t.cost_item_3 %}</li>
             <li>{{ t.cost_item_4 }}</li>
             <li>{{ t.cost_item_5 }}</li>
           </ul>

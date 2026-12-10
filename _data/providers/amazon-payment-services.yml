@@ -33,7 +33,7 @@
 
 name: Amazon Payment Services
 slug: amazon-payment-services
-status: live                 # live | on-request | development; see the STATUS note in paystack.yml
+status: live                 # live | development; see the STATUS note in paystack.yml
 category: regional
 # region: copy in _data/i18n/en/provider_amazon_payment_services.json
 logo: /assets/images/home/providers-icon/amazon-payment-services.webp
@@ -72,6 +72,8 @@ links:
 # checked (FixedTimeEquals) and the state read back with CHECK_STATUS; no IRefund, so no refund
 # from PaymentHood, and a notice that the whole payment was refunded marks it refunded; a
 # sandbox (sbcheckout.payfort.com); no saved method, so no `renewals`.
+# 2026-12-08: its notices are RegisteredByMerchant (AmazonRegistration): the merchant pastes the address the console shows on
+# the gateway (ProviderWebhookSection.razor) into the Amazon Payment Services back office, as integration.webhook now says.
 # integration: copy in _data/i18n/en/provider_amazon_payment_services.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_amazon_payment_services.json (faqs.N.a, faqs.N.q)

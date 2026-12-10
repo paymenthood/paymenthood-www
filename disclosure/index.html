@@ -159,11 +159,12 @@ nav_active: security
     </div>
   </section>
 
-  <!-- Acknowledgments / hall of fame -->
+  <!-- Acknowledgments / hall of fame: shown once someone is credited, never as an empty list -->
   {%- assign credited_count = 0 -%}
   {%- for group in site.data.security_researchers.years -%}
     {%- assign credited_count = credited_count | plus: group.researchers.size -%}
   {%- endfor -%}
+  {%- if credited_count > 0 %}
   <section class="section bg-light" id="hall-of-fame">
     <div class="container">
       <div class="row justify-content-center">
@@ -174,11 +175,6 @@ nav_active: security
             <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.hall_fame_desc }}</p>
           </div>
 
-          {%- if credited_count == 0 %}
-          <div class="card card-s3 p-4 p-lg-5 text-center animated" data-animate="fadeInUp" data-delay=".4">
-            <p class="txt-blue-400 mb-0">{{ t.hall_fame_text }}</p>
-          </div>
-          {%- else %}
           {%- for group in site.data.security_researchers.years %}
           {%- if group.researchers.size > 0 %}
           <div class="mb-4 animated" data-animate="fadeInUp" data-delay=".4">
@@ -191,11 +187,11 @@ nav_active: security
           </div>
           {%- endif %}
           {%- endfor %}
-          {%- endif %}
         </div>
       </div>
     </div>
   </section>
+  {%- endif %}
 
   <!-- CTA -->
   <section class="section">

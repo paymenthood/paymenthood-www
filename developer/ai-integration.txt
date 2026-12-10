@@ -1,0 +1,37 @@
+---
+# The integration contract every AI builder's prompt carries, as one plain-text page for an agent or
+# an assistant that reads links. `layout: none` as in llms.txt: _config.yml would wrap it in HTML.
+layout: none
+sitemap: false
+permalink: /developer/ai-integration.txt
+---
+{%- comment -%}
+  Built from the same blocks of _data/ai_builder_prompts.yml as the prompts on /integrations/ai-builders/,
+  so it never says something they do not: a correction goes in the data file and reaches both. Only the
+  opening paragraph and the MORE list are this page's own. English only, like every developer page.
+  Plain ASCII: a .txt may be served without a charset.
+{%- endcomment -%}
+{%- assign c = site.data.ai_builder_prompts.contract -%}
+# PaymentHood: adding its checkout to an app
+
+> Instructions for an AI that adds PaymentHood's hosted checkout to an app or a repository, written as the app owner's own. PaymentHood is a hosted checkout: the server creates a payment, the customer pays on a PaymentHood page, and PaymentHood reports the result to the server by webhook, so card details never touch the app. Call PaymentHood's API from server code, not through a platform's built-in payments or Stripe integration. Each ready-made prompt at {{ site.url }}/integrations/ai-builders/ is this text with notes for one tool. Where anything here disagrees with the merchant API's OpenAPI document, https://merchant-api.paymenthood.com/openapi/v1.json (the API's version 2; "v1" is only the document's name), the document wins.
+
+{{ c.build | strip }}
+
+{{ c.secrets | strip }}
+{{ c.secrets_where | strip }}
+
+{{ c.create | strip }}
+
+{{ c.webhook | strip }}
+
+{{ c.states | strip }}
+
+{{ c.self_check | strip }}
+
+MORE
+- Quick start, a sandbox payment end to end: {{ site.url }}/developer/quickstart/
+- The merchant API, version 2: {{ site.url }}/developer/v2/
+- Payments, their states, refunds: {{ site.url }}/developer/payments/
+- Webhook signing, its algorithm and a test vector: {{ site.url }}/developer/webhooks/signing/
+- Verification samples in Node, PHP, Python and C#: {{ site.url }}/developer/webhooks/verification-samples/

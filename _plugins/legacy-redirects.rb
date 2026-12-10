@@ -29,7 +29,7 @@ module PhLegacyRedirects
     "/blog/how-to-improve-your-payment-approval-rate/" => "/payment-infrastructure/global-payments/",  # payment-infrastructure/global-payments/index.html
     "/blog/local-payment-methods-why-cards-lose-sales/" => "/payment-infrastructure/global-payments/",  # payment-infrastructure/global-payments/index.html
     "/blog/payment-account-hold-rolling-reserve/" => "/docs/payouts-on-hold/",  # docs/payouts-on-hold/index.html
-    "/blog/payment-gateway-downtime-failover/" => "/payment-infrastructure/",  # payment-infrastructure/index.html
+    "/blog/payment-gateway-downtime-failover/" => "/payment-orchestration/",  # payment-orchestration/index.html
     "/blog/payment-integration/" => "/docs/pci-compliance/",  # docs/pci-compliance/index.html
     "/blog/payment-method-not-available-for-your-currency/" => "/docs/not-at-checkout/",  # docs/not-at-checkout/index.html
     "/blog/payment-provider-not-supported/" => "/providers/",  # providers/index.html
@@ -115,6 +115,13 @@ module PhLegacyRedirects
         end
       end
 
+      # The Moniepoint page, folded into Monnify's on 2026-12-08 (Monnify is Moniepoint's gateway, and one adapter of
+      # PaymentHood's serves both): its page and its retired platform pages, in every language, land on Monnify's.
+      ["/providers/moniepoint/", *%w[woocommerce whmcs virtuemart phoca-cart j2commerce].map { |plat| "/integrations/#{plat}/moniepoint/" }].each do |from|
+        emit(site, taken, from, "/providers/monnify/", "en")
+        languages.each { |lang| emit(site, taken, "/#{lang}#{from}", "/#{lang}/providers/monnify/", lang) }
+      end
+
       # The Sub-processors page, removed on 2026-12-01 (the Terms of Use name the kinds of providers and an
       # account's owner may ask which they are, as VpnHood.www's): every language lands on its Security page.
       emit(site, taken, "/sub-processors/", "/trust-center/", "en")
@@ -129,10 +136,19 @@ module PhLegacyRedirects
       end
 
       # The payment failover page, removed on 2026-12-01 with every claim of automatic failover, which PaymentHood
-      # does not do: every language lands on its payment infrastructure guide, which still explains failover as a job.
-      emit(site, taken, "/payment-infrastructure/failover/", "/payment-infrastructure/", "en")
+      # does not do: every language lands on its payment orchestration page, which says what happens when a provider is
+      # down (the payment infrastructure guide it went to first was folded into that page on 2026-12-08).
+      emit(site, taken, "/payment-infrastructure/failover/", "/payment-orchestration/", "en")
       languages.each do |lang|
-        emit(site, taken, "/#{lang}/payment-infrastructure/failover/", "/#{lang}/payment-infrastructure/", lang)
+        emit(site, taken, "/#{lang}/payment-infrastructure/failover/", "/#{lang}/payment-orchestration/", lang)
+      end
+
+      # The payment infrastructure hub, folded into the payment orchestration page on 2026-12-08 (its billing-versus-payments
+      # section and its Stripe Billing question went there; the rest repeated it or described jobs PaymentHood does not
+      # do): every language lands on its orchestration page. The three pages under its address keep theirs.
+      emit(site, taken, "/payment-infrastructure/", "/payment-orchestration/", "en")
+      languages.each do |lang|
+        emit(site, taken, "/#{lang}/payment-infrastructure/", "/#{lang}/payment-orchestration/", lang)
       end
     end
 

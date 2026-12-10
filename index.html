@@ -153,7 +153,7 @@ nav_active: home
                     <div class="section-head wide-sm text-center">
                         <span class="animated" data-animate="fadeInUp" data-delay=".1">{{ t.payment_hood_providers_eyebrow }}</span>
                         <h2 class="txt-blue-600 animated" data-animate="fadeInUp" data-delay=".2">{{ t.payment_hood_providers_title }}</h2>
-                        <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.payment_hood_providers_desc }}</p>
+                        <p class="animated" data-animate="fadeInUp" data-delay=".3">{{ t.payment_hood_providers_desc }} <a href="{{ ph_base }}/payment-orchestration/">{{ t.payment_hood_providers_link | default: site.data.i18n.en.home.payment_hood_providers_link }}</a></p>
                     </div>
                     <div class="row align-items-center g-6">
                         <div class="col-xl-6 text-center text-xl-start">
@@ -235,11 +235,7 @@ nav_active: home
                                 <span>{{ t.provider_content_wrapper_label }}</span>
                                 <em class="ti ti-arrow-right ps-2" aria-hidden="true"></em>
                             </a>
-                            {%- comment %} The providers PaymentHood connects on request (`status: on-request`), named from their data files. {% endcomment -%}
-                            {%- assign request_names = '' | split: '' -%}
-                            {%- for e in site.data.providers -%}{%- if e[1].status == 'on-request' -%}{%- assign request_names = request_names | push: e[1].name -%}{%- endif -%}{%- endfor -%}
-                            {%- assign request_last = request_names | last -%}{%- assign request_rest = request_names | pop %}
-                            <p class="animated" data-animate="fadeInUp" data-delay=".7">{% if request_names.size > 1 %}{% assign ph_names = request_rest | localize_join %}{{ t.providers_note_request_many | replace: '[names]', ph_names | replace: '[last]', request_last }}{% elsif request_names.size == 1 %}{{ t.providers_note_request_one | replace: '[name]', request_last }}{% else %}{{ t.providers_note }}{% endif %}</p>
+                            <p class="animated" data-animate="fadeInUp" data-delay=".7">{{ t.providers_note }}</p>
                         </div>
                         <div class="col-lg-6">
                             <ul class="provider-mosaic list-unstyled mb-0 animated" data-animate="fadeInUp" data-delay=".3">

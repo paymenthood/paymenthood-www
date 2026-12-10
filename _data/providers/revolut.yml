@@ -31,7 +31,7 @@ accent_text: "#0666eb"   # computed: 5.11 on white, 4.85 on bg-light
 # countries: copy in _data/i18n/en/provider_revolut.json (countries.N)
 
 # The currencies AppDbSeeder.cs offers for Revolut, all in Revolut's own list of accepted ones (2026-12-05).
-currencies: [GBP, EUR, USD, CAD, CHF, AUD, PLN, SEK, DKK, NOK, NZD, CZK, HUF, MXN, RON]
+currencies: [GBP, EUR, USD, CAD, CHF, AUD, PLN, SEK, DKK, NOK, NZD, CZK, HUF, MXN, RON, JPY]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_revolut.json (methods.N.<field>)

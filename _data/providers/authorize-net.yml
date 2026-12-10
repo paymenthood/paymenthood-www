@@ -29,7 +29,8 @@ accent_text: "#0072c6"   # computed: 4.97 on white, 4.72 on bg-light
 
 # countries: copy in _data/i18n/en/provider_authorize_net.json (countries.N)
 
-currencies: [USD, GBP, EUR, AUD]
+# The currencies AuthorizeNetRegistration declares, 2026-12-08 (the page listed four of them before).
+currencies: [USD, EUR, GBP, AUD, NZD, CHF, DKK, NOK, PLN, SEK]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_authorize_net.json (methods.N.<field>)

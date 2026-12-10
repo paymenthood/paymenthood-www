@@ -2,7 +2,8 @@
 // stacked list inside mobile off-canvas nav); used by _includes/header.html.
 //
 // Desktop (>=1200px): a wide card anchored to the navbar with the plugins in a
-// two-column grid ("View all" fills the sixth cell).
+// two-column grid (five plugins and the AI builders' tile, "View all" a row
+// of its own under them).
 // Below 1200px: the same markup slide-toggles inside the off-canvas nav as
 // a stacked list, like a regular submenu.
 // Self-contained dark card so it stands out on white sections, the dark hero,
@@ -89,6 +90,34 @@
   }
 }
 
+// The AI builders' tile has no brand logo: a word, with the tools' small logos under it.
+.integration-logo--ai {
+  flex-direction: column;
+  gap: 7px;
+}
+
+.integration-word {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #0f1f71;
+  white-space: nowrap;
+}
+
+.integration-minilogos {
+  display: flex;
+  gap: 5px;
+
+  // Not the wordmarks' caps above: each small logo is one 16px square.
+  img {
+    width: 16px;
+    height: 16px;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+  }
+}
+
 .integration-desc {
   flex: 1 1 auto;
   font-size: 13.5px;
@@ -171,6 +200,15 @@
   }
 
   .integration-desc {
+    display: none;
+  }
+
+  // The AI builders' row: its word alone, like the wordmarks above it.
+  .integration-logo--ai {
+    flex-direction: row;
+  }
+
+  .integration-minilogos {
     display: none;
   }
 
@@ -272,10 +310,11 @@
     gap: 2px 12px;
   }
 
-  // "View all plugins" becomes the sixth grid cell — a CTA tile sized by
-  // the row, so the 5 plugins + link fill the grid exactly. Filled like the
-  // hovered plugin rows so it reads as a real action, not an empty slot.
+  // "View all plugins" is a row of its own under the six tiles, the grid's
+  // width. Filled like the hovered plugin rows so it reads as a real action,
+  // not an empty slot.
   .integrations-menu-foot {
+    grid-column: 1 / -1;
     margin-top: 0;
     padding: 0;
     border-top: 0;

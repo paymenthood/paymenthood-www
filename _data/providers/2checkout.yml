@@ -15,15 +15,7 @@
 
 name: 2Checkout
 slug: 2checkout
-status: on-request      # live | on-request | development; see the STATUS note in paystack.yml
-# Available on request since 2026-11-27 (decision 25 of PaymentHood's plan), after a few hours
-# taken off the site: 2Checkout's adapter calls endpoints 2Checkout's docs don't have, so
-# PaymentHood does not offer it as built and connects it on request. Its page and its five
-# integrations/*/2checkout/ pages are built with the "Available on request" badge and a
-# request link, and say nothing of how PaymentHood's integration behaves; the `integration:`
-# block is gone, as nothing showed it true of that adapter. To offer it once the adapter is
-# rebuilt from 2Checkout's docs: `status: live`, one more `provider_count` in _config.yml, an
-# `integration:` block written from that adapter, and the FAQ on asking for it replaced.
+status: live            # live | development; see the STATUS note in paystack.yml
 category: global
 # region: copy in _data/i18n/en/provider_2checkout.json
 logo: /assets/images/home/providers-icon/2checkout.webp
@@ -41,7 +33,8 @@ accent_text: "#0072ce"   # computed: 4.89 on white, 4.63 on bg-light
 # coverage: copy in _data/i18n/en/provider_2checkout.json
 # coverage_short: copy in _data/i18n/en/provider_2checkout.json
 
-currencies: [USD, EUR, GBP]
+# The currencies TwoCheckoutRegistration declares, 2026-12-08.
+currencies: [USD, EUR, GBP, AUD, CAD, CHF, DKK, NOK, SEK, JPY]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_2checkout.json (methods.N.<field>)
@@ -56,6 +49,12 @@ links:
   website: https://www.2checkout.com/
   docs: https://docs.2checkout.com/
   pricing: https://www.2checkout.com/pricing/
+
+# What PaymentHood does on the merchant's behalf — keep accurate to the actual
+# implementation, not to the provider's own marketing.
+# 2026-12-08: written from PaymentHood.Providers/Adapters/TwoCheckout (merchant code and secret key, HMAC-SHA256 signed calls;
+# no notices, ProviderNoticeRoute.None; the order read back; Refunds None, so the refund FAQ).
+# integration: copy in _data/i18n/en/provider_2checkout.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_2checkout.json (faqs.N.a, faqs.N.q)
 

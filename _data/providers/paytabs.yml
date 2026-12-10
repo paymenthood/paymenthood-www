@@ -30,7 +30,7 @@ accent_text: "#d81e34"   # computed: 5.05 on white, 4.79 on bg-light
 
 # countries: copy in _data/i18n/en/provider_paytabs.json (countries.N)
 
-currencies: [AED, USD, EUR, GBP]
+currencies: [AED, USD, EUR, GBP, JPY]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_paytabs.json (methods.N.<field>)

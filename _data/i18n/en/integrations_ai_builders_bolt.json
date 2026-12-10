@@ -1,12 +1,12 @@
 {
   "meta_title": "Add Payments to a Bolt.new App",
-  "meta_description": "A ready-made prompt that has Bolt.new add PaymentHood checkout to your app, with the server code in Supabase or Netlify functions and no key in the browser.",
+  "meta_description": "A ready-made prompt that has Bolt.new add PaymentHood checkout to your app, with the server code in Bolt's server functions, the keys in its Secrets and none in the browser.",
   "intro_title": "Payments in your Bolt.new app, kept out of the browser",
-  "intro_desc": "Bolt.new runs its preview in your browser, so anything in client code can be read by anyone. The prompt below has Bolt put the payment code in Supabase Edge Functions or Netlify Functions, whichever your project deploys to, keep the keys in that service's secrets, and verify every webhook before an order is marked paid.",
+  "intro_desc": "Bolt.new runs its preview in your browser, so anything in client code can be read by anyone. The prompt below has Bolt put the payment code in its server functions, keep the keys in Bolt's Secrets, and verify every webhook before an order is marked paid.",
   "faqs.1.q": "Where does the payment code run in a Bolt.new app?",
-  "faqs.1.a": "In Supabase Edge Functions or Netlify Functions, whichever your project deploys to. Bolt's preview runs in the browser, where anyone can read the code, so no key and no call to PaymentHood goes there.",
-  "faqs.2.q": "Why does checkout work in the preview but fail once deployed?",
-  "faqs.2.a": "The deployed site needs its own copy of every secret. Add the three PaymentHood keys to the deployed environment as well, not only to the preview.",
-  "faqs.3.q": "Do these notes come from Bolt's own documentation?",
-  "faqs.3.a": "No. They come from third-party guides and from how Supabase and Netlify work, so run one payment end to end in the sandbox before you go live."
+  "faqs.1.a": "In Bolt's server functions, the Supabase Edge Functions behind Bolt Database. Bolt's preview runs in the browser, where anyone can read the code, so no key and no call to PaymentHood goes there.",
+  "faqs.2.q": "Why do PaymentHood's webhooks get a 401?",
+  "faqs.2.a": "Bolt's server functions expect a signed-in user's token by default, and a webhook carries none. The prompt has Bolt turn JWT verification off for the webhook function alone, and the signature check takes its place. If you still see 401s, ask Bolt in the chat to turn it off for that function.",
+  "faqs.3.q": "Where do the PaymentHood keys go?",
+  "faqs.3.a": "In Bolt's Secrets: open the database icon, then Secrets. Only server functions can read them, and a new one works at once, without a redeploy. Do not put them in <code>.env</code>, whose values reach the browser."
 }
