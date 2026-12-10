@@ -1,4 +1,4 @@
-*Effective: 2026-12-01.*
+*Effective: 2026-12-09.*
 
 ## Summary
 
@@ -18,7 +18,7 @@ You must be at least 18 years old, and the Service is for businesses. If you use
 
 - **Your account is yours.** You are responsible for it, for what your team does in it, and for keeping to these terms.
 - **Your team works for you.** You may add people to your team by their email address, and choose what each may do. Add only people who expect it, and remove those who should no longer get in.
-- **Projects.** Each project is a pair of apps: a live app for real payments and a sandbox app for tests. The sandbox moves no money; use it only for tests, and its records may be cleared.
+- **Projects.** Each project is a pair of apps: a live app for real payments and a sandbox app for tests. The sandbox moves no money; use it only for tests, and its records may be cleared. An owner may delete a project: it stops taking payments at once, any owner can restore it for 30 days, and then it is deleted for good with everything in it. From then on, refunds and disputes of its payments are made with your payment providers.
 - **Give true information** about who you are and about your business.
 
 ## You Are the Seller
