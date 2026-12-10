@@ -12,7 +12,7 @@ software:
   # WordPress 5.8+" — both below the real floor, so a merchant on WooCommerce 7
   # would install and break. Re-read the header before changing these.
   operating_system: WordPress 6.0+ with WooCommerce 8.0+
-  version: "1.2.2"
+  version: "1.2.3"
   download_url: https://github.com/paymenthood/PaymentHood.Plugins.WooCommerce/releases/latest/download/paymenthood-woocommerce.zip
 
 
