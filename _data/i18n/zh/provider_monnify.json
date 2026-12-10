@@ -1,6 +1,6 @@
 {
-  "meta_title": "Monnify 支付网关集成",
-  "meta_description": "通过一次 PaymentHood 集成接受 Monnify 付款，适用地区：尼日利亚。免费插件，不收取 PaymentHood 交易手续费。",
+  "meta_title": "Monnify（Moniepoint）支付网关集成",
+  "meta_description": "通过一次 PaymentHood 集成接受 Monnify（Moniepoint 旗下的支付网关）付款，适用地区：尼日利亚。免费插件，不收取 PaymentHood 交易手续费。",
   "region": "尼日利亚",
   "summary": "Monnify 是 Moniepoint 面向尼日利亚商户的支付网关，围绕银行转账构建：每笔交易都有自己的账号，客户从任意银行应用向其转账，付款会自动确认。此外还支持银行卡、USSD 和在 Moniepoint 代理点现金付款。",
   "countries.1": "尼日利亚",
@@ -16,5 +16,7 @@
   "faqs.2.q": "如果客户在账户过期后才付款，会怎样？",
   "faqs.2.a": "PaymentHood 直接从 Monnify 的 API 获取支付结果。如果 PaymentHood 已将某笔支付标记为超时关闭，但 Monnify 随后反馈该笔款项已支付，系统将保留该笔支付并处于待审核状态，直到您的团队成员人工确认为止。转账金额不足或超额的情况也将以同样方式暂扣待审。",
   "faqs.3.q": "客户可以用现金付款吗？",
-  "faqs.3.a": "PaymentHood 的 Monnify 结账提供银行卡和银行转账；Monnify 在 Moniepoint 代理点的现金支付不在其支付方式之列。"
+  "faqs.3.a": "PaymentHood 的 Monnify 结账提供银行卡和银行转账；Monnify 在 Moniepoint 代理点的现金支付不在其支付方式之列。",
+  "faqs.4.q": "Monnify 与 Moniepoint 是什么关系？",
+  "faqs.4.a": "Monnify 是 Moniepoint 的支付网关，即 Moniepoint 的在线收款服务。Moniepoint 是尼日利亚的企业银行与支付集团，以其销售终端（POS）和代理网络最为知名。要在线接受 Moniepoint 付款，就要通过 Monnify，使用您 Monnify 账户的 API 密钥、私密密钥和合约代码。"
 }

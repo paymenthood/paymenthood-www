@@ -3,5 +3,5 @@
   "meta_description": "دریافت پرداخت یک‌باره در فروشگاه Joomla با VirtueMart.",
   "product.requires": "Joomla 4 یا 5، VirtueMart 4، PHP 8.0 یا جدیدتر",
   "product.native": "برای هر روش پرداخت تعیین می‌کنید هر وضعیت پرداخت، سفارش را به کدام وضعیت ببرد، و به‌روزرسان Joomla نسخه‌های جدید را نصب می‌کند.",
-  "product.works_text_2": "به مسیر <em>System → Install → Extensions</em> بروید و بسته را بارگذاری کنید، سپس در بخش <em>VirtueMart → Shop → Payment Methods</em> یک روش پرداخت جدید اضافه کرده و PaymentHood را برای آن انتخاب نمایید."
+  "product.works_text_2": "به مسیر <em>System → Install → Extensions</em> بروید و بسته را بارگذاری کنید، <em>VM Payment - PaymentHood</em> را در بخش <em>System → Manage → Plugins</em> فعال کنید (Joomla آن را غیرفعال نصب می‌کند)، سپس در بخش <em>VirtueMart → Shop → Payment Methods</em> یک روش پرداخت جدید اضافه کنید و PaymentHood را برای آن انتخاب کنید."
 }

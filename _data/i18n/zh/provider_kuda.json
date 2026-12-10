@@ -1,6 +1,6 @@
 {
-  "meta_title": "Kuda 支付网关集成（应要求开通）",
-  "meta_description": "PaymentHood 可应要求接入 Kuda，适用地区：尼日利亚。免费插件，不收取 PaymentHood 交易手续费。",
+  "meta_title": "Kuda 支付网关集成",
+  "meta_description": "通过一次 PaymentHood 集成接受 Kuda 付款，适用地区：尼日利亚。免费插件，不收取 PaymentHood 交易手续费。",
   "region": "尼日利亚",
   "summary": "Kuda 是一家持牌的尼日利亚数字银行，其 Business Open API 为商户提供虚拟账户、转账和即时结算。它是银行 API 而非银行卡网关，这一区别很重要，因为银行卡收单并不是它的用途。",
   "countries.1": "尼日利亚",
@@ -8,12 +8,15 @@
   "methods.1.detail": "为每位客户或每笔交易分配专属账号",
   "methods.2.label": "银行转账",
   "methods.2.detail": "通过尼日利亚银行通道收款并即时结算",
+  "integration.auth": "您 Kuda Business 账户的电子邮箱地址和 API 密钥，保存在 PaymentHood 服务器端",
+  "integration.webhook": "无。PaymentHood 不向 Kuda 提供通知地址，因此不会收到任何支付通知；当买家返回时以及在其定时检查中，PaymentHood 会从 Kuda 的 API 读取每笔交易",
+  "integration.verification": "履约前通过 Kuda API 在服务器端重新核查交易状态",
   "faqs.1.q": "我可以通过 Kuda 接受银行卡付款吗？",
   "faqs.1.a": "不支持。这一点在选择它之前必须弄清楚。Kuda Open API 围绕银行转账和虚拟账户构建，而非银行卡收单。如果您需要银行卡支付，请将其与一家银行卡支付服务商搭配使用。",
   "faqs.2.q": "Kuda 真正擅长什么？",
   "faqs.2.a": "通过尼日利亚银行通道进行收款和打款，由一家获尼日利亚中央银行许可的银行提供。为每位客户分配收款账户让对账变得简单，同一个 API 还可进行批量转账。",
   "faqs.3.q": "为什么银行转账在尼日利亚如此重要？",
   "faqs.3.a": "许多尼日利亚客户通过银行转账而非银行卡付款。提供一次性账号的结账页面让客户可以从任意银行应用转账，转账到账后即确认付款。",
-  "faqs.4.q": "如何通过 PaymentHood 使用 Kuda？",
-  "faqs.4.a": "请提出申请：PaymentHood 可应要求接入 Kuda。在我们的联系表单中<a href=\"/contact-us/?provider=kuda\">申请接入 Kuda</a>（表单会为您自动填入 Kuda），并告诉我们您的商店所使用的平台。"
+  "faqs.4.q": "我可以在 PaymentHood 中为 Kuda 支付退款吗？",
+  "faqs.4.a": "不可以。Kuda 的 Business API 不支持退款：请从您的 Kuda Business 账户向付款人转账退款，然后在 PaymentHood 控制台中对该支付使用 <strong>标记为已退款</strong>，使您的记录与商店保持一致。"
 }

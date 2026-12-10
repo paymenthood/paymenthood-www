@@ -3,14 +3,11 @@
   "meta_description": "Conecta [provider_floor] proveedores de pagos con una sola integración. Procesadores globales, proveedores regionales y redes de criptomonedas, todo tras una única API.",
   "all_payment_providers_title": "Todos los proveedores de pagos",
   "all_payment_providers_desc": "PaymentHood se integra con [live] proveedores de pagos de todo el mundo. Conéctate a procesadores globales, proveedores regionales y redes de criptomonedas con una única API unificada.",
-  "all_payment_providers_desc_request": "PaymentHood se integra con [live] proveedores de pagos de todo el mundo y conecta [request] más bajo solicitud, marcados a continuación. Conéctate a procesadores globales, proveedores regionales y redes de criptomonedas con una única API unificada.",
   "all_payment_providers_button": "Todos los proveedores",
   "all_payment_providers_button_2": "Global",
   "all_payment_providers_button_3": "Regionales / locales",
   "all_payment_providers_button_4": "Criptomonedas",
   "all_payment_providers_aria": "Integración con la pasarela de pago [name]",
-  "all_payment_providers_aria_2": "Pasarela de pago [name], disponible bajo solicitud",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponible bajo solicitud</span>",
   "all_payment_providers_label": "Empezar tu integración",
   "all_payment_providers_heading": "¿Todo listo para conectar?",
   "all_payment_providers_text": "Empieza a aceptar pagos a través de varios proveedores con una sola integración.",
@@ -21,7 +18,7 @@
   "types_payment_providers_text_3": "Lo instintivo es comparar primero las tablas de comisiones. Normalmente es el orden equivocado. Un proveedor ligeramente más barato que no admita el método de pago que espera tu cliente te hará perder la venta entera, no un porcentaje de ella; por eso las preguntas más útiles son dónde están tus clientes, con qué suelen pagar y en qué moneda quieres cobrar.",
   "types_payment_providers_text_4": "Después, valora cuánto exige cada proveedor en el proceso de alta. Algunos abren una cuenta en un día; otros fijan precios y evalúan el riesgo pensando en grandes volúmenes y esperan un volumen mensual considerable antes de interesarse. La página de cada proveedor indica qué mercados y métodos cubre y enlaza a los precios del propio proveedor, porque las tarifas publicadas cambian sin previo aviso y una cifra desactualizada en nuestra página sería peor que ninguna.",
   "types_payment_providers_title_3": "Usar varios proveedores de pagos a la vez",
-  "types_payment_providers_text_5": "Una sola integración te conecta con todos los proveedores de esta página, activos o bajo solicitud, lo que cambia lo que realmente cuesta elegir uno. Normalmente, la elección de un proveedor es casi permanente: la integración se desarrolla contra la API de ese proveedor, así que sustituirlo implica trabajo de desarrollo, pruebas y un nuevo lanzamiento. Por eso los comercios se quedan con un proveedor que ya no les conviene.",
+  "types_payment_providers_text_5": "Una sola integración te conecta con todos los proveedores de esta página, lo que cambia lo que realmente cuesta elegir uno. Normalmente, la elección de un proveedor es casi permanente: la integración se desarrolla contra la API de ese proveedor, así que sustituirlo implica trabajo de desarrollo, pruebas y un nuevo lanzamiento. Por eso los comercios se quedan con un proveedor que ya no les conviene.",
   "types_payment_providers_text_6": "Con PaymentHood, cambiar de proveedor es cuestión de configuración y no de código. Puedes procesar una divisa con un proveedor local y otra con un procesador global, añadir un proveedor regional al abrir un nuevo mercado o prescindir de uno por completo, todo sin modificar tu página de pago. Las tarjetas guardadas permanecen en el proveedor que las registró, por lo que, tras un cambio, los clientes vuelven a guardar su método con el nuevo. Tu primera elección importa menos de lo que parece: siempre es reversible.",
   "faqs.1.q": "¿Cuántos proveedores de pagos admite PaymentHood?",
   "faqs.1.a": "PaymentHood se conecta a [provider_floor] proveedores de pagos, incluidos procesadores globales, proveedores regionales en África, Oriente Medio, el sur de Asia y Europa, y redes de pago con criptomonedas. Te integras una sola vez y añades los que necesites; en esta página los encontrarás todos, cada uno con su propia página.",
@@ -33,5 +30,8 @@
   "faqs.4.a": "Empieza pensando en la ubicación y los hábitos de tus clientes antes que en una tabla de comisiones. Un proveedor que liquide en su moneda local y admita los métodos que ya utilizan suele ser más rentable que uno más barato con el que no puedan pagar. Además, como cambiar de proveedor más adelante solo requiere un ajuste en la consola y no una integración nueva, tu primera decisión no es definitiva.",
   "faqs.5.q": "¿Qué diferencia hay entre una pasarela de pago y la orquestación de pagos?",
   "faqs.5.a": "Una pasarela de pago traslada una transacción desde tu proceso de pago hasta el banco. La orquestación de pagos reúne varias pasarelas bajo una única integración: una sola página de pago las ofrece y cada resultado se confirma con su proveedor y se registra de la misma manera, sin importar qué pasarela lo haya procesado. Seguirás necesitando al menos una pasarela; la orquestación te evita tener que reprogramarlo todo al añadir la segunda.",
-  "faq_eyebrow": "Preguntas frecuentes sobre proveedores"
+  "faq_eyebrow": "Preguntas frecuentes sobre proveedores",
+  "all_payment_providers_desc_request": "PaymentHood se integra con [live] proveedores de pagos de todo el mundo y conecta [request] más bajo solicitud, marcados a continuación. Conéctate a procesadores globales, proveedores regionales y redes de criptomonedas con una única API unificada.",
+  "all_payment_providers_aria_2": "Pasarela de pago [name], disponible bajo solicitud",
+  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponible bajo solicitud</span>"
 }

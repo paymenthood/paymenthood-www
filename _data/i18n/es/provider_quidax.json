@@ -1,6 +1,6 @@
 {
-  "meta_title": "Pasarela de pago Quidax bajo solicitud",
-  "meta_description": "PaymentHood conecta Quidax bajo solicitud (África). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
+  "meta_title": "Integración de la pasarela de pago Quidax",
+  "meta_description": "Acepta pagos con criptomonedas de Quidax mediante una sola integración de PaymentHood (África). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
   "region": "África",
   "summary": "Quidax es un proveedor africano de infraestructura de criptomonedas y stablecoins que ofrece entrada y salida entre stablecoins y monedas locales africanas. Su uso práctico es transfronterizo: liquidar en USDT o USDC y convertir a nairas, cedis, rands o chelines en mercados donde las vías transfronterizas convencionales son lentas o caras.",
   "countries.1": "Nigeria",
@@ -12,12 +12,15 @@
   "methods.1.detail": "USDT y USDC, emparejados con monedas locales africanas",
   "methods.2.label": "Entrada y salida de criptomonedas",
   "methods.2.detail": "Conversión entre criptomonedas y moneda local",
+  "integration.auth": "Tu clave secreta de Quidax, guardada en el servidor de PaymentHood",
+  "integration.webhook": "Ninguno. A Quidax no se le asigna ninguna dirección de notificación, así que ninguna notificación llega a PaymentHood; este lee cada pago en la API de Quidax cuando el comprador regresa y en sus propias comprobaciones programadas",
+  "integration.verification": "Nueva comprobación, desde el servidor, del estado del pago en la API de Quidax antes de entregar el pedido",
   "faqs.1.q": "¿Por qué querría una empresa africana la liquidación en stablecoins?",
   "faqs.1.a": "Rapidez y acceso a divisas. Un pago transfronterizo que tarda días a través de la banca corresponsal puede liquidarse en minutos en USDT, y las empresas de mercados con acceso restringido a divisas fuertes pueden conservar valor en un token vinculado al dólar. Esos son los motivos reales, no la especulación.",
-  "faqs.2.q": "¿Qué monedas locales gestiona Quidax?",
-  "faqs.2.a": "Naira, cedi, rand y chelín keniano, además de USD. La disponibilidad depende de tu mercado y del estado de tu cuenta.",
+  "faqs.2.q": "¿En qué moneda puedo cobrar?",
+  "faqs.2.a": "En nairas (NGN): PaymentHood acepta pagos de Quidax en nairas. Quidax, por su parte, también gestiona el cedi, el rand y el chelín keniano, además de USD, según tu mercado y el estado de tu cuenta.",
   "faqs.3.q": "¿Sustituye a una pasarela de pago normal?",
   "faqs.3.a": "No. Es una herramienta transfronteriza y de tesorería. Para el pago nacional del día a día en Nigeria o Sudáfrica, sigues necesitando un proveedor convencional.",
-  "faqs.4.q": "¿Cómo consigo Quidax a través de PaymentHood?",
-  "faqs.4.a": "Solicítalo: PaymentHood conecta Quidax bajo solicitud. <a href=\"/contact-us/?provider=quidax\">Solicita Quidax</a> en nuestro formulario de contacto, que ya indica Quidax por ti, y dinos en qué plataforma funciona tu tienda."
+  "faqs.4.q": "¿Puedo reembolsar un pago de Quidax desde PaymentHood?",
+  "faqs.4.a": "Sí, el pago completo. PaymentHood pide a Quidax que reembolse el importe que se cobró con el pago y después vuelve a consultar el reembolso hasta que Quidax lo haya hecho."
 }

@@ -4,9 +4,9 @@
   "intro_title": "Les paiements dans votre application v0, dans les Next.js Route Handlers",
   "intro_desc": "v0 écrit des applications Next.js qui se déploient sur Vercel. Le prompt ci-dessous lui demande de créer chaque paiement dans un Route Handler côté serveur, de conserver les clés dans des variables d'environnement sans le préfixe <code>NEXT_PUBLIC_</code>, et de lire le corps brut du webhook pour que sa signature puisse être vérifiée.",
   "faqs.1.q": "Où s'exécute le code de paiement dans une application v0 ?",
-  "faqs.1.a": "Dans deux Route Handlers Next.js côté serveur, <code>app/api/checkout</code> et <code>app/api/paymenthood/webhook</code>, sur le runtime Node.js. Les appels à PaymentHood restent en dehors des composants client.",
+  "faqs.1.a": "Dans deux Route Handlers Next.js côté serveur, <code>app/api/checkout</code> et <code>app/api/paymenthood/webhook</code>, sur le runtime Node.js par défaut de Next.js. Les appels à PaymentHood restent en dehors des composants client.",
   "faqs.2.q": "J'ai ajouté les clés, mais l'application ne les voit pas. Pourquoi ?",
-  "faqs.2.a": "Une modification des variables d'environnement ne s'applique qu'aux nouveaux déploiements : redéployez donc après les avoir ajoutées. Laissez-les sans le préfixe <code>NEXT_PUBLIC_</code>, qui les enverrait au navigateur.",
-  "faqs.3.q": "Pourquoi les webhooks de PaymentHood reçoivent-ils une erreur 401 sur un déploiement d'aperçu ?",
-  "faqs.3.a": "La protection des déploiements peut placer un aperçu derrière une connexion, et un webhook n'en fournit aucune. Utilisez l'adresse de production comme adresse d'événements de votre boutique."
+  "faqs.2.a": "Une modification des variables d'environnement ne s'applique qu'aux nouveaux déploiements : redéployez donc après les avoir ajoutées. L'aperçu de v0 ne lit que le jeu Development : ajoutez-les-y aussi si vous essayez des paiements dans l'aperçu. Laissez-les sans le préfixe <code>NEXT_PUBLIC_</code>, qui les enverrait au navigateur.",
+  "faqs.3.q": "Pourquoi les webhooks de PaymentHood échouent-ils sur un déploiement d'aperçu ?",
+  "faqs.3.a": "La protection des déploiements de Vercel place les déploiements d'aperçu derrière une connexion Vercel, et un webhook n'en fournit aucune. Utilisez le domaine de production, publié avec une visibilité publique, comme adresse d'événements de votre boutique."
 }

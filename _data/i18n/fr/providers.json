@@ -3,14 +3,11 @@
   "meta_description": "Connectez [provider_floor] prestataires de paiement via une seule intégration. Processeurs internationaux, prestataires régionaux et réseaux crypto, derrière une seule API.",
   "all_payment_providers_title": "Tous les prestataires de paiement",
   "all_payment_providers_desc": "PaymentHood s'intègre à [live] prestataires de paiement dans le monde. Connectez-vous à des processeurs internationaux, des prestataires régionaux et des réseaux crypto via une API unique et unifiée.",
-  "all_payment_providers_desc_request": "PaymentHood s'intègre à [live] prestataires de paiement dans le monde et en connecte [request] autres sur demande, signalés ci-dessous. Connectez-vous à des processeurs internationaux, des prestataires régionaux et des réseaux crypto via une API unique et unifiée.",
   "all_payment_providers_button": "Tous les prestataires",
   "all_payment_providers_button_2": "Monde entier",
   "all_payment_providers_button_3": "Régional / local",
   "all_payment_providers_button_4": "Crypto",
   "all_payment_providers_aria": "Intégration de la passerelle de paiement [name]",
-  "all_payment_providers_aria_2": "Passerelle de paiement [name], disponible sur demande",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponible sur demande</span>",
   "all_payment_providers_label": "Commencer votre intégration",
   "all_payment_providers_heading": "Prêt à vous connecter ?",
   "all_payment_providers_text": "Commencez à accepter des paiements via plusieurs prestataires avec une seule intégration.",
@@ -21,7 +18,7 @@
   "types_payment_providers_text_3": "Le réflexe est de comparer d'abord les grilles tarifaires. C'est généralement le mauvais ordre. Un prestataire légèrement moins cher mais qui ne prend pas en charge le moyen de paiement attendu par votre client vous fera perdre la vente entière, pas un pourcentage de celle-ci. Les questions les plus utiles sont donc : où se trouvent vos clients, avec quoi paient-ils habituellement, et dans quelle devise souhaitez-vous être payé ?",
   "types_payment_providers_text_4": "Ensuite, évaluez le niveau d'onboarding qu'exige chaque prestataire. Certains ouvrent un compte en une journée ; d'autres fixent leurs prix et leur évaluation des risques pour de gros volumes et attendent un volume mensuel conséquent avant de s'intéresser à vous. Chaque page prestataire indique ici les marchés et les moyens de paiement couverts et renvoie vers les tarifs du prestataire lui-même, car les tarifs publiés changent sans préavis et un chiffre périmé sur notre page serait pire que pas de chiffre du tout.",
   "types_payment_providers_title_3": "Utiliser plusieurs prestataires de paiement à la fois",
-  "types_payment_providers_text_5": "Une seule intégration vous connecte à tous les prestataires de cette page, en production ou sur demande, ce qui change le coût réel d'un choix. D'ordinaire, le choix d'un prestataire est quasi définitif : l'intégration est construite sur l'API de ce prestataire, et le remplacer implique du développement, des tests et une mise en production. C'est ce qui pousse les marchands à rester chez un prestataire qui ne leur convient plus.",
+  "types_payment_providers_text_5": "Une seule intégration vous connecte à tous les prestataires de cette page, ce qui change le coût réel d'un choix. D'ordinaire, le choix d'un prestataire est quasi définitif : l'intégration est construite sur l'API de ce prestataire, et le remplacer implique du développement, des tests et une mise en production. C'est ce qui pousse les marchands à rester chez un prestataire qui ne leur convient plus.",
   "types_payment_providers_text_6": "Avec PaymentHood, le prestataire relève d'une simple configuration plutôt que de code. Vous pouvez encaisser une devise via un prestataire local et une autre via un processeur mondial, ajouter un prestataire régional lors de l'ouverture d'un nouveau marché ou en abandonner un sans jamais modifier votre page de paiement. Les cartes enregistrées restent hébergées chez le prestataire d'origine ; après une migration, les clients enregistrent simplement à nouveau leur moyen de paiement auprès du nouveau partenaire. Votre premier choix n'a donc rien de définitif : il reste totalement réversible.",
   "faqs.1.q": "Combien de prestataires de paiement PaymentHood prend-il en charge ?",
   "faqs.1.a": "PaymentHood se connecte à [provider_floor] prestataires de paiement, regroupant des processeurs mondiaux, des prestataires régionaux en Afrique, au Moyen-Orient, en Asie du Sud et en Europe, ainsi que des réseaux de paiement en crypto. Vous effectuez une seule intégration et activez ceux dont vous avez besoin ; cette page les répertorie tous, chacun disposant de sa propre page dédiée.",
@@ -33,5 +30,8 @@
   "faqs.4.a": "Focalisez-vous d'abord sur la localisation réelle de vos clients plutôt que sur une grille tarifaire. Le prestataire qui règle dans la devise de vos clients et prend en charge les moyens qu'ils utilisent déjà sera toujours plus performant qu'une solution moins chère qu'ils ne peuvent pas utiliser. Comme tout changement ultérieur s'opère directement dans la console sans nouvelle intégration, ce premier choix a beaucoup moins d'impact qu'avec une intégration directe.",
   "faqs.5.q": "Quelle est la différence entre une passerelle de paiement et l'orchestration des paiements ?",
   "faqs.5.a": "Une passerelle de paiement achemine une transaction de votre page de paiement vers une banque. L'orchestration des paiements rassemble plusieurs passerelles derrière une seule intégration : une même page de paiement les propose toutes, et chaque résultat fait l'objet d'une confirmation auprès de son prestataire avant d'être consigné de manière identique, quelle que soit la passerelle utilisée. Vous avez toujours besoin d'au moins une passerelle ; l'orchestration vous évite simplement d'avoir à tout redévelopper au moment d'ajouter la deuxième.",
-  "faq_eyebrow": "FAQ sur les prestataires"
+  "faq_eyebrow": "FAQ sur les prestataires",
+  "all_payment_providers_desc_request": "PaymentHood s'intègre à [live] prestataires de paiement dans le monde et en connecte [request] autres sur demande, signalés ci-dessous. Connectez-vous à des processeurs internationaux, des prestataires régionaux et des réseaux crypto via une API unique et unifiée.",
+  "all_payment_providers_aria_2": "Passerelle de paiement [name], disponible sur demande",
+  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponible sur demande</span>"
 }

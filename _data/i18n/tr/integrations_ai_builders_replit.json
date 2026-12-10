@@ -6,7 +6,7 @@
   "faqs.1.q": "Replit uygulamasında ödeme kodu nerede çalışır?",
   "faqs.1.a": "Uygulamanın kendi sunucusunda; Express, Flask veya FastAPI ile. Üç anahtar Replit Secrets içinde saklanır ve ortam değişkenlerinden okunur.",
   "faqs.2.q": "Ödeme sayfası neden çalışma alanında çalışıyor da yayımlanan uygulamada çalışmıyor?",
-  "faqs.2.a": "Geliştirme sırasında eklediğiniz gizli değerler yayımlanan uygulamaya aktarılmaz. Üçünü de yayımlama ayarlarında yeniden ekleyin.",
+  "faqs.2.a": "Yayımlanan uygulama kendi gizli değerlerini tutar ve Replit'in kendi sayfaları, yayımladığınızda sizinkilerin oraya kopyalanıp kopyalanmadığı konusunda çelişiyor. Yayımlama ayarlarını açın, üç PaymentHood anahtarının da uygulamanın gizli değerleri arasında olduğunu kontrol edin, eksik olanları ekleyin ve yeniden yayımlayın.",
   "faqs.3.q": "Webhook'lar için PaymentHood'a hangi adresi vermeliyim?",
-  "faqs.3.a": "replit.app üzerindeki ya da kendi alan adınızdaki yayımlanan adresinizi. Geliştirme adresi değişir; bu yüzden oraya gönderilen webhook'lar kaybolur."
+  "faqs.3.a": "replit.app üzerindeki ya da kendi alan adınızdaki, uygulamanın erişimi Public olarak ayarlanmış yayımlanan adresiniz. Geliştirme adresi özeldir, değişir ve yalnızca siz çalışma alanındayken çalışır; bu yüzden oraya gönderilen webhook'lar kaybolur."
 }

@@ -1,6 +1,6 @@
 {
   "meta_title": "Plugin de pasarela de pago para J2Commerce",
   "meta_description": "Acepta pagos únicos en Joomla con J2Commerce.",
-  "product.requires": "Joomla 4, 5 o 6, J2Commerce 6, PHP 8.1 o superior",
-  "product.native": "Limita el método de pago a una zona geográfica y a un subtotal mínimo o máximo, y elige el estado del pedido que corresponde a cada estado del pago."
+  "product.requires": "Joomla 6 y J2Commerce 6, PHP 8.1 o superior",
+  "product.native": "Limita el método de pago a una zona geográfica y a un subtotal mínimo o máximo, elige el estado del pedido que corresponde a cada estado del pago, y el actualizador de Joomla instala las nuevas versiones."
 }

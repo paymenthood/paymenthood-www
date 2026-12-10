@@ -4,9 +4,9 @@
   "intro_title": "Zahlungen in Ihrer v0-App, in Next.js Route Handlers",
   "intro_desc": "v0 schreibt Next.js-Apps, die auf Vercel bereitgestellt werden. Der Prompt unten sorgt dafür, dass v0 jede Zahlung in einem Route Handler auf dem Server anlegt, die Schlüssel in Umgebungsvariablen ohne das Präfix <code>NEXT_PUBLIC_</code> aufbewahrt und den Rohinhalt des Webhooks liest, damit seine Signatur verifiziert werden kann.",
   "faqs.1.q": "Wo läuft der Zahlungscode in einer v0-App?",
-  "faqs.1.a": "In zwei Next.js Route Handlers auf dem Server, <code>app/api/checkout</code> und <code>app/api/paymenthood/webhook</code>, in der Node.js-Runtime. Client-Komponenten enthalten keine Aufrufe an PaymentHood.",
+  "faqs.1.a": "In zwei Next.js Route Handlers auf dem Server, <code>app/api/checkout</code> und <code>app/api/paymenthood/webhook</code>, in der standardmäßigen Node.js-Runtime von Next.js. Client-Komponenten enthalten keine Aufrufe an PaymentHood.",
   "faqs.2.q": "Ich habe die Schlüssel hinzugefügt, aber die App sieht sie nicht. Warum?",
-  "faqs.2.a": "Eine Änderung an Umgebungsvariablen gilt nur für neue Deployments, stellen Sie also nach dem Hinzufügen neu bereit. Benennen Sie die Variablen ohne das Präfix <code>NEXT_PUBLIC_</code>, das sie an den Browser senden würde.",
-  "faqs.3.q": "Warum erhalten die Webhooks von PaymentHood bei einem Vorschau-Deployment einen 401?",
-  "faqs.3.a": "Der Deployment-Schutz kann eine Vorschau hinter eine Anmeldung stellen, und ein Webhook bringt keine Anmeldung mit. Verwenden Sie die Produktionsadresse als Ereignisadresse Ihres Shops."
+  "faqs.2.a": "Eine Änderung an Umgebungsvariablen gilt nur für neue Deployments, stellen Sie also nach dem Hinzufügen neu bereit. Die v0-Vorschau liest nur die Variablen der Umgebung Development; fügen Sie sie also auch dort hinzu, wenn Sie Zahlungen in der Vorschau ausprobieren. Benennen Sie die Variablen ohne das Präfix <code>NEXT_PUBLIC_</code>, das sie an den Browser senden würde.",
+  "faqs.3.q": "Warum scheitern die Webhooks von PaymentHood bei einem Vorschau-Deployment?",
+  "faqs.3.a": "Der Deployment-Schutz von Vercel stellt Vorschau-Deployments hinter eine Vercel-Anmeldung, und ein Webhook bringt keine Anmeldung mit. Verwenden Sie die Produktionsdomain, mit öffentlicher Sichtbarkeit veröffentlicht, als Ereignisadresse Ihres Shops."
 }

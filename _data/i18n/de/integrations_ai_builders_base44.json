@@ -4,9 +4,9 @@
   "intro_title": "Zahlungen in Ihrer Base44-App, in den Backend-Funktionen",
   "intro_desc": "Base44 führt den Servercode Ihrer App als Backend-Funktionen aus, jede mit eigener Adresse. Der Prompt unten sorgt dafür, dass Base44 jede Zahlung für den angemeldeten Benutzer anlegt, die Schlüssel in den Secrets der App aufbewahrt und einen Webhook erst annimmt, wenn seine Signatur stimmt, denn beim Aufruf durch PaymentHood ist kein Benutzer angemeldet.",
   "faqs.1.q": "Wo läuft der Zahlungscode in einer Base44-App?",
-  "faqs.1.a": "In den Backend-Funktionen von Base44, die auf Deno laufen. Jede hat ihre eigene Adresse, und PaymentHood ruft die Adresse der Webhook-Funktion auf.",
+  "faqs.1.a": "In den Backend-Funktionen von Base44, die auf Deno laufen. Jede hat ihre eigene Adresse auf der base44.app-Domain Ihrer App, und PaymentHood ruft die Adresse der Webhook-Funktion auf.",
   "faqs.2.q": "Wie aktualisiert der Webhook eine Bestellung, wenn kein Benutzer angemeldet ist?",
   "faqs.2.a": "Er verwendet die Service-Rolle, denn der Aufruf von PaymentHood kommt ohne Base44-Benutzer. Damit ist die Signaturprüfung die einzige Prüfung des Aufrufers und darf daher nie entfernt werden.",
   "faqs.3.q": "Wohin gehören die PaymentHood-Schlüssel?",
-  "faqs.3.a": "In die Secrets der App. Gelesen werden sie im Handler der Funktion, nicht schon beim Laden. Die Dokumentation von Base44 zeigt zwei Wege, ein Secret zu lesen, prüfen Sie daher vor der ersten Zahlung, dass jedes Secret definiert ist."
+  "faqs.3.a": "In die Secrets der App (Dashboard, dann Secrets), gelesen im Handler der Funktion mit <code>secrets.get</code>, nicht schon beim Laden. Ein Webhook führt die Funktion in ihrer zuletzt veröffentlichten Fassung aus, mit den Secrets, die sie damals hatte; veröffentlichen Sie daher erneut, nachdem Sie eines hinzugefügt oder geändert haben."
 }

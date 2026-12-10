@@ -3,5 +3,5 @@
   "meta_description": "通过 VirtueMart 在您的 Joomla 商店中在线收取一次性付款。",
   "product.requires": "Joomla 4 或 5，VirtueMart 4，PHP 8.0 或更高版本",
   "product.native": "您可以为每种支付方式选择每种支付状态对应的订单状态，新版本由 Joomla 的更新程序安装。",
-  "product.works_text_2": "前往 <em>System → Install → Extensions</em> 上传安装包，然后在 <em>VirtueMart → Shop → Payment Methods</em> 下添加支付方式并选择 PaymentHood。"
+  "product.works_text_2": "前往 <em>System → Install → Extensions</em> 上传安装包，在 <em>System → Manage → Plugins</em> 下启用 <em>VM Payment - PaymentHood</em>（Joomla 安装后默认将其停用），然后在 <em>VirtueMart → Shop → Payment Methods</em> 下添加支付方式并选择 PaymentHood。"
 }

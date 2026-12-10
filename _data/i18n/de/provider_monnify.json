@@ -1,6 +1,6 @@
 {
-  "meta_title": "Monnify-Payment-Gateway-Integration",
-  "meta_description": "Akzeptieren Sie Zahlungen mit Monnify über eine einzige PaymentHood-Integration – Nigeria. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
+  "meta_title": "Payment-Gateway-Integration für Monnify (Moniepoint)",
+  "meta_description": "Akzeptieren Sie Zahlungen mit Monnify, dem Payment-Gateway von Moniepoint, über eine einzige PaymentHood-Integration – Nigeria. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
   "region": "Nigeria",
   "summary": "Monnify ist das Payment-Gateway von Moniepoint für nigerianische Händler und basiert auf Banküberweisungen: Jede Transaktion erhält eine eigene Kontonummer, der Kunde überweist aus einer beliebigen Banking-App darauf, und die Zahlung wird automatisch bestätigt. Daneben gibt es Karten, USSD und Bargeld bei Moniepoint-Agenten.",
   "countries.1": "Nigeria",
@@ -16,5 +16,7 @@
   "faqs.2.q": "Was passiert, wenn der Kunde nach Ablauf des Kontos zahlt?",
   "faqs.2.a": "PaymentHood übernimmt das Ergebnis direkt aus der Monnify-API. Meldet Monnify eine Zahlung als bezahlt, nachdem PaymentHood diese bereits als abgelaufen geschlossen hat, wird die Transaktion zur manuellen Prüfung durch Ihr Team zurückgehalten. Zahlungen mit Unter- oder Überbeträgen werden auf dieselbe Weise zurückgehalten.",
   "faqs.3.q": "Können Kunden bar bezahlen?",
-  "faqs.3.a": "Der Monnify-Checkout von PaymentHood bietet Karte und Banküberweisung an; die Barzahlung von Monnify an Standorten von Moniepoint-Agenten gehört nicht zu seinen Zahlungsarten."
+  "faqs.3.a": "Der Monnify-Checkout von PaymentHood bietet Karte und Banküberweisung an; die Barzahlung von Monnify an Standorten von Moniepoint-Agenten gehört nicht zu seinen Zahlungsarten.",
+  "faqs.4.q": "Wie hängen Monnify und Moniepoint zusammen?",
+  "faqs.4.a": "Monnify ist das Payment-Gateway von Moniepoint: der Dienst von Moniepoint für Online-Zahlungseingänge, der nigerianischen Unternehmensgruppe für Business Banking und Zahlungen, die vor allem für ihr Netz aus POS-Terminals und Agenten bekannt ist. Moniepoint-Zahlungen online anzunehmen heißt, sie über Monnify anzunehmen, mit dem API-Schlüssel, dem Secret Key und dem Contract Code Ihres Monnify-Kontos."
 }

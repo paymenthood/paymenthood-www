@@ -3,14 +3,11 @@
   "meta_description": "Verbinden Sie [provider_floor] Zahlungsanbieter über eine einzige Integration. Globale Zahlungsabwickler, regionale Anbieter und Krypto-Netzwerke, alle hinter einer API.",
   "all_payment_providers_title": "Alle Zahlungsanbieter",
   "all_payment_providers_desc": "PaymentHood ist mit [live] Zahlungsanbietern weltweit integriert. Verbinden Sie globale Zahlungsabwickler, regionale Anbieter und Krypto-Netzwerke über eine einzige, einheitliche API.",
-  "all_payment_providers_desc_request": "PaymentHood ist mit [live] Zahlungsanbietern weltweit integriert und bindet [request] weitere auf Anfrage an, unten gekennzeichnet. Verbinden Sie globale Zahlungsabwickler, regionale Anbieter und Krypto-Netzwerke über eine einzige, einheitliche API.",
   "all_payment_providers_button": "Alle Anbieter",
   "all_payment_providers_button_2": "Weltweit",
   "all_payment_providers_button_3": "Regional / lokal",
   "all_payment_providers_button_4": "Krypto",
   "all_payment_providers_aria": "[name]-Payment-Gateway-Integration",
-  "all_payment_providers_aria_2": "[name]-Payment-Gateway, auf Anfrage verfügbar",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Auf Anfrage verfügbar</span>",
   "all_payment_providers_label": "Integration starten",
   "all_payment_providers_heading": "Bereit zum Verbinden?",
   "all_payment_providers_text": "Akzeptieren Sie Zahlungen über mehrere Anbieter mit einer einzigen Integration.",
@@ -21,7 +18,7 @@
   "types_payment_providers_text_3": "Der erste Impuls ist, Gebührentabellen zu vergleichen. Das ist meist die falsche Reihenfolge. Ein Anbieter, der ein wenig günstiger ist, aber die Zahlungsart nicht unterstützt, die Ihr Kunde erwartet, kostet Sie den ganzen Verkauf, nicht nur einen Prozentsatz davon. Nützlicher sind daher die Fragen, wo Ihre Kunden sind, womit sie üblicherweise bezahlen und in welcher Währung Sie Ihr Geld erhalten möchten.",
   "types_payment_providers_text_4": "Wägen Sie danach ab, wie viel Onboarding jeder Anbieter erwartet. Manche eröffnen ein Konto innerhalb eines Tages; andere kalkulieren und prüfen für große Volumen und erwarten ein nennenswertes Monatsvolumen, bevor sie Interesse zeigen. Jede Anbieterseite hier nennt die abgedeckten Märkte und Zahlungsarten und verlinkt auf die Preise des Anbieters selbst, denn veröffentlichte Tarife ändern sich ohne Vorankündigung, und eine veraltete Zahl auf unserer Seite wäre schlechter als gar keine.",
   "types_payment_providers_title_3": "Mehrere Zahlungsanbieter gleichzeitig nutzen",
-  "types_payment_providers_text_5": "Eine Integration verbindet Sie mit jedem Anbieter auf dieser Seite, ob live oder auf Anfrage, und das verändert, was die Wahl eines Anbieters tatsächlich kostet. Normalerweise ist eine Anbieterentscheidung nahezu endgültig: Die Integration wird gegen die API dieses Anbieters gebaut, ein Wechsel bedeutet also Entwicklungsarbeit, Tests und ein Release. Genau deshalb bleiben Händler bei einem Anbieter, der nicht mehr zu ihnen passt.",
+  "types_payment_providers_text_5": "Eine Integration verbindet Sie mit jedem Anbieter auf dieser Seite, und das verändert, was die Wahl eines Anbieters tatsächlich kostet. Normalerweise ist eine Anbieterentscheidung nahezu endgültig: Die Integration wird gegen die API dieses Anbieters gebaut, ein Wechsel bedeutet also Entwicklungsarbeit, Tests und ein Release. Genau deshalb bleiben Händler bei einem Anbieter, der nicht mehr zu ihnen passt.",
   "types_payment_providers_text_6": "Mit PaymentHood ist der Anbieter reine Konfiguration statt Programmieraufwand. Sie können eine Währung über einen lokalen Anbieter und eine andere über einen globalen Zahlungsabwickler abwickeln, bei der Erschließung neuer Märkte regionale Anbieter ergänzen oder bestehende vollständig ablösen – Ihr Checkout bleibt stets unverändert. Gespeicherte Karten verbleiben beim jeweiligen Anbieter, sodass Kunden ihre Zahlungsart nach einem Wechsel einmalig neu hinterlegen. Ihre anfängliche Wahl bindet Sie nicht langfristig: Sie lässt sich jederzeit anpassen.",
   "faqs.1.q": "Wie viele Zahlungsanbieter unterstützt PaymentHood?",
   "faqs.1.a": "PaymentHood bindet über [provider_floor] Zahlungsanbieter an – von globalen Zahlungsabwicklern über regionale Anbieter in Afrika, dem Nahen Osten, Südasien und Europa bis hin zu Krypto-Netzwerken. Sie integrieren die Plattform einmalig und aktivieren flexibel die gewünschten Anbieter. Auf dieser Seite finden Sie alle Partner im Überblick mit eigenen Detailseiten.",
@@ -33,5 +30,8 @@
   "faqs.4.a": "Orientieren Sie sich primär an Ihren Zielmärkten statt rein an Gebührentabellen. Ein Anbieter, der in der Landeswährung Ihrer Kunden abrechnet und deren gewohnte Zahlungsarten unterstützt, sorgt für höhere Umsätze als eine günstigere Option mit mangelnder Akzeptanz. Da ein späterer Wechsel lediglich eine Einstellung in der Konsole erfordert, bindet Sie Ihre erste Entscheidung nicht dauerhaft.",
   "faqs.5.q": "Was ist der Unterschied zwischen einem Payment-Gateway und Payment-Orchestrierung?",
   "faqs.5.a": "Ein Payment-Gateway leitet einzelne Transaktionen vom Checkout an die Bank weiter. Payment-Orchestrierung bündelt mehrere Gateways hinter einer einzigen Schnittstelle: Ein einheitlicher Checkout stellt die Zahlungsarten bereit, verifiziert jedes Ergebnis beim jeweiligen Anbieter und verbucht es standardisiert – unabhängig vom gewählten Gateway. Ein Payment-Gateway bleibt erforderlich; die Orchestrierung stellt sicher, dass beim Hinzufügen weiterer Anbieter kein Entwicklungsaufwand entsteht.",
-  "faq_eyebrow": "FAQ zu den Anbietern"
+  "faq_eyebrow": "FAQ zu den Anbietern",
+  "all_payment_providers_desc_request": "PaymentHood ist mit [live] Zahlungsanbietern weltweit integriert und bindet [request] weitere auf Anfrage an, unten gekennzeichnet. Verbinden Sie globale Zahlungsabwickler, regionale Anbieter und Krypto-Netzwerke über eine einzige, einheitliche API.",
+  "all_payment_providers_aria_2": "[name]-Payment-Gateway, auf Anfrage verfügbar",
+  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Auf Anfrage verfügbar</span>"
 }

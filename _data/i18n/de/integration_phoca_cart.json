@@ -2,6 +2,6 @@
   "meta_title": "Payment-Gateway-Plugin für Phoca Cart",
   "meta_description": "Einmalzahlungen im Joomla-Shop über Phoca Cart annehmen.",
   "product.hero_title_html": "Das Payment-Gateway,<br>gemacht für <span class=\"txt-blue-50\">Joomla-Shops</span>",
-  "product.requires": "Joomla 4 oder 5, Phoca Cart 4, PHP 8.1 oder neuer",
-  "product.native": "Statusänderungen laufen über Phoca Cart selbst, das daher seine E-Mails wie bei jeder anderen Zahlung versendet; Sie legen fest, welchen Bestellstatus jeder Zahlungszustand setzt."
+  "product.requires": "Joomla 4 oder 5, Phoca Cart 4 oder neuer, PHP 8.1 oder neuer",
+  "product.native": "Statusänderungen laufen über Phoca Cart selbst, das daher seine E-Mails wie bei jeder anderen Zahlung versendet; Sie legen fest, welchen Bestellstatus jeder Zahlungszustand setzt, und neue Versionen installiert der Updater von Joomla."
 }

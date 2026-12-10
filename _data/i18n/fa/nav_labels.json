@@ -7,7 +7,7 @@
   "j2commerce": "J2Commerce",
   "phoca-cart": "Phoca Cart",
   "virtuemart": "VirtueMart",
-  "payment-infrastructure": "زیرساخت پرداخت",
+  "payment-orchestration": "ارکستراسیون پرداخت",
   "hosting": "میزبانی",
   "checklist": "چک‌لیست راه‌اندازی",
   "global-payments": "پرداخت‌های جهانی",
@@ -19,6 +19,7 @@
   "binance": "Binance Pay",
   "bitpay": "BitPay",
   "ccbill": "CCBill",
+  "gate-pay": "Gate Pay",
   "nexi-xpay": "Nexi XPay",
   "dpo": "DPO Pay",
   "opay": "OPay",
@@ -36,5 +37,6 @@
   "ai-builders": "اپلیکیشن‌سازهای هوش مصنوعی",
   "bolt": "Bolt.new",
   "v0": "v0",
-  "coding-agents": "ایجنت‌های کدنویسی"
+  "coding-agents": "ایجنت‌های کدنویسی",
+  "payment-infrastructure": "زیرساخت پرداخت"
 }

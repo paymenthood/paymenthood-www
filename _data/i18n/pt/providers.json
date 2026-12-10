@@ -3,14 +3,11 @@
   "meta_description": "Ligue-se a [provider_floor] fornecedores de pagamentos através de uma única integração. Processadores globais, fornecedores regionais e redes de cripto, tudo numa só API.",
   "all_payment_providers_title": "Todos os fornecedores de pagamentos",
   "all_payment_providers_desc": "O PaymentHood integra-se com [live] fornecedores de pagamentos em todo o mundo. Ligue-se a processadores globais, fornecedores regionais e redes de cripto através de uma API única e unificada.",
-  "all_payment_providers_desc_request": "O PaymentHood integra-se com [live] fornecedores de pagamentos em todo o mundo e liga mais [request] mediante pedido, assinalados abaixo. Ligue-se a processadores globais, fornecedores regionais e redes de cripto através de uma API única e unificada.",
   "all_payment_providers_button": "Todos os fornecedores",
   "all_payment_providers_button_2": "Global",
   "all_payment_providers_button_3": "Regionais / locais",
   "all_payment_providers_button_4": "Criptomoedas",
   "all_payment_providers_aria": "Integração do gateway de pagamento [name]",
-  "all_payment_providers_aria_2": "Gateway de pagamento [name], disponível mediante pedido",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponível mediante pedido</span>",
   "all_payment_providers_label": "Iniciar a sua integração",
   "all_payment_providers_heading": "Pronto para ligar?",
   "all_payment_providers_text": "Comece a aceitar pagamentos através de vários fornecedores com uma única integração.",
@@ -21,7 +18,7 @@
   "types_payment_providers_text_3": "O instinto é comparar primeiro as tabelas de taxas. Normalmente, é a ordem errada. Um fornecedor ligeiramente mais barato que não suporte o método de pagamento que o seu cliente espera faz-lhe perder a venda inteira, não uma percentagem dela; por isso, as perguntas mais úteis são onde estão os seus clientes, com que costumam pagar e em que moeda quer receber.",
   "types_payment_providers_text_4": "Depois disso, pondere o processo de adesão que cada fornecedor exige. Alguns abrem uma conta num dia; outros definem preços e avaliam o risco a pensar em escala e esperam um volume mensal significativo antes de mostrarem interesse. Cada página de fornecedor aqui indica que mercados e métodos abrange e remete para os preços do próprio fornecedor, porque as tarifas publicadas mudam sem aviso e um valor desatualizado na nossa página seria pior do que nenhum.",
   "types_payment_providers_title_3": "Utilizar vários fornecedores de pagamentos em simultâneo",
-  "types_payment_providers_text_5": "Uma integração liga-o a todos os fornecedores desta página, em produção ou mediante pedido, o que muda o custo real de escolher um. Normalmente, a escolha de um fornecedor é quase permanente: a integração é construída sobre a API desse fornecedor, por isso substituí-lo implica desenvolvimento, testes e um lançamento. É isso que faz os comerciantes ficarem com um fornecedor que deixou de lhes servir.",
+  "types_payment_providers_text_5": "Uma integração liga-o a todos os fornecedores desta página, o que muda o custo real de escolher um. Normalmente, a escolha de um fornecedor é quase permanente: a integração é construída sobre a API desse fornecedor, por isso substituí-lo implica desenvolvimento, testes e um lançamento. É isso que faz os comerciantes ficarem com um fornecedor que deixou de lhes servir.",
   "types_payment_providers_text_6": "Com o PaymentHood, o fornecedor passa a ser uma simples configuração em vez de código. Pode processar uma moeda através de um fornecedor local e outra através de um processador global, adicionar um fornecedor regional quando entra num novo mercado ou deixar de usar um por completo, mantendo o checkout inalterado. Os cartões guardados permanecem no fornecedor que os registou; por isso, após uma mudança, os clientes guardam novamente o seu método no novo fornecedor. A escolha inicial tem muito menos impacto do que parece: é totalmente reversível.",
   "faqs.1.q": "Quantos fornecedores de pagamentos suporta o PaymentHood?",
   "faqs.1.a": "O PaymentHood liga-se a [provider_floor] fornecedores de pagamentos, abrangendo processadores globais, fornecedores regionais em África, Médio Oriente, Sul da Ásia e Europa, bem como redes de pagamentos em cripto. Faz uma única integração e adiciona os que precisar; esta página lista-os a todos, cada um com a sua própria página de detalhe.",
@@ -33,5 +30,8 @@
   "faqs.4.a": "Comece pela localização e hábitos reais dos seus clientes e não por uma tabela de taxas. O fornecedor que liquida na moeda dos seus clientes e suporta os métodos que estes já utilizam traz normalmente melhores resultados do que uma opção mais barata com a qual não conseguem pagar. Como mudar mais tarde exige apenas uma alteração na consola e não uma nova integração, a primeira escolha é muito menos vinculativa do que numa integração direta.",
   "faqs.5.q": "Qual é a diferença entre um gateway de pagamento e a orquestração de pagamentos?",
   "faqs.5.a": "Um gateway de pagamento transmite uma transação do seu checkout para um banco. A orquestração de pagamentos reúne vários gateways por detrás de uma única integração: um só checkout disponibiliza-os e cada resultado é confirmado junto do respetivo fornecedor e registado da mesma forma, independentemente do gateway utilizado. Continua a necessitar de pelo menos um gateway; a orquestração evita ter de refazer tudo quando adicionar o segundo.",
-  "faq_eyebrow": "Perguntas frequentes sobre fornecedores"
+  "faq_eyebrow": "Perguntas frequentes sobre fornecedores",
+  "all_payment_providers_desc_request": "O PaymentHood integra-se com [live] fornecedores de pagamentos em todo o mundo e liga mais [request] mediante pedido, assinalados abaixo. Ligue-se a processadores globais, fornecedores regionais e redes de cripto através de uma API única e unificada.",
+  "all_payment_providers_aria_2": "Gateway de pagamento [name], disponível mediante pedido",
+  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponível mediante pedido</span>"
 }

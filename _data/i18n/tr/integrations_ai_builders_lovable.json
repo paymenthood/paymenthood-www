@@ -1,12 +1,12 @@
 {
   "meta_title": "Lovable Uygulamanıza Ödeme Ekleyin",
-  "meta_description": "Lovable ile uygulamanıza PaymentHood ödeme sayfası ekleyen hazır istem: sunucu kodu Supabase Edge Functions'ta, anahtarlar gizli, webhook'lar doğrulanır.",
+  "meta_description": "Lovable ile uygulamanıza PaymentHood ödeme sayfası ekleyen hazır istem: sunucu kodu TanStack Start'ta veya Supabase Edge Functions'ta, anahtarlar Lovable'ın gizli değerlerinde, her webhook doğrulanır.",
   "intro_title": "Lovable uygulamanızda ödemeler, sunucu tarafında",
-  "intro_desc": "Lovable, uygulamanızın sunucu kodunu Supabase Edge Functions içine yerleştirir. Aşağıdaki istem ondan her ödemeyi orada oluşturmasını, üç PaymentHood anahtarınızı Supabase'in gizli değerlerinde tutmasını ve bir sipariş ödendi olarak işaretlenmeden önce her webhook'u doğrulamasını ister. Ardından müşterileriniz, konsolda bağladığınız herhangi bir sağlayıcı üzerinden ödeme yapar.",
+  "intro_desc": "Lovable, uygulamanızın sunucu kodunu TanStack Start kullanan yeni projelerde uygulamanın içinde, eski projelerde ise Supabase Edge Functions içinde çalıştırır. Aşağıdaki istem ondan her ödemeyi bu sunucu tarafında oluşturmasını, üç PaymentHood anahtarınızı Lovable'ın gizli değerlerinde tutmasını ve bir sipariş ödendi olarak işaretlenmeden önce her webhook'u doğrulamasını ister. Ardından müşterileriniz, konsolda bağladığınız herhangi bir sağlayıcı üzerinden ödeme yapar.",
   "faqs.1.q": "Lovable uygulamasında ödeme kodu nerede çalışır?",
-  "faqs.1.a": "Lovable uygulamasının sunucu tarafı olan Supabase Edge Functions içinde. PaymentHood'u çağıran hiçbir şey tarayıcıda çalışmaz ve hiçbir anahtar bir <code>VITE_</code> değişkeninde ya da başka bir istemci dosyasında yer almaz.",
+  "faqs.1.a": "Uygulamanın sunucu tarafında: TanStack Start üzerinde çalışan yeni Lovable uygulamalarında sunucu fonksiyonları ve rotalarında, eskilerinde ise Supabase Edge Functions içinde. PaymentHood'u çağıran hiçbir şey tarayıcıda çalışmaz ve hiçbir anahtar bir <code>VITE_</code> değişkeninde ya da başka bir istemci dosyasında yer almaz.",
   "faqs.2.q": "Webhook fonksiyonu PaymentHood'a neden 401 ile yanıt veriyor?",
-  "faqs.2.a": "Supabase, oturum açmış bir kullanıcının token'ını taşımayan her çağrıyı geri çevirir ve PaymentHood'un webhook'u böyle bir token taşımaz. İstem bu kontrolü yalnızca webhook fonksiyonu için <code>verify_jwt = false</code> ile kapatır ve onun yerini webhook'un imza doğrulaması alır.",
+  "faqs.2.a": "Supabase Edge Functions kullanan bir uygulamada Supabase, oturum açmış bir kullanıcının token'ını taşımayan her çağrıyı geri çevirir ve PaymentHood'un webhook'u böyle bir token taşımaz. İstem bu kontrolü yalnızca webhook fonksiyonu için <code>verify_jwt = false</code> ile kapatır ve onun yerini webhook'un imza doğrulaması alır.",
   "faqs.3.q": "Ödemeleri Lovable önizlemesinde test edebilir miyim?",
-  "faqs.3.a": "Hayır. PaymentHood editör önizlemesine erişemez, bu yüzden webhook'ları oraya hiç ulaşmaz. Uygulamayı yayımlayın, konsolda webhook fonksiyonunun adresini mağazanızın olay adresi olarak ayarlayın ve yayımlanan uygulamada sandbox'ta ödeme yapın."
+  "faqs.3.a": "Akışın tamamını değil. Editör önizlemesi herkese açık değildir; bu yüzden müşterinin geri dönüşü yayımlanan uygulamaya gitmelidir. Yeni uygulamalarda webhook rotası da ancak yayımladığınızda canlıya geçer. Uygulamayı yayımlayın, konsolda webhook'un adresini mağazanızın olay adresi olarak ayarlayın ve yayımlanan uygulamada sandbox'ta ödeme yapın."
 }

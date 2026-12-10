@@ -1,6 +1,6 @@
 {
-  "meta_title": "Gateway di pagamento CCBill su richiesta",
-  "meta_description": "PaymentHood collega CCBill su richiesta — fatturazione in abbonamento e ad alto rischio, carte di tutto il mondo. Plugin gratuiti, nessun costo aggiuntivo.",
+  "meta_title": "Integrazione del gateway di pagamento CCBill",
+  "meta_description": "Accetta pagamenti CCBill con un'unica integrazione PaymentHood — fatturazione in abbonamento e ad alto rischio, carte di tutto il mondo. Plugin gratuiti, nessun costo aggiuntivo.",
   "region": "Globale",
   "summary": "CCBill è un payment facilitator per aziende in abbonamento e ad alto rischio. Attiva un esercente come sub-merchant sotto il proprio master merchant account oppure con un merchant account intestato all'azienda stessa, e accetta i settori che i processor tradizionali spesso rifiutano — tra cui dating, streaming, piattaforme per content creator e contenuti per adulti. La sua fatturazione è costruita attorno agli abbonamenti.",
   "coverage": "I pagamenti con carta sono accettati in tutto il mondo, ma in un insieme fisso di valute anziché in un lungo elenco, quindi qui conta più la valuta in cui puoi addebitare che il paese in cui vendi. L'eccezione è ACH, limitato agli Stati Uniti e ad alcuni clienti canadesi. Quali attività possono fare l'onboarding lo decide l'underwriting di CCBill, ed è lì che risiede davvero il supporto ai settori ad alto rischio.",
@@ -12,14 +12,14 @@
   "methods.3.label": "ACH",
   "methods.3.detail": "Clienti statunitensi e una piccola parte di clienti canadesi, solo in USD",
   "integration.auth": "CCBill FlexForms con i numeri del tuo account e del sub-account, il FlexForm ID e un salt condiviso, la chiave di crittografia del sub-account; il salt è custodito lato server in PaymentHood e mai esposto al negozio online — ogni reindirizzamento porta un digest del modulo calcolato su prezzo, periodo e valuta",
-  "integration.webhook": "CCBill firma il proprio post di vendita con un digest calcolato sull'id dell'abbonamento e sul flag di approvazione; PaymentHood lo ricalcola dal salt, rifiuta un post che non supera un confronto in tempo costante e non prende nulla da una notifica priva di un digest verificabile",
-  "integration.verification": "CCBill FlexForms non offre un'API per recuperare un pagamento tramite riferimento, quindi il webhook con digest verificato costituisce l'autorizzazione, senza polling di riserva; poiché il digest non firma né il pagamento indicato nel post né il prezzo, PaymentHood non avvia pagamenti CCBill live e accetta pagamenti CCBill solo in modalità sandbox",
+  "integration.webhook": "CCBill invia ogni vendita all'indirizzo di notifica che la console mostra sul tuo gateway, dopo che lo hai aggiunto come webhook nel tuo account CCBill con gli eventi indicati dalla console. Firma il proprio post di vendita con un digest calcolato sull'id dell'abbonamento e sul flag di approvazione; PaymentHood lo ricalcola dal salt, rifiuta un post che non supera un confronto in tempo costante e non prende nulla da una notifica priva di un digest verificabile",
+  "integration.verification": "CCBill FlexForms non offre un'API per recuperare un pagamento tramite riferimento, quindi la notifica con digest verificato è ciò che conferma il pagamento, senza polling di riserva",
   "faqs.1.q": "A quali attività si rivolge CCBill?",
   "faqs.1.a": "CCBill è un payment facilitator costruito attorno alla fatturazione degli abbonamenti e ai settori ad alto rischio che i processori di pagamento tradizionali spesso rifiutano: l'elenco che pubblica include dating, streaming multimediale, piattaforme per content creator, CBD e contenuti per adulti. Ti attiva come sub-merchant sotto il proprio master merchant account oppure con un merchant account intestato alla tua azienda, e l'approvazione dipende dall'underwriting di CCBill.",
   "faqs.2.q": "Quali valute supporta CCBill?",
   "faqs.2.a": "Dollaro statunitense (USD), euro (EUR), sterlina britannica (GBP), dollaro canadese (CAD), dollaro australiano (AUD) e yen giapponese (JPY). Le carte sono accettate in tutto il mondo entro queste valute; l'eccezione è ACH, limitato ai clienti statunitensi e a una piccola parte dei clienti canadesi, solo in USD.",
   "faqs.3.q": "CCBill gestisce abbonamenti e pagamenti ricorrenti?",
-  "faqs.3.a": "Sì: la fatturazione ricorrente è ciò attorno a cui è costruita la piattaforma, non un componente aggiuntivo. CCBill genera eventi separati per rinnovi riusciti e non riusciti, cancellazioni, scadenze e modifiche della data di fatturazione, così è visibile l'intero ciclo di vita di un abbonamento e non solo la prima vendita.",
-  "faqs.4.q": "Come ottengo CCBill tramite PaymentHood?",
-  "faqs.4.a": "Richiedilo: PaymentHood collega CCBill su richiesta. <a href=\"/contact-us/?provider=ccbill\">Richiedi CCBill</a> dal nostro modulo di contatto, che indica già CCBill per te, e dicci su quale piattaforma gira il tuo negozio online."
+  "faqs.3.a": "Sì: la fatturazione ricorrente è ciò attorno a cui è costruita la piattaforma, non un componente aggiuntivo. CCBill genera eventi separati per rinnovi riusciti e non riusciti, cancellazioni, scadenze e modifiche della data di fatturazione, così è visibile l'intero ciclo di vita di un abbonamento e non solo la prima vendita. Tramite PaymentHood, però, un pagamento CCBill è un pagamento una tantum, non un abbonamento.",
+  "faqs.4.q": "Posso rimborsare un pagamento CCBill da PaymentHood?",
+  "faqs.4.a": "No. PaymentHood non invia rimborsi a CCBill: rimborsa il pagamento nel tuo account CCBill, poi usa <strong>Segna come rimborsato</strong> sul pagamento nella console di PaymentHood, così i tuoi registri e il tuo negozio online coincidono."
 }

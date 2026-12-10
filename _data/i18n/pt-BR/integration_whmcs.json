@@ -4,8 +4,8 @@
   "product.audience": "clientes",
   "product.noun": "módulo",
   "product.hero_title_html": "O gateway de pagamento<br>que seu <span class=\"txt-blue-50\">WHMCS</span> merece",
-  "product.requires": "WHMCS 8.0 ou superior, com PHP 8.0 ou superior",
+  "product.requires": "WHMCS 8.0 ou superior, com PHP 7.4 ou superior",
   "product.refunds": "O valor total, ao reembolsar a fatura no WHMCS, quando a opção <strong>Reembolsar pagamentos</strong> estiver ativada para a loja no PaymentHood. Dentro dos limites diários de reembolso da loja, o reembolso é feito na hora; acima deles, ele aguarda sua aprovação na página <strong>Lojas</strong>, e a fatura acompanha. Quando o provedor não consegue reembolsar, reembolse no próprio provedor e use <strong>Marcar como reembolsado</strong> no console.",
   "product.native": "Um botão “View in PaymentHood” em cada pedido no painel administrativo, um relatório de transações do PaymentHood e notas na fatura com o provedor, o status do pagamento e qualquer reembolso. Enquanto um pagamento está em andamento, a fatura oculta seus outros gateways e o “Apply Credit”, para que nunca seja paga duas vezes.",
-  "product.works_text_2": "Envie as pastas do pacote para a raiz do seu WHMCS; depois, acesse <em>Apps &amp; Integrations</em>, encontre o PaymentHood e ative-o."
+  "product.works_text_2": "Envie as pastas do pacote para a raiz do seu WHMCS; depois, acesse <em>Apps &amp; Integrations</em>, encontre o PaymentHood e ative-o. Em seguida, ative o addon <em>PaymentHood Connection</em> em <em>System Settings → Addon Modules</em> e marque sua função de administrador em <em>Access Control</em>: a página dele, <em>Addons → PaymentHood Connection</em>, tem o botão Connect."
 }

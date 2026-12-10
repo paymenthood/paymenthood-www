@@ -4,8 +4,8 @@
   "product.audience": "مشتریان",
   "product.noun": "ماژول",
   "product.hero_title_html": "درگاه پرداختی<br>که <span class=\"txt-blue-50\">WHMCS</span> شما شایسته آن است",
-  "product.requires": "WHMCS 8.0 یا جدیدتر، روی PHP 8.0 یا جدیدتر",
+  "product.requires": "WHMCS 8.0 یا جدیدتر، روی PHP 7.4 یا جدیدتر",
   "product.refunds": "کل مبلغ، با Refund روی فاکتور در WHMCS، وقتی <strong>استرداد وجه پرداخت‌ها</strong> برای فروشگاه در PaymentHood روشن باشد. در محدوده سقف‌های روزانه استرداد فروشگاه، استرداد وجه بلافاصله انجام می‌شود؛ بالاتر از آن‌ها، در صفحه <strong>فروشگاه‌ها</strong> منتظر تأیید شما می‌ماند و فاکتور هم به دنبال آن به‌روز می‌شود. اگر ارائه‌دهنده پرداخت نتواند وجه را مسترد کند، وجه را در خود ارائه‌دهنده پرداخت مسترد کنید و در کنسول از <strong>علامت‌گذاری به‌عنوان مستردشده</strong> استفاده کنید.",
   "product.native": "دکمه View in PaymentHood روی هر سفارش در پنل مدیریت، گزارش تراکنش‌های PaymentHood، و یادداشت‌هایی روی فاکتور با نام ارائه‌دهنده پرداخت، وضعیت پرداخت و هر استرداد وجه. تا وقتی پرداختی در جریان است، فاکتور درگاه‌های دیگر شما و Apply Credit را پنهان می‌کند تا هرگز دو بار پرداخت نشود.",
-  "product.works_text_2": "پوشه‌های بسته را در پوشه اصلی WHMCS خود بارگذاری کنید، سپس به <em>Apps &amp; Integrations</em> بروید، PaymentHood را پیدا کنید و آن را فعال کنید."
+  "product.works_text_2": "پوشه‌های بسته را در پوشه اصلی WHMCS خود بارگذاری کنید، سپس به <em>Apps &amp; Integrations</em> بروید، PaymentHood را پیدا کنید و آن را فعال کنید. پس از آن، ماژول addon به نام <em>PaymentHood Connection</em> را در <em>System Settings → Addon Modules</em> فعال کنید و در بخش <em>Access Control</em> آن، تیک نقش مدیر خود را بزنید: دکمه Connect در صفحه آن، <em>Addons → PaymentHood Connection</em>، قرار دارد."
 }

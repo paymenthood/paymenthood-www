@@ -1,6 +1,6 @@
 {
-  "meta_title": "Passerelle de paiement Adyen sur demande",
-  "meta_description": "PaymentHood connecte Adyen sur demande — Europe / monde entier. Plugins gratuits, sans frais de transaction PaymentHood.",
+  "meta_title": "Passerelle de paiement Adyen",
+  "meta_description": "Acceptez les paiements Adyen via une seule intégration PaymentHood — Europe / monde entier. Plugins gratuits, sans frais de transaction PaymentHood.",
   "region": "Europe / monde entier",
   "summary": "Adyen est une plateforme de paiement pour grandes entreprises qui réunit passerelle, gestion du risque et acquiring dans un seul contrat : le marchand traite avec une seule contrepartie au lieu d'assembler une passerelle et un acquéreur distinct. Il est conçu pour des volumes importants sur plusieurs marchés, et ses tarifs en tiennent compte.",
   "coverage": "Mondiale, avec des licences d'acquiring local sur des marchés clés en Europe, en Amérique du Nord, en Asie-Pacifique et en Amérique latine. Adyen fixe une facturation minimale qui dépend du secteur ou du modèle économique : il convient donc aux marchands établis plutôt qu'aux nouvelles boutiques.",
@@ -14,12 +14,12 @@
   "methods.4.label": "Paiements bancaires",
   "methods.4.detail": "Prélèvement SEPA et rails de paiement bancaires locaux",
   "integration.auth": "Clé API et compte marchand, conservés côté serveur dans PaymentHood, ainsi que la clé client et le code pays qu'utilise le formulaire de paiement d'Adyen et, pour les paiements en production, le préfixe de votre endpoint de production",
-  "integration.webhook": "Chaque notification doit porter le nom d'utilisateur et le mot de passe d'authentification Basic définis sur votre webhook Adyen, ainsi qu'une signature HMAC qui se vérifie avec la clé HMAC de ce webhook ; une notification qui échoue est refusée, et celle qui réussit est tenue pour la déclaration d'Adyen sur l'état du paiement",
+  "integration.webhook": "Adyen envoie ses notifications à l'adresse de notification que la console affiche sur votre passerelle, une fois que vous l'avez ajoutée comme webhook dans votre compte Adyen. Chaque notification doit porter le nom d'utilisateur et le mot de passe d'authentification Basic définis sur ce webhook, ainsi qu'une signature HMAC qui se vérifie avec sa clé HMAC ; une notification qui échoue est refusée, et celle qui réussit est tenue pour la déclaration d'Adyen sur l'état du paiement",
   "integration.verification": "Au retour de l'acheteur, PaymentHood lit le résultat de la session via l'API Checkout d'Adyen avant l'exécution de la commande ; une notification qui passe les contrôles du webhook fixe à elle seule l'état du paiement",
   "faqs.1.q": "Adyen convient-il à une petite boutique ?",
   "faqs.1.a": "En général, non. Adyen fixe ses tarifs et son onboarding pour les gros volumes et impose une facturation minimale qui dépend du secteur ou du modèle économique. Si vous débutez, un prestataire sans volume minimum est un meilleur premier choix.",
   "faqs.2.q": "Que m'apporte réellement l'acquiring local d'Adyen ?",
   "faqs.2.a": "Lorsqu'Adyen fait de l'acquiring local plutôt que de router en transfrontalier, la transaction apparaît comme nationale pour la banque émettrice. Cela signifie généralement un taux d'autorisation plus élevé et des frais de réseau plus bas sur ce marché : c'est la principale raison pour laquelle les grands marchands multimarchés le choisissent.",
-  "faqs.3.q": "Comment obtenir Adyen via PaymentHood ?",
-  "faqs.3.a": "Il suffit de le demander : PaymentHood connecte Adyen sur demande. <a href=\"/contact-us/?provider=adyen\">Demandez Adyen</a> via notre formulaire de contact, qui mentionne Adyen pour vous, et indiquez-nous la plateforme sur laquelle fonctionne votre boutique."
+  "faqs.3.q": "Puis-je rembourser un paiement Adyen depuis PaymentHood ?",
+  "faqs.3.a": "Non. PaymentHood n'envoie aucun remboursement à Adyen : remboursez le paiement dans votre Customer Area Adyen, puis utilisez <strong>Marquer comme remboursé</strong> sur ce paiement dans la console PaymentHood, pour que vos registres et votre boutique concordent."
 }

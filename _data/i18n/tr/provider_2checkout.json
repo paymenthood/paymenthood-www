@@ -1,6 +1,6 @@
 {
-  "meta_title": "Talep Üzerine 2Checkout Ödeme Geçidi",
-  "meta_description": "PaymentHood, 2Checkout bağlantısını talep üzerine kurar — Küresel. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
+  "meta_title": "2Checkout Ödeme Geçidi Entegrasyonu",
+  "meta_description": "Tek bir PaymentHood entegrasyonuyla 2Checkout ödemeleri kabul edin — Küresel. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
   "region": "Küresel",
   "summary": "Artık Verifone'un bir parçası olan 2Checkout, dünya genelinde satış yapan yazılım, SaaS ve dijital ürün işletmeleri için bir ödeme ve dijital ticaret platformudur. 2Monetize planında merchant of record (kayıtlı satıcı) olur ve KDV, GST ve satış vergisini sizin yerinize hesaplar, tahsil eder ve öder; 2Sell ve 2Subscribe planlarında ise vergi sizin sorumluluğunuzda kalır.",
   "coverage": "Dünya genelinde çoğu ülke ve bölgeye satış yapar; geniş bir ödeme yöntemi ve faturalandırma para birimi yelpazesi sunar. Kullanılabilen seçenekler bölgeye göre daralır; hesabınızın gerçekte neleri kullanabileceği konusunda esas kaynak 2Checkout'un kendi dokümantasyonudur.",
@@ -13,12 +13,15 @@
   "methods.3.detail": "Alıcının ülkesine göre değişen, pazara özgü altyapılar",
   "methods.4.label": "Banka havalesi",
   "methods.4.detail": "Alıcının pazarında sunulduğu yerlerde",
+  "integration.auth": "2Checkout hesabınızdaki üye işyeri kodu ve gizli anahtar; PaymentHood'da sunucu tarafında saklanır. PaymentHood'un 2Checkout API'sine gönderdiği her istek bunlarla imzalanır",
+  "integration.webhook": "Yok. 2Checkout'a herhangi bir bildirim adresi verilmez; bu nedenle PaymentHood'a hiçbir bildirim ulaşmaz. PaymentHood, alışveriş yapan kişi geri döndüğünde ve kendi planlanmış kontrolleri sırasında her siparişi 2Checkout API'sinden okur",
+  "integration.verification": "Sipariş teslim edilmeden önce sipariş durumunun 2Checkout API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "Merchant of record (kayıtlı satıcı) benim için ne anlama geliyor?",
   "faqs.1.a": "2Checkout'un 2Monetize planında merchant of record 2Checkout'tur: KDV, GST ve satış vergisini dünya genelinde hesaplar, tahsil eder ve öder; böylece satış yaptığınız her ülkede bu vergiyle sizin uğraşmanız gerekmez. 2Sell ve 2Subscribe planlarında ise vergi uyumu sizin sorumluluğunuzda kalır.",
   "faqs.2.q": "Bunun bedeli nedir?",
   "faqs.2.a": "Maliyet ve kontrol. Merchant of record hizmeti, 2Sell ve 2Subscribe'dan ayrı fiyatlandırılan kendine ait bir plandır (2Monetize) ve 2Checkout satışın vergi ve uyum yükümlülüklerini sizin yerinize üstlenir. Güncel koşullar 2Checkout'un fiyatlandırma sayfasındadır.",
   "faqs.3.q": "Fiziksel ürünler için uygun mu?",
   "faqs.3.a": "2Checkout kendini yazılım, SaaS ve dijital ürünler için tasarlanmış bir platform olarak tanıtır. Fiziksel ürün satıyorsanız planlarının size uygun olup olmadığını 2Checkout'a sorun.",
-  "faqs.4.q": "2Checkout'u PaymentHood üzerinden nasıl kullanabilirim?",
-  "faqs.4.a": "Talep edin: PaymentHood, 2Checkout bağlantısını talep üzerine kurar. İletişim formumuzda <a href=\"/contact-us/?provider=2checkout\">2Checkout Talep Edin</a> (form sağlayıcıyı sizin için 2Checkout olarak doldurur) ve mağazanızın çalıştığı platformu bize bildirin."
+  "faqs.4.q": "Bir 2Checkout ödemesini PaymentHood'dan iade edebilir miyim?",
+  "faqs.4.a": "Hayır. PaymentHood, 2Checkout'a iade isteği göndermez: siparişi 2Checkout hesabınızda iade edin, ardından kayıtlarınızın ve mağazanızın tutması için PaymentHood konsolunda ödemede <strong>İade olarak işaretle</strong> seçeneğini kullanın."
 }

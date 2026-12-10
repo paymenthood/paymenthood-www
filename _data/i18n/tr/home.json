@@ -18,8 +18,9 @@
   "payment_hood_providers_eyebrow": "Karşınızda",
   "payment_hood_providers_title": "Payment<span class=\"text-secondary\">Hood</span>",
   "payment_hood_providers_desc": "Kendi ödeme sağlayıcısı hesaplarınızın önünde tek bir ödeme sayfası. Müşteriniz bir ödeme yolu seçer, o sağlayıcı ödemeyi alıp size öder, mağazanız da sonucu alır.",
+  "payment_hood_providers_link": "Ödeme orkestrasyonu nasıl işler?",
   "payment_hood_providers_heading": "Sağlayıcılarınızı Bağlayın",
-  "payment_hood_providers_text": "Herhangi bir canlı sağlayıcıdaki kendi hesabınızı konsolda ekleyin: anahtarlarını yapıştırın ya da Stripe veya PayPal'ı tek adımda bağlayın. Talep üzerine sunulan sağlayıcıları ise siz istediğinizde bağlarız.",
+  "payment_hood_providers_text": "Bir sağlayıcıdaki kendi hesabınızı konsolda ekleyin: anahtarlarını yapıştırın ya da Stripe'ı tek adımda bağlayın.",
   "payment_hood_providers_heading_2": "Ödeme Yöntemini Müşteriniz Seçer",
   "payment_hood_providers_text_2": "Ödeme sayfası, siparişin para birimini kabul eden sağlayıcıları sunar; müşteriniz de birini seçer: kart, dijital cüzdan, yerel bir yöntem veya kripto para.",
   "payment_hood_providers_heading_3": "Önce Sandbox",
@@ -92,7 +93,7 @@
   "security_features_title": "<span class=\"txt-blue-200\">Güvenliğin</span> Temel Özellikleri",
   "security_features_desc": "İmzalı bildirimler, veritabanında şifrelenmiş sağlayıcı kimlik bilgileri ve her ödemenin eksiksiz geçmişi.",
   "security_features_list_heading": "Ekibiniz için İkinci Faktör",
-  "security_features_list_text": "PaymentHood ID'de bir geçiş anahtarı veya doğrulama uygulaması. Bir sahip bunu zorunlu kılabilir; bundan sonra her iade yeni bir onay gerektirir.",
+  "security_features_list_text": "PaymentHood ID'de bir geçiş anahtarı veya doğrulama uygulaması. Bir sahip bunu zorunlu kılabilir; bundan sonra bir kişinin konsolda yaptığı her iade yeni bir onay gerektirir.",
   "security_features_list_heading_2": "Aktarımda ve depolamada şifreli",
   "security_features_list_text_2": "Aktarımda HTTPS; depolamada <span class=\"text-nowrap\">AES-256</span> ile şifrelenen sağlayıcı kimlik bilgileri.",
   "security_features_list_heading_3": "Her ödemenin geçmişi",
@@ -135,7 +136,7 @@
   "custom_integration_features_heading_2": "Test için sandbox ortamı",
   "custom_integration_features_heading_3": "Eksiksiz belgeler",
   "providers_note": "Bunlar bağlayabileceğiniz sağlayıcılardan yalnızca birkaçı. Bölgeye ve ödeme yöntemine göre tam listeyi görün.",
+  "provider_mosaic_more": "+[count] tane daha",
   "providers_note_request_one": "Bunlar bağlayabileceğiniz sağlayıcılardan yalnızca birkaçı. PaymentHood'un talep üzerine bağladığı [name] dahil, bölgeye ve ödeme yöntemine göre tam listeyi görün.",
-  "providers_note_request_many": "Bunlar bağlayabileceğiniz sağlayıcılardan yalnızca birkaçı. PaymentHood'un talep üzerine bağladığı [names] ve [last] dahil, bölgeye ve ödeme yöntemine göre tam listeyi görün.",
-  "provider_mosaic_more": "+[count] tane daha"
+  "providers_note_request_many": "Bunlar bağlayabileceğiniz sağlayıcılardan yalnızca birkaçı. PaymentHood'un talep üzerine bağladığı [names] ve [last] dahil, bölgeye ve ödeme yöntemine göre tam listeyi görün."
 }

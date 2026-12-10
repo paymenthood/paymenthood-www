@@ -1,12 +1,12 @@
 {
   "meta_title": "为 Lovable 应用添加支付功能",
-  "meta_description": "一条现成的提示词，让 Lovable 为您的应用添加 PaymentHood 结账：服务端代码位于 Supabase Edge Functions，密钥保存在其密钥存储中，每个 Webhook 都经过验证。",
+  "meta_description": "一条现成的提示词，让 Lovable 为您的应用添加 PaymentHood 结账：服务端代码运行于 TanStack Start 或 Supabase Edge Functions，密钥保存在 Lovable 的密钥存储中，每个 Webhook 都经过验证。",
   "intro_title": "为您的 Lovable 应用接入支付，在服务端完成",
-  "intro_desc": "Lovable 将您应用的服务端代码放在 Supabase Edge Functions 中。下方的提示词会让它在那里创建每笔支付，将您的三个 PaymentHood 密钥保存在 Supabase 的密钥存储中，并在订单标记为已支付之前验证每个 Webhook。之后，您的客户即可通过您在控制台中接入的任意支付服务商付款。",
+  "intro_desc": "在使用 TanStack Start 的较新项目中，Lovable 在应用内部运行服务端代码；较早的项目则使用 Supabase Edge Functions。下方的提示词会让它在相应的服务端创建每笔支付，将您的三个 PaymentHood 密钥保存在 Lovable 的密钥存储中，并在订单标记为已支付之前验证每个 Webhook。之后，您的客户即可通过您在控制台中接入的任意支付服务商付款。",
   "faqs.1.q": "Lovable 应用中的支付代码运行在哪里？",
-  "faqs.1.a": "在 Supabase Edge Functions 中，也就是 Lovable 应用的服务端。任何调用 PaymentHood 的代码都不会在浏览器中运行，任何密钥也不会放在 <code>VITE_</code> 变量或其他客户端文件中。",
+  "faqs.1.a": "在应用的服务端：较新的 Lovable 应用运行于 TanStack Start，使用服务端函数和路由；较早的应用则使用 Supabase Edge Functions。任何调用 PaymentHood 的代码都不会在浏览器中运行，任何密钥也不会放在 <code>VITE_</code> 变量或其他客户端文件中。",
   "faqs.2.q": "为什么 Webhook 函数会向 PaymentHood 返回 401？",
-  "faqs.2.a": "Supabase 会拒绝任何未携带已登录用户令牌的调用，而 PaymentHood 的 Webhook 并不携带此类令牌。提示词通过 <code>verify_jwt = false</code> 仅对 Webhook 函数关闭这项检查，并由 Webhook 的签名校验取而代之。",
+  "faqs.2.a": "在使用 Supabase Edge Functions 的应用中，Supabase 会拒绝任何未携带已登录用户令牌的调用，而 PaymentHood 的 Webhook 并不携带此类令牌。提示词通过 <code>verify_jwt = false</code> 仅对 Webhook 函数关闭这项检查，并由 Webhook 的签名校验取而代之。",
   "faqs.3.q": "我可以在 Lovable 预览中测试支付吗？",
-  "faqs.3.a": "不可以。PaymentHood 无法访问编辑器预览，因此其 Webhook 永远不会到达那里。请发布应用，在控制台中将 Webhook 函数的地址设为您商店的事件地址，然后在已发布的应用上通过沙箱完成付款。"
+  "faqs.3.a": "无法测试完整流程。编辑器预览不对外公开，因此客户付款后必须返回已发布的应用；在较新的应用中，Webhook 路由也只有在发布后才会上线。请发布应用，在控制台中将 Webhook 的地址设为您商店的事件地址，然后在已发布的应用上通过沙箱完成付款。"
 }

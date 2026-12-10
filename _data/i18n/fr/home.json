@@ -18,8 +18,9 @@
   "payment_hood_providers_eyebrow": "Qu'est-ce que",
   "payment_hood_providers_title": "Payment<span class=\"text-secondary\">Hood</span>",
   "payment_hood_providers_desc": "Une page de paiement placée devant vos propres comptes chez vos prestataires de paiement. Votre client choisit comment payer, le prestataire choisi encaisse le paiement et vous paie, et votre boutique reçoit le résultat.",
+  "payment_hood_providers_link": "Comment fonctionne l'orchestration des paiements",
   "payment_hood_providers_heading": "Connectez vos prestataires",
-  "payment_hood_providers_text": "Ajoutez dans la console votre propre compte chez n'importe quel prestataire en production : collez ses clés, ou connectez Stripe ou PayPal en une étape. Les prestataires sur demande sont connectés dès que vous le demandez.",
+  "payment_hood_providers_text": "Ajoutez dans la console votre propre compte chez un prestataire : collez ses clés, ou connectez Stripe en une étape.",
   "payment_hood_providers_heading_2": "Votre client choisit comment payer",
   "payment_hood_providers_text_2": "La page de paiement propose les prestataires qui acceptent la devise de la commande, et votre client fait son choix : une carte, un portefeuille numérique, un moyen local ou la crypto.",
   "payment_hood_providers_heading_3": "La sandbox d'abord",
@@ -92,7 +93,7 @@
   "security_features_title": "Fonctionnalités clés de <span class=\"txt-blue-200\">sécurité</span>",
   "security_features_desc": "Événements signés, identifiants des prestataires chiffrés au repos et historique complet de chaque paiement.",
   "security_features_list_heading": "Un second facteur pour votre équipe",
-  "security_features_list_text": "Une clé d'accès ou une application d'authentification sur PaymentHood ID. Un propriétaire peut le rendre obligatoire, et chaque remboursement demande alors une nouvelle confirmation.",
+  "security_features_list_text": "Une clé d'accès ou une application d'authentification sur PaymentHood ID. Un propriétaire peut le rendre obligatoire, et chaque remboursement effectué par une personne dans la console demande alors une nouvelle confirmation.",
   "security_features_list_heading_2": "Chiffrement en transit et au repos",
   "security_features_list_text_2": "HTTPS en transit, et identifiants des prestataires chiffrés au repos en <span class=\"text-nowrap\">AES-256</span>.",
   "security_features_list_heading_3": "Un historique pour chaque paiement",
@@ -135,7 +136,7 @@
   "custom_integration_features_heading_2": "Sandbox pour vos tests",
   "custom_integration_features_heading_3": "Documentation complète",
   "providers_note": "Voici quelques-uns des prestataires que vous pouvez connecter. Consultez la liste complète, par région et par moyen de paiement.",
+  "provider_mosaic_more": "+[count] autres",
   "providers_note_request_one": "Voici quelques-uns des prestataires que vous pouvez connecter. Consultez la liste complète, par région et par moyen de paiement, avec [name], que PaymentHood connecte sur demande.",
-  "providers_note_request_many": "Voici quelques-uns des prestataires que vous pouvez connecter. Consultez la liste complète, par région et par moyen de paiement, avec [names] et [last], que PaymentHood connecte sur demande.",
-  "provider_mosaic_more": "+[count] autres"
+  "providers_note_request_many": "Voici quelques-uns des prestataires que vous pouvez connecter. Consultez la liste complète, par région et par moyen de paiement, avec [names] et [last], que PaymentHood connecte sur demande."
 }

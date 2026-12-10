@@ -1,6 +1,6 @@
 {
   "meta_title": "J2Commerce 支付网关插件",
   "meta_description": "通过 J2Commerce 在您的 Joomla 商店中在线收取一次性付款。",
-  "product.requires": "Joomla 4、5 或 6，J2Commerce 6，PHP 8.1 或更高版本",
-  "product.native": "可将该支付方式限定于某个地理区域以及最低或最高小计金额，并为每种支付状态选择要设置的订单状态。"
+  "product.requires": "Joomla 6 和 J2Commerce 6，PHP 8.1 或更高版本",
+  "product.native": "可将该支付方式限定于某个地理区域以及最低或最高小计金额，并为每种支付状态选择要设置的订单状态；新版本由 Joomla 的更新程序安装。"
 }

@@ -1,6 +1,6 @@
 {
-  "meta_title": "2Checkout 支付网关（应要求开通）",
-  "meta_description": "PaymentHood 可应要求接入 2Checkout，适用地区：全球。免费插件，不收取 PaymentHood 交易手续费。",
+  "meta_title": "2Checkout 支付网关集成",
+  "meta_description": "通过一次 PaymentHood 集成接受 2Checkout 付款，适用地区：全球。免费插件，不收取 PaymentHood 交易手续费。",
   "region": "全球",
   "summary": "2Checkout 现为 Verifone 旗下公司，是面向全球销售的软件、SaaS 和数字商品企业的支付与数字商务平台。在其 2Monetize 套餐下，它是记录商户（Merchant of Record），为您计算、代收并缴纳增值税（VAT）、商品及服务税（GST）和销售税；在 2Sell 和 2Subscribe 套餐下，税务仍由您自行负责。",
   "coverage": "可向全球大多数国家和地区销售，支持广泛的支付方式和计费币种。可用范围因地区而缩小，您的账户实际可用哪些功能，以 2Checkout 自己的文档为准。",
@@ -13,12 +13,15 @@
   "methods.3.detail": "各市场专属的支付通道，因买家所在国家而异",
   "methods.4.label": "银行转账",
   "methods.4.detail": "在买家所在市场提供的情况下可用",
+  "integration.auth": "您 2Checkout 账户的商户代码和密钥，保存在 PaymentHood 服务器端；PaymentHood 发送给 2Checkout API 的每个请求都用它们签名",
+  "integration.webhook": "无。PaymentHood 不向 2Checkout 提供通知地址，因此不会收到任何支付通知；当买家返回时以及在其定时检查中，PaymentHood 会从 2Checkout 的 API 读取每笔订单",
+  "integration.verification": "履约前通过 2Checkout API 在服务器端重新核查订单状态",
   "faqs.1.q": "记录商户（merchant of record）对我意味着什么？",
   "faqs.1.a": "在 2Checkout 的 2Monetize 套餐下，2Checkout 是记录商户：它在全球范围内计算、代收并缴纳增值税（VAT）、商品及服务税（GST）和销售税，因此您无需在每个销售国家自行处理这些税务。在其 2Sell 和 2Subscribe 套餐下，税务合规仍由您负责。",
   "faqs.2.q": "需要权衡什么？",
   "faqs.2.a": "成本与控制权。记录商户服务是一个单独的套餐 2Monetize，与 2Sell 和 2Subscribe 分开定价，由 2Checkout 代您承担销售的税务与合规事务。最新条款以 2Checkout 的定价页面为准。",
   "faqs.3.q": "它适合实物商品吗？",
   "faqs.3.a": "2Checkout 自称专为软件、SaaS 和数字商品打造。如果您销售实物商品，请向 2Checkout 确认其套餐是否适合。",
-  "faqs.4.q": "如何通过 PaymentHood 使用 2Checkout？",
-  "faqs.4.a": "请提出申请：PaymentHood 可应要求接入 2Checkout。在我们的联系表单中<a href=\"/contact-us/?provider=2checkout\">申请接入 2Checkout</a>（表单会为您自动填入 2Checkout），并告诉我们您的商店所使用的平台。"
+  "faqs.4.q": "我可以在 PaymentHood 中为 2Checkout 支付退款吗？",
+  "faqs.4.a": "不可以。PaymentHood 不会向 2Checkout 发起退款：请在您的 2Checkout 账户中为该订单退款，然后在 PaymentHood 控制台中对该支付使用 <strong>标记为已退款</strong>，使您的记录与商店保持一致。"
 }

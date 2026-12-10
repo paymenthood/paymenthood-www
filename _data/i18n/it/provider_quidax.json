@@ -1,6 +1,6 @@
 {
-  "meta_title": "Gateway di pagamento Quidax su richiesta",
-  "meta_description": "PaymentHood collega Quidax su richiesta — Africa. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
+  "meta_title": "Integrazione del gateway di pagamento Quidax",
+  "meta_description": "Accetta pagamenti in criptovalute Quidax con un'unica integrazione PaymentHood — Africa. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
   "region": "Africa",
   "summary": "Quidax è un provider africano di infrastrutture per crypto e stablecoin che offre on-ramp e off-ramp tra stablecoin e valute locali africane. Il suo uso pratico è transfrontaliero: regolare in USDT o USDC e convertire in naira, cedi, rand o scellini, in mercati in cui i circuiti transfrontalieri tradizionali sono lenti o costosi.",
   "countries.1": "Nigeria",
@@ -12,12 +12,15 @@
   "methods.1.detail": "USDT e USDC, in coppia con le valute locali africane",
   "methods.2.label": "On/off-ramp crypto",
   "methods.2.detail": "Conversione tra criptovalute e valuta locale",
+  "integration.auth": "La tua chiave segreta Quidax, custodita lato server in PaymentHood",
+  "integration.webhook": "Nessuno. A Quidax non viene fornito alcun indirizzo di notifica, quindi nessuna notifica di pagamento raggiunge PaymentHood; PaymentHood legge ogni pagamento dall'API di Quidax al ritorno dell'acquirente e durante i propri controlli pianificati",
+  "integration.verification": "Nuova verifica lato server dello stato del pagamento tramite l'API di Quidax prima dell'evasione dell'ordine",
   "faqs.1.q": "Perché un'azienda africana dovrebbe volere il regolamento in stablecoin?",
   "faqs.1.a": "Velocità e accesso alla valuta. Un pagamento transfrontaliero che richiede giorni tramite le banche corrispondenti può essere regolato in pochi minuti in USDT, e le aziende di mercati con accesso limitato alla valuta forte possono conservare valore in un token ancorato al dollaro. Sono questi i veri motivi, non la speculazione.",
-  "faqs.2.q": "Quali valute locali gestisce Quidax?",
-  "faqs.2.a": "Naira, cedi, rand e scellino keniota, oltre a USD. La disponibilità dipende dal tuo mercato e dallo stato del tuo account.",
+  "faqs.2.q": "In quale valuta posso addebitare?",
+  "faqs.2.a": "Naira (NGN): PaymentHood accetta pagamenti Quidax in naira. Quidax gestisce anche cedi, rand e scellino keniota, oltre a USD, a seconda del tuo mercato e dello stato del tuo account.",
   "faqs.3.q": "Può sostituire un normale gateway di pagamento?",
   "faqs.3.a": "No. È uno strumento transfrontaliero e di tesoreria. Per il checkout nazionale di tutti i giorni in Nigeria o in Sudafrica ti serve comunque un provider tradizionale.",
-  "faqs.4.q": "Come ottengo Quidax tramite PaymentHood?",
-  "faqs.4.a": "Richiedilo: PaymentHood collega Quidax su richiesta. <a href=\"/contact-us/?provider=quidax\">Richiedi Quidax</a> dal nostro modulo di contatto, che indica già Quidax per te, e dicci su quale piattaforma gira il tuo negozio online."
+  "faqs.4.q": "Posso rimborsare un pagamento Quidax da PaymentHood?",
+  "faqs.4.a": "Sì, l'intero pagamento. PaymentHood chiede a Quidax di rimborsare l'importo incassato con il pagamento, poi rilegge il rimborso finché Quidax non lo ha eseguito."
 }

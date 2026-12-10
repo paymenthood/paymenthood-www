@@ -3,5 +3,5 @@
   "meta_description": "VirtueMart के ज़रिए अपने Joomla स्टोर पर वन-टाइम पेमेंट स्वीकार करें।",
   "product.requires": "Joomla 4 या 5, VirtueMart 4, PHP 8.0 या उससे नया",
   "product.native": "हर पेमेंट मेथड के लिए आप चुनते हैं कि पेमेंट की हर स्थिति पर ऑर्डर का कौन-सा स्टेटस सेट हो, और नए वर्ज़न Joomla का अपडेटर इंस्टॉल करता है।",
-  "product.works_text_2": "<em>System → Install → Extensions</em> पर जाएं और पैकेज अपलोड करें, फिर <em>VirtueMart → Shop → Payment Methods</em> में जाकर पेमेंट मेथड जोड़ें और उसके लिए PaymentHood चुनें।"
+  "product.works_text_2": "<em>System → Install → Extensions</em> पर जाएं और पैकेज अपलोड करें, <em>System → Manage → Plugins</em> में <em>VM Payment - PaymentHood</em> को चालू करें (Joomla इसे बंद स्थिति में इंस्टॉल करता है), फिर <em>VirtueMart → Shop → Payment Methods</em> में जाकर पेमेंट मेथड जोड़ें और उसके लिए PaymentHood चुनें।"
 }

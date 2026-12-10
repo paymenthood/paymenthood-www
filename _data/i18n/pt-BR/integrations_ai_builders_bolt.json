@@ -1,12 +1,12 @@
 {
   "meta_title": "Adicione pagamentos a um app Bolt.new",
-  "meta_description": "Um prompt pronto para o Bolt.new adicionar o checkout do PaymentHood ao seu app: código de servidor em funções do Supabase ou Netlify, sem chaves no navegador.",
+  "meta_description": "Um prompt pronto para o Bolt.new adicionar o checkout do PaymentHood ao seu app: código de servidor nas funções de servidor do Bolt, chaves nos Secrets dele e nenhuma no navegador.",
   "intro_title": "Pagamentos no seu app Bolt.new, fora do navegador",
-  "intro_desc": "O Bolt.new roda a pré-visualização no seu navegador, então qualquer pessoa pode ler o que estiver no código do cliente. O prompt abaixo faz o Bolt colocar o código de pagamento em Supabase Edge Functions ou Netlify Functions, conforme onde seu projeto é publicado, guardar as chaves nos segredos desse serviço e verificar cada webhook antes de um pedido ser marcado como pago.",
+  "intro_desc": "O Bolt.new roda a pré-visualização no seu navegador, então qualquer pessoa pode ler o que estiver no código do cliente. O prompt abaixo faz o Bolt colocar o código de pagamento nas funções de servidor dele, guardar as chaves nos Secrets do Bolt e verificar cada webhook antes de um pedido ser marcado como pago.",
   "faqs.1.q": "Onde roda o código de pagamento em um app Bolt.new?",
-  "faqs.1.a": "Em Supabase Edge Functions ou Netlify Functions, conforme onde seu projeto é publicado. A pré-visualização do Bolt roda no navegador, onde qualquer pessoa pode ler o código, então nenhuma chave e nenhuma chamada ao PaymentHood vai para lá.",
-  "faqs.2.q": "Por que o checkout funciona na pré-visualização, mas falha depois de publicado?",
-  "faqs.2.a": "O site publicado precisa da própria cópia de cada segredo. Adicione as três chaves do PaymentHood também ao ambiente publicado, não só à pré-visualização.",
-  "faqs.3.q": "Essas notas vêm da documentação do próprio Bolt?",
-  "faqs.3.a": "Não. Elas vêm de guias de terceiros e de como o Supabase e o Netlify funcionam, então faça um pagamento de ponta a ponta no sandbox antes de ir para produção."
+  "faqs.1.a": "Nas funções de servidor do Bolt, as Supabase Edge Functions por trás do Bolt Database. A pré-visualização do Bolt roda no navegador, onde qualquer pessoa pode ler o código, então nenhuma chave e nenhuma chamada ao PaymentHood vai para lá.",
+  "faqs.2.q": "Por que os webhooks do PaymentHood recebem um 401?",
+  "faqs.2.a": "Por padrão, as funções de servidor do Bolt esperam o token de um usuário conectado, e um webhook não traz nenhum. O prompt faz o Bolt desativar a verificação de JWT só para a função do webhook, e a verificação da assinatura assume o lugar dela. Se você ainda vir erros 401, peça ao Bolt, no chat, que a desative para essa função.",
+  "faqs.3.q": "Onde ficam as chaves do PaymentHood?",
+  "faqs.3.a": "Nos Secrets do Bolt: abra o ícone do banco de dados e depois Secrets. Só as funções de servidor conseguem lê-los, e um segredo novo vale na hora, sem publicar de novo. Não os coloque no <code>.env</code>, cujos valores chegam ao navegador."
 }

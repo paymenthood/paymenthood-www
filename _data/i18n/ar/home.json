@@ -18,8 +18,9 @@
   "payment_hood_providers_eyebrow": "ما هي",
   "payment_hood_providers_title": "Payment<span class=\"text-secondary\">Hood</span>",
   "payment_hood_providers_desc": "صفحة دفع واحدة أمام حساباتك لدى مزوّدي الدفع. يختار عميلك طريقة الدفع، فيحصّل ذلك المزوّد الدفعة ويحوّل لك المبلغ، ويتلقى متجرك النتيجة.",
+  "payment_hood_providers_link": "كيف يعمل تنسيق المدفوعات",
   "payment_hood_providers_heading": "اربط مزوّدي الدفع لديك",
-  "payment_hood_providers_text": "أضف حسابك لدى أي مزوّد متاح مباشرةً من لوحة التحكم: الصق مفاتيحه، أو اربط Stripe أو PayPal بخطوة واحدة. أما المزوّدون المتاحون عند الطلب، فنربطهم لك متى طلبت.",
+  "payment_hood_providers_text": "أضف حسابك لدى مزوّد الدفع من لوحة التحكم: الصق مفاتيحه، أو اربط Stripe بخطوة واحدة.",
   "payment_hood_providers_heading_2": "عميلك يختار طريقة الدفع",
   "payment_hood_providers_text_2": "تعرض صفحة الدفع المزوّدين الذين يقبلون عملة الطلب، ويختار عميلك منها ما يريد: بطاقة أو محفظة رقمية أو طريقة دفع محلية أو عملة مشفرة.",
   "payment_hood_providers_heading_3": "بيئة الاختبار أولًا",
@@ -92,7 +93,7 @@
   "security_features_title": "أبرز ميزات <span class=\"txt-blue-200\">الأمان</span>",
   "security_features_desc": "أحداث موقَّعة، وبيانات اعتماد المزوّدين مشفرة أثناء التخزين، مع سجل كامل لكل دفعة.",
   "security_features_list_heading": "التحقق بخطوتين لفريقك",
-  "security_features_list_text": "مفتاح مرور أو تطبيق مصادقة في PaymentHood ID. يمكن للمالك أن يجعله إلزاميًا، وعندها يتطلب كل استرداد تأكيدًا جديدًا.",
+  "security_features_list_text": "مفتاح مرور أو تطبيق مصادقة في PaymentHood ID. يمكن للمالك أن يجعله إلزاميًا، وعندها يتطلب كل استرداد يجريه شخص في لوحة التحكم تأكيدًا جديدًا.",
   "security_features_list_heading_2": "تشفير أثناء النقل وأثناء التخزين",
   "security_features_list_text_2": "HTTPS أثناء النقل، وبيانات اعتماد المزوّدين مشفّرة بـ <span class=\"text-nowrap\">AES-256</span> أثناء التخزين.",
   "security_features_list_heading_3": "سجل لكل دفعة",
@@ -135,7 +136,7 @@
   "custom_integration_features_heading_2": "بيئة اختبار للتجربة",
   "custom_integration_features_heading_3": "توثيق كامل",
   "providers_note": "هذه بعض المزوّدين الذين يمكنك ربطهم. اطّلع على القائمة الكاملة حسب المنطقة وطريقة الدفع.",
+  "provider_mosaic_more": "+[count] أخرى",
   "providers_note_request_one": "هذه بعض المزوّدين الذين يمكنك ربطهم. اطّلع على القائمة الكاملة حسب المنطقة وطريقة الدفع، ومنها [name] الذي تربطه PaymentHood عند الطلب.",
-  "providers_note_request_many": "هذه بعض المزوّدين الذين يمكنك ربطهم. اطّلع على القائمة الكاملة حسب المنطقة وطريقة الدفع، ومنها [names] و[last] التي تربطها PaymentHood عند الطلب.",
-  "provider_mosaic_more": "+[count] أخرى"
+  "providers_note_request_many": "هذه بعض المزوّدين الذين يمكنك ربطهم. اطّلع على القائمة الكاملة حسب المنطقة وطريقة الدفع، ومنها [names] و[last] التي تربطها PaymentHood عند الطلب."
 }

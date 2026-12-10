@@ -3,14 +3,11 @@
   "meta_description": "Collegati a [provider_floor] provider di pagamento con un'unica integrazione. Processori globali, provider regionali e reti crypto, tutti dietro un'unica API.",
   "all_payment_providers_title": "Tutti i provider di pagamento",
   "all_payment_providers_desc": "PaymentHood si integra con [live] provider di pagamento in tutto il mondo. Collegati a processori globali, provider regionali e reti crypto tramite un'unica API unificata.",
-  "all_payment_providers_desc_request": "PaymentHood si integra con [live] provider di pagamento in tutto il mondo e ne collega altri [request] su richiesta, contrassegnati qui sotto. Collegati a processori globali, provider regionali e reti crypto tramite un'unica API unificata.",
   "all_payment_providers_button": "Tutti i provider",
   "all_payment_providers_button_2": "Globale",
   "all_payment_providers_button_3": "Regionali / locali",
   "all_payment_providers_button_4": "Criptovalute",
   "all_payment_providers_aria": "Integrazione del gateway di pagamento [name]",
-  "all_payment_providers_aria_2": "Gateway di pagamento [name], disponibile su richiesta",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponibile su richiesta</span>",
   "all_payment_providers_label": "Inizia la tua integrazione",
   "all_payment_providers_heading": "Pronto a collegarti?",
   "all_payment_providers_text": "Inizia ad accettare pagamenti tramite più provider con un'unica integrazione.",
@@ -21,7 +18,7 @@
   "types_payment_providers_text_3": "L'istinto è confrontare prima le tabelle delle commissioni. Di solito è l'ordine sbagliato. Un provider leggermente più economico che non supporta il metodo di pagamento che il tuo cliente si aspetta ti fa perdere l'intera vendita, non una percentuale, quindi le domande più utili sono dove si trovano i tuoi clienti, con cosa pagano di solito e in quale valuta vuoi essere pagato.",
   "types_payment_providers_text_4": "Dopodiché valuta quanto onboarding richiede ciascun provider. Alcuni aprono un account in un giorno; altri fissano prezzi e criteri di sottoscrizione pensati per grandi volumi e si aspettano un volume mensile consistente prima di interessarsi a te. Ogni pagina provider qui indica quali mercati e metodi copre e rimanda ai prezzi del provider stesso, perché le tariffe pubblicate cambiano senza preavviso e un dato superato sulla nostra pagina sarebbe peggio di nessun dato.",
   "types_payment_providers_title_3": "Usare più provider di pagamento contemporaneamente",
-  "types_payment_providers_text_5": "Un'unica integrazione ti collega a tutti i provider di questa pagina, live o su richiesta, e questo cambia il costo reale della scelta. Di norma la scelta di un provider è quasi definitiva: l'integrazione è costruita sull'API di quel provider, quindi sostituirlo significa lavoro di sviluppo, test e un rilascio. È per questo che gli esercenti restano con un provider che non fa più al caso loro.",
+  "types_payment_providers_text_5": "Un'unica integrazione ti collega a tutti i provider di questa pagina, e questo cambia il costo reale della scelta. Di norma la scelta di un provider è quasi definitiva: l'integrazione è costruita sull'API di quel provider, quindi sostituirlo significa lavoro di sviluppo, test e un rilascio. È per questo che gli esercenti restano con un provider che non fa più al caso loro.",
   "types_payment_providers_text_6": "Con PaymentHood il provider è solo una questione di configurazione, non di codice. Puoi gestire una valuta tramite un provider locale e un'altra tramite un processor globale, aggiungere un provider regionale quando entri in un nuovo mercato o sostituirne uno del tutto, senza mai toccare il tuo checkout. Le carte salvate rimangono con il provider che le ha archiviate, quindi dopo il passaggio i clienti salveranno nuovamente il loro metodo sul nuovo provider. La scelta iniziale conta molto meno di quanto sembri: è sempre reversibile.",
   "faqs.1.q": "Quanti provider di pagamento supporta PaymentHood?",
   "faqs.1.a": "PaymentHood si collega a [provider_floor] provider di pagamento, coprendo processor globali, provider regionali in Africa, Medio Oriente, Asia meridionale ed Europa, oltre a reti di pagamento in criptovalute. Effettui un'unica integrazione e aggiungi quelli che ti servono; questa pagina li elenca tutti, ciascuno con una scheda dedicata.",
@@ -33,5 +30,8 @@
   "faqs.4.a": "Parti da dove si trovano i tuoi clienti, anziché guardare solo le tabelle delle commissioni. Un provider che liquida i pagamenti nella valuta dei tuoi clienti e supporta i metodi che usano abitualmente offre risultati migliori rispetto a uno più economico con cui però non possono pagare. Dato che cambiare in seguito richiede solo una modifica nella console e non una nuova integrazione, la prima scelta è molto meno vincolante rispetto a un'integrazione diretta.",
   "faqs.5.q": "Qual è la differenza tra un gateway di pagamento e l'orchestrazione dei pagamenti?",
   "faqs.5.a": "Un gateway di pagamento trasmette una singola transazione dal tuo checkout alla banca. L'orchestrazione dei pagamenti unisce più gateway dietro un'unica integrazione: un solo checkout li propone tutti, e ogni esito viene verificato con il rispettivo provider e registrato nello stesso modo, indipendentemente dal gateway che lo ha gestito. Avrai comunque bisogno di almeno un gateway; l'orchestrazione è ciò che ti evita di dover riprogrammare tutto quando ne aggiungi un secondo.",
-  "faq_eyebrow": "Domande frequenti sui provider"
+  "faq_eyebrow": "Domande frequenti sui provider",
+  "all_payment_providers_desc_request": "PaymentHood si integra con [live] provider di pagamento in tutto il mondo e ne collega altri [request] su richiesta, contrassegnati qui sotto. Collegati a processori globali, provider regionali e reti crypto tramite un'unica API unificata.",
+  "all_payment_providers_aria_2": "Gateway di pagamento [name], disponibile su richiesta",
+  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Disponibile su richiesta</span>"
 }

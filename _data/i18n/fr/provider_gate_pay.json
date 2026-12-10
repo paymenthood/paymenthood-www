@@ -1,0 +1,23 @@
+{
+  "meta_title": "Passerelle de paiement Gate Pay",
+  "meta_description": "Ajoutez la passerelle crypto Gate Pay à WooCommerce, WHMCS et plus avec un seul plugin PaymentHood gratuit, sans frais de transaction supplémentaires.",
+  "region": "Monde entier",
+  "summary": "Gate Pay est le service de paiement pour marchands de Gate, la plateforme d'échange de cryptomonnaies anciennement appelée Gate.io. Un acheteur paie sur la page de Gate Pay depuis son compte Gate, en scannant son QR code avec l'application Gate ou en confirmant sur la page avec son mot de passe : Gate Pay touche ainsi les personnes qui détiennent déjà des cryptos chez Gate.",
+  "coverage": "Proposé aux entreprises à l'international, même si Gate restreint ou interdit ses services dans certaines régions, listées sur sa propre page Restricted Locations, et peut modifier cette liste sans préavis. Vérifiez que Gate Pay est disponible pour votre entreprise et vos acheteurs avant de compter dessus.",
+  "coverage_short": "Monde entier",
+  "methods.1.label": "Compte Gate",
+  "methods.1.detail": "L'acheteur paie depuis son compte Gate, en confirmant sur la page de Gate Pay avec son mot de passe",
+  "methods.2.label": "QR code",
+  "methods.2.detail": "Paiement par scan avec l'application Gate",
+  "integration.auth": "Client ID et clé secrète de la Payment API de votre compte marchand Gate Pay, conservés côté serveur dans PaymentHood ; la clé secrète signe chaque requête que PaymentHood envoie (HMAC-SHA512)",
+  "integration.webhook": "Aucun. Gate Pay ne reçoit aucune adresse de notification : aucune notification de paiement ne parvient donc à PaymentHood, qui lit chaque commande via l'API de Gate Pay au retour du payeur et lors de ses propres vérifications programmées",
+  "integration.verification": "Revérification côté serveur du statut de la commande auprès de l'API Gate Pay avant l'exécution de la commande",
+  "faqs.1.q": "Qui peut payer avec Gate Pay ?",
+  "faqs.1.a": "Les personnes qui ont un compte Gate : elles paient depuis celui-ci sur la page de Gate Pay, en scannant son QR code avec l'application Gate ou en confirmant sur la page avec leur mot de passe. Proposez-le à côté des cartes, comme moyen de paiement supplémentaire pour les acheteurs qui utilisent déjà Gate.",
+  "faqs.2.q": "Dans quelle devise puis-je facturer, et que vais-je recevoir ?",
+  "faqs.2.a": "En dollars américains. PaymentHood crée chaque commande Gate Pay pour le même montant en USDT, un USDT par dollar : aucun taux de change n'intervient, et Gate Pay la règle sur votre compte Gate en USDT, un stablecoin adossé au dollar, déduction faite de ses frais. Le conserver ou le convertir relève de vous.",
+  "faqs.3.q": "De combien de temps un acheteur dispose-t-il pour payer ?",
+  "faqs.3.a": "Jusqu'à une heure, la limite de Gate Pay pour une commande. Chaque commande prend fin avec son paiement, et au plus tard une heure après son ouverture ; une commande restée impayée expire, et la page de paiement en crée une nouvelle si l'acheteur revient payer.",
+  "faqs.4.q": "Puis-je rembourser un paiement Gate Pay depuis PaymentHood ?",
+  "faqs.4.a": "Oui, la totalité du paiement. PaymentHood demande à Gate Pay de rembourser le montant total de la commande, puis relit le remboursement jusqu'à ce que Gate Pay l'ait effectué. Gate Pay ne peut pas annuler un remboursement une fois celui-ci lancé."
+}

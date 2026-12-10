@@ -3,5 +3,5 @@
   "meta_description": "Acceptez des paiements uniques sur Joomla avec VirtueMart.",
   "product.requires": "Joomla 4 ou 5, VirtueMart 4, PHP 8.0 ou version ultérieure",
   "product.native": "Pour chaque moyen de paiement, vous choisissez le statut de commande correspondant à chacun des états du paiement, et le système de mise à jour de Joomla installe les nouvelles versions.",
-  "product.works_text_2": "Rendez-vous dans <em>Système → Installer → Extensions</em> et téléversez le package, puis ajoutez un moyen de paiement sous <em>VirtueMart → Boutique → Moyens de paiement</em> en sélectionnant PaymentHood."
+  "product.works_text_2": "Rendez-vous dans <em>Système → Installer → Extensions</em> et téléversez le package, activez <em>VM Payment - PaymentHood</em> sous <em>Système → Gérer → Plugins</em> (Joomla l'installe désactivé), puis ajoutez un moyen de paiement sous <em>VirtueMart → Boutique → Moyens de paiement</em> en sélectionnant PaymentHood."
 }

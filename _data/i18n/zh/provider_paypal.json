@@ -11,13 +11,13 @@
   "methods.2.detail": "在 PayPal 页面上使用借记卡和信用卡；在 PayPal 提供访客结账的地区，无需 PayPal 账户",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "当买家、商户和金额均符合条件时，PayPal 在其页面上显示的分期选项",
-  "integration.auth": "在 PaymentHood 控制台中一步连接 PayPal：您在 PayPal 页面上授权 PaymentHood，PaymentHood 便为您的账户调用 PayPal，且不保存您的任何密钥；或使用 REST 应用的客户端 ID 和密钥，保存在 PaymentHood 服务器端，您保存时会向 PayPal 校验",
+  "integration.auth": "在正式应用中，使用您 PayPal REST 应用的客户端 ID 和密钥，保存在 PaymentHood 服务器端，您保存时会向 PayPal 校验。在沙箱应用中，您也可以改为在 PaymentHood 控制台中一步完成“通过 PayPal 连接”：您在 PayPal 页面上授权 PaymentHood，PaymentHood 便为您的账户调用 PayPal，且不保存您的任何密钥",
   "integration.webhook": "PaymentHood 不接收 PayPal Webhook，因此任何通知都无法放行订单；每笔订单的状态改为从 PayPal 的 API 读取",
   "integration.verification": "履约前通过 PayPal API 在服务器端对订单请款并重新核查状态",
   "faqs.1.q": "既然我已经接受银行卡，为什么还要提供 PayPal？",
   "faqs.1.a": "覆盖面与信任。PayPal 覆盖您没有本地收单的市场，而且一些不愿在结账页面填写银行卡信息的购物者，会通过他们已经信任的钱包完成同一订单。它是对银行卡的补充，而非替代。",
   "faqs.2.q": "我可以用哪些币种收款？",
-  "faqs.2.a": "PaymentHood 以 USD、EUR、GBP、AUD、CAD、CHF、CZK、DKK、HUF、MXN、NOK、NZD、PLN 和 SEK 接受 PayPal 付款，其中 HUF 按 PayPal 的要求仅限整数金额。PayPal 支持的币种更多，其中包括 JPY，但 PaymentHood 不为 PayPal 提供这些币种。您可以持有和提取哪些币种取决于您账户的注册国家，在确定币种之前，请查看 PayPal 自己的列表。",
+  "faqs.2.a": "PaymentHood 以 USD、EUR、GBP、AUD、CAD、CHF、CZK、DKK、HUF、MXN、NOK、NZD、PLN、SEK 和 JPY 接受 PayPal 付款，其中 HUF 和 JPY 按 PayPal 的要求仅限整数金额。PayPal 支持的币种更多，但 PaymentHood 不为 PayPal 提供这些币种。您可以持有和提取哪些币种取决于您账户的注册国家，在确定币种之前，请查看 PayPal 自己的列表。",
   "faqs.3.q": "我可以同时使用 PayPal 和本地支付服务商吗？",
   "faqs.3.a": "可以，而且这通常是最佳配置方案。每个支付网关支持一种币种，因此您可以将本地币种分配给本地支付服务商，以享受更低的费用和更高的授权通过率，其余币种则交由 PayPal 处理：支付请求会根据其结算币种自动匹配对应的支付网关。如果两者都支持相同的币种，付款人可以在结账页面自行选择。所有配置均可在 PaymentHood 控制台完成，无需编写任何代码。"
 }

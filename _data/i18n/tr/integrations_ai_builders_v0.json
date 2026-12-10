@@ -4,9 +4,9 @@
   "intro_title": "v0 uygulamanızda ödemeler, Next.js Route Handlers içinde",
   "intro_desc": "v0, Vercel'e dağıtılan Next.js uygulamaları yazar. Aşağıdaki istem ondan her ödemeyi sunucudaki bir Route Handler içinde oluşturmasını, anahtarları <code>NEXT_PUBLIC_</code> öneki olmadan ortam değişkenlerinde tutmasını ve imzasının doğrulanabilmesi için webhook'un ham gövdesini okumasını ister.",
   "faqs.1.q": "v0 uygulamasında ödeme kodu nerede çalışır?",
-  "faqs.1.a": "Sunucuda, Node.js çalışma zamanındaki iki Next.js Route Handler içinde: <code>app/api/checkout</code> ve <code>app/api/paymenthood/webhook</code>. PaymentHood çağrıları istemci bileşenlerinin dışında kalır.",
+  "faqs.1.a": "Sunucuda, Next.js'in varsayılan Node.js çalışma zamanındaki iki Next.js Route Handler içinde: <code>app/api/checkout</code> ve <code>app/api/paymenthood/webhook</code>. PaymentHood çağrıları istemci bileşenlerinin dışında kalır.",
   "faqs.2.q": "Anahtarları ekledim ama uygulama onları görmüyor. Neden?",
-  "faqs.2.a": "Ortam değişkenlerindeki bir değişiklik yalnızca yeni dağıtımlarda geçerli olur; bu yüzden ekledikten sonra yeniden dağıtın. Değişkenleri, onları tarayıcıya gönderecek olan <code>NEXT_PUBLIC_</code> öneki olmadan tutun.",
-  "faqs.3.q": "PaymentHood'un webhook'ları önizleme dağıtımında neden 401 alıyor?",
-  "faqs.3.a": "Dağıtım koruması bir önizlemeyi oturum açma ekranının arkasına alabilir ve webhook hiçbir oturum bilgisi taşımaz. Mağazanızın olay adresi olarak production adresini kullanın."
+  "faqs.2.a": "Ortam değişkenlerindeki bir değişiklik yalnızca yeni dağıtımlarda geçerli olur; bu yüzden ekledikten sonra yeniden dağıtın. v0 önizlemesi yalnızca Development kümesini okur; ödemeleri önizlemede deneyecekseniz değişkenleri oraya da ekleyin. Değişkenleri, onları tarayıcıya gönderecek olan <code>NEXT_PUBLIC_</code> öneki olmadan tutun.",
+  "faqs.3.q": "PaymentHood'un webhook'ları önizleme dağıtımında neden başarısız oluyor?",
+  "faqs.3.a": "Vercel'in dağıtım koruması önizleme dağıtımlarını bir Vercel oturum açma ekranının arkasına alır ve webhook hiçbir oturum bilgisi taşımaz. Mağazanızın olay adresi olarak, herkese açık görünürlükle yayımlanmış production alan adını kullanın."
 }

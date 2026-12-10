@@ -1,6 +1,6 @@
 {
-  "meta_title": "Integração do gateway de pagamento Monnify",
-  "meta_description": "Aceite pagamentos Monnify com uma única integração PaymentHood — Nigéria. Plugins grátis, sem taxa por transação do PaymentHood.",
+  "meta_title": "Integração do gateway de pagamento Monnify (Moniepoint)",
+  "meta_description": "Aceite pagamentos Monnify, o gateway de pagamento da Moniepoint, com uma única integração PaymentHood — Nigéria. Plugins grátis, sem taxa por transação do PaymentHood.",
   "region": "Nigéria",
   "summary": "O Monnify é o gateway de pagamento da Moniepoint para comerciantes nigerianos, construído em torno da transferência bancária: cada transação recebe o seu próprio número de conta, o cliente transfere para ele a partir de qualquer app bancária e o pagamento é confirmado automaticamente. Cartões, USSD e numerário em agentes Moniepoint completam a oferta.",
   "countries.1": "Nigéria",
@@ -16,5 +16,7 @@
   "faqs.2.q": "O que acontece se o cliente pagar depois de a conta expirar?",
   "faqs.2.a": "O PaymentHood obtém o resultado diretamente da API do Monnify. Se o Monnify indicar que um pagamento foi concluído após o PaymentHood o ter encerrado por expiração, o pagamento é retido para revisão até que alguém da sua equipa o aprove manualmente. Uma transferência de valor inferior ou superior ao esperado é retida exatamente da mesma forma.",
   "faqs.3.q": "Os clientes podem pagar em numerário?",
-  "faqs.3.a": "O checkout Monnify do PaymentHood oferece cartão e transferência bancária; o pagamento em numerário do Monnify nos agentes Moniepoint não é um dos seus métodos."
+  "faqs.3.a": "O checkout Monnify do PaymentHood oferece cartão e transferência bancária; o pagamento em numerário do Monnify nos agentes Moniepoint não é um dos seus métodos.",
+  "faqs.4.q": "Qual é a relação entre o Monnify e a Moniepoint?",
+  "faqs.4.a": "O Monnify é o gateway de pagamento da Moniepoint: o serviço de cobrança online da Moniepoint, o grupo nigeriano de banca e pagamentos para empresas mais conhecido pela sua rede de terminais de pagamento e de agentes. Aceitar pagamentos Moniepoint online significa aceitá-los através do Monnify, com a chave de API, a chave secreta e o código de contrato da sua conta Monnify."
 }

@@ -1,6 +1,6 @@
 {
-  "meta_title": "Talep Üzerine Kuda Ödeme Geçidi Entegrasyonu",
-  "meta_description": "PaymentHood, Kuda bağlantısını talep üzerine kurar — Nijerya. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
+  "meta_title": "Kuda Ödeme Geçidi Entegrasyonu",
+  "meta_description": "Tek bir PaymentHood entegrasyonuyla Kuda ödemeleri kabul edin — Nijerya. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
   "region": "Nijerya",
   "summary": "Kuda, Business Open API'si üye işyerlerine sanal hesaplar, transferler ve anında hesaba aktarım sunan lisanslı bir Nijerya dijital bankasıdır. Bir kart ödeme geçidi değil, bir bankacılık API'sidir; bu ayrım önemlidir, çünkü kart kabulü onun amacı değildir.",
   "countries.1": "Nijerya",
@@ -8,12 +8,15 @@
   "methods.1.detail": "Müşteri başına veya işlem başına ayrılmış bir hesap numarası",
   "methods.2.label": "Banka havalesi",
   "methods.2.detail": "Nijerya banka altyapıları üzerinden tahsilat ve anında hesaba aktarım",
+  "integration.auth": "Kuda Business hesabınızın e-posta adresi ve API anahtarı; PaymentHood'da sunucu tarafında saklanır",
+  "integration.webhook": "Yok. Kuda'ya herhangi bir bildirim adresi verilmez; bu nedenle PaymentHood'a hiçbir bildirim ulaşmaz. PaymentHood, alışveriş yapan kişi geri döndüğünde ve kendi planlanmış kontrolleri sırasında her işlemi Kuda API'sinden okur",
+  "integration.verification": "Sipariş teslim edilmeden önce işlem durumunun Kuda API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "Kuda üzerinden kartlı ödeme kabul edebilir miyim?",
   "faqs.1.a": "Hayır; bunu seçmeden önce netleştirmeniz gereken nokta da budur. Kuda Open API, kart acquiring etrafında değil, banka havaleleri ve sanal hesaplar etrafında kurulmuştur. Kart kabul etmeniz gerekiyorsa onu bir kart sağlayıcısıyla birlikte kullanın.",
   "faqs.2.q": "Kuda gerçekte en çok neyde iyidir?",
   "faqs.2.a": "Nijerya Merkez Bankası lisanslı bir bankadan, Nijerya banka altyapısı üzerinden tahsilat ve ödemeler. Müşteri başına tahsilat hesapları mutabakatı kolaylaştırır; aynı API toplu transferleri de yapar.",
   "faqs.3.q": "Nijerya'da banka havalesi neden bu kadar önemli?",
   "faqs.3.a": "Nijeryalı müşterilerin çoğu kartla değil banka havalesiyle öder. Tek seferlik bir hesap numarası sunan ödeme sayfası, müşterinin herhangi bir banka uygulamasından transfer yapmasını sağlar ve ödeme, transfer ulaştığında onaylanır.",
-  "faqs.4.q": "Kuda'yı PaymentHood üzerinden nasıl kullanabilirim?",
-  "faqs.4.a": "Talep edin: PaymentHood, Kuda bağlantısını talep üzerine kurar. İletişim formumuzda <a href=\"/contact-us/?provider=kuda\">Kuda Talep Edin</a> (form sağlayıcıyı sizin için Kuda olarak doldurur) ve mağazanızın çalıştığı platformu bize bildirin."
+  "faqs.4.q": "Bir Kuda ödemesini PaymentHood'dan iade edebilir miyim?",
+  "faqs.4.a": "Hayır. Kuda'nın Business API'sinde iade yoktur: ödemeyi yapana Kuda Business hesabınızdan bir transferle parasını geri gönderin, ardından kayıtlarınızın ve mağazanızın tutması için PaymentHood konsolunda ödemede <strong>İade olarak işaretle</strong> seçeneğini kullanın."
 }

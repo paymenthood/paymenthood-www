@@ -3,5 +3,5 @@
   "meta_description": "Einmalzahlungen im Joomla-Shop über VirtueMart annehmen.",
   "product.requires": "Joomla 4 oder 5, VirtueMart 4, PHP 8.0 oder neuer",
   "product.native": "Für jede Zahlungsart legen Sie fest, welchen Bestellstatus jeder Zahlungszustand setzt, und der Joomla-Updater installiert neue Versionen.",
-  "product.works_text_2": "Navigieren Sie zu <em>System → Install → Extensions</em> und laden Sie das Paket hoch. Fügen Sie anschließend unter <em>VirtueMart → Shop → Payment Methods</em> eine Zahlungsart hinzu und wählen Sie dafür PaymentHood aus."
+  "product.works_text_2": "Navigieren Sie zu <em>System → Install → Extensions</em> und laden Sie das Paket hoch. Aktivieren Sie unter <em>System → Manage → Plugins</em> das Plugin <em>VM Payment - PaymentHood</em> (Joomla installiert es deaktiviert). Fügen Sie anschließend unter <em>VirtueMart → Shop → Payment Methods</em> eine Zahlungsart hinzu und wählen Sie dafür PaymentHood aus."
 }

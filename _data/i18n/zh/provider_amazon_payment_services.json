@@ -15,7 +15,7 @@
   "methods.1.label": "银行卡",
   "methods.1.detail": "付款人在 Amazon Payment Services 托管支付页面上输入的银行卡信息，支持您账户开通的卡组织，例如 Visa、Mastercard 和 American Express",
   "integration.auth": "来自您 Amazon Payment Services 账户的商户标识符、访问代码和 SHA 请求短语，以及可选的 SHA 响应短语，保存在 PaymentHood 服务器端；PaymentHood 发送的每个请求都由请求短语签名",
-  "integration.webhook": "每条交易通知的签名都会用您的 SHA 响应短语（未设置时用请求短语）重新计算，并以恒定时间比较；没有有效签名的通知会被拒绝，有效的通知也只标明是哪笔付款，其状态由 PaymentHood 从 Amazon Payment Services 读回",
+  "integration.webhook": "将控制台在网关上显示的通知地址粘贴到您的 Amazon Payment Services 后台，使其交易通知能够送达 PaymentHood。每条通知的签名都会用您的 SHA 响应短语（未设置时用请求短语）重新计算，并以恒定时间比较；没有有效签名的通知会被拒绝，有效的通知也只标明是哪笔付款，其状态由 PaymentHood 从 Amazon Payment Services 读回",
   "integration.verification": "履约前通过 Amazon Payment Services 的 Check Status API 在服务器端核查状态。托管页面完成付款授权，只有在该核查显示已授权后，PaymentHood 才会发送请款请求",
   "faqs.1.q": "什么是 Amazon Payment Services？",
   "faqs.1.a": "PAYFORT 被 Amazon 更名后成为的支付服务，面向中东和北非地区的企业。它与 Amazon Pay（使用 Amazon 账户结账）是不同的产品。",

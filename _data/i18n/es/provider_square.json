@@ -1,6 +1,6 @@
 {
-  "meta_title": "Pasarela de pago Square bajo solicitud",
-  "meta_description": "PaymentHood conecta Square bajo solicitud: EE. UU., Canadá, Europa, Australia y Japón. Plugins gratuitos y sin comisión por transacción de PaymentHood.",
+  "meta_title": "Integración de la pasarela de pago Square",
+  "meta_description": "Acepta pagos con Square mediante una sola integración de PaymentHood: EE. UU., Canadá, Europa, Australia y Japón. Plugins gratuitos y sin comisión por transacción de PaymentHood.",
   "region": "EE. UU., Canadá, Europa, Australia y Japón",
   "summary": "Square es una plataforma de pagos construida en torno a una visión unificada de la venta online y presencial: el mismo catálogo, el mismo inventario y los mismos registros de clientes sirven para una caja física y para una página de pago web. Para los comercios que venden en ambos canales, ese registro compartido es lo importante, más que las tarifas online.",
   "coverage": "Las cuentas de comercio están disponibles en Estados Unidos, Canadá, Australia, Japón, Reino Unido, Irlanda, Francia y España.",
@@ -15,6 +15,6 @@
   "faqs.1.a": "No. Square también acepta pagos online, y el mismo catálogo, el mismo inventario y los mismos registros de clientes sirven tanto para una tienda física como para una página de pago web, algo que importa sobre todo a un comercio que vende en ambos canales.",
   "faqs.2.q": "¿Desde qué países se puede abrir una cuenta de Square?",
   "faqs.2.a": "Estados Unidos, Canadá, Australia, Japón, Reino Unido, Irlanda, Francia y España. Square solo acepta pagos de vendedores con sede en esos mercados.",
-  "faqs.3.q": "¿Cómo consigo Square a través de PaymentHood?",
-  "faqs.3.a": "Solicítalo: PaymentHood conecta Square bajo solicitud. <a href=\"/contact-us/?provider=square\">Solicita Square</a> en nuestro formulario de contacto, que ya indica Square por ti, y dinos en qué plataforma funciona tu tienda."
+  "faqs.3.q": "¿En qué moneda puedo cobrar?",
+  "faqs.3.a": "En la moneda del país de tu cuenta de Square, ya que Square procesa cada pago en la moneda propia del vendedor: dólares estadounidenses, dólares canadienses, libras, euros, dólares australianos o yenes, las monedas en las que PaymentHood acepta pagos de Square."
 }

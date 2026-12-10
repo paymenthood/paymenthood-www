@@ -7,7 +7,7 @@
   "j2commerce": "J2Commerce",
   "phoca-cart": "Phoca Cart",
   "virtuemart": "VirtueMart",
-  "payment-infrastructure": "Zahlungsinfrastruktur",
+  "payment-orchestration": "Payment-Orchestrierung",
   "hosting": "Hosting",
   "checklist": "Checkliste für den Livegang",
   "global-payments": "Globale Zahlungen",
@@ -19,6 +19,7 @@
   "binance": "Binance Pay",
   "bitpay": "BitPay",
   "ccbill": "CCBill",
+  "gate-pay": "Gate Pay",
   "nexi-xpay": "Nexi XPay",
   "dpo": "DPO Pay",
   "opay": "OPay",
@@ -36,5 +37,6 @@
   "ai-builders": "KI-Builder",
   "bolt": "Bolt.new",
   "v0": "v0",
-  "coding-agents": "Coding-Agenten"
+  "coding-agents": "Coding-Agenten",
+  "payment-infrastructure": "Zahlungsinfrastruktur"
 }

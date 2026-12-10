@@ -1,6 +1,6 @@
 {
-  "meta_title": "Monnify Ödeme Geçidi Entegrasyonu",
-  "meta_description": "Tek bir PaymentHood entegrasyonuyla Monnify ödemeleri kabul edin — Nijerya. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
+  "meta_title": "Monnify (Moniepoint) Ödeme Geçidi Entegrasyonu",
+  "meta_description": "Moniepoint'in ödeme geçidi Monnify ile ödemeleri tek bir PaymentHood entegrasyonuyla kabul edin — Nijerya. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
   "region": "Nijerya",
   "summary": "Monnify, Moniepoint'in Nijeryalı üye işyerlerine yönelik, banka havalesi üzerine kurulu ödeme geçididir: her işlem kendi hesap numarasını alır, müşteri herhangi bir banka uygulamasından bu hesaba transfer yapar ve ödeme otomatik olarak onaylanır. Kartlar, USSD ve Moniepoint temsilcilerinde nakit ödeme de bunun yanında sunulur.",
   "countries.1": "Nijerya",
@@ -16,5 +16,7 @@
   "faqs.2.q": "Müşteri, hesabın süresi dolduktan sonra öderse ne olur?",
   "faqs.2.a": "PaymentHood, işlem sonucunu doğrudan Monnify'ın API'sinden alır. Monnify, PaymentHood'un süresi doldu olarak kapattığı bir ödemeyi daha sonra tamamlandı olarak bildirirse işlem korunur ve ekibinizden biri onaylayana kadar incelemeniz için bekletilir. Tutarından eksik veya fazla yapılan havaleler de aynı şekilde beklemeye alınır.",
   "faqs.3.q": "Müşteriler nakit ödeyebilir mi?",
-  "faqs.3.a": "PaymentHood'un Monnify ödeme sayfası kart ve banka havalesi sunar; Monnify'ın Moniepoint acente noktalarında nakit ödeme seçeneği bu yöntemler arasında değildir."
+  "faqs.3.a": "PaymentHood'un Monnify ödeme sayfası kart ve banka havalesi sunar; Monnify'ın Moniepoint acente noktalarında nakit ödeme seçeneği bu yöntemler arasında değildir.",
+  "faqs.4.q": "Monnify'ın Moniepoint ile ilişkisi nedir?",
+  "faqs.4.a": "Monnify, Moniepoint'in ödeme geçididir: satış noktası (POS) ve acente ağıyla tanınan Nijeryalı işletme bankacılığı ve ödeme grubu Moniepoint'in online tahsilat hizmeti. Moniepoint ödemelerini online almak, onları Monnify hesabınızın API anahtarı, gizli anahtarı ve sözleşme koduyla Monnify üzerinden almak demektir."
 }

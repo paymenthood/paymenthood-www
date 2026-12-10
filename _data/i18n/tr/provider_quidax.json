@@ -1,6 +1,6 @@
 {
-  "meta_title": "Talep Üzerine Quidax Ödeme Geçidi Entegrasyonu",
-  "meta_description": "PaymentHood, Quidax bağlantısını talep üzerine kurar — Afrika. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
+  "meta_title": "Quidax Ödeme Geçidi Entegrasyonu",
+  "meta_description": "Tek bir PaymentHood entegrasyonuyla Quidax kripto ödemeleri kabul edin — Afrika. Ücretsiz eklentiler, PaymentHood işlem ücreti yok.",
   "region": "Afrika",
   "summary": "Quidax, stablecoin'ler ile yerel Afrika para birimleri arasında giriş ve çıkış (on-ramp ve off-ramp) imkânı sunan bir Afrika kripto ve stablecoin altyapı sağlayıcısıdır. Pratik kullanımı sınır ötesidir: geleneksel sınır ötesi kanalların yavaş veya pahalı olduğu pazarlarda USDT veya USDC ile hesaba aktarım yapıp Naira, Cedi, Rand veya Şilin'e çevirmek.",
   "countries.1": "Nijerya",
@@ -12,12 +12,15 @@
   "methods.1.detail": "Afrika yerel para birimleriyle eşleştirilmiş USDT ve USDC",
   "methods.2.label": "Kripto giriş/çıkış rampası",
   "methods.2.detail": "Kripto para ile yerel para birimi arasında dönüşüm",
+  "integration.auth": "Quidax gizli anahtarınız; PaymentHood'da sunucu tarafında saklanır",
+  "integration.webhook": "Yok. Quidax'a herhangi bir bildirim adresi verilmez; bu nedenle PaymentHood'a hiçbir bildirim ulaşmaz. PaymentHood, alışveriş yapan kişi geri döndüğünde ve kendi planlanmış kontrolleri sırasında her ödemeyi Quidax API'sinden okur",
+  "integration.verification": "Sipariş teslim edilmeden önce ödeme durumunun Quidax API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
   "faqs.1.q": "Bir Afrika işletmesi neden stablecoin ile hesaba aktarım istesin?",
   "faqs.1.a": "Hız ve döviz erişimi. Muhabir bankacılıkla günler süren bir sınır ötesi ödeme USDT ile dakikalar içinde hesaba aktarılabilir; sert dövize erişimi kısıtlı pazarlardaki işletmeler de değeri dolara endeksli bir token'da tutabilir. Asıl itici güçler bunlardır, spekülasyon değil.",
-  "faqs.2.q": "Quidax hangi yerel para birimlerini destekliyor?",
-  "faqs.2.a": "USD'nin yanı sıra naira, sedi, rand ve Kenya şilini. Kullanılabilirlik pazarınıza ve hesap durumunuza bağlıdır.",
+  "faqs.2.q": "Hangi para biriminde tahsilat yapabilirim?",
+  "faqs.2.a": "Naira (NGN): PaymentHood, Quidax ödemelerini naira cinsinden alır. Quidax'ın kendisi ise pazarınıza ve hesap durumunuza bağlı olarak USD'nin yanı sıra sedi, rand ve Kenya şilinini de destekler.",
   "faqs.3.q": "Bu, normal bir ödeme geçidinin yerine geçer mi?",
   "faqs.3.a": "Hayır. Bu bir sınır ötesi ödeme ve hazine yönetimi aracıdır. Nijerya veya Güney Afrika'daki günlük yurt içi ödeme sayfanız için yine klasik bir sağlayıcı isteyeceksiniz.",
-  "faqs.4.q": "Quidax'ı PaymentHood üzerinden nasıl kullanabilirim?",
-  "faqs.4.a": "Talep edin: PaymentHood, Quidax bağlantısını talep üzerine kurar. İletişim formumuzda <a href=\"/contact-us/?provider=quidax\">Quidax Talep Edin</a> (form sağlayıcıyı sizin için Quidax olarak doldurur) ve mağazanızın çalıştığı platformu bize bildirin."
+  "faqs.4.q": "Bir Quidax ödemesini PaymentHood'dan iade edebilir miyim?",
+  "faqs.4.a": "Evet, ödemenin tamamını. PaymentHood, Quidax'tan ödemede alınan tutarı iade etmesini ister, ardından Quidax iadeyi gerçekleştirene kadar iadeyi geri okur."
 }

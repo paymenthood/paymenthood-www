@@ -14,10 +14,10 @@
   "match1_title": "Abra o relatório de repasses do provedor",
   "match1_text": "Ele lista os pagamentos do repasse, cada um com sua taxa.",
   "match2_title": "Encontre os mesmos pagamentos no console",
-  "match2_text": "Abra <strong>Pagamentos</strong> e filtre por <strong>Gateways</strong>, <strong>Begin</strong> e <strong>End</strong>; o próprio dia informado em End não é incluído. <strong>Search</strong> encontra um pagamento pelo número do seu pedido, pelo e-mail do pagador ou pelo valor e, com PayPal, Braintree, Adyen e Authorize.net, pelo ID do provedor.",
+  "match2_text": "Abra <strong>Pagamentos</strong> e filtre por <strong>Gateways</strong>, <strong>Início</strong> e <strong>Fim</strong>; o próprio dia informado em Fim não é incluído. <strong>Pesquisar</strong> encontra um pagamento pelo número do seu pedido, pelo e-mail do pagador, pelo valor ou pelo ID que o provedor deu a ele.",
   "match3_title": "Explique o restante",
   "match3_text": "Pagamentos em <strong>Capturado</strong> são suas vendas. Os que estão em <strong>Reembolsado</strong> e <strong>Contestado</strong> explicam o dinheiro descontado, e o relatório do provedor mostra as taxas e o câmbio dele.",
   "currency_title": "Repasse em outra moeda",
   "currency_text": "Se você vende em euros e seu provedor paga em dólares, todo repasse perde algo no câmbio. Peça ao seu provedor uma conta que mantenha ou repasse euros, ou adicione um gateway em euros com um provedor que repasse nessa moeda: o PaymentHood envia cada pagamento para um gateway na mesma moeda do pagamento.",
-  "export": "O console não exporta dados: os relatórios dos seus provedores são o registro para a sua contabilidade."
+  "export": "<strong>Exportar CSV</strong>, em <strong>Pagamentos</strong>, baixa todos os pagamentos que correspondem aos seus filtros, para comparar com um relatório de repasses; os relatórios dos seus provedores continuam sendo o registro para a sua contabilidade."
 }

@@ -18,8 +18,9 @@
   "payment_hood_providers_eyebrow": "Was ist",
   "payment_hood_providers_title": "Payment<span class=\"text-secondary\">Hood</span>",
   "payment_hood_providers_desc": "Eine Checkout-Seite, die Ihren eigenen Konten bei Zahlungsanbietern vorgeschaltet ist. Ihr Kunde wählt, wie er zahlt, der jeweilige Anbieter nimmt die Zahlung an und zahlt an Sie aus, und Ihr Shop erhält das Ergebnis.",
+  "payment_hood_providers_link": "So funktioniert Payment-Orchestrierung",
   "payment_hood_providers_heading": "Ihre Anbieter verbinden",
-  "payment_hood_providers_text": "Hinterlegen Sie in der Konsole Ihr eigenes Konto bei einem beliebigen live verfügbaren Anbieter: Fügen Sie seine Schlüssel ein oder verbinden Sie Stripe oder PayPal in einem Schritt. Anbieter auf Anfrage werden angebunden, sobald Sie danach fragen.",
+  "payment_hood_providers_text": "Hinterlegen Sie in der Konsole Ihr eigenes Konto bei einem Anbieter: Fügen Sie seine Schlüssel ein oder verbinden Sie Stripe in einem Schritt.",
   "payment_hood_providers_heading_2": "Ihr Kunde wählt, wie er zahlt",
   "payment_hood_providers_text_2": "Der Checkout bietet die Anbieter an, die die Währung der Bestellung annehmen, und Ihr Kunde wählt daraus, wie er zahlt: mit Karte, Wallet, lokaler Zahlungsart oder Krypto.",
   "payment_hood_providers_heading_3": "Zuerst die Sandbox",
@@ -92,7 +93,7 @@
   "security_features_title": "Die wichtigsten <span class=\"txt-blue-200\">Sicherheitsfunktionen</span>",
   "security_features_desc": "Signierte Events, im Ruhezustand verschlüsselte Anbieter-Zugangsdaten und ein vollständiger Verlauf jeder Zahlung.",
   "security_features_list_heading": "Ein zweiter Faktor für Ihr Team",
-  "security_features_list_text": "Ein Passkey oder eine Authenticator-App bei PaymentHood ID. Ein Inhaber kann ihn verpflichtend machen, und jede Rückerstattung erfordert dann eine neue Bestätigung.",
+  "security_features_list_text": "Ein Passkey oder eine Authenticator-App bei PaymentHood ID. Ein Inhaber kann ihn verpflichtend machen, und jede Rückerstattung, die eine Person in der Konsole vornimmt, erfordert dann eine neue Bestätigung.",
   "security_features_list_heading_2": "Verschlüsselt bei der Übertragung und im Ruhezustand",
   "security_features_list_text_2": "HTTPS bei der Übertragung; Zugangsdaten der Anbieter im Ruhezustand mit <span class=\"text-nowrap\">AES-256</span> verschlüsselt.",
   "security_features_list_heading_3": "Ein Verlauf für jede Zahlung",
@@ -135,7 +136,7 @@
   "custom_integration_features_heading_2": "Sandbox zum Testen",
   "custom_integration_features_heading_3": "Vollständige Dokumentation",
   "providers_note": "Dies ist nur eine Auswahl der Anbieter, die Sie verbinden können. Die vollständige Liste finden Sie nach Region und Zahlungsart sortiert.",
+  "provider_mosaic_more": "+[count] weitere",
   "providers_note_request_one": "Dies ist nur eine Auswahl der Anbieter, die Sie verbinden können. Die vollständige Liste finden Sie nach Region und Zahlungsart sortiert, einschließlich [name], den PaymentHood auf Anfrage anbindet.",
-  "providers_note_request_many": "Dies ist nur eine Auswahl der Anbieter, die Sie verbinden können. Die vollständige Liste finden Sie nach Region und Zahlungsart sortiert, einschließlich [names] und [last], die PaymentHood auf Anfrage anbindet.",
-  "provider_mosaic_more": "+[count] weitere"
+  "providers_note_request_many": "Dies ist nur eine Auswahl der Anbieter, die Sie verbinden können. Die vollständige Liste finden Sie nach Region und Zahlungsart sortiert, einschließlich [names] und [last], die PaymentHood auf Anfrage anbindet."
 }

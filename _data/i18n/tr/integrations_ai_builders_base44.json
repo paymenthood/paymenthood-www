@@ -4,9 +4,9 @@
   "intro_title": "Base44 uygulamanızda ödemeler, arka uç fonksiyonlarında",
   "intro_desc": "Base44, uygulamanızın sunucu kodunu her birinin kendi adresi olan arka uç fonksiyonları olarak çalıştırır. Aşağıdaki istem ondan her ödemeyi oturum açmış kullanıcı için oluşturmasını, anahtarları uygulamanın gizli değerlerinde tutmasını ve bir webhook'u ancak imzası doğrulandıktan sonra kabul etmesini ister; çünkü PaymentHood çağrı yaptığında oturum açmış bir kullanıcı yoktur.",
   "faqs.1.q": "Base44 uygulamasında ödeme kodu nerede çalışır?",
-  "faqs.1.a": "Base44'ün Deno üzerinde çalışan arka uç fonksiyonlarında. Her birinin kendi adresi vardır ve PaymentHood'un çağırdığı adres, webhook fonksiyonunun adresidir.",
+  "faqs.1.a": "Base44'ün Deno üzerinde çalışan arka uç fonksiyonlarında. Her birinin, uygulamanızın base44.app alan adında kendi adresi vardır ve PaymentHood'un çağırdığı adres, webhook fonksiyonunun adresidir.",
   "faqs.2.q": "Oturum açmış bir kullanıcı yokken webhook siparişi nasıl günceller?",
   "faqs.2.a": "Hizmet rolünü (service role) kullanır, çünkü PaymentHood'un çağrısı bir Base44 kullanıcısıyla gelmez. Bu da imza doğrulamasını çağıranı denetleyen tek kontrol hâline getirir; bu yüzden asla kaldırılmamalıdır.",
   "faqs.3.q": "PaymentHood anahtarları nereye konur?",
-  "faqs.3.a": "Uygulamanın gizli değerlerine; fonksiyon yüklenirken değil, fonksiyonun işleyicisi içinde okunurlar. Base44'ün dokümantasyonu bir gizli değeri okumanın iki yolunu gösteriyor; bu yüzden ilk ödemeden önce her birinin tanımlı olduğunu kontrol edin."
+  "faqs.3.a": "Uygulamanın gizli değerlerinde (Dashboard, ardından Secrets); fonksiyon yüklenirken değil, fonksiyonun işleyicisi içinde <code>secrets.get</code> ile okunurlar. Bir webhook, fonksiyonu son yayımlandığı haliyle ve o sırada sahip olduğu gizli değerlerle çalıştırır; bu yüzden bir gizli değer ekledikten veya değiştirdikten sonra yeniden yayımlayın."
 }

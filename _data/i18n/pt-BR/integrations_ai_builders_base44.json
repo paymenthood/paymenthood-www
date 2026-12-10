@@ -4,9 +4,9 @@
   "intro_title": "Pagamentos no seu app Base44, nas funções de backend",
   "intro_desc": "O Base44 roda o código de servidor do seu app como funções de backend, cada uma com seu próprio endereço. O prompt abaixo faz com que ele crie cada pagamento para o usuário conectado, guarde as chaves nos segredos do app e só aceite um webhook depois que a assinatura dele for validada, já que nenhum usuário está conectado quando o PaymentHood chama.",
   "faqs.1.q": "Onde roda o código de pagamento em um app Base44?",
-  "faqs.1.a": "Nas funções de backend do Base44, que rodam em Deno. Cada uma tem seu próprio endereço, e o endereço da função do webhook é o que o PaymentHood chama.",
+  "faqs.1.a": "Nas funções de backend do Base44, que rodam em Deno. Cada uma tem seu próprio endereço no domínio base44.app do seu app, e o endereço da função do webhook é o que o PaymentHood chama.",
   "faqs.2.q": "Como o webhook atualiza um pedido quando nenhum usuário está conectado?",
   "faqs.2.a": "Ele usa o papel de serviço (service role), porque a chamada do PaymentHood chega sem nenhum usuário do Base44. Isso torna a verificação da assinatura a única verificação de quem chama, então ela nunca deve ser removida.",
   "faqs.3.q": "Onde ficam as chaves do PaymentHood?",
-  "faqs.3.a": "Nos segredos do app, lidos dentro do handler da função, e não quando ela carrega. A documentação do Base44 mostra duas formas de ler um segredo, então confira se cada um está definido antes do primeiro pagamento."
+  "faqs.3.a": "Nos segredos do app (Dashboard e depois Secrets), lidos dentro do handler da função com <code>secrets.get</code>, e não quando ela carrega. Um webhook roda a função como ela foi publicada pela última vez, com os segredos que ela tinha naquele momento; por isso, publique de novo depois de adicionar ou alterar algum."
 }

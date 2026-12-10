@@ -1,6 +1,6 @@
 {
   "meta_title": "Payment-Gateway-Plugin für J2Commerce",
   "meta_description": "Einmalzahlungen im Joomla-Shop über J2Commerce annehmen.",
-  "product.requires": "Joomla 4, 5 oder 6, J2Commerce 6, PHP 8.1 oder neuer",
-  "product.native": "Beschränken Sie die Zahlungsart auf eine Geozone und auf eine Mindest- oder Höchstzwischensumme und legen Sie fest, welchen Bestellstatus jeder Zahlungszustand setzt."
+  "product.requires": "Joomla 6 und J2Commerce 6, PHP 8.1 oder neuer",
+  "product.native": "Beschränken Sie die Zahlungsart auf eine Geozone und auf eine Mindest- oder Höchstzwischensumme und legen Sie fest, welchen Bestellstatus jeder Zahlungszustand setzt; neue Versionen installiert der Updater von Joomla."
 }

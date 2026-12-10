@@ -1,6 +1,6 @@
 {
-  "meta_title": "Passerelle de paiement Monnify",
-  "meta_description": "Acceptez les paiements Monnify via une seule intégration PaymentHood — Nigeria. Plugins gratuits, sans frais de transaction PaymentHood.",
+  "meta_title": "Passerelle de paiement Monnify (Moniepoint)",
+  "meta_description": "Acceptez les paiements Monnify, la passerelle de paiement de Moniepoint, via une seule intégration PaymentHood — Nigeria. Plugins gratuits, sans frais de transaction PaymentHood.",
   "region": "Nigeria",
   "summary": "Monnify est la passerelle de paiement de Moniepoint pour les marchands nigérians, conçue autour du virement bancaire : chaque transaction reçoit son propre numéro de compte, le client y effectue un virement depuis n'importe quelle application bancaire, et le paiement est confirmé automatiquement. Les cartes, l'USSD et les espèces auprès des agents Moniepoint viennent s'y ajouter.",
   "countries.1": "Nigeria",
@@ -16,5 +16,7 @@
   "faqs.2.q": "Que se passe-t-il si le client paie après l'expiration du compte ?",
   "faqs.2.a": "PaymentHood récupère le statut auprès de l'API de Monnify. Si Monnify confirme un règlement après que PaymentHood l'a marqué comme expiré, le paiement est conservé et mis en attente jusqu'à sa validation manuelle par votre équipe. Il en va de même pour les virements dont le montant est inférieur ou supérieur au total attendu.",
   "faqs.3.q": "Les clients peuvent-ils payer en espèces ?",
-  "faqs.3.a": "La page de paiement Monnify de PaymentHood propose la carte et le virement bancaire ; le paiement en espèces de Monnify dans les points d'agents Moniepoint ne fait pas partie de ses moyens."
+  "faqs.3.a": "La page de paiement Monnify de PaymentHood propose la carte et le virement bancaire ; le paiement en espèces de Monnify dans les points d'agents Moniepoint ne fait pas partie de ses moyens.",
+  "faqs.4.q": "Quel est le lien entre Monnify et Moniepoint ?",
+  "faqs.4.a": "Monnify est la passerelle de paiement de Moniepoint : le service d'encaissement en ligne de Moniepoint, le groupe nigérian de services bancaires et de paiement pour les entreprises, surtout connu pour son réseau de terminaux de paiement et d'agents. Accepter des paiements Moniepoint en ligne, c'est les accepter via Monnify, avec la clé API, la clé secrète et le code de contrat de votre compte Monnify."
 }

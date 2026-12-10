@@ -14,10 +14,10 @@
   "match1_title": "Abre el informe de desembolsos del proveedor",
   "match1_text": "Lista los pagos incluidos en el desembolso, cada uno con su comisión.",
   "match2_title": "Busca los mismos pagos en la consola",
-  "match2_text": "Abre <strong>Pagos</strong> y filtra por <strong>Pasarelas</strong>, <strong>Begin</strong> y <strong>End</strong>; el propio día de End no se incluye. <strong>Search</strong> encuentra un pago por tu número de pedido, el correo del pagador o el importe, y por el identificador del proveedor con PayPal, Braintree, Adyen y Authorize.net.",
+  "match2_text": "Abre <strong>Pagos</strong> y filtra por <strong>Pasarelas</strong>, <strong>Begin</strong> y <strong>End</strong>; el propio día de End no se incluye. <strong>Search</strong> encuentra un pago por tu número de pedido, el correo del pagador, el importe o el identificador que le asignó el proveedor.",
   "match3_title": "Justifica el resto",
   "match3_text": "Los pagos <strong>Capturado</strong> son tus ventas. Los <strong>Reembolsado</strong> y los <strong>Disputado</strong> explican el dinero retirado, y el informe del proveedor muestra sus comisiones y el cambio de moneda.",
   "currency_title": "Desembolsos en otra moneda",
   "currency_text": "Si vendes en euros y tu proveedor te paga en dólares, cada desembolso pierde algo en el cambio. Pide a tu proveedor una cuenta que mantenga euros o los desembolse, o añade una pasarela para euros con un proveedor que desembolse en euros: PaymentHood envía cada pago a una pasarela en su propia moneda.",
-  "export": "La consola no permite exportar: los informes de tus proveedores son el registro para tu contabilidad."
+  "export": "<strong>Exportar CSV</strong>, en <strong>Pagos</strong>, descarga todos los pagos que coinciden con tus filtros, para compararlos con un informe de desembolsos; los informes de tus proveedores siguen siendo el registro para tu contabilidad."
 }

@@ -6,7 +6,7 @@
   "faqs.1.q": "Onde roda o código de pagamento em um app Replit?",
   "faqs.1.a": "No servidor do próprio app, em Express, Flask ou FastAPI. As três chaves ficam no Replit Secrets e são lidas de variáveis de ambiente.",
   "faqs.2.q": "Por que o checkout funciona no workspace, mas não no app publicado?",
-  "faqs.2.a": "Segredos adicionados durante o desenvolvimento não passam para o app publicado. Adicione os três de novo nas configurações de publicação.",
+  "faqs.2.a": "O app publicado tem os próprios segredos, e as páginas do próprio Replit divergem sobre se os seus são copiados para lá quando você publica. Abra as configurações de publicação, confira se as três chaves do PaymentHood estão entre os segredos do app, adicione as que faltarem e publique de novo.",
   "faqs.3.q": "Qual endereço informo ao PaymentHood para os webhooks?",
-  "faqs.3.a": "Seu endereço publicado, em replit.app ou no seu próprio domínio. O endereço de desenvolvimento muda, então os webhooks enviados para ele se perdem."
+  "faqs.3.a": "Seu endereço publicado, em replit.app ou no seu próprio domínio, com o acesso do app definido como Public. O endereço de desenvolvimento é privado, muda e só funciona enquanto você está no workspace, então os webhooks enviados para ele se perdem."
 }

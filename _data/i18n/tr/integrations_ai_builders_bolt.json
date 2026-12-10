@@ -1,12 +1,12 @@
 {
   "meta_title": "Bolt.new Uygulamanıza Ödeme Ekleyin",
-  "meta_description": "Bolt.new ile uygulamanıza PaymentHood ödeme sayfasını ekleyen hazır bir istem: sunucu kodu Supabase veya Netlify fonksiyonlarında, tarayıcıda anahtar yok.",
+  "meta_description": "Bolt.new ile uygulamanıza PaymentHood ödeme sayfasını ekleyen hazır bir istem: sunucu kodu Bolt'un sunucu fonksiyonlarında, anahtarlar Secrets'ta, tarayıcıda hiçbiri yok.",
   "intro_title": "Bolt.new uygulamanızda ödemeler, tarayıcıdan uzakta",
-  "intro_desc": "Bolt.new önizlemesini tarayıcınızda çalıştırır; bu yüzden istemci kodundaki her şeyi herkes okuyabilir. Aşağıdaki istem Bolt'tan ödeme kodunu, projeniz hangisine dağıtılıyorsa Supabase Edge Functions veya Netlify Functions içine yerleştirmesini, anahtarları o hizmetin gizli değerlerinde tutmasını ve bir sipariş ödendi olarak işaretlenmeden önce her webhook'u doğrulamasını ister.",
+  "intro_desc": "Bolt.new önizlemesini tarayıcınızda çalıştırır; bu yüzden istemci kodundaki her şeyi herkes okuyabilir. Aşağıdaki istem Bolt'tan ödeme kodunu kendi sunucu fonksiyonlarına yerleştirmesini, anahtarları Bolt'un Secrets bölümünde tutmasını ve bir sipariş ödendi olarak işaretlenmeden önce her webhook'u doğrulamasını ister.",
   "faqs.1.q": "Bolt.new uygulamasında ödeme kodu nerede çalışır?",
-  "faqs.1.a": "Projeniz hangisine dağıtılıyorsa, Supabase Edge Functions veya Netlify Functions içinde. Bolt'un önizlemesi, kodu herkesin okuyabildiği tarayıcıda çalışır; bu yüzden oraya ne bir anahtar ne de PaymentHood'a bir çağrı konur.",
-  "faqs.2.q": "Ödeme sayfası neden önizlemede çalışıyor da yayına alındığında başarısız oluyor?",
-  "faqs.2.a": "Yayındaki sitenin her gizli değerin kendi kopyasına ihtiyacı vardır. Üç PaymentHood anahtarını yalnızca önizlemeye değil, yayındaki ortama da ekleyin.",
-  "faqs.3.q": "Bu notlar Bolt'un kendi dokümantasyonundan mı geliyor?",
-  "faqs.3.a": "Hayır. Üçüncü taraf kılavuzlardan ve Supabase ile Netlify'ın çalışma biçiminden geliyor; bu yüzden canlıya geçmeden önce sandbox'ta uçtan uca bir ödeme deneyin."
+  "faqs.1.a": "Bolt'un sunucu fonksiyonlarında, yani Bolt Database'in arkasındaki Supabase Edge Functions içinde. Bolt'un önizlemesi, kodu herkesin okuyabildiği tarayıcıda çalışır; bu yüzden oraya ne bir anahtar ne de PaymentHood'a bir çağrı konur.",
+  "faqs.2.q": "PaymentHood'un webhook'ları neden 401 alıyor?",
+  "faqs.2.a": "Bolt'un sunucu fonksiyonları varsayılan olarak oturum açmış bir kullanıcının token'ını bekler, webhook ise böyle bir token taşımaz. İstem, Bolt'tan JWT doğrulamasını yalnızca webhook fonksiyonu için kapatmasını ister; onun yerini imza doğrulaması alır. Hâlâ 401 görüyorsanız sohbette Bolt'tan bu fonksiyon için doğrulamayı kapatmasını isteyin.",
+  "faqs.3.q": "PaymentHood anahtarları nereye konur?",
+  "faqs.3.a": "Bolt'un Secrets bölümüne: veritabanı simgesini, ardından Secrets'ı açın. Bunları yalnızca sunucu fonksiyonları okuyabilir ve yeni eklenen bir değer, yeniden dağıtım gerekmeden hemen çalışır. Bunları, değerleri tarayıcıya ulaşan <code>.env</code> dosyasına koymayın."
 }

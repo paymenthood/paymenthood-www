@@ -5,7 +5,7 @@
   "answer": "您的项目包含两个应用：一个不涉及真实资金的 <strong>沙箱</strong> 应用，和一个 <strong>正式</strong> 应用。您的商店一开始使用沙箱应用。在其中付款一次、拒绝一次、退款一次，并每次都检查您的商店。然后切换到正式模式，进行一笔小额真实支付。",
   "art_alt": "以三种方式测试的沙箱结账：付款成功、被拒和退款",
   "prepare_title": "开始之前",
-  "prepare_text": "在控制台中，打开您项目的 <strong>沙箱</strong> 应用。其中已有一个名为 <strong>Test Provider</strong> 的美元网关。Test 服务商还支持 EUR、GBP、AUD、CAD、AED、CHF、DKK、NOK、PLN、SEK、CZK、HUF、MXN、NZD 和 RON：如需使用其中某个币种，请用它添加一个该币种的网关（<strong>网关</strong>，然后 <strong>添加</strong>）。对于其他币种，请用您自己的服务商及其沙箱密钥添加网关。刚连接的商店会一直使用沙箱应用，直到您关闭其沙箱设置。",
+  "prepare_text": "在控制台中，打开您项目的 <strong>沙箱</strong> 应用。其中已有一个名为 <strong>Test Provider</strong> 的美元网关。Test Provider 支持 PaymentHood 支持的所有币种：如需使用其他币种，请添加一个该币种的 Test Provider 网关（<strong>网关</strong>，然后 <strong>添加网关</strong>）。刚连接的商店会一直使用沙箱应用，直到您关闭其沙箱设置。",
   "local_title": "您自己电脑上的商店",
   "local_text": "PaymentHood 只通过公开的 <strong>https</strong> 地址向您的商店发送支付事件，并让付款人返回商店，因此运行在 <strong>localhost</strong> 或私有网络地址上的商店，结账时不会提供 PaymentHood。要测试这样的商店，请通过隧道为它提供一个公开地址，例如 Cloudflare 的免费快速隧道：运行 <code>cloudflared tunnel --url http://localhost:8080</code>（将端口换成您商店自己的端口），然后通过它输出的 <strong>https</strong> 地址打开您的商店。将该地址设为商店自己的地址；或者在 WooCommerce 中保留本地地址，并将该 https 地址作为 <code>PAYMENTHOOD_PUBLIC_BASE_URL</code> 添加到 <code>wp-config.php</code> 中。然后连接插件。快速隧道每次启动都会获得新地址：重启后请重新连接插件。",
   "checks_title": "在沙箱中进行四项检查",

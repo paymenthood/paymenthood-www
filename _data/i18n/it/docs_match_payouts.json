@@ -14,10 +14,10 @@
   "match1_title": "Apri il report degli accrediti del provider",
   "match1_text": "Elenca i pagamenti compresi nell'accredito, ciascuno con la sua commissione.",
   "match2_title": "Trova gli stessi pagamenti nella console",
-  "match2_text": "Apri <strong>Pagamenti</strong> e filtra per <strong>Gateway</strong>, <strong>Begin</strong> ed <strong>End</strong>; il giorno indicato in End è escluso. <strong>Search</strong> trova un pagamento per numero d'ordine, email del pagatore o importo, e per ID del provider con PayPal, Braintree, Adyen e Authorize.net.",
+  "match2_text": "Apri <strong>Pagamenti</strong> e filtra per <strong>Gateway</strong>, <strong>Ora di inizio</strong> e <strong>Ora di fine</strong>; il giorno indicato in Ora di fine è escluso. <strong>Cerca</strong> trova un pagamento per numero d'ordine, email del pagatore, importo o ID che il provider gli ha assegnato.",
   "match3_title": "Giustifica ciò che resta",
   "match3_text": "I pagamenti <strong>Incassato</strong> sono le tue vendite. Quelli <strong>Rimborsato</strong> e <strong>Contestato</strong> spiegano il denaro ripreso, e il report del provider mostra le sue commissioni e il cambio.",
   "currency_title": "Accrediti in un'altra valuta",
   "currency_text": "Se vendi in euro e il tuo provider ti paga in dollari, ogni accredito perde qualcosa nel cambio. Chiedi al tuo provider un account che conservi o accrediti euro, oppure aggiungi un gateway in euro con un provider che accredita in euro: PaymentHood invia ogni pagamento a un gateway nella sua stessa valuta.",
-  "export": "La console non permette di esportare: per la tua contabilità fanno fede i report dei tuoi provider."
+  "export": "<strong>Esporta CSV</strong> in <strong>Pagamenti</strong> scarica tutti i pagamenti che corrispondono ai tuoi filtri, da affiancare a un report degli accrediti; per la tua contabilità continuano a fare fede i report dei tuoi provider."
 }

@@ -1,0 +1,23 @@
+{
+  "meta_title": "Integrazione del gateway di pagamento Gate Pay",
+  "meta_description": "Aggiungi il gateway di criptovalute Gate Pay a WooCommerce, WHMCS e altre piattaforme con un plugin PaymentHood gratuito — senza commissioni extra per transazione.",
+  "region": "Globale",
+  "summary": "Gate Pay è il servizio di pagamento per esercenti di Gate, l'exchange di criptovalute noto in precedenza come Gate.io. Un acquirente paga sulla pagina di Gate Pay dal proprio account Gate, scansionando il codice QR con l'app Gate o confermando sulla pagina con la propria password, quindi raggiunge chi detiene già criptovalute su Gate.",
+  "coverage": "Offerto alle aziende a livello internazionale, anche se Gate limita o vieta i propri servizi in alcune regioni, elencate nella sua pagina Restricted Locations, e può modificare tale elenco senza preavviso. Verifica che Gate Pay sia disponibile per la tua attività e per i tuoi acquirenti prima di farci affidamento.",
+  "coverage_short": "Globale",
+  "methods.1.label": "Account Gate",
+  "methods.1.detail": "L'acquirente paga dal proprio account Gate, confermando sulla pagina di Gate Pay con la propria password",
+  "methods.2.label": "Codice QR",
+  "methods.2.detail": "Pagamento tramite scansione con l'app Gate",
+  "integration.auth": "Client ID e chiave segreta della Payment API del tuo account esercente Gate Pay, custoditi lato server in PaymentHood; la chiave segreta firma ogni richiesta che PaymentHood invia (HMAC-SHA512)",
+  "integration.webhook": "Nessuno. A Gate Pay non viene fornito alcun indirizzo di notifica, quindi nessuna notifica di pagamento raggiunge PaymentHood; PaymentHood legge ogni ordine dall'API di Gate Pay al ritorno del pagatore e durante i propri controlli pianificati",
+  "integration.verification": "Nuova verifica lato server dello stato dell'ordine tramite l'API di Gate Pay prima dell'evasione dell'ordine",
+  "faqs.1.q": "Chi può pagare con Gate Pay?",
+  "faqs.1.a": "Chi ha un account Gate: paga da quell'account sulla pagina di Gate Pay, scansionando il codice QR con l'app Gate o confermando sulla pagina con la propria password. Offrilo accanto alle carte, come modo di pagare aggiuntivo per gli acquirenti che usano già Gate.",
+  "faqs.2.q": "In quale valuta posso addebitare, e cosa ricevo?",
+  "faqs.2.a": "In dollari statunitensi. PaymentHood crea ogni ordine Gate Pay per lo stesso importo in USDT, un USDT per dollaro, quindi non entra in gioco alcun tasso di cambio, e Gate Pay lo regola sul tuo account Gate in USDT, una stablecoin ancorata al dollaro, al netto della sua commissione. Se tenerla o convertirla lo decidi tu.",
+  "faqs.3.q": "Quanto tempo ha un acquirente per pagare?",
+  "faqs.3.a": "Fino a un'ora, il limite di Gate Pay per un ordine. Ogni ordine si chiude quando si chiude il suo pagamento, e al più tardi un'ora dopo la sua apertura; un ordine lasciato non pagato scade, e il checkout ne crea uno nuovo se l'acquirente torna a pagare.",
+  "faqs.4.q": "Posso rimborsare un pagamento Gate Pay da PaymentHood?",
+  "faqs.4.a": "Sì, l'intero pagamento. PaymentHood chiede a Gate Pay di rimborsare l'intero importo dell'ordine, poi rilegge il rimborso finché Gate Pay non lo ha eseguito. Gate Pay non può annullare un rimborso una volta avviato."
+}

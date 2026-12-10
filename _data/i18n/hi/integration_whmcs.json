@@ -4,8 +4,8 @@
   "product.audience": "क्लाइंट",
   "product.noun": "मॉड्यूल",
   "product.hero_title_html": "वह पेमेंट गेटवे<br>जिसका आपका <span class=\"txt-blue-50\">WHMCS</span> हक़दार है",
-  "product.requires": "WHMCS 8.0 या उससे नया, PHP 8.0 या उससे नए पर",
+  "product.requires": "WHMCS 8.0 या उससे नया, PHP 7.4 या उससे नए पर",
   "product.refunds": "पूरी रकम, WHMCS में इनवॉइस पर Refund से, जब PaymentHood में स्टोर की शॉप के लिए <strong>पेमेंट रिफ़ंड करें</strong> चालू हो। शॉप की रोज़ाना रिफ़ंड लिमिट के भीतर रिफ़ंड तुरंत हो जाता है; उनसे ऊपर होने पर वह <strong>शॉप</strong> पेज पर आपकी मंज़ूरी का इंतज़ार करता है, और इनवॉइस भी उसी के अनुसार बदल जाता है। जहां प्रोवाइडर रिफ़ंड नहीं कर सकता, वहां प्रोवाइडर पर ही रिफ़ंड करें और कंसोल में <strong>रिफ़ंड के रूप में मार्क करें</strong> इस्तेमाल करें।",
   "product.native": "एडमिन में हर ऑर्डर पर View in PaymentHood बटन, PaymentHood ट्रांज़ैक्शन रिपोर्ट, और इनवॉइस नोट जिनमें प्रोवाइडर, पेमेंट की स्थिति और कोई रिफ़ंड हुआ हो तो वह दर्ज होता है। जब तक पेमेंट चल रहा होता है, इनवॉइस आपके दूसरे गेटवे और Apply Credit छिपा देता है, ताकि उसका भुगतान कभी दो बार न हो।",
-  "product.works_text_2": "पैकेज के फ़ोल्डर अपने WHMCS रूट में अपलोड करें, फिर <em>Apps &amp; Integrations</em> पर जाएं, PaymentHood ढूंढें और उसे ऐक्टिवेट करें।"
+  "product.works_text_2": "पैकेज के फ़ोल्डर अपने WHMCS रूट में अपलोड करें, फिर <em>Apps &amp; Integrations</em> पर जाएं, PaymentHood ढूंढें और उसे ऐक्टिवेट करें। फिर <em>System Settings → Addon Modules</em> में <em>PaymentHood Connection</em> ऐडऑन ऐक्टिवेट करें और उसके <em>Access Control</em> में अपने एडमिनिस्ट्रेटर रोल पर टिक करें: Connect बटन उसके पेज, <em>Addons → PaymentHood Connection</em>, पर है।"
 }

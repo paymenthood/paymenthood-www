@@ -3,7 +3,7 @@
   "items": {
     "meta_title": "J2Commerce Payment Gateway Plugin",
     "meta_description": "Accept one-time payments on your Joomla store through J2Commerce.",
-    "product.requires": "Joomla 4, 5 or 6, J2Commerce 6, PHP 8.1 or later",
-    "product.native": "Limit the payment method to a geo-zone and to a minimum or maximum subtotal, and choose the order status each payment state sets."
+    "product.requires": "Joomla 6 and J2Commerce 6, PHP 8.1 or later",
+    "product.native": "Limit the payment method to a geo-zone and to a minimum or maximum subtotal, choose the order status each payment state sets, and Joomla's updater installs new versions."
   }
 }

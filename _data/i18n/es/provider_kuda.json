@@ -1,6 +1,6 @@
 {
-  "meta_title": "Pasarela de pago Kuda bajo solicitud",
-  "meta_description": "PaymentHood conecta Kuda bajo solicitud (Nigeria). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
+  "meta_title": "Integración de la pasarela de pago Kuda",
+  "meta_description": "Acepta pagos con Kuda mediante una sola integración de PaymentHood (Nigeria). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
   "region": "Nigeria",
   "summary": "Kuda es un banco digital nigeriano con licencia cuya Business Open API ofrece a los comercios cuentas virtuales, transferencias y liquidación instantánea. Es una API bancaria y no una pasarela de tarjetas, y la diferencia importa, porque aceptar tarjetas no es su función.",
   "countries.1": "Nigeria",
@@ -8,12 +8,15 @@
   "methods.1.detail": "Un número de cuenta dedicado por cliente o por transacción",
   "methods.2.label": "Transferencia bancaria",
   "methods.2.detail": "Cobro y liquidación instantánea a través de la red bancaria nigeriana",
+  "integration.auth": "La dirección de correo electrónico y la clave de API de tu cuenta de Kuda Business, guardadas en el servidor de PaymentHood",
+  "integration.webhook": "Ninguno. A Kuda no se le asigna ninguna dirección de notificación, así que ninguna notificación llega a PaymentHood; este lee cada transacción en la API de Kuda cuando el comprador regresa y en sus propias comprobaciones programadas",
+  "integration.verification": "Nueva comprobación, desde el servidor, del estado de la transacción en la API de Kuda antes de entregar el pedido",
   "faqs.1.q": "¿Puedo aceptar pagos con tarjeta a través de Kuda?",
   "faqs.1.a": "No, y esto es lo que debes tener claro antes de elegirlo. La Kuda Open API se basa en transferencias bancarias y cuentas virtuales, no en la adquirencia de tarjetas. Si necesitas tarjetas, combínalo con un proveedor de tarjetas.",
   "faqs.2.q": "¿En qué destaca realmente Kuda?",
   "faqs.2.a": "Cobros y desembolsos a través de los sistemas bancarios nigerianos, de un banco con licencia del Banco Central de Nigeria. Las cuentas de cobro por cliente simplifican la conciliación, y la misma API hace transferencias masivas.",
   "faqs.3.q": "¿Por qué importa tanto la transferencia bancaria en Nigeria?",
   "faqs.3.a": "Muchos clientes nigerianos pagan por transferencia bancaria en lugar de con tarjeta. Una página de pago que ofrece un número de cuenta de un solo uso permite al cliente transferir desde la app de cualquier banco, y el pago se confirma en cuanto llega la transferencia.",
-  "faqs.4.q": "¿Cómo consigo Kuda a través de PaymentHood?",
-  "faqs.4.a": "Solicítalo: PaymentHood conecta Kuda bajo solicitud. <a href=\"/contact-us/?provider=kuda\">Solicita Kuda</a> en nuestro formulario de contacto, que ya indica Kuda por ti, y dinos en qué plataforma funciona tu tienda."
+  "faqs.4.q": "¿Puedo reembolsar un pago de Kuda desde PaymentHood?",
+  "faqs.4.a": "No. La Business API de Kuda no admite reembolsos: reembolsa al pagador con una transferencia desde tu cuenta de Kuda Business y después usa <strong>Marcar como reembolso</strong> en el pago en la consola de PaymentHood, para que tus registros y tu tienda coincidan."
 }

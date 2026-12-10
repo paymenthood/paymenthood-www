@@ -1,6 +1,6 @@
 {
-  "meta_title": "Integración de la pasarela de pago Monnify",
-  "meta_description": "Acepta pagos con Monnify mediante una sola integración de PaymentHood (Nigeria). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
+  "meta_title": "Integración de la pasarela de pago Monnify (Moniepoint)",
+  "meta_description": "Acepta pagos con Monnify, la pasarela de pago de Moniepoint, mediante una sola integración de PaymentHood (Nigeria). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
   "region": "Nigeria",
   "summary": "Monnify es la pasarela de pago de Moniepoint para comercios nigerianos, basada en la transferencia bancaria: cada transacción recibe su propio número de cuenta, el cliente transfiere a él desde la app de cualquier banco y el pago se confirma automáticamente. Junto a ello ofrece tarjetas, USSD y efectivo en agentes de Moniepoint.",
   "countries.1": "Nigeria",
@@ -16,5 +16,7 @@
   "faqs.2.q": "¿Qué pasa si el cliente paga después de que caduque la cuenta?",
   "faqs.2.a": "PaymentHood obtiene el resultado directamente desde la API de Monnify. Si Monnify confirma un pago después de que PaymentHood lo haya marcado como caducado, la transacción se retiene para que tu equipo la revise antes de liberarla. Cualquier transferencia por un importe inferior o superior al debido se retiene del mismo modo.",
   "faqs.3.q": "¿Pueden pagar los clientes en efectivo?",
-  "faqs.3.a": "La página de pago de Monnify en PaymentHood ofrece tarjeta y transferencia bancaria; el pago en efectivo de Monnify en los puntos de agentes de Moniepoint no es uno de sus métodos."
+  "faqs.3.a": "La página de pago de Monnify en PaymentHood ofrece tarjeta y transferencia bancaria; el pago en efectivo de Monnify en los puntos de agentes de Moniepoint no es uno de sus métodos.",
+  "faqs.4.q": "¿Qué relación hay entre Monnify y Moniepoint?",
+  "faqs.4.a": "Monnify es la pasarela de pago de Moniepoint: el servicio de cobros online de Moniepoint, el grupo nigeriano de banca y pagos para empresas conocido sobre todo por su red de terminales de punto de venta y de agentes. Aceptar pagos de Moniepoint online significa aceptarlos a través de Monnify, con la clave de API, la clave secreta y el código de contrato de tu cuenta de Monnify."
 }

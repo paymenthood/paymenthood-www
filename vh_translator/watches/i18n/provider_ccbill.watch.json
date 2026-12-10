@@ -1,8 +1,8 @@
 {
   "version": 1,
   "items": {
-    "meta_title": "CCBill Payment Gateway Integration on Request",
-    "meta_description": "PaymentHood connects CCBill on request — subscription and high-risk billing, worldwide cards. Free plugins, no extra fee.",
+    "meta_title": "CCBill Payment Gateway Integration",
+    "meta_description": "Accept CCBill payments through one PaymentHood integration — subscription and high-risk billing, worldwide cards. Free plugins, no extra fee.",
     "region": "Global",
     "summary": "CCBill is a payment facilitator for subscription and high-risk businesses. It onboards a merchant either as a sub-merchant under CCBill's own master merchant account or with a merchant account in the business's own name, and it accepts verticals that mainstream processors commonly decline — dating, streaming media, content-creator platforms and adult among them. Its billing is built around subscriptions.",
     "coverage": "Card payments are accepted worldwide, but in a fixed set of currencies rather than a broad list, so the currency you can charge in matters more here than the country you sell into. ACH is the exception and is limited to the United States and some Canadian customers. Which businesses can onboard is decided by CCBill's own underwriting, which is where the high-risk vertical support actually lives.",
@@ -14,15 +14,15 @@
     "methods.3.label": "ACH",
     "methods.3.detail": "US customers and a small portion of Canadian customers, in USD only",
     "integration.auth": "CCBill FlexForms with your account and sub-account numbers, FlexForm ID and a shared salt, the sub-account's encryption key; the salt is held server-side in PaymentHood and never exposed to the storefront — each redirect carries a form digest over the price, period and currency",
-    "integration.webhook": "CCBill signs its sale post with a digest over the subscription id and approval flag; PaymentHood recomputes it from the salt, rejects a post that fails a constant-time comparison, and takes nothing from a notice that carries no digest it can check",
-    "integration.verification": "CCBill FlexForms has no fetch-by-reference API, so the digest-verified webhook is the authorisation, with no polling fallback; as the digest signs neither the payment the post names nor the price, PaymentHood starts no live CCBill payment and takes CCBill payments in sandbox mode only",
+    "integration.webhook": "CCBill posts each sale to the notification address the console shows on your gateway, once you add it as a webhook in your CCBill account with the events the console names. It signs its sale post with a digest over the subscription id and approval flag; PaymentHood recomputes it from the salt, rejects a post that fails a constant-time comparison, and takes nothing from a notice that carries no digest it can check",
+    "integration.verification": "CCBill FlexForms has no fetch-by-reference API, so the digest-verified notice is what confirms the payment, with no polling fallback",
     "faqs.1.q": "What kind of businesses is CCBill for?",
     "faqs.1.a": "CCBill is a payment facilitator built around subscription billing and the high-risk verticals that mainstream processors often decline — its own published list includes dating, streaming media, content-creator platforms, CBD and adult. It onboards you either as a sub-merchant under its own master merchant account or with a merchant account in your business's name, and approval is decided by CCBill's underwriting.",
     "faqs.2.q": "Which currencies does CCBill support?",
     "faqs.2.a": "US Dollar (USD), Euro (EUR), British Pound (GBP), Canadian Dollar (CAD), Australian Dollar (AUD) and Japanese Yen (JPY). Cards are accepted worldwide within those currencies; ACH is the exception, limited to US customers and a small portion of Canadian customers, in USD only.",
     "faqs.3.q": "Does CCBill handle subscriptions and recurring payments?",
-    "faqs.3.a": "Yes — recurring billing is what the platform is built around rather than an add-on. CCBill raises separate events for successful and failed renewals, cancellations, expiries and billing-date changes, so a subscription's whole lifecycle is visible rather than just the first sale.",
-    "faqs.4.q": "How do I get CCBill through PaymentHood?",
-    "faqs.4.a": "Ask for it: PaymentHood connects CCBill on request. <a href=\"/contact-us/?provider=ccbill\">Request CCBill</a> on our contact form, which names CCBill for you, and tell us the platform your store runs on."
+    "faqs.3.a": "Yes — recurring billing is what the platform is built around rather than an add-on. CCBill raises separate events for successful and failed renewals, cancellations, expiries and billing-date changes, so a subscription's whole lifecycle is visible rather than just the first sale. Through PaymentHood, though, a CCBill payment is a one-time payment, not a subscription.",
+    "faqs.4.q": "Can I refund a CCBill payment from PaymentHood?",
+    "faqs.4.a": "No. PaymentHood sends CCBill no refund: refund the payment in your CCBill account, then use <strong>Mark as refund</strong> on it in the PaymentHood console, so your records and your store agree."
   }
 }

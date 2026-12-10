@@ -4,8 +4,8 @@
   "product.audience": "клиенты",
   "product.noun": "модуль",
   "product.hero_title_html": "Платежный шлюз,<br>которого достоин ваш <span class=\"txt-blue-50\">WHMCS</span>",
-  "product.requires": "WHMCS 8.0 или новее, на PHP 8.0 или новее",
+  "product.requires": "WHMCS 8.0 или новее, на PHP 7.4 или новее",
   "product.refunds": "На полную сумму — через Refund в счете WHMCS, когда для магазина в PaymentHood включена настройка <strong>Возврат платежей</strong>. В пределах дневных лимитов возвратов магазина возврат проходит сразу, сверх них — ждет вашего одобрения на странице <strong>Магазины</strong>; счет обновляется следом. Если провайдер не поддерживает возвраты, сделайте возврат у провайдера и нажмите <strong>Отметить как возврат</strong> в консоли.",
   "product.native": "Кнопка «View in PaymentHood» у каждого заказа в панели администратора, отчет о транзакциях PaymentHood и примечания к счету с провайдером, состоянием платежа и возвратом, если он был. Пока платеж в процессе, счет скрывает другие ваши шлюзы и Apply Credit, поэтому его никогда не оплатят дважды.",
-  "product.works_text_2": "Загрузите папки из пакета в корневую папку WHMCS, затем перейдите в <em>Apps &amp; Integrations</em>, найдите PaymentHood и активируйте его."
+  "product.works_text_2": "Загрузите папки из пакета в корневую папку WHMCS, затем перейдите в <em>Apps &amp; Integrations</em>, найдите PaymentHood и активируйте его. После этого активируйте дополнительный модуль <em>PaymentHood Connection</em> в разделе <em>System Settings → Addon Modules</em> и отметьте свою роль администратора в его <em>Access Control</em>: кнопка Connect находится на его странице, <em>Addons → PaymentHood Connection</em>."
 }

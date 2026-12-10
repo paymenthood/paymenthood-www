@@ -3,14 +3,11 @@
   "meta_description": "Tek bir entegrasyonla [provider_floor] ödeme sağlayıcısına bağlanın. Küresel ödeme işlemcileri, bölgesel sağlayıcılar ve kripto ağları; hepsi tek bir API'nin arkasında.",
   "all_payment_providers_title": "Tüm Ödeme Sağlayıcıları",
   "all_payment_providers_desc": "PaymentHood dünya genelinde [live] ödeme sağlayıcısıyla entegredir. Küresel ödeme işlemcilerine, bölgesel sağlayıcılara ve kripto ağlarına tek, birleşik bir API ile bağlanın.",
-  "all_payment_providers_desc_request": "PaymentHood dünya genelinde [live] ödeme sağlayıcısıyla entegredir ve aşağıda işaretli [request] sağlayıcıyı daha talep üzerine bağlar. Küresel ödeme işlemcilerine, bölgesel sağlayıcılara ve kripto ağlarına tek, birleşik bir API ile bağlanın.",
   "all_payment_providers_button": "Tüm Sağlayıcılar",
   "all_payment_providers_button_2": "Küresel",
   "all_payment_providers_button_3": "Bölgesel / Yerel",
   "all_payment_providers_button_4": "Kripto",
   "all_payment_providers_aria": "[name] ödeme geçidi entegrasyonu",
-  "all_payment_providers_aria_2": "[name] ödeme geçidi, talep üzerine sunulur",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Talep üzerine sunulur</span>",
   "all_payment_providers_label": "Entegrasyonunuza Başlayın",
   "all_payment_providers_heading": "Bağlanmaya Hazır mısınız?",
   "all_payment_providers_text": "Tek bir entegrasyonla birden fazla ödeme sağlayıcısı üzerinden ödeme almaya başlayın.",
@@ -21,7 +18,7 @@
   "types_payment_providers_text_3": "İlk akla gelen, ücret tablolarını karşılaştırmaktır. Bu genellikle yanlış sıralamadır. Biraz daha ucuz olup müşterinizin beklediği ödeme yöntemini desteklemeyen bir sağlayıcı size satışın bir yüzdesini değil, tamamını kaybettirir. Bu yüzden daha yararlı sorular şunlardır: müşterileriniz nerede, genellikle neyle ödüyorlar ve hangi para biriminde ödeme almak istiyorsunuz?",
   "types_payment_providers_text_4": "Ardından her sağlayıcının nasıl bir başvuru süreci beklediğini tartın. Bazıları bir günde hesap açar; diğerleri fiyatlandırmayı ve risk değerlendirmesini ölçeğe göre yapar ve ilgilenmeden önce kayda değer bir aylık hacim bekler. Buradaki her sağlayıcı sayfası hangi pazarları ve yöntemleri kapsadığını belirtir ve sağlayıcının kendi fiyatlandırmasına bağlantı verir; çünkü yayımlanan oranlar habersiz değişir ve sayfamızdaki güncelliğini yitirmiş bir rakam, hiç rakam olmamasından daha kötü olurdu.",
   "types_payment_providers_title_3": "Aynı anda birden fazla ödeme sağlayıcısı kullanmak",
-  "types_payment_providers_text_5": "Tek bir entegrasyon sizi bu sayfadaki, canlı veya talep üzerine sunulan tüm sağlayıcılara bağlar; bu da bir sağlayıcı seçmenin gerçek maliyetini değiştirir. Normalde sağlayıcı kararı neredeyse kalıcıdır: entegrasyon o sağlayıcının API'sine göre geliştirilir, dolayısıyla onu değiştirmek geliştirme, test ve yayın çalışması demektir. Üye işyerlerini artık kendilerine uymayan bir sağlayıcıda tutan şey budur.",
+  "types_payment_providers_text_5": "Tek bir entegrasyon sizi bu sayfadaki tüm sağlayıcılara bağlar; bu da bir sağlayıcı seçmenin gerçek maliyetini değiştirir. Normalde sağlayıcı kararı neredeyse kalıcıdır: entegrasyon o sağlayıcının API'sine göre geliştirilir, dolayısıyla onu değiştirmek geliştirme, test ve yayın çalışması demektir. Üye işyerlerini artık kendilerine uymayan bir sağlayıcıda tutan şey budur.",
   "types_payment_providers_text_6": "PaymentHood sayesinde sağlayıcı değiştirmek kod yazmayı değil, yalnızca yapılandırmayı gerektirir. Bir para birimini yerel bir sağlayıcıyla, diğerini ise küresel bir işlemciyle alabilir; yeni bir pazara açıldığınızda bölgesel bir sağlayıcı ekleyebilir veya birinden tamamen vazgeçebilirsiniz. Üstelik ödeme sayfanız asla değişmez. Kayıtlı kartlar kartı saklayan sağlayıcıda kalır; bu nedenle geçiş sonrasında müşteriler yöntemlerini yeni sağlayıcıda tekrar kaydeder. İlk tercihiniz sandığınız kadar bağlayıcı değildir: her zaman geri alabilirsiniz.",
   "faqs.1.q": "PaymentHood kaç ödeme sağlayıcısını destekliyor?",
   "faqs.1.a": "PaymentHood; küresel işlemcileri, Afrika, Orta Doğu, Güney Asya ve Avrupa'daki bölgesel sağlayıcıları ve kripto ödeme ağlarını kapsayan [provider_floor] ödeme sağlayıcısına bağlanır. Tek bir entegrasyon yapar ve ihtiyacınız olanları dilediğiniz gibi eklersiniz; bu sayfada her biri kendi tanıtım sayfasına sahip tüm sağlayıcılar listelenmektedir.",
@@ -33,5 +30,8 @@
   "faqs.4.a": "Komisyon tablosundan ziyade müşterilerinizin gerçekte nerede olduğuna odaklanarak başlayın. Müşterilerinizin para biriminde ödeme alan ve halihazırda kullandıkları yöntemleri destekleyen bir sağlayıcı, müşterilerinizin ödeme yapamadığı daha ucuz bir sağlayıcıdan her zaman daha avantajlıdır. Daha sonra değişiklik yapmak yeni bir entegrasyon yerine konsoldan kolayca halledilebildiğinden, ilk tercih doğrudan entegrasyona kıyasla çok daha az risk taşır.",
   "faqs.5.q": "Ödeme geçidi ile ödeme orkestrasyonu arasındaki fark nedir?",
   "faqs.5.a": "Bir ödeme geçidi, bir işlemi ödeme sayfanızdan bankaya iletir. Ödeme orkestrasyonu ise birden fazla ödeme geçidini tek bir entegrasyonun arkasında toplar: Tek bir ödeme sayfası tüm yöntemleri sunar ve hangi geçit kullanılırsa kullanılsın her sonuç kendi sağlayıcısıyla doğrulanıp aynı biçimde kaydedilir. Yine de en az bir ödeme geçidine ihtiyacınız vardır; orkestrasyon, ikinci bir geçit eklediğinizde sistemi sıfırdan kurma zahmetini ortadan kaldırır.",
-  "faq_eyebrow": "Sağlayıcı SSS"
+  "faq_eyebrow": "Sağlayıcı SSS",
+  "all_payment_providers_desc_request": "PaymentHood dünya genelinde [live] ödeme sağlayıcısıyla entegredir ve aşağıda işaretli [request] sağlayıcıyı daha talep üzerine bağlar. Küresel ödeme işlemcilerine, bölgesel sağlayıcılara ve kripto ağlarına tek, birleşik bir API ile bağlanın.",
+  "all_payment_providers_aria_2": "[name] ödeme geçidi, talep üzerine sunulur",
+  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Talep üzerine sunulur</span>"
 }

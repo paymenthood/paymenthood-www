@@ -18,8 +18,9 @@
   "payment_hood_providers_eyebrow": "Che cos'è",
   "payment_hood_providers_title": "Payment<span class=\"text-secondary\">Hood</span>",
   "payment_hood_providers_desc": "Un'unica pagina di checkout davanti ai tuoi account presso i provider di pagamento. Il tuo cliente sceglie come pagare, quel provider incassa il pagamento e ti paga, e il tuo negozio online riceve l'esito.",
+  "payment_hood_providers_link": "Come funziona l'orchestrazione dei pagamenti",
   "payment_hood_providers_heading": "Collega i tuoi provider",
-  "payment_hood_providers_text": "Aggiungi dalla console il tuo account presso qualsiasi provider live: incolla le sue chiavi oppure collega Stripe o PayPal in un solo passaggio. I provider su richiesta vengono collegati quando lo chiedi.",
+  "payment_hood_providers_text": "Aggiungi dalla console il tuo account presso un provider: incolla le sue chiavi oppure collega Stripe in un solo passaggio.",
   "payment_hood_providers_heading_2": "Il tuo cliente sceglie come pagare",
   "payment_hood_providers_text_2": "Il checkout propone i provider che accettano la valuta dell'ordine, e il tuo cliente sceglie tra questi: una carta, un wallet, un metodo locale o le criptovalute.",
   "payment_hood_providers_heading_3": "Prima la sandbox",
@@ -92,7 +93,7 @@
   "security_features_title": "Funzionalità chiave di <span class=\"txt-blue-200\">sicurezza</span>",
   "security_features_desc": "Eventi firmati, credenziali dei provider crittografate a riposo e una cronologia completa di ogni pagamento.",
   "security_features_list_heading": "Un secondo fattore per il tuo team",
-  "security_features_list_text": "Una passkey o un'app di autenticazione su PaymentHood ID. Un proprietario può renderlo obbligatorio, e da quel momento ogni rimborso richiede una nuova conferma.",
+  "security_features_list_text": "Una passkey o un'app di autenticazione su PaymentHood ID. Un proprietario può renderlo obbligatorio, e da quel momento ogni rimborso che una persona effettua nella console richiede una nuova conferma.",
   "security_features_list_heading_2": "Crittografia in transito e a riposo",
   "security_features_list_text_2": "HTTPS in transito e credenziali dei provider cifrate a riposo con <span class=\"text-nowrap\">AES-256</span>.",
   "security_features_list_heading_3": "Una cronologia per ogni pagamento",
@@ -135,7 +136,7 @@
   "custom_integration_features_heading_2": "Sandbox per i test",
   "custom_integration_features_heading_3": "Documentazione completa",
   "providers_note": "Questi sono solo alcuni dei provider che puoi collegare. Consulta l'elenco completo, per area geografica e metodo di pagamento.",
+  "provider_mosaic_more": "+[count] altri",
   "providers_note_request_one": "Questi sono solo alcuni dei provider che puoi collegare. Consulta l'elenco completo, per area geografica e metodo di pagamento, con [name], che PaymentHood collega su richiesta.",
-  "providers_note_request_many": "Questi sono solo alcuni dei provider che puoi collegare. Consulta l'elenco completo, per area geografica e metodo di pagamento, con [names] e [last], che PaymentHood collega su richiesta.",
-  "provider_mosaic_more": "+[count] altri"
+  "providers_note_request_many": "Questi sono solo alcuni dei provider che puoi collegare. Consulta l'elenco completo, per area geografica e metodo di pagamento, con [names] e [last], che PaymentHood collega su richiesta."
 }

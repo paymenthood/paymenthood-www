@@ -1,12 +1,12 @@
 {
   "meta_title": "为 Bolt.new 应用添加支付功能",
-  "meta_description": "一条现成的提示词，让 Bolt.new 为您的应用添加 PaymentHood 结账，服务端代码放在 Supabase 或 Netlify 函数中，浏览器中不留任何密钥。",
+  "meta_description": "一条现成的提示词，让 Bolt.new 为您的应用添加 PaymentHood 结账：服务端代码放在 Bolt 的服务端函数中，密钥保存在其 Secrets 中，浏览器中不留任何密钥。",
   "intro_title": "为您的 Bolt.new 应用接入支付，远离浏览器",
-  "intro_desc": "Bolt.new 在您的浏览器中运行预览，因此客户端代码中的任何内容都能被任何人读取。下方的提示词会让 Bolt 将支付代码放在 Supabase Edge Functions 或 Netlify Functions 中（以您的项目所部署的平台为准），将密钥保存在该服务的密钥存储中，并在订单标记为已支付之前验证每个 Webhook。",
+  "intro_desc": "Bolt.new 在您的浏览器中运行预览，因此客户端代码中的任何内容都能被任何人读取。下方的提示词会让 Bolt 将支付代码放在其服务端函数中，将密钥保存在 Bolt 的 Secrets 中，并在订单标记为已支付之前验证每个 Webhook。",
   "faqs.1.q": "Bolt.new 应用中的支付代码运行在哪里？",
-  "faqs.1.a": "在 Supabase Edge Functions 或 Netlify Functions 中，以您的项目所部署的平台为准。Bolt 的预览在浏览器中运行，任何人都能读取那里的代码，因此任何密钥和对 PaymentHood 的调用都不会放在那里。",
-  "faqs.2.q": "为什么结账在预览中正常，部署后却失败？",
-  "faqs.2.a": "已部署的网站需要每个密钥的单独副本。请将三个 PaymentHood 密钥也添加到已部署的环境中，而不只是预览环境。",
-  "faqs.3.q": "这些说明来自 Bolt 的官方文档吗？",
-  "faqs.3.a": "不是。它们来自第三方指南以及 Supabase 和 Netlify 的工作方式，因此上线前请先在沙箱中端到端跑通一笔支付。"
+  "faqs.1.a": "在 Bolt 的服务端函数中，也就是 Bolt Database 背后的 Supabase Edge Functions。Bolt 的预览在浏览器中运行，任何人都能读取那里的代码，因此任何密钥和对 PaymentHood 的调用都不会放在那里。",
+  "faqs.2.q": "为什么 PaymentHood 的 Webhook 会收到 401？",
+  "faqs.2.a": "Bolt 的服务端函数默认要求携带已登录用户的令牌，而 Webhook 并不携带。提示词会让 Bolt 仅对 Webhook 函数关闭 JWT 验证，并由签名校验取而代之。如果仍然看到 401，请在聊天中让 Bolt 为该函数关闭 JWT 验证。",
+  "faqs.3.q": "PaymentHood 密钥应该放在哪里？",
+  "faqs.3.a": "放在 Bolt 的 Secrets 中：点击数据库图标，然后打开 Secrets。只有服务端函数可以读取它们，新添加的密钥立即生效，无需重新部署。不要将它们放在 <code>.env</code> 中，因为其中的值会进入浏览器。"
 }

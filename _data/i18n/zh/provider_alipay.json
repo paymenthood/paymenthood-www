@@ -15,7 +15,7 @@
   "faqs.2.q": "谁使用 Alipay 付款？",
   "faqs.2.a": "Stripe 将 Alipay 描述为深受中国客户欢迎的电子钱包，并将其客户所在地列为中国。客户看到的购买金额以 CNY 显示。",
   "faqs.3.q": "我可以用哪些币种收款？",
-  "faqs.3.a": "美元（USD）、欧元（EUR）、英镑（GBP）、澳大利亚元（AUD）、加拿大元（CAD）、瑞士法郎（CHF）、新西兰元（NZD）、新加坡元（SGD）和马来西亚林吉特（MYR）。您可以使用其中哪些币种，取决于您的 Stripe 账户注册所在的国家，Stripe 还为每种币种设定了最低付款金额。",
+  "faqs.3.a": "美元（USD）、欧元（EUR）、英镑（GBP）、澳大利亚元（AUD）、加拿大元（CAD）、瑞士法郎（CHF）、新西兰元（NZD）、新加坡元（SGD）、马来西亚林吉特（MYR）和日元（JPY）。您可以使用其中哪些币种，取决于您的 Stripe 账户注册所在的国家，Stripe 还为每种币种设定了最低付款金额。",
   "faqs.4.q": "所有企业都可以接受 Alipay 吗？",
   "faqs.4.a": "不是。您的业务不能在 Stripe 的受限业务列表或 Alipay 的禁止业务列表中，并且您的 Stripe 账户必须注册在 Stripe 提供 Alipay 的国家。您的 Stripe Dashboard 会显示您的账户是否符合条件。",
   "faqs.5.q": "Alipay 付款会被发起争议吗？",

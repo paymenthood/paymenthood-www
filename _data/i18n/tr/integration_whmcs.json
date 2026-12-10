@@ -4,8 +4,8 @@
   "product.audience": "müşterileriniz",
   "product.noun": "modül",
   "product.hero_title_html": "<span class=\"txt-blue-50\">WHMCS</span> İçin Hak Ettiğiniz<br>Ödeme Geçidi",
-  "product.requires": "WHMCS 8.0 veya üzeri; PHP 8.0 veya üzeri",
+  "product.requires": "WHMCS 8.0 veya üzeri; PHP 7.4 veya üzeri",
   "product.refunds": "Tutarın tamamı, PaymentHood'da mağazanın <strong>Ödemeleri iade etme</strong> ayarı açıldıktan sonra WHMCS'de faturadaki Refund ile. Mağazanın günlük iade sınırları içindeki bir iade hemen gerçekleşir; bu sınırları aşan bir iade <strong>Mağazalar</strong> sayfasında onayınızı bekler ve fatura da buna göre güncellenir. Sağlayıcının iade yapamadığı durumlarda iadeyi sağlayıcıda yapın ve konsolda <strong>İade olarak işaretle</strong> seçeneğini kullanın.",
   "product.native": "Yönetim panelinde her siparişte bir View in PaymentHood düğmesi, bir PaymentHood işlemler raporu ve sağlayıcıyı, ödemenin durumunu ve varsa iadeyi gösteren fatura notları. Bir ödeme sürerken fatura diğer ödeme geçitlerinizi ve Apply Credit seçeneğini gizler; böylece asla iki kez ödenmez.",
-  "product.works_text_2": "Paketin klasörlerini WHMCS kök dizininize yükleyin, ardından <em>Apps &amp; Integrations</em> bölümüne gidin, PaymentHood'u bulun ve etkinleştirin."
+  "product.works_text_2": "Paketin klasörlerini WHMCS kök dizininize yükleyin, ardından <em>Apps &amp; Integrations</em> bölümüne gidin, PaymentHood'u bulun ve etkinleştirin. Sonra <em>System Settings → Addon Modules</em> altında <em>PaymentHood Connection</em> modülünü etkinleştirin ve <em>Access Control</em> altında yönetici rolünüzü işaretleyin: Connect düğmesi, modülün <em>Addons → PaymentHood Connection</em> sayfasındadır."
 }

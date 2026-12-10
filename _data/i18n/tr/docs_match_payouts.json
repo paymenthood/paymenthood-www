@@ -14,10 +14,10 @@
   "match1_title": "Sağlayıcının hak ediş raporunu açın",
   "match1_text": "Rapor, hak ediş ödemesindeki ödemeleri her birinin ücretiyle birlikte listeler.",
   "match2_title": "Aynı ödemeleri konsolda bulun",
-  "match2_text": "<strong>Ödemeler</strong> sayfasını açın ve <strong>Ödeme geçitleri</strong>, <strong>Begin</strong> ve <strong>End</strong> ile filtreleyin; End gününün kendisi dahil değildir. <strong>Search</strong>, bir ödemeyi sipariş numaranızla, ödemeyi yapanın e-postasıyla veya tutarla; PayPal, Braintree, Adyen ve Authorize.net'te ise sağlayıcının ID'siyle de bulur.",
+  "match2_text": "<strong>Ödemeler</strong> sayfasını açın ve <strong>Ödeme geçitleri</strong>, <strong>Başlangıç zamanı</strong> ve <strong>Bitiş zamanı</strong> ile filtreleyin; bitiş gününün kendisi dahil değildir. <strong>Ara</strong>, bir ödemeyi sipariş numaranızla, ödemeyi yapanın e-postasıyla, tutarla veya sağlayıcının o ödemeye verdiği ID ile bulur.",
   "match3_title": "Kalan farkı açıklayın",
   "match3_text": "<strong>Tahsil edildi</strong> ödemeler satışlarınızdır. <strong>İade edildi</strong> ve <strong>İtiraz edildi</strong> olanlar geri alınan parayı açıklar; sağlayıcının raporu da ücretlerini ve döviz çevrimini gösterir.",
   "currency_title": "Başka bir para biriminde hak ediş ödemesi",
   "currency_text": "Euro ile satış yapıyorsanız ve sağlayıcınız size dolar ödüyorsa, her hak ediş ödemesi döviz çevriminde bir miktar kaybeder. Sağlayıcınızdan euro tutan veya euro ödeyen bir hesap isteyin ya da euro ödeyen bir sağlayıcıyla euro için bir ödeme geçidi ekleyin: PaymentHood her ödemeyi kendi para birimindeki bir ödeme geçidine gönderir.",
-  "export": "Konsolda dışa aktarma yoktur: muhasebeniz için esas kayıt, sağlayıcılarınızın raporlarıdır."
+  "export": "<strong>Ödemeler</strong> sayfasındaki <strong>CSV olarak dışa aktar</strong>, filtrelerinize uyan her ödemeyi indirir; böylece onları bir hak ediş raporunun yanına koyabilirsiniz. Muhasebeniz için esas kayıt yine sağlayıcılarınızın raporlarıdır."
 }

@@ -2,6 +2,6 @@
   "meta_title": "Plugin de passerelle de paiement Phoca Cart",
   "meta_description": "Acceptez des paiements uniques sur Joomla avec Phoca Cart.",
   "product.hero_title_html": "La passerelle de paiement<br>conçue pour les <span class=\"txt-blue-50\">boutiques Joomla</span>",
-  "product.requires": "Joomla 4 ou 5, Phoca Cart 4, PHP 8.1 ou version ultérieure",
-  "product.native": "Les changements de statut passent par Phoca Cart lui-même, qui envoie donc ses e-mails comme pour tout paiement, et vous choisissez le statut de commande correspondant à chaque état du paiement."
+  "product.requires": "Joomla 4 ou 5, Phoca Cart 4 ou version ultérieure, PHP 8.1 ou version ultérieure",
+  "product.native": "Les changements de statut passent par Phoca Cart lui-même, qui envoie donc ses e-mails comme pour tout paiement ; vous choisissez le statut de commande correspondant à chaque état du paiement, et le système de mise à jour de Joomla installe les nouvelles versions."
 }

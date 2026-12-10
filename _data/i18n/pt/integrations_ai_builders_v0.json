@@ -4,9 +4,9 @@
   "intro_title": "Pagamentos na sua app v0, nos Route Handlers do Next.js",
   "intro_desc": "O v0 escreve apps Next.js que são publicadas na Vercel. O prompt abaixo leva-o a criar cada pagamento num Route Handler no servidor, a guardar as chaves em variáveis de ambiente sem o prefixo <code>NEXT_PUBLIC_</code> e a ler o corpo em bruto do webhook, para que a sua assinatura possa ser verificada.",
   "faqs.1.q": "Onde é executado o código de pagamento numa app v0?",
-  "faqs.1.a": "Em dois Route Handlers do Next.js no servidor, <code>app/api/checkout</code> e <code>app/api/paymenthood/webhook</code>, no runtime Node.js. As chamadas ao PaymentHood ficam fora dos componentes do cliente.",
+  "faqs.1.a": "Em dois Route Handlers do Next.js no servidor, <code>app/api/checkout</code> e <code>app/api/paymenthood/webhook</code>, no runtime Node.js predefinido do Next.js. As chamadas ao PaymentHood ficam fora dos componentes do cliente.",
   "faqs.2.q": "Adicionei as chaves, mas a app não as vê. Porquê?",
-  "faqs.2.a": "Uma alteração às variáveis de ambiente só se aplica a novas implementações, por isso volte a publicar depois de as adicionar. Mantenha-as sem o prefixo <code>NEXT_PUBLIC_</code>, que as enviaria para o navegador.",
-  "faqs.3.q": "Porque é que os webhooks do PaymentHood recebem um 401 numa implementação de pré-visualização?",
-  "faqs.3.a": "A proteção de implementações pode exigir um início de sessão para aceder a uma pré-visualização, e um webhook não inicia sessão. Use o endereço de produção como endereço de eventos da sua loja."
+  "faqs.2.a": "Uma alteração às variáveis de ambiente só se aplica a novas implementações, por isso volte a publicar depois de as adicionar. A pré-visualização do v0 só lê o conjunto Development, por isso adicione-as também aí se experimentar pagamentos na pré-visualização. Mantenha-as sem o prefixo <code>NEXT_PUBLIC_</code>, que as enviaria para o navegador.",
+  "faqs.3.q": "Porque é que os webhooks do PaymentHood falham numa implementação de pré-visualização?",
+  "faqs.3.a": "A proteção de implementações da Vercel coloca as implementações de pré-visualização atrás de um início de sessão na Vercel, e um webhook não inicia sessão. Use como endereço de eventos da sua loja o domínio de produção, publicado com visibilidade pública."
 }

@@ -1,6 +1,6 @@
 {
-  "meta_title": "CCBill 支付网关集成（应要求开通）",
-  "meta_description": "PaymentHood 可应要求接入 CCBill：订阅和高风险计费，覆盖全球银行卡。免费插件，无额外费用。",
+  "meta_title": "CCBill 支付网关集成",
+  "meta_description": "通过一次 PaymentHood 集成接受 CCBill 付款：订阅和高风险计费，覆盖全球银行卡。免费插件，无额外费用。",
   "region": "全球",
   "summary": "CCBill 是面向订阅和高风险业务的支付服务提供商（Payment Facilitator）。它让商户以子商户身份在 CCBill 自己的主商户账户下入驻，或以企业自己名义的商户账户入驻，并接受主流支付处理商通常拒绝的行业，其中包括交友、流媒体、内容创作者平台和成人内容。它的计费围绕订阅构建。",
   "coverage": "银行卡支付可在全球接受，但仅限一组固定币种，而非广泛的币种列表，因此在这里，您能以哪种币种收款比您向哪个国家销售更重要。ACH 是例外，仅限美国和部分加拿大客户。哪些企业可以入驻由 CCBill 自己的审核决定，对高风险行业的支持实际上也体现在这里。",
@@ -12,14 +12,14 @@
   "methods.3.label": "ACH",
   "methods.3.detail": "美国客户和少部分加拿大客户，仅限 USD",
   "integration.auth": "CCBill FlexForms，需提供您的账户号和子账户号、FlexForm ID 以及共享盐值（即子账户的加密密钥）；盐值保存在 PaymentHood 服务器端，从不暴露给商店前端；每次跳转都携带一个基于价格、周期和币种计算的表单摘要",
-  "integration.webhook": "CCBill 用基于订阅 ID 和批准标志计算的摘要为其销售通知签名；PaymentHood 用盐值重新计算该摘要，拒绝恒定时间比较不通过的通知，对于没有可校验摘要的通知，不采信其任何内容",
-  "integration.verification": "CCBill FlexForms 没有按参考号查询的 API，因此经摘要校验的 Webhook 就是授权依据，且没有轮询兜底；由于该摘要既不覆盖通知所指的付款，也不覆盖价格，PaymentHood 不会发起任何正式 CCBill 付款，仅在沙箱模式下接受 CCBill 付款",
+  "integration.webhook": "在您的 CCBill 账户中将控制台在网关上显示的通知地址添加为 Webhook，并选择控制台列出的事件后，CCBill 会将每笔销售发送到该地址。CCBill 用基于订阅 ID 和批准标志计算的摘要为其销售通知签名；PaymentHood 用盐值重新计算该摘要，拒绝恒定时间比较不通过的通知，对于没有可校验摘要的通知，不采信其任何内容",
+  "integration.verification": "CCBill FlexForms 没有按参考号查询的 API，因此由经摘要校验的支付通知确认付款，且没有轮询兜底",
   "faqs.1.q": "CCBill 适合哪类企业？",
   "faqs.1.a": "CCBill 是一家支付服务提供商（PayFac），专注于订阅计费以及主流支付处理商常常拒绝的高风险行业，其公布的列表包括交友、流媒体、内容创作者平台、CBD 和成人内容。它让您以子商户身份在其主商户账户下入驻，或以您企业名义的商户账户入驻，能否获批由 CCBill 的审核决定。",
   "faqs.2.q": "CCBill 支持哪些币种？",
   "faqs.2.a": "美元（USD）、欧元（EUR）、英镑（GBP）、加拿大元（CAD）、澳大利亚元（AUD）和日元（JPY）。在这些币种范围内，银行卡可在全球接受；ACH 是例外，仅限美国客户和一小部分加拿大客户，且仅支持 USD。",
   "faqs.3.q": "CCBill 支持订阅和周期性付款吗？",
-  "faqs.3.a": "支持。周期性计费是该平台的核心，而非附加功能。CCBill 会针对续费成功、续费失败、取消、到期和计费日期变更分别触发事件，因此您能看到订阅的整个生命周期，而不仅仅是首笔销售。",
-  "faqs.4.q": "如何通过 PaymentHood 使用 CCBill？",
-  "faqs.4.a": "请提出申请：PaymentHood 可应要求接入 CCBill。在我们的联系表单中<a href=\"/contact-us/?provider=ccbill\">申请接入 CCBill</a>（表单会为您自动填入 CCBill），并告诉我们您的商店所使用的平台。"
+  "faqs.3.a": "支持。周期性计费是该平台的核心，而非附加功能。CCBill 会针对续费成功、续费失败、取消、到期和计费日期变更分别触发事件，因此您能看到订阅的整个生命周期，而不仅仅是首笔销售。不过，通过 PaymentHood 进行的 CCBill 付款是一次性付款，而不是订阅。",
+  "faqs.4.q": "我可以在 PaymentHood 中为 CCBill 支付退款吗？",
+  "faqs.4.a": "不可以。PaymentHood 不会向 CCBill 发起退款：请在您的 CCBill 账户中为该支付退款，然后在 PaymentHood 控制台中对其使用 <strong>标记为已退款</strong>，使您的记录与商店保持一致。"
 }

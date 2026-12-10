@@ -1,6 +1,6 @@
 {
-  "meta_title": "Quidax 支付网关集成（应要求开通）",
-  "meta_description": "PaymentHood 可应要求接入 Quidax，适用地区：非洲。免费插件，不收取 PaymentHood 交易手续费。",
+  "meta_title": "Quidax 支付网关集成",
+  "meta_description": "通过一次 PaymentHood 集成接受 Quidax 加密货币付款，适用地区：非洲。免费插件，不收取 PaymentHood 交易手续费。",
   "region": "非洲",
   "summary": "Quidax 是一家非洲加密货币和稳定币基础设施服务商，提供稳定币与非洲本地货币之间的出入金服务。它的实际用途在于跨境：在传统跨境通道缓慢或昂贵的市场，以 USDT 或 USDC 结算，再兑换为奈拉、塞地、兰特或先令。",
   "countries.1": "尼日利亚",
@@ -12,12 +12,15 @@
   "methods.1.detail": "USDT 和 USDC，与非洲本地货币配对",
   "methods.2.label": "加密货币出入金",
   "methods.2.detail": "加密货币与本地货币之间的兑换",
+  "integration.auth": "您的 Quidax 私密密钥，保存在 PaymentHood 服务器端",
+  "integration.webhook": "无。PaymentHood 不向 Quidax 提供通知地址，因此不会收到任何支付通知；当买家返回时以及在其定时检查中，PaymentHood 会从 Quidax 的 API 读取每笔支付",
+  "integration.verification": "履约前通过 Quidax API 在服务器端重新核查支付状态",
   "faqs.1.q": "为什么非洲企业会需要稳定币结算？",
   "faqs.1.a": "速度和获取货币的能力。通过代理行需要数天的跨境付款，用 USDT 可在几分钟内完成结算；在硬通货获取受限的市场，企业可以用锚定美元的代币保值。这些才是真正的驱动因素，而非投机。",
-  "faqs.2.q": "Quidax 支持哪些本地币种？",
-  "faqs.2.a": "奈拉、塞地、兰特和肯尼亚先令，另支持 USD。可用性取决于您所在的市场和账户状态。",
+  "faqs.2.q": "我可以用哪种币种收费？",
+  "faqs.2.a": "奈拉（NGN）：PaymentHood 以奈拉接受 Quidax 付款。Quidax 本身还支持塞地、兰特和肯尼亚先令以及 USD，具体取决于您所在的市场和账户状态。",
   "faqs.3.q": "它能替代普通的支付网关吗？",
   "faqs.3.a": "不是。它是一款跨境和资金管理工具。对于尼日利亚或南非的日常境内结账，您仍需要一家传统的支付服务商。",
-  "faqs.4.q": "如何通过 PaymentHood 使用 Quidax？",
-  "faqs.4.a": "请提出申请：PaymentHood 可应要求接入 Quidax。在我们的联系表单中<a href=\"/contact-us/?provider=quidax\">申请接入 Quidax</a>（表单会为您自动填入 Quidax），并告诉我们您的商店所使用的平台。"
+  "faqs.4.q": "我可以在 PaymentHood 中为 Quidax 支付退款吗？",
+  "faqs.4.a": "可以，退还全部款项。PaymentHood 会请求 Quidax 退还该支付所收取的金额，然后持续读取该退款，直到 Quidax 完成退款。"
 }

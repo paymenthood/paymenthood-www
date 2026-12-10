@@ -1,0 +1,23 @@
+{
+  "meta_title": "Gate Pay 支付网关集成",
+  "meta_description": "借助一款免费的 PaymentHood 插件，为 WooCommerce、WHMCS 等平台添加 Gate Pay 加密货币支付网关，无额外交易手续费。",
+  "region": "全球",
+  "summary": "Gate Pay 是 Gate 的商户支付服务，Gate 是一家加密货币交易所，前身为 Gate.io。买家在 Gate Pay 的页面上从其 Gate 账户付款，可用 Gate 应用扫描页面上的二维码，或在页面上输入密码确认，因此它面向的是已在 Gate 持有加密货币的用户。",
+  "coverage": "面向国际企业提供，但 Gate 在部分地区限制或禁止其服务，这些地区列在其 Restricted Locations 页面上，且 Gate 可能不经通知更改该列表。在依赖 Gate Pay 之前，请先确认您的企业和买家可以使用它。",
+  "coverage_short": "全球",
+  "methods.1.label": "Gate 账户",
+  "methods.1.detail": "买家从其 Gate 账户付款，在 Gate Pay 的页面上输入密码确认",
+  "methods.2.label": "二维码",
+  "methods.2.detail": "使用 Gate 应用扫码支付",
+  "integration.auth": "您 Gate Pay 商户账户的 Client ID 和 Payment API 私密密钥，保存在 PaymentHood 服务器端；PaymentHood 发送的每个请求都用该私密密钥签名（HMAC-SHA512）",
+  "integration.webhook": "无。PaymentHood 不向 Gate Pay 提供通知地址，因此不会收到任何支付通知；当付款人返回时以及在其定时检查中，PaymentHood 会从 Gate Pay 的 API 读取每笔订单",
+  "integration.verification": "履约前通过 Gate Pay API 在服务器端重新核查订单状态",
+  "faqs.1.q": "谁可以使用 Gate Pay 付款？",
+  "faqs.1.a": "拥有 Gate 账户的用户：他们在 Gate Pay 的页面上用该账户付款，可用 Gate 应用扫描页面上的二维码，或在页面上输入密码确认。请将它与银行卡并列提供，作为面向已在使用 Gate 的买家的额外付款方式。",
+  "faqs.2.q": "我可以用哪种币种收费，收到的是什么？",
+  "faqs.2.a": "美元。PaymentHood 为每笔 Gate Pay 订单创建等额的 USDT 金额（1 USDT 对应 1 美元），因此不涉及汇率；Gate Pay 会以 USDT（一种美元稳定币）将其结算到您的 Gate 账户，并扣除其手续费。持有还是兑换由您决定。",
+  "faqs.3.q": "买家有多长时间完成付款？",
+  "faqs.3.a": "最长一小时，这是 Gate Pay 对一笔订单的时限。每笔订单在其支付结束时结束，且最迟在创建后一小时结束；未付款的订单会过期，如果买家回来付款，结账页面会创建一笔新订单。",
+  "faqs.4.q": "我可以在 PaymentHood 中为 Gate Pay 支付退款吗？",
+  "faqs.4.a": "可以，退还全部款项。PaymentHood 会请求 Gate Pay 退还订单的全额，然后持续读取该退款，直到 Gate Pay 完成退款。退款一旦开始，Gate Pay 便无法取消。"
+}

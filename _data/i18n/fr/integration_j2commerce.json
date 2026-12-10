@@ -1,6 +1,6 @@
 {
   "meta_title": "Plugin de passerelle de paiement J2Commerce",
   "meta_description": "Acceptez des paiements uniques sur Joomla avec J2Commerce.",
-  "product.requires": "Joomla 4, 5 ou 6, J2Commerce 6, PHP 8.1 ou version ultérieure",
-  "product.native": "Limitez le moyen de paiement à une zone géographique et à un sous-total minimum ou maximum, et choisissez le statut de commande correspondant à chaque état du paiement."
+  "product.requires": "Joomla 6 et J2Commerce 6, PHP 8.1 ou version ultérieure",
+  "product.native": "Limitez le moyen de paiement à une zone géographique et à un sous-total minimum ou maximum, choisissez le statut de commande correspondant à chaque état du paiement, et le système de mise à jour de Joomla installe les nouvelles versions."
 }

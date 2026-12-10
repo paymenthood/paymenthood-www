@@ -1,6 +1,6 @@
 {
-  "meta_title": "Adyen-Payment-Gateway-Integration auf Anfrage",
-  "meta_description": "PaymentHood bindet Adyen auf Anfrage an – Europa / weltweit. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
+  "meta_title": "Adyen-Payment-Gateway-Integration",
+  "meta_description": "Akzeptieren Sie Zahlungen mit Adyen über eine einzige PaymentHood-Integration – Europa / weltweit. Kostenlose Plugins, keine Transaktionsgebühr von PaymentHood.",
   "region": "Europa / weltweit",
   "summary": "Adyen ist eine Enterprise-Zahlungsplattform, die Payment-Gateway, Risikomanagement und Acquiring in einem Vertrag vereint, sodass ein Händler mit einem einzigen Vertragspartner arbeitet, statt ein Payment-Gateway und einen separaten Acquirer zu kombinieren. Sie ist für großes Volumen in vielen Märkten gebaut und entsprechend bepreist.",
   "coverage": "Weltweit, mit lokalen Acquiring-Lizenzen in wichtigen Märkten in Europa, Nordamerika, im asiatisch-pazifischen Raum und in Lateinamerika. Adyen legt einen Mindestrechnungsbetrag fest, der von Branche oder Geschäftsmodell abhängt, und eignet sich daher eher für etablierte Händler als für neue Shops.",
@@ -14,12 +14,12 @@
   "methods.4.label": "Bankzahlungen",
   "methods.4.detail": "SEPA-Lastschrift und lokale Bankzahlungsverfahren",
   "integration.auth": "API-Schlüssel und Händlerkonto, serverseitig in PaymentHood gespeichert, dazu der Client-Schlüssel und der Ländercode, die das Zahlungsformular von Adyen verwendet, und für Live-Zahlungen Ihr Live-Endpunkt-Präfix",
-  "integration.webhook": "Jede Zahlungsbenachrichtigung muss den Benutzernamen und das Passwort der Basic-Authentifizierung Ihres Adyen-Webhooks sowie eine HMAC-Signatur enthalten, die sich mit dem HMAC-Schlüssel dieses Webhooks verifizieren lässt; eine, die die Prüfung nicht besteht, wird abgelehnt, und eine, die sie besteht, gilt als verbindliche Aussage von Adyen über den Status der Zahlung",
+  "integration.webhook": "Adyen sendet seine Zahlungsbenachrichtigungen an die Benachrichtigungsadresse, die die Konsole bei Ihrem Gateway anzeigt, sobald Sie diese in Ihrem Adyen-Konto als Webhook hinzufügen. Jede Zahlungsbenachrichtigung muss den Benutzernamen und das Passwort der Basic-Authentifizierung dieses Webhooks sowie eine HMAC-Signatur enthalten, die sich mit seinem HMAC-Schlüssel verifizieren lässt; eine, die die Prüfung nicht besteht, wird abgelehnt, und eine, die sie besteht, gilt als verbindliche Aussage von Adyen über den Status der Zahlung",
   "integration.verification": "Wenn der Käufer zurückkehrt, liest PaymentHood vor der Auftragserfüllung das Ergebnis der Session über die Checkout API von Adyen; eine Zahlungsbenachrichtigung, die die Webhook-Prüfungen besteht, setzt den Status der Zahlung selbstständig",
   "faqs.1.q": "Eignet sich Adyen für einen kleinen Shop?",
   "faqs.1.a": "Meist nicht. Adyen ist bei Preisen und Aufnahme auf große Volumen ausgelegt und legt einen Mindestrechnungsbetrag fest, der von Branche oder Geschäftsmodell abhängt. Wenn Sie gerade erst starten, ist ein Anbieter ohne Mindestvolumen die bessere erste Wahl.",
   "faqs.2.q": "Was bringt mir das lokale Acquiring von Adyen tatsächlich?",
   "faqs.2.a": "Wenn Adyen lokal acquired, statt grenzüberschreitend zu routen, wirkt die Transaktion für die kartenausgebende Bank wie eine inländische. Das bedeutet in diesem Markt typischerweise eine höhere Autorisierungsrate und niedrigere Kartensystemgebühren, der Hauptgrund, warum große Händler in mehreren Märkten sich dafür entscheiden.",
-  "faqs.3.q": "Wie erhalte ich Adyen über PaymentHood?",
-  "faqs.3.a": "Fragen Sie danach: PaymentHood bindet Adyen auf Anfrage an. Nutzen Sie unser Kontaktformular, um <a href=\"/contact-us/?provider=adyen\">Adyen anzufragen</a>; es trägt Adyen bereits für Sie ein. Nennen Sie uns dabei die Plattform, auf der Ihr Shop läuft."
+  "faqs.3.q": "Kann ich eine Adyen-Zahlung aus PaymentHood heraus erstatten?",
+  "faqs.3.a": "Nein. PaymentHood sendet keine Rückerstattung an Adyen: Erstatten Sie die Zahlung in Ihrer Adyen Customer Area und nutzen Sie dann <strong>Als erstattet markieren</strong> bei ihr in der PaymentHood-Konsole, damit Ihre Unterlagen und Ihr Shop übereinstimmen."
 }

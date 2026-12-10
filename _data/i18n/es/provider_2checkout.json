@@ -1,6 +1,6 @@
 {
-  "meta_title": "Pasarela de pago 2Checkout bajo solicitud",
-  "meta_description": "PaymentHood conecta 2Checkout bajo solicitud (global). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
+  "meta_title": "Integración de la pasarela de pago 2Checkout",
+  "meta_description": "Acepta pagos con 2Checkout mediante una sola integración de PaymentHood (global). Plugins gratuitos y sin comisión por transacción de PaymentHood.",
   "region": "Global",
   "summary": "2Checkout, ahora parte de Verifone, es una plataforma de pagos y comercio digital para empresas de software, SaaS y productos digitales que venden en todo el mundo. Con su plan 2Monetize actúa como merchant of record y calcula, recauda e ingresa por ti el IVA, el GST y los impuestos sobre las ventas; con sus planes 2Sell y 2Subscribe, los impuestos siguen siendo cosa tuya.",
   "coverage": "Vende en la mayoría de los países y territorios del mundo, con una amplia gama de métodos de pago y monedas de facturación. La oferta disponible se reduce según la región, y la documentación de 2Checkout es la fuente oficial sobre lo que tu cuenta puede usar realmente.",
@@ -13,12 +13,15 @@
   "methods.3.detail": "Métodos propios de cada mercado, que varían según el país del comprador",
   "methods.4.label": "Transferencia bancaria",
   "methods.4.detail": "Donde se ofrezca en el mercado del comprador",
+  "integration.auth": "Código de comercio y clave secreta de tu cuenta de 2Checkout, guardados en el servidor de PaymentHood; cada solicitud que PaymentHood envía a la API de 2Checkout va firmada con ellos",
+  "integration.webhook": "Ninguno. A 2Checkout no se le asigna ninguna dirección de notificación, así que ninguna notificación llega a PaymentHood; este lee cada pedido en la API de 2Checkout cuando el comprador regresa y en sus propias comprobaciones programadas",
+  "integration.verification": "Nueva comprobación, desde el servidor, del estado del pedido en la API de 2Checkout antes de entregar el pedido",
   "faqs.1.q": "¿Qué significa para mí el modelo de merchant of record?",
   "faqs.1.a": "Con el plan 2Monetize de 2Checkout, 2Checkout es el merchant of record: calcula, recauda e ingresa el IVA, el GST y los impuestos sobre las ventas en todo el mundo, así que no tienes que ocuparte de esos impuestos en cada país al que vendes. Con sus planes 2Sell y 2Subscribe, el cumplimiento fiscal sigue siendo cosa tuya.",
   "faqs.2.q": "¿Cuál es la contrapartida?",
   "faqs.2.a": "Coste y control. El servicio de merchant of record es un plan aparte, 2Monetize, con un precio distinto del de 2Sell y 2Subscribe, y 2Checkout asume en tu lugar los impuestos y el cumplimiento normativo de la venta. La página de precios de 2Checkout recoge las condiciones vigentes.",
   "faqs.3.q": "¿Encaja con productos físicos?",
   "faqs.3.a": "2Checkout se presenta como pensada para software, SaaS y productos digitales. Si vendes productos físicos, pregunta a 2Checkout si sus planes encajan contigo.",
-  "faqs.4.q": "¿Cómo consigo 2Checkout a través de PaymentHood?",
-  "faqs.4.a": "Solicítalo: PaymentHood conecta 2Checkout bajo solicitud. <a href=\"/contact-us/?provider=2checkout\">Solicita 2Checkout</a> en nuestro formulario de contacto, que ya indica 2Checkout por ti, y dinos en qué plataforma funciona tu tienda."
+  "faqs.4.q": "¿Puedo reembolsar un pago de 2Checkout desde PaymentHood?",
+  "faqs.4.a": "No. PaymentHood no envía ningún reembolso a 2Checkout: reembolsa el pedido en tu cuenta de 2Checkout y después usa <strong>Marcar como reembolso</strong> en el pago en la consola de PaymentHood, para que tus registros y tu tienda coincidan."
 }

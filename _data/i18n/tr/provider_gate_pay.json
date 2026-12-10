@@ -1,0 +1,23 @@
+{
+  "meta_title": "Gate Pay Ödeme Geçidi Entegrasyonu",
+  "meta_description": "Tek bir ücretsiz PaymentHood eklentisiyle Gate Pay kripto ödeme geçidini WooCommerce, WHMCS ve daha fazlasına ekleyin; ek işlem ücreti yok.",
+  "region": "Küresel",
+  "summary": "Gate Pay, eski adı Gate.io olan kripto borsası Gate'in üye işyeri ödeme hizmetidir. Alıcı, Gate Pay'in sayfasında Gate hesabından öder; QR kodunu Gate uygulamasıyla tarar ya da sayfada parolasıyla onaylar. Bu yüzden Gate Pay, zaten Gate'te kripto tutan kişilere ulaşır.",
+  "coverage": "Uluslararası olarak işletmelere sunulur; ancak Gate bazı bölgelerde hizmetlerini kısıtlar veya yasaklar. Bu bölgeler Gate'in kendi Restricted Locations sayfasında listelenir ve Gate bu listeyi önceden haber vermeden değiştirebilir. Gate Pay'e güvenmeden önce işletmeniz ve alıcılarınız için kullanılabilir olduğunu doğrulayın.",
+  "coverage_short": "Küresel",
+  "methods.1.label": "Gate hesabı",
+  "methods.1.detail": "Alıcı Gate hesabından öder ve Gate Pay'in sayfasında parolasıyla onaylar",
+  "methods.2.label": "QR kod",
+  "methods.2.detail": "Gate uygulamasıyla tarayarak ödeme",
+  "integration.auth": "Gate Pay üye işyeri hesabınızdaki Client ID ve Payment API gizli anahtarı; PaymentHood'da sunucu tarafında saklanır. Gizli anahtar, PaymentHood'un gönderdiği her isteği imzalar (HMAC-SHA512)",
+  "integration.webhook": "Yok. Gate Pay'e herhangi bir bildirim adresi verilmez; bu nedenle PaymentHood'a hiçbir bildirim ulaşmaz. PaymentHood, ödemeyi yapan kişi geri döndüğünde ve kendi planlanmış kontrolleri sırasında her siparişi Gate Pay API'sinden okur",
+  "integration.verification": "Sipariş teslim edilmeden önce sipariş durumunun Gate Pay API'si üzerinden sunucu tarafında yeniden kontrol edilmesi",
+  "faqs.1.q": "Gate Pay ile kimler ödeme yapabilir?",
+  "faqs.1.a": "Gate hesabı olan kişiler: Gate Pay'in sayfasında, QR kodunu Gate uygulamasıyla tarayarak ya da sayfada parolalarıyla onaylayarak bu hesaptan öderler. Gate Pay'i kartların yanında, zaten Gate kullanan alıcılar için ek bir ödeme yolu olarak sunun.",
+  "faqs.2.q": "Hangi para biriminde tahsilat yapabilirim ve elime ne geçer?",
+  "faqs.2.a": "ABD doları. PaymentHood her Gate Pay siparişini aynı tutarda, dolar başına bir USDT olacak şekilde USDT cinsinden oluşturur; bu yüzden ortada bir döviz kuru yoktur. Gate Pay de tutarı, kendi ücreti düşülmüş olarak dolara endeksli bir stablecoin olan USDT şeklinde Gate hesabınıza aktarır. Onu tutmak veya dönüştürmek size kalmıştır.",
+  "faqs.3.q": "Alıcının ödeme yapmak için ne kadar süresi var?",
+  "faqs.3.a": "En fazla bir saat; bu, Gate Pay'in bir sipariş için koyduğu sınırdır. Her sipariş, ödemesi tamamlandığında ve en geç açıldıktan bir saat sonra sona erer; ödenmeden bırakılan bir siparişin süresi dolar ve alıcı ödemek için geri dönerse ödeme sayfası yeni bir sipariş oluşturur.",
+  "faqs.4.q": "Bir Gate Pay ödemesini PaymentHood'dan iade edebilir miyim?",
+  "faqs.4.a": "Evet, ödemenin tamamını. PaymentHood, Gate Pay'den siparişin tam tutarını iade etmesini ister, ardından Gate Pay iadeyi gerçekleştirene kadar iadeyi geri okur. Gate Pay, başlamış bir iadeyi iptal edemez."
+}

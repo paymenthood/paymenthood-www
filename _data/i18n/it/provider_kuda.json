@@ -1,6 +1,6 @@
 {
-  "meta_title": "Gateway di pagamento Kuda su richiesta",
-  "meta_description": "PaymentHood collega Kuda su richiesta — Nigeria. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
+  "meta_title": "Integrazione del gateway di pagamento Kuda",
+  "meta_description": "Accetta pagamenti Kuda con un'unica integrazione PaymentHood — Nigeria. Plugin gratuiti, nessuna commissione PaymentHood per transazione.",
   "region": "Nigeria",
   "summary": "Kuda è una banca digitale nigeriana autorizzata la cui Business Open API offre agli esercenti conti virtuali, bonifici e regolamento istantaneo. È un'API bancaria e non un gateway per carte — la distinzione è importante, perché l'accettazione delle carte non è il suo scopo.",
   "countries.1": "Nigeria",
@@ -8,12 +8,15 @@
   "methods.1.detail": "Un numero di conto dedicato per cliente o per transazione",
   "methods.2.label": "Bonifico bancario",
   "methods.2.detail": "Incasso e regolamento istantaneo sui circuiti bancari nigeriani",
+  "integration.auth": "Indirizzo email e chiave API del tuo account Kuda Business, custoditi lato server in PaymentHood",
+  "integration.webhook": "Nessuno. A Kuda non viene fornito alcun indirizzo di notifica, quindi nessuna notifica di pagamento raggiunge PaymentHood; PaymentHood legge ogni transazione dall'API di Kuda al ritorno dell'acquirente e durante i propri controlli pianificati",
+  "integration.verification": "Nuova verifica lato server dello stato della transazione tramite l'API di Kuda prima dell'evasione dell'ordine",
   "faqs.1.q": "Posso accettare pagamenti con carta tramite Kuda?",
   "faqs.1.a": "No, ed è la cosa da chiarire prima di sceglierlo. La Kuda Open API è costruita attorno a bonifici bancari e conti virtuali, non all'acquiring di carte. Se ti servono le carte, affiancagli un provider di carte.",
   "faqs.2.q": "In cosa è davvero forte Kuda?",
   "faqs.2.a": "Incassi e accrediti sui circuiti bancari nigeriani, da parte di una banca autorizzata dalla Central Bank of Nigeria. I conti di incasso per cliente rendono semplice la riconciliazione, e la stessa API esegue bonifici in blocco.",
   "faqs.3.q": "Perché il bonifico bancario conta così tanto in Nigeria?",
   "faqs.3.a": "Molti clienti nigeriani pagano con bonifico bancario anziché con carta. Un checkout che offre un numero di conto monouso consente al cliente di effettuare il bonifico da qualsiasi app bancaria, e il pagamento viene confermato non appena il bonifico arriva.",
-  "faqs.4.q": "Come ottengo Kuda tramite PaymentHood?",
-  "faqs.4.a": "Richiedilo: PaymentHood collega Kuda su richiesta. <a href=\"/contact-us/?provider=kuda\">Richiedi Kuda</a> dal nostro modulo di contatto, che indica già Kuda per te, e dicci su quale piattaforma gira il tuo negozio online."
+  "faqs.4.q": "Posso rimborsare un pagamento Kuda da PaymentHood?",
+  "faqs.4.a": "No. La Business API di Kuda non prevede rimborsi: rimborsa il pagatore con un bonifico dal tuo account Kuda Business, poi usa <strong>Segna come rimborsato</strong> sul pagamento nella console di PaymentHood, così i tuoi registri e il tuo negozio online coincidono."
 }

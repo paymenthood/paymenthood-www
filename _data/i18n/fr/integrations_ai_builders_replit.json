@@ -6,7 +6,7 @@
   "faqs.1.q": "Où s'exécute le code de paiement dans une application Replit ?",
   "faqs.1.a": "Sur le propre serveur de l'application, en Express, Flask ou FastAPI. Les trois clés sont conservées dans Replit Secrets et lues depuis les variables d'environnement.",
   "faqs.2.q": "Pourquoi le parcours de paiement fonctionne-t-il dans l'espace de travail mais pas dans l'application publiée ?",
-  "faqs.2.a": "Les secrets ajoutés pendant le développement ne sont pas repris dans l'application publiée. Ajoutez-les à nouveau tous les trois dans les paramètres de publication.",
+  "faqs.2.a": "L'application publiée conserve ses propres secrets, et les pages de Replit se contredisent sur la copie des vôtres lors de la publication. Ouvrez les paramètres de publication, vérifiez que les trois clés PaymentHood figurent parmi les secrets de l'application, ajoutez celles qui manquent, puis republiez.",
   "faqs.3.q": "Quelle adresse dois-je donner à PaymentHood pour les webhooks ?",
-  "faqs.3.a": "Votre adresse publiée, sur replit.app ou sur votre propre domaine. L'adresse de développement change, et les webhooks qui y sont envoyés sont donc perdus."
+  "faqs.3.a": "Votre adresse publiée, sur replit.app ou sur votre propre domaine, avec l'accès de l'application réglé sur Public. L'adresse de développement est privée, change et ne fonctionne que lorsque vous êtes dans l'espace de travail : les webhooks qui y sont envoyés sont donc perdus."
 }

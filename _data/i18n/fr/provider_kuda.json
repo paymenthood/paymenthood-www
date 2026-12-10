@@ -1,6 +1,6 @@
 {
-  "meta_title": "Passerelle de paiement Kuda sur demande",
-  "meta_description": "PaymentHood connecte Kuda sur demande — Nigeria. Plugins gratuits, sans frais de transaction PaymentHood.",
+  "meta_title": "Passerelle de paiement Kuda",
+  "meta_description": "Acceptez les paiements Kuda via une seule intégration PaymentHood — Nigeria. Plugins gratuits, sans frais de transaction PaymentHood.",
   "region": "Nigeria",
   "summary": "Kuda est une banque numérique nigériane agréée dont la Business Open API fournit aux marchands des comptes virtuels, des virements et un règlement instantané. C'est une API bancaire et non une passerelle de cartes : la distinction compte, car l'acceptation des cartes n'est pas sa vocation.",
   "countries.1": "Nigeria",
@@ -8,12 +8,15 @@
   "methods.1.detail": "Un numéro de compte dédié par client ou par transaction",
   "methods.2.label": "Virement bancaire",
   "methods.2.detail": "Encaissement et règlement instantané via les rails bancaires nigérians",
+  "integration.auth": "L'adresse e-mail et la clé API de votre compte Kuda Business, conservées côté serveur dans PaymentHood",
+  "integration.webhook": "Aucun. Kuda ne reçoit aucune adresse de notification : aucune notification de paiement ne parvient donc à PaymentHood, qui lit chaque transaction via l'API de Kuda au retour de l'acheteur et lors de ses propres vérifications programmées",
+  "integration.verification": "Revérification côté serveur du statut de la transaction auprès de l'API Kuda avant l'exécution de la commande",
   "faqs.1.q": "Puis-je accepter des paiements par carte via Kuda ?",
   "faqs.1.a": "Non, et c'est le point à clarifier avant de le choisir. L'API Kuda Open est conçue autour des virements bancaires et des comptes virtuels, pas de l'acquiring de cartes. Si vous avez besoin des cartes, associez-le à un prestataire de cartes.",
   "faqs.2.q": "Dans quoi Kuda excelle-t-il vraiment ?",
   "faqs.2.a": "Les encaissements et versements sur les rails bancaires nigérians, par une banque agréée par la Banque centrale du Nigeria. Les comptes d'encaissement par client simplifient le rapprochement, et la même API effectue des virements groupés.",
   "faqs.3.q": "Pourquoi le virement bancaire compte-t-il autant au Nigeria ?",
   "faqs.3.a": "De nombreux clients nigérians paient par virement bancaire plutôt que par carte. Une page de paiement proposant un numéro de compte à usage unique permet au client de virer depuis n'importe quelle application bancaire, et le paiement est confirmé dès l'arrivée du virement.",
-  "faqs.4.q": "Comment obtenir Kuda via PaymentHood ?",
-  "faqs.4.a": "Il suffit de le demander : PaymentHood connecte Kuda sur demande. <a href=\"/contact-us/?provider=kuda\">Demandez Kuda</a> via notre formulaire de contact, qui mentionne Kuda pour vous, et indiquez-nous la plateforme sur laquelle fonctionne votre boutique."
+  "faqs.4.q": "Puis-je rembourser un paiement Kuda depuis PaymentHood ?",
+  "faqs.4.a": "Non. La Business API de Kuda ne permet pas de rembourser : remboursez le payeur par un virement depuis votre compte Kuda Business, puis utilisez <strong>Marquer comme remboursé</strong> sur le paiement dans la console PaymentHood, pour que vos registres et votre boutique concordent."
 }

@@ -14,10 +14,10 @@
   "match1_title": "Ouvrir le rapport de versements du prestataire",
   "match1_text": "Il liste les paiements inclus dans le versement, chacun avec ses frais.",
   "match2_title": "Retrouver les mêmes paiements dans la console",
-  "match2_text": "Ouvrez <strong>Paiements</strong> et filtrez par <strong>Passerelles</strong>, <strong>Begin</strong> et <strong>End</strong> ; le jour choisi dans End n'est pas inclus. <strong>Search</strong> trouve un paiement par votre numéro de commande, l'e-mail du payeur ou le montant, et par l'identifiant du prestataire avec PayPal, Braintree, Adyen et Authorize.net.",
+  "match2_text": "Ouvrez <strong>Paiements</strong> et filtrez par <strong>Passerelles</strong>, <strong>Date de début</strong> et <strong>Date de fin</strong> ; le jour choisi dans Date de fin n'est pas inclus. <strong>Search</strong> trouve un paiement par votre numéro de commande, l'e-mail du payeur, le montant ou l'identifiant que le prestataire lui a attribué.",
   "match3_title": "Expliquer le reste",
   "match3_text": "Les paiements <strong>Capturé</strong> sont vos ventes. Les paiements <strong>Remboursé</strong> et <strong>Contesté</strong> expliquent l'argent repris, et le rapport du prestataire indique ses frais et le change.",
   "currency_title": "Versé dans une autre devise",
   "currency_text": "Si vous vendez en euros et que votre prestataire vous paie en dollars, chaque versement perd un peu au change. Demandez à votre prestataire un compte qui conserve ou verse des euros, ou ajoutez une passerelle en euros chez un prestataire qui verse en euros : PaymentHood envoie chaque paiement vers une passerelle dans sa propre devise.",
-  "export": "La console ne propose pas d'export : les rapports de vos prestataires font foi pour votre comptabilité."
+  "export": "<strong>Exporter en CSV</strong>, sur <strong>Paiements</strong>, télécharge tous les paiements qui correspondent à vos filtres, à mettre en regard d'un rapport de versement ; les rapports de vos prestataires font toujours foi pour votre comptabilité."
 }

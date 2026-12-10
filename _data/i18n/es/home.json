@@ -18,8 +18,9 @@
   "payment_hood_providers_eyebrow": "Qué es",
   "payment_hood_providers_title": "Payment<span class=\"text-secondary\">Hood</span>",
   "payment_hood_providers_desc": "Una sola página de pago delante de tus propias cuentas en proveedores de pagos. Tu cliente elige cómo pagar, ese proveedor cobra el pago y te paga, y tu tienda recibe el resultado.",
+  "payment_hood_providers_link": "Cómo funciona la orquestación de pagos",
   "payment_hood_providers_heading": "Conecta tus proveedores",
-  "payment_hood_providers_text": "Añade en la consola tu propia cuenta de cualquier proveedor activo: pega sus claves o conecta Stripe o PayPal en un solo paso. Los proveedores bajo solicitud se conectan cuando lo pides.",
+  "payment_hood_providers_text": "Añade en la consola tu propia cuenta de un proveedor: pega sus claves o conecta Stripe en un solo paso.",
   "payment_hood_providers_heading_2": "Tu cliente elige cómo pagar",
   "payment_hood_providers_text_2": "La página de pago ofrece los proveedores que aceptan la moneda del pedido y tu cliente elige uno: tarjeta, billetera digital, método local o criptomonedas.",
   "payment_hood_providers_heading_3": "Primero en sandbox",
@@ -92,7 +93,7 @@
   "security_features_title": "Funciones clave de <span class=\"txt-blue-200\">seguridad</span>",
   "security_features_desc": "Eventos firmados, credenciales de proveedores cifradas en reposo y un historial completo de cada pago.",
   "security_features_list_heading": "Un segundo factor para tu equipo",
-  "security_features_list_text": "Una llave de acceso o una aplicación de autenticación en PaymentHood ID. Un propietario puede exigirlo, y entonces cada reembolso requiere una nueva confirmación.",
+  "security_features_list_text": "Una llave de acceso o una aplicación de autenticación en PaymentHood ID. Un propietario puede exigirlo, y entonces cada reembolso que una persona hace en la consola requiere una nueva confirmación.",
   "security_features_list_heading_2": "Cifrado en tránsito y en reposo",
   "security_features_list_text_2": "HTTPS en tránsito y credenciales de los proveedores cifradas en reposo con <span class=\"text-nowrap\">AES-256</span>.",
   "security_features_list_heading_3": "Un historial de cada pago",
@@ -135,7 +136,7 @@
   "custom_integration_features_heading_2": "Sandbox para pruebas",
   "custom_integration_features_heading_3": "Documentación completa",
   "providers_note": "Estos son solo algunos de los proveedores que puedes conectar. Consulta la lista completa, por región y método de pago.",
+  "provider_mosaic_more": "+[count] más",
   "providers_note_request_one": "Estos son solo algunos de los proveedores que puedes conectar. Consulta la lista completa, por región y método de pago, con [name], que PaymentHood conecta bajo solicitud.",
-  "providers_note_request_many": "Estos son solo algunos de los proveedores que puedes conectar. Consulta la lista completa, por región y método de pago, con [names] y [last], que PaymentHood conecta bajo solicitud.",
-  "provider_mosaic_more": "+[count] más"
+  "providers_note_request_many": "Estos son solo algunos de los proveedores que puedes conectar. Consulta la lista completa, por región y método de pago, con [names] y [last], que PaymentHood conecta bajo solicitud."
 }

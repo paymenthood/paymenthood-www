@@ -18,8 +18,9 @@
   "payment_hood_providers_eyebrow": "什么是",
   "payment_hood_providers_title": "Payment<span class=\"text-secondary\">Hood</span>",
   "payment_hood_providers_desc": "一个结账页面，背后是您自己的支付服务商账户。客户选择支付方式，由对应的服务商收款并向您付款，您的商店随即获得结果。",
+  "payment_hood_providers_link": "支付编排如何运作",
   "payment_hood_providers_heading": "连接您的支付服务商",
-  "payment_hood_providers_text": "在控制台中添加您在任意已上线服务商的账户：粘贴其密钥，或一步连接 Stripe 或 PayPal。可应要求开通的服务商，会在您提出申请后为您接入。",
+  "payment_hood_providers_text": "在控制台中添加您在某家服务商的账户：粘贴其密钥，或一步连接 Stripe。",
   "payment_hood_providers_heading_2": "由客户决定如何付款",
   "payment_hood_providers_text_2": "结账页面会列出支持该订单币种的服务商，由客户从中选择一种：银行卡、电子钱包、本地支付方式或加密货币。",
   "payment_hood_providers_heading_3": "沙箱优先",
@@ -92,7 +93,7 @@
   "security_features_title": "<span class=\"txt-blue-200\">安全</span>核心功能",
   "security_features_desc": "签名事件、静态加密的服务商凭据，以及每笔支付的完整历史记录。",
   "security_features_list_heading": "为您的团队加一道第二重验证",
-  "security_features_list_text": "在 PaymentHood ID 使用通行密钥或身份验证器应用。所有者可将其设为必需，此后每笔退款都需重新确认。",
+  "security_features_list_text": "在 PaymentHood ID 使用通行密钥或身份验证器应用。所有者可将其设为必需，此后成员在控制台中发起的每笔退款都需重新确认。",
   "security_features_list_heading_2": "传输中与存储时均加密",
   "security_features_list_text_2": "传输中使用 HTTPS，服务商凭据在存储时以 <span class=\"text-nowrap\">AES-256</span> 加密。",
   "security_features_list_heading_3": "每笔支付的历史记录",
@@ -135,7 +136,7 @@
   "custom_integration_features_heading_2": "用于测试的沙箱",
   "custom_integration_features_heading_3": "完整文档",
   "providers_note": "这里仅列出您可连接的部分服务商。查看按地区和支付方式分类的完整列表。",
+  "provider_mosaic_more": "+ 另外 [count] 家",
   "providers_note_request_one": "这里仅列出您可连接的部分服务商。查看按地区和支付方式分类的完整列表，其中包括 PaymentHood 可应要求开通的 [name]。",
-  "providers_note_request_many": "这里仅列出您可连接的部分服务商。查看按地区和支付方式分类的完整列表，其中包括 PaymentHood 可应要求开通的 [names]和[last]。",
-  "provider_mosaic_more": "+ 另外 [count] 家"
+  "providers_note_request_many": "这里仅列出您可连接的部分服务商。查看按地区和支付方式分类的完整列表，其中包括 PaymentHood 可应要求开通的 [names]和[last]。"
 }
