@@ -15,7 +15,18 @@
         <span class="text-uppercase">{{ ph_cur_lang }}</span>
     </button>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="phLangToggle">
-    {%- for ph_lpair in site.data.i18n %}{% assign ph_lcode = ph_lpair[0] %}
+    {%- comment -%} Each language by its own name, in the order of those names (the Latin alphabet's, then the other
+         scripts', each together), as the console and the big sites' pickers list them: in the order of the codes the
+         names read as random. Each entry is the name, a tab and the code, so the sort is the names', a shorter name first
+         ("Português" before "Português (Brasil)"): a tab sorts before every letter and the space. {%- endcomment -%}
+    {%- assign ph_lsorted = "" | split: "" -%}
+    {%- for ph_lpair in site.data.i18n -%}
+        {%- assign ph_lcode = ph_lpair[0] -%}{%- assign ph_lname = site.data.languages[ph_lcode].name | default: ph_lcode -%}
+        {%- capture ph_lentry %}{{ ph_lname }}	{{ ph_lcode }}{% endcapture -%}
+        {%- assign ph_lsorted = ph_lsorted | push: ph_lentry -%}
+    {%- endfor -%}
+    {%- assign ph_lsorted = ph_lsorted | sort -%}
+    {%- for ph_lentry in ph_lsorted %}{% assign ph_lcode = ph_lentry | split: '	' | last %}
         {%- if ph_lcode == 'en' %}{% assign ph_lurl = ph_base_url %}{% else %}
         {%- if page.ph_langs contains ph_lcode %}{% capture ph_lurl %}/{{ ph_lcode }}{{ ph_base_url }}{% endcapture %}
         {%- else %}{% capture ph_lurl %}/{{ ph_lcode }}/{% endcapture %}{% endif %}
