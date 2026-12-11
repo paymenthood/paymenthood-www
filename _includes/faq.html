@@ -44,26 +44,51 @@
   it in. It previously depended on assets/js/product-page.js, which only the
   integration product template loaded, so the accordion was inert anywhere else.
   Event delegation, so it also covers items rendered by more than one include.
+  Where the browser supports it, a closed answer is hidden="until-found" rather than display: none,
+  so the browser's find (Ctrl+F) searches it, and a match opens it as a click would (beforematch).
+  Each include marks the answers parsed so far; the listeners bind once.
 {%- endcomment -%}
 <script>
   (function () {
+    var findable = 'onbeforematch' in document.documentElement;
+    if (findable) {
+      document.querySelectorAll('.faq-item:not(.open) > .faq-answer').forEach(function (a) {
+        a.setAttribute('hidden', 'until-found');
+      });
+    }
     if (window.phFaqBound) return;
     window.phFaqBound = true;
+
+    function setOpen(item, open) {
+      item.classList.toggle('open', open);
+      var b = item.querySelector('.faq-question');
+      if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var a = item.querySelector('.faq-answer');
+      if (a && findable) {
+        if (open) a.removeAttribute('hidden');
+        else a.setAttribute('hidden', 'until-found');
+      }
+    }
+
+    // One answer open at a time, on the whole page.
+    function openOnly(item) {
+      document.querySelectorAll('.faq-item.open').forEach(function (i) {
+        if (i !== item) setOpen(i, false);
+      });
+      setOpen(item, true);
+    }
+
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('.faq-question');
       if (!btn) return;
       var item = btn.closest('.faq-item');
-      var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(function (i) {
-        i.classList.remove('open');
-        var b = i.querySelector('.faq-question');
-        if (b) b.setAttribute('aria-expanded', 'false');
-      });
-      if (!wasOpen) {
-        item.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-      }
+      if (item.classList.contains('open')) setOpen(item, false);
+      else openOnly(item);
     });
+    document.addEventListener('beforematch', function (e) {
+      var item = e.target.closest && e.target.closest('.faq-item');
+      if (item && !item.classList.contains('open')) openOnly(item);
+    }, true);
   })();
 </script>
 {%- comment -%} FAQPage only with schema=true, VpnHood.www's rule: only a page that is the FAQ

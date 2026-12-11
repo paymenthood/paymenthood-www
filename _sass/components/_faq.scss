@@ -71,6 +71,13 @@
         text-underline-offset: 2px;
     }
 }
+// A closed answer the script marks hidden="until-found" (where the browser supports it) keeps a box
+// with no height and no padding, so the browser's find (Ctrl+F) still searches it and a match opens it
+// (faq.html). Without that support, or without scripts, display: none above hides it as before.
+.faq-answer[hidden="until-found"] {
+    display: block;
+    padding: 0;
+}
 .faq-item.open {
     .faq-answer { display: block; }
     .faq-arrow  {
