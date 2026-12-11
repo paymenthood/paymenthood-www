@@ -30,8 +30,5 @@
   "faqs.4.a": "建议优先从客户所在的实际市场出发，而非单纯对比费率表。支持客户本地币种结算且覆盖其常用支付方式的服务商，往往优于费率更低但客户无法使用的渠道。由于后续切换只需在控制台中调整配置，无需重新对接开发，因此最初的选择远没有直接集成时那么关键。",
   "faqs.5.q": "支付网关和支付编排有什么区别？",
   "faqs.5.a": "支付网关负责将一笔交易从结账页面传递至银行。支付编排则通过一次集成聚合多个网关：结账页面统一展示，无论由哪个网关处理，每笔结果都会向对应服务商核实，并以一致的标准进行记录。您仍然需要至少一个网关；而支付编排能让您在接入第二个网关时，无需推倒重来。",
-  "faq_eyebrow": "服务商常见问题",
-  "all_payment_providers_desc_request": "PaymentHood 已与全球 [live] 家支付服务商集成，另有 [request] 家可应要求开通，已在下方标注。通过统一的单一 API，连接全球支付处理商、区域支付服务商和加密货币网络。",
-  "all_payment_providers_aria_2": "[name] 支付网关，可应要求开通",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">可应要求开通</span>"
+  "faq_eyebrow": "服务商常见问题"
 }

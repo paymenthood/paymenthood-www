@@ -30,8 +30,5 @@
   "faqs.4.a": "Orientieren Sie sich primär an Ihren Zielmärkten statt rein an Gebührentabellen. Ein Anbieter, der in der Landeswährung Ihrer Kunden abrechnet und deren gewohnte Zahlungsarten unterstützt, sorgt für höhere Umsätze als eine günstigere Option mit mangelnder Akzeptanz. Da ein späterer Wechsel lediglich eine Einstellung in der Konsole erfordert, bindet Sie Ihre erste Entscheidung nicht dauerhaft.",
   "faqs.5.q": "Was ist der Unterschied zwischen einem Payment-Gateway und Payment-Orchestrierung?",
   "faqs.5.a": "Ein Payment-Gateway leitet einzelne Transaktionen vom Checkout an die Bank weiter. Payment-Orchestrierung bündelt mehrere Gateways hinter einer einzigen Schnittstelle: Ein einheitlicher Checkout stellt die Zahlungsarten bereit, verifiziert jedes Ergebnis beim jeweiligen Anbieter und verbucht es standardisiert – unabhängig vom gewählten Gateway. Ein Payment-Gateway bleibt erforderlich; die Orchestrierung stellt sicher, dass beim Hinzufügen weiterer Anbieter kein Entwicklungsaufwand entsteht.",
-  "faq_eyebrow": "FAQ zu den Anbietern",
-  "all_payment_providers_desc_request": "PaymentHood ist mit [live] Zahlungsanbietern weltweit integriert und bindet [request] weitere auf Anfrage an, unten gekennzeichnet. Verbinden Sie globale Zahlungsabwickler, regionale Anbieter und Krypto-Netzwerke über eine einzige, einheitliche API.",
-  "all_payment_providers_aria_2": "[name]-Payment-Gateway, auf Anfrage verfügbar",
-  "all_payment_providers_link": "<span class=\"provider-category category-[category]\">[region]</span> <span class=\"on-request-badge on-request-badge--plate\">Auf Anfrage verfügbar</span>"
+  "faq_eyebrow": "FAQ zu den Anbietern"
 }
