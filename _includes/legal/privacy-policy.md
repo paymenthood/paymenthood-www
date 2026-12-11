@@ -1,4 +1,4 @@
-*Effective: 2026-12-09.*
+*Effective: 2026-12-11.*
 
 **OmegaHood LLC** ("we", "us", or "our") is the controller of the data described in this policy. This policy applies to **PaymentHood**: the hosted service for accepting payments, with its console at **console.paymenthood.com**, its checkout pages, its APIs and plugins, the **PaymentHood ID** you sign in with at **id.paymenthood.com**, and our website at **www.paymenthood.com**. It is for the people who use them: whoever owns a PaymentHood account, whoever works in an account's team, and whoever visits our website.
 
@@ -61,11 +61,11 @@ Every page and connection is encrypted. Passwords are kept only in scrambled for
 
 ## How Long We Keep Data
 
-We keep your account until you ask us to delete it, and a project until one of its owners deletes it. A deleted project stops taking payments at once and can be restored by any of its owners for 30 days; then it is deleted for good, with its payments, customers and saved payment methods, gateways and their keys, shops and their keys, fraud rules and team. Our invoices to you for Premium stay as our accounting records, with the project's name. Deleted data stays in our encrypted backups for up to 14 days. Your payment providers keep their own records of your payments, under their own policies.
+We keep your account until you delete it, and a project until one of its owners deletes it. A deleted account can be restored by signing in for 30 days; then it is deleted for good, with every way to sign in to it and the projects it alone owned. A deleted project stops taking payments at once and can be restored by any of its owners for 30 days; then it is deleted for good, with its payments, customers and saved payment methods, gateways and their keys, shops and their keys, fraud rules and team. Our invoices to you for Premium stay as our accounting records, with the project's name. Deleted data stays in our encrypted backups for up to 14 days. Your payment providers keep their own records of your payments, under their own policies.
 
 ## Delete a Project or Your Account
 
-To delete a project, open it in the console and choose **Delete project** on its billing page; every owner is told by email, and any of them can restore it for 30 days. To delete your account, and your PaymentHood ID with it, write to us from its email address (see **Contact Us** below); delete your projects first, or tell us what should become of them.
+To delete a project, open it in the console and choose **Delete project** at the bottom of its live app's settings; every owner is told by email, and any of them can restore it for 30 days. To delete your account, open **Manage your account** in the console's account menu and choose **Delete your account** at the bottom of your PaymentHood ID account page, which links to the console's list of what goes with it. You are signed out everywhere at once, the projects you alone own stop taking payments, and you leave every other project's team; you are told by email. Signing in within 30 days restores it all; then your account and those projects are deleted for good. To keep a project, add another owner to it first.
 
 ## Why We Process Data
 
