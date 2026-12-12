@@ -1,7 +1,7 @@
 ---
 layout: none
-title: Merchant API version 2
-description: Version 2 of PaymentHood's merchant API - a shop's key, payments made once by their reference, the payer's checkout link, and errors as problem details.
+title: Merchant API version 1
+description: Version 1 of PaymentHood's merchant API - a shop's key, payments made once by their reference, the payer's checkout link, gateways, events, a store's connect, and errors as problem details.
 ---
 {%- comment -%}
   English only, as every developer page (/developer/index.html says why). Every statement was read from PaymentHood's
@@ -20,22 +20,23 @@ description: Version 2 of PaymentHood's merchant API - a shop's key, payments ma
         </div>
         <article class="col-lg-9 doc-article">
 
-          <h2 id="version-2">What version 2 is</h2>
-          <p class="doc-lead">Version 2 of the merchant API is at <code>https://merchant-api.paymenthood.com/v2/apps/{appId}</code>. It takes a shop's key, <code>ph_live_…</code> or <code>ph_sandbox_…</code>, from the console's Shops page or a store's connect (<a href="/developer/#apps-and-keys">Apps and keys</a>).</p>
+          <h2 id="version-1">What version 1 is</h2>
+          <p class="doc-lead">Version 1 of the merchant API is at <code>https://merchant-api.paymenthood.com/v1/apps/{appId}</code>. It takes a shop's key, <code>ph_live_…</code> or <code>ph_sandbox_…</code>, from the console's Shops page or a store's connect (<a href="/developer/#apps-and-keys">Apps and keys</a>).</p>
 <pre class="code-block" tabindex="0"><code>Authorization: Bearer ph_live_…</code></pre>
           <ul>
             <li>Every id is a string: a payment's is 16 characters, as <code>06ABQ3Z1M8K2XRWD</code>.</li>
             <li>Money is an object, its value a decimal string with no more decimals than its currency has: <code>{ "value": "12.50", "currency": "USD" }</code>, and for the yen, which has none, <code>{ "value": "1250", "currency": "JPY" }</code>. A value written with more decimals is refused, <code>"1250.00"</code> in yen too.</li>
             <li>Times are RFC 3339 with their offset, as <code>2026-12-31T09:30:00Z</code>; a time without an offset is refused.</li>
+            <li>PaymentHood's own values are words in camelCase: a provider's, as <code>stripe</code> or <code>payPal</code>, and a kind of payment method, <code>card</code>, <code>bankAccount</code>, <code>crypto</code> or <code>payPal</code>. A standard's code stays as the standard writes it, as a currency's <code>USD</code>.</li>
             <li>A refusal is a problem (RFC 9457), below.</li>
           </ul>
-          <p>A key sees its own shop's payments alone: another shop's answers <code>404</code>. The merchant API takes a shop's key alone: a person's sign-in is the console's, and gets <code>401</code> here; an app's other tokens get <code>403</code>.</p>
-          <p><code>GET /v2/apps/{appId}</code> answers the app and your key: <code>isActive</code> (false while its project is unpaid or closed, when it takes no payment), <code>isSandbox</code>, <code>projectEndTime</code>, <code>isSetupCompleted</code> (a gateway connected and a payment taken), and in <code>client</code> your key's <code>shopId</code> and <code>scopes</code>. Check it before you offer PaymentHood at your checkout.</p>
+          <p>A key sees its own shop's payments alone: another shop's answers <code>404</code>. The merchant API takes a shop's key alone: a person's sign-in is the console's, and gets <code>401</code> here; an app's other tokens get <code>403</code>. Everything a store calls is here: the console's API takes people, and refuses a shop's key (<code>403</code>).</p>
+          <p><code>GET /v1/apps/{appId}</code> answers the app and your key: <code>isActive</code> (false while its project is unpaid or closed, when it takes no payment), <code>isSandbox</code>, <code>projectEndTime</code>, <code>isSetupCompleted</code> (a gateway connected and a payment taken), and in <code>key</code> your key's <code>shopId</code> and <code>scopes</code>. Check it before you offer PaymentHood at your checkout.</p>
 
           <h2 id="create">Make a payment</h2>
 {%- comment -%} email_off: Cloudflare's Email Obfuscation would serve the sample's address as a link to
   /cdn-cgi/l/email-protection, which a reader without JavaScript, an AI agent among them, copies as the code. {%- endcomment %}
-<!--email_off--><pre class="code-block" tabindex="0"><code>POST /v2/apps/{appId}/payments
+<!--email_off--><pre class="code-block" tabindex="0"><code>POST /v1/apps/{appId}/payments
 Content-Type: application/json
 
 {
@@ -46,16 +47,16 @@ Content-Type: application/json
   "order": { "id": "1001", "description": "Annual plan" },
   "returnUrl": "https://shop.example.com/orders/1001"
 }</code></pre><!--/email_off-->
-          <p>The answer is <code>201</code>, the payment's address in <code>Location</code>, and the payment in its <code>created</code> status. Making a payment calls no provider: its payer pays through a checkout session, below.</p>
+          <p>The answer is <code>201</code>, the payment's address in <code>Location</code>, and the payment in its <code>created</code> status. Making a payment calls no provider: its payer pays through a checkout session, below. A charge of a saved method is the one exception, charged within the request.</p>
           <ul>
-            <li><code>referenceId</code> is yours, 1 to 40 characters, unique in your shop. Send the same request again, after a timeout say, and the answer is the payment it made, <code>200</code>; the same reference with another amount, currency, customer, capture mode or gateways is refused, <code>409</code> with the code <code>referenceConflict</code>. A changed amount is a new payment, with a new reference and the same <code>order.id</code>.</li>
+            <li><code>referenceId</code> is yours, 1 to 40 characters, unique in your shop. Send the same request again, after a timeout say, and the answer is the payment it made, <code>200</code>; the same reference with another amount, currency, customer, capture mode, gateways or order is refused, <code>409</code> with the code <code>referenceConflict</code>. A changed amount is a new payment, with a new reference and the same <code>order.id</code>.</li>
             <li><code>customer.customerId</code> is your own id of the customer, unique in your shop; the names, <code>email</code> and <code>telephone</code> (E.164, as <code>+14155550123</code>) are kept with it.</li>
             <li><code>captureMode</code> is <code>automatic</code>, the default, or <code>manual</code>, for a payment you capture yourself; a <code>manual</code> payment is offered only the shop's gateways whose provider can hold money, and where none can, it is refused (<code>400</code>, <code>manualCaptureUnavailable</code>).</li>
-            <li><code>profileIds</code> names the gateways the payer may pay through, by the ids <code>GET /v2/apps/{appId}/payment-profiles?currency=USD</code> lists; none, every gateway that takes the currency.</li>
+            <li><code>gatewayIds</code> names the gateways the payer may pay through, by the <code>gatewayId</code>s <a href="#gateways"><code>GET /v1/apps/{appId}/gateways?currency=USD</code></a> lists; left out, every gateway that takes the currency. An empty list is refused (<code>400</code>).</li>
             <li><code>expireTime</code> ends the payment if it is not paid by then, and its provider's page with it, within what each provider takes; without it the page ends with the payment's own time (<a href="/developer/payments/#times">Times</a>).</li>
           </ul>
           <h3 id="saved-method-charge">Charge a saved method</h3>
-<pre class="code-block" tabindex="0"><code>POST /v2/apps/{appId}/payments
+<pre class="code-block" tabindex="0"><code>POST /v1/apps/{appId}/payments
 
 {
   "referenceId": "invoice-7028",
@@ -63,10 +64,10 @@ Content-Type: application/json
   "customer": { "customerId": "42" },
   "savedPaymentMethod": {}
 }</code></pre>
-          <p>With <code>savedPaymentMethod</code> the payment is charged now, within the request, to the customer's saved method: the one <code>paymentMethodId</code> names, or their default, of the <code>type</code> (<code>card</code> or <code>bankAccount</code>) where you name one. This is a renewal: the answer is the payment as the charge left it, <code>captured</code> or <code>failed</code>. It takes no <code>profileIds</code>, <code>returnUrl</code> or <code>expireTime</code>. The method's gateway takes one currency, which must be the payment's (<code>409</code>, <code>currencyMismatch</code>, before any payment exists), and its mandate must be active (below). Sent again with its reference it is answered, never charged twice.</p>
+          <p>With <code>savedPaymentMethod</code> the payment is charged now, within the request, to the customer's saved method: the one <code>paymentMethodId</code> names, or their default, of the <code>type</code> (<code>card</code> or <code>bankAccount</code>) where you name one. This is a renewal: the answer is the payment as the charge left it, <code>captured</code> or <code>failed</code>. It takes no <code>gatewayIds</code>, <code>returnUrl</code> or <code>expireTime</code>. The method's gateway takes one currency, which must be the payment's (<code>409</code>, <code>currencyMismatch</code>, before any payment exists), and its mandate must be active (below). Sent again with its reference it is answered, never charged twice.</p>
 
           <h2 id="checkout-sessions">Send the payer to pay</h2>
-<pre class="code-block" tabindex="0"><code>POST /v2/apps/{appId}/payments/{paymentId}/checkout-sessions
+<pre class="code-block" tabindex="0"><code>POST /v1/apps/{appId}/payments/{paymentId}/checkout-sessions
 Content-Type: application/json
 
 { "expireTime": "2026-12-31T09:30:00Z" }</code></pre>
@@ -81,8 +82,8 @@ Content-Type: application/json
           <p>Send the payer's browser to <code>url</code>: it takes them to the payment's checkout page. A session lasts a day where the request names no <code>expireTime</code>, 5 minutes to 30 days where it does, and never past the payment's own expiry. After it, its link says it has expired (<code>410</code>), and the payment stays as it was: make a new session for it. A payment takes a new session while it is <code>created</code> or <code>pending</code>; a paid or ended one is refused, <code>409</code> with the code <code>paymentNotOpen</code>. The link is a secret of the payer's: send it to them alone.</p>
 
           <h2 id="read">Read and list payments</h2>
-          <p><code>GET /v2/apps/{appId}/payments/{paymentId}</code> reads a payment as PaymentHood holds it, with no call to its provider. Its <code>revision</code>, which changes at each change of the payment, is also its <code>ETag</code>. <code>gateway</code> names the gateway it was paid through and the gateway's own id of it (<code>transactionId</code>), and once it is captured <code>fees</code> tells what it cost you: PaymentHood's <code>appFee</code>, the gateway's <code>providerFee</code> (an estimate until the gateway tells it) and the <code>net</code> left for you, for your books.</p>
-          <p><code>GET /v2/apps/{appId}/payments</code> lists your shop's payments, the most recently changed first, by <code>referenceId</code>, <code>orderId</code>, <code>customerId</code>, <code>status</code> and <code>updateTimeFrom</code> (those changed since a time, for a store that missed some events). A page holds up to <code>pageSize</code> payments, 25 unless you name 1 to 100; send its <code>nextPageToken</code> as <code>pageToken</code> for the next one. A page filtered by <code>failed</code>, <code>canceled</code> or <code>expired</code> may hold fewer; the list ends where an answer has no <code>nextPageToken</code>.</p>
+          <p><code>GET /v1/apps/{appId}/payments/{paymentId}</code> reads a payment as PaymentHood holds it, with no call to its provider. Its <code>revision</code>, which changes at each change of the payment, is also its <code>ETag</code>. <code>gatewayId</code> names the gateway it was paid through, and <code>provider</code> the provider that took it: its word in <code>type</code>, as <code>stripe</code> or <code>payPal</code> (<a href="#gateways">the providers' list</a> has each), and the provider's own id of the payment in <code>transactionId</code>. Once it is captured, <code>fees</code> tells what it cost you: PaymentHood's <code>platformFee</code>, the provider's <code>providerFee</code> (an estimate until the provider tells it) and the <code>net</code> left for you, for your books.</p>
+          <p><code>GET /v1/apps/{appId}/payments</code> lists your shop's payments, the most recently changed first, by <code>referenceId</code>, <code>orderId</code>, <code>customerId</code>, <code>status</code> and <code>updateTimeFrom</code> (those changed since a time, for a store that missed some events). A page holds up to <code>pageSize</code> payments, 25 unless you name 1 to 100; send its <code>nextPageToken</code> as <code>pageToken</code> for the next one. A page filtered by <code>failed</code>, <code>canceled</code> or <code>expired</code> may hold fewer; the list ends where an answer has no <code>nextPageToken</code>.</p>
           <p>To catch up after events you missed, note the time before you read the first page, and start your next walk with that time as <code>updateTimeFrom</code>: a payment that changes while you read moves ahead of the page you are on, and shows in the next walk. Start each walk a few minutes earlier than that time, for a change still being saved as you read and for your clock and PaymentHood's differing. Walk now and then as a scheduled task, each walk overlapping the last by a few minutes: events are how you hear of changes soon, and the walk is how you are sure of them, as a change that came as your address changed, or whose event could not be queued, shows only there. A payment may show in two walks: act on its current <code>status</code> and <code>readyForFulfillment</code>, which are safe to act on twice.</p>
 
           <h2 id="status">A payment's status</h2>
@@ -105,7 +106,7 @@ Content-Type: application/json
 
           <h2 id="actions">Act on a payment</h2>
           <ul>
-            <li><code>POST /v2/apps/{appId}/payments/{paymentId}/capture</code> takes the money of an authorized payment of <code>manual</code> capture; a payment not authorized is refused (<code>409</code>, code <code>invalidPaymentState</code>).</li>
+            <li><code>POST /v1/apps/{appId}/payments/{paymentId}/capture</code> takes the money of an authorized payment of <code>manual</code> capture; a payment not authorized is refused (<code>409</code>, code <code>invalidPaymentState</code>).</li>
             <li><code>POST …/cancel</code> stops a payment not yet paid, or voids its authorization; a captured payment is refunded, never canceled (<code>409</code>); one its provider will not void as it stands there, its money taken already, is refused (<code>409</code>, code <code>cancelRefused</code>), and PaymentHood asks its provider again.</li>
             <li><code>POST …/release-hold</code> releases a payment PaymentHood held for review. A key may only where its shop's <strong>Release a held payment</strong> scope is on, off by default. A payment its provider holds for its own review is released there (<code>409</code>, code <code>heldByProvider</code>).</li>
             <li><code>POST …/reconcile</code> reads the payment at its provider now and records what its provider says, starting nothing there (no capture, void or retry), and answers it as it is then.</li>
@@ -113,7 +114,7 @@ Content-Type: application/json
           <p>Each answers the payment. Each is safe to send again: a payment whose state is already what the action makes it, one captured, ended or not held, is answered as it is, and its provider is not called. Send the <code>ETag</code> a read answered, as it came (in quotes), as <code>If-Match</code>, and an action is refused (<code>412</code>, code <code>revisionMismatch</code>) where the payment changed since: read it again, and act on what it is now.</p>
 
           <h2 id="refunds">Refunds</h2>
-<pre class="code-block" tabindex="0"><code>POST /v2/apps/{appId}/payments/{paymentId}/refunds
+<pre class="code-block" tabindex="0"><code>POST /v1/apps/{appId}/payments/{paymentId}/refunds
 Content-Type: application/json
 
 { "referenceId": "refund-1001", "reason": "Returned by the customer" }</code></pre>
@@ -123,26 +124,32 @@ Content-Type: application/json
           <p>A refund cut off on its way (a timeout, a lost connection) goes on when you send it again with its reference, and is never sent to its provider twice: where another refund took the payment meanwhile, such as one from the console, it is refused (<code>409</code>) and shows <code>failed</code>. While a refund's outcome is <code>unknown</code>, the payment takes no other refund (<code>409</code>, <code>refundOutcomeUnknown</code>) but a person's <code>recorded: true</code>, made after they checked it at the provider, never a key's; the lost refund then shows <code>failed</code>, so the payment's refunds name the money once.</p>
 
           <h2 id="customers">Customers</h2>
-<!--email_off--><pre class="code-block" tabindex="0"><code>PATCH /v2/apps/{appId}/customers/{customerId}?allowMissing=true
+<!--email_off--><pre class="code-block" tabindex="0"><code>PATCH /v1/apps/{appId}/customers/{customerId}?allowMissing=true
 Content-Type: application/merge-patch+json
 
 { "givenName": "Ada", "familyName": "Lovelace", "email": "ada@example.com" }</code></pre><!--/email_off-->
           <p>A customer is yours by your own <code>customerId</code>, unique in your shop. <code>GET</code> reads one; <code>PATCH</code> changes one as a JSON Merge Patch: a field you send is set, one you send <code>null</code> is cleared, one you leave out is kept, and an unknown one is refused (<code>400</code>). With <code>allowMissing=true</code> a missing customer is made (<code>201</code>); without it, refused (<code>404</code>). Fields: <code>givenName</code>, <code>familyName</code>, <code>email</code>, <code>telephone</code>, and <code>blocked</code> and <code>fraudPolicyId</code>, which a key sets only where its shop's <strong>A buyer's fraud settings</strong> scope is on (off by default).</p>
           <h3 id="payment-methods">Saved methods</h3>
-          <p><code>GET …/customers/{customerId}/payment-methods</code> lists a customer's saved methods (<code>?profileId=</code> for one gateway's), each shown safely: its <code>type</code>, its last digits in <code>display</code>, <code>isDefault</code>, <code>verified</code>, and the gateways that hold it in <code>profileIds</code>; a provider's token never leaves PaymentHood. <code>PATCH …/payment-methods/{paymentMethodId}</code> sets its <code>nickname</code>, or makes it the default of its kind with <code>"isDefault": true</code>; <code>DELETE</code> removes it (<code>204</code>), and it is charged no more; PaymentHood also deletes it at its provider, where the provider keeps it (Stripe, Authorize.Net, Revolut, Klarna, PayPal).</p>
+          <p><code>GET …/customers/{customerId}/payment-methods</code> lists a customer's saved methods (<code>?gatewayId=</code> for one gateway's), each shown safely: its <code>type</code> (<code>card</code>, <code>bankAccount</code>, <code>crypto</code> or <code>payPal</code>), its last digits in <code>display</code>, <code>isDefault</code>, <code>verified</code>, and the gateways that hold it in <code>gatewayIds</code>; a provider's token never leaves PaymentHood. <code>GET …/payment-methods/{paymentMethodId}</code> reads one; <code>PATCH</code> sets its <code>nickname</code>, or makes it the default of its kind with <code>"isDefault": true</code>; <code>DELETE</code> removes it (<code>204</code>), and it is charged no more; PaymentHood also deletes it at its provider, where the provider keeps it (Stripe, Authorize.Net, Revolut, Klarna, PayPal).</p>
           <h3 id="payment-method-sessions">Let the payer add or manage their methods</h3>
-<pre class="code-block" tabindex="0"><code>POST /v2/apps/{appId}/customers/{customerId}/payment-method-sessions
+<pre class="code-block" tabindex="0"><code>POST /v1/apps/{appId}/customers/{customerId}/payment-method-sessions
 
 { "purpose": "add", "type": "card", "returnUrl": "https://shop.example.com/account" }</code></pre>
           <p>The answer is <code>201</code> with the session's <code>url</code>: send the payer's browser there, from your account page or in an e-mail. While the session lasts it takes them to PaymentHood's page for their saved methods, to add one without paying (<code>add</code>, then back to <code>returnUrl</code>) or to manage theirs (<code>manage</code>, the default); <code>type</code> keeps it to cards or bank accounts. A session lasts a day unless <code>expireTime</code> says otherwise (5 minutes to 30 days), and after that its link says it has expired. <code>GET …/payment-method-sessions/{sessionId}</code> reads it, <code>open</code> or <code>expired</code>.</p>
           <h3 id="mandates">Mandates</h3>
-          <p>A mandate is the payer's consent to the charges you start, one for each saved method at each gateway. <code>GET …/customers/{customerId}/mandates</code> lists them, <code>active</code> or <code>revoked</code>; <code>POST …/mandates/{mandateId}/revoke</code> revokes one, after which a saved-method charge refuses it while the payer still pays with the method at the checkout. Sent again, a revoke is answered as it is.</p>
+          <p>A mandate is the payer's consent to the charges you start, one for each saved method at each gateway, which its <code>gatewayId</code> names. <code>GET …/customers/{customerId}/mandates</code> lists them, <code>active</code> or <code>revoked</code>; <code>POST …/mandates/{mandateId}/revoke</code> revokes one, after which a saved-method charge refuses it while the payer still pays with the method at the checkout. Sent again, a revoke is answered as it is.</p>
+
+          <h2 id="gateways">Gateways and providers</h2>
+<pre class="code-block" tabindex="0"><code>GET /v1/apps/{appId}/gateways?currency=USD</code></pre>
+          <p>The answer lists the app's active gateways that take the currency, or every active gateway where the request names none. Each has its <code>gatewayId</code>, its <code>name</code> in the console, its <code>currency</code>, the kind of method it takes (<code>paymentMethodType</code>), whether it keeps a payer's method for later charges (<code>canSaveMethods</code>), its <code>provider</code> (<code>type</code>, <code>name</code>, and its logos for a light and a dark background, <code>logo</code> and <code>darkLogo</code>), and how a payer pays through it on the checkout page, in <code>waysToPay</code>: <code>card</code>, the page's card form; <code>bankAccount</code>, a bank account typed on the page; <code>providerPage</code>, the provider's own page; none where the checkout page does not offer it. A store that lets its payer choose before it sends them to pay shows a card row where a gateway has <code>card</code>, a bank-account row where one has <code>bankAccount</code>, and a row with its provider's logo for each gateway with <code>providerPage</code>, then names the chosen gateways in the payment's <code>gatewayIds</code>. An <code>amount</code> is checked as a payment's is, in the <code>currency</code> sent with it: one a payment would be refused for, or one sent without a currency, is refused (<code>400</code>). The key needs its shop's <strong>Read the gateways</strong> scope, on by default.</p>
+          <p><code>GET /v1/providers</code> lists every provider PaymentHood offers: its word, <code>type</code>, which a payment's <code>provider.type</code> names; its <code>name</code>, as the provider writes it; and its logos. It needs no key, and a store may keep it for an hour.</p>
+
           <h2 id="events">Events</h2>
           <p>Each change of your shop's payments is posted to your shop's events address, a <a href="https://cloudevents.io/">CloudEvent</a> with the payment's id and revision:</p>
 <pre class="code-block" tabindex="0"><code>{
   "specversion": "1.0",
   "id": "5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11",
-  "source": "/v2/apps/{appId}",
+  "source": "/apps/{appId}",
   "type": "payment.updated",
   "subject": "payments/06ABQ3Z1M8K2XRWD",
   "time": "2026-12-30T09:31:12.4410000Z",
@@ -152,25 +159,36 @@ Content-Type: application/merge-patch+json
           <p>Read the payment back by its id and act on what it says: an event tells that something changed, and the payment tells what. An event comes at least once and, now and then, out of order, so act on the payment's current <code>status</code> and <code>readyForFulfillment</code>, which are safe to act on twice. Ship an order only when <code>readyForFulfillment</code> is <code>true</code>. A store that missed events reads several steps at once, such as a payment captured and refunded in full before it heard of either: treat that as a payment that did not go through, and ship nothing. Answer <code>2xx</code> within 15 seconds; another answer, or none in time, is tried again for 10 days (15 minutes in a sandbox app). Skip an event type you don't know: more will come. The body is CloudEvents' JSON format, sent as <code>application/json</code>.</p>
           <p>An event is signed per <a href="https://www.standardwebhooks.com/">Standard Webhooks</a> with your shop's signing secret (<code>whsec_…</code>), the one the connect answered or the shop's <strong>Events</strong> card in the console made: check its <code>webhook-id</code>, <code>webhook-timestamp</code> and <code>webhook-signature</code> headers as <a href="/developer/webhooks/verification-samples/">the samples</a> do.</p>
           <p>Set the address in the console, on the shop's <strong>Events</strong> card (the account menu at the top right, <strong>Shops</strong>, the shop), by the pencil of <strong>Events address</strong>, or with your shop's key, as a store does when it is installed:</p>
-<pre class="code-block" tabindex="0"><code>PUT https://console-api.paymenthood.com/api/apps/{appId}/shops/{shopId}/event-subscription
-Authorization: Bearer ph_live_…
+<pre class="code-block" tabindex="0"><code>PUT /v1/apps/{appId}/event-subscription
 Content-Type: application/json
 
 { "url": "https://shop.example.com/paymenthood/events", "authorizationHeaderScheme": "Bearer", "authorizationHeaderParameter": "a token your server checks" }</code></pre>
-          <p>The address and its header are set together: the header goes to that address alone, and an address sent without one has none. A <code>url</code> of none ends the events. The key needs its <strong>Set its webhook</strong> scope, on by default, and reaches its own shop alone. <code>POST …/event-subscription/test</code> sends a <code>test</code> event; <code>GET …/event-subscription/deliveries</code> lists the events sent, the newest first, a page at a time, each with its delivery's status, its count of attempts and the last answer (a status code or an error); <code>GET …/deliveries/{messageId}/attempts</code> lists one event's attempts, and <code>POST …/deliveries/{messageId}/retry</code> sends a failed one again.</p>
+          <p>The address and its header are set together: the header goes to that address alone, and an address sent without one has none. <code>url</code> is always sent, an <code>https</code> address, and <code>"url": null</code> ends the events. A key reaches its own shop's subscription alone, and sets or tests it with its shop's <strong>Set its webhook</strong> scope, on by default. <code>GET …/event-subscription</code> reads it, its header's token masked; sent back as it was read, the mask keeps the token, for the same address alone. <code>POST …/event-subscription/test</code> posts a <code>test</code> event there and answers its delivery, <code>pending</code>; a shop with no subscription is refused (<code>409</code>, <code>noEventSubscription</code>). The events sent, their attempts and sending a failed one again are in the console, on the shop's <strong>Events</strong> card (<a href="/developer/webhooks/signing/#delivery">Delivery and retries</a>).</p>
+
+          <h2 id="connect">A store's connect, and its key's retirement</h2>
+          <p>A store gets its keys by its owner's connect, as <a href="/developer/#connect">Keys and secrets by connecting a store</a> tells. Its last step is here: the store's server trades the code the console sent it back with, and the verifier it kept, for a key and a signing secret of its shop in each of the project's two apps. It sends no key:</p>
+<pre class="code-block" tabindex="0"><code>POST /v1/projects/{projectId}/connections
+Content-Type: application/json
+
+{ "authorizationCode": "the code the browser came back with", "codeVerifier": "the verifier the store kept", "apiVersion": 3 }</code></pre>
+          <p><code>apiVersion</code> is the connect's protocol, 3; another is refused (<code>400</code>), as an outdated plugin's, which its owner updates before connecting again. A code works once, for a minute: one used already answers <code>409</code> (<code>connectionCodeUsed</code>), one that ran out or is no PaymentHood's <code>401</code>, one of another project <code>403</code>, and a refused trade changes no key.</p>
+          <p>When the store is disconnected, it ends its shop's events (<code>"url": null</code>) and its key retires itself, the key as <code>Authorization: Bearer</code> under its own app's id, with no body:</p>
+<pre class="code-block" tabindex="0"><code>DELETE /v1/apps/{appId}/key</code></pre>
+          <p>The key works no more from its next request, and no other key is touched. The answer is <code>204</code>, and <code>204</code> again whenever the same key asks from where it worked; <code>401</code> where no key of PaymentHood's came, or one from an address its shop does not take, and <code>403</code> under another app's id, the key left as it was. It needs no scope.</p>
+          <p>A store reads its shop's events address before it ends the events or retires its key, and does neither where the address is another site's: a copy of a store, such as a staging site made from it, holds the store's own key, and retiring it would stop the store. Where the shop has no address, the key retires itself all the same.</p>
 
           <h2 id="errors">Errors</h2>
           <p>A refusal is <code>application/problem+json</code> (RFC 9457):</p>
 <pre class="code-block" tabindex="0"><code>{
-  "type": "https://paymenthood.com/developer/v2/#errors",
+  "type": "https://paymenthood.com/developer/#errors",
   "title": "In conflict with what exists",
   "status": 409,
   "detail": "The reference names another payment of this shop, made with other input: a new payment takes a new reference.",
-  "instance": "/v2/apps/…/payments",
+  "instance": "/v1/apps/…/payments",
   "code": "referenceConflict",
   "traceId": "00-…"
 }</code></pre>
-          <p>Branch on <code>status</code> and <code>code</code>; <code>detail</code> is for your logs. <code>400</code> is a request PaymentHood refuses (<code>invalidRequest</code> for a body or a parameter that is not valid, a field the API does not know included, so a misspelled one never passes as left out; <code>appInactive</code> for an app whose project is unpaid or closed, which takes no payment until it is active again; <code>invalidPaymentProfile</code> for a currency no gateway of the app takes, which the payer changes or you add a gateway for; <code>invalidProviderCredential</code> for a gateway whose provider refuses its credentials or settings, which you mend in the console; <code>refundRefused</code> for a refund its provider refused, which took nothing back; <code>manualCaptureUnavailable</code> for a <code>manual</code> payment none of the shop's gateways can hold; <code>providerCapability</code> for a refund where the payment's provider takes none, which you make at the provider and record), <code>401</code> no valid key (<code>unauthenticated</code>), <code>403</code> an action the key's scopes or role leave out (<code>forbidden</code>), <code>404</code> what the path names is not there or not your shop's (<code>notFound</code>), <code>409</code> a conflict with what exists (<code>invalidPaymentState</code> for a payment whose status does not take the action, <code>currencyMismatch</code> for a saved method whose gateway takes another currency, <code>conflict</code> for a record another request made at the same moment, and the codes of the sections above), <code>412</code> a payment changed since your read (<code>revisionMismatch</code>), <code>413</code> a body larger than the API takes (<code>requestTooLarge</code>). A <code>500</code> has the code <code>internalError</code>, or <code>providerFault</code> where the call to a payment provider failed (an answer PaymentHood could not read, a provider it could not reach), and no detail: send its <code>traceId</code> to support, which finds the request by it.</p>
+          <p>Branch on <code>status</code> and <code>code</code>; <code>detail</code> is for your logs, and <code>type</code> links <a href="/developer/#errors">the codes' list</a>. <code>400</code> is a request PaymentHood refuses (<code>invalidRequest</code> for a body or a parameter that is not valid, a field the API does not know included, so a misspelled one never passes as left out; <code>appInactive</code> for an app whose project is unpaid or closed, which takes no payment until it is active again; <code>invalidGateway</code> for a currency no gateway of the app takes, which the payer changes or you add a gateway for; <code>invalidProviderCredential</code> for a gateway whose provider refuses its credentials or settings, which you mend in the console; <code>refundRefused</code> for a refund its provider refused, which took nothing back; <code>manualCaptureUnavailable</code> for a <code>manual</code> payment none of the shop's gateways can hold; <code>providerCapability</code> for a refund where the payment's provider takes none, which you make at the provider and record), <code>401</code> no valid key (<code>unauthenticated</code>), <code>403</code> an action the key's scopes or role leave out (<code>forbidden</code>), <code>404</code> what the path names is not there or not your shop's (<code>notFound</code>), <code>409</code> a conflict with what exists (<code>invalidPaymentState</code> for a payment whose status does not take the action, <code>currencyMismatch</code> for a saved method whose gateway takes another currency, <code>conflict</code> for a record another request made at the same moment, and the codes of the sections above), <code>412</code> a payment changed since your read (<code>revisionMismatch</code>), <code>413</code> a body larger than the API takes (<code>requestTooLarge</code>). A <code>500</code> has the code <code>internalError</code>, or <code>providerFault</code> where the call to a payment provider failed (an answer PaymentHood could not read, a provider it could not reach), and no detail: send its <code>traceId</code> to support, which finds the request by it.</p>
 
         </article>
       </div>

@@ -25,16 +25,16 @@ description: What PaymentHood posts to your shop's events address, how each even
           <p class="doc-lead">An event tells your server that a payment of your shop changed. It is a webhook signed as the <a href="https://www.standardwebhooks.com/" rel="noopener">Standard Webhooks</a> specification has it, so any of that specification's libraries verifies it, and so do <a href="/developer/webhooks/verification-samples/">our samples</a>.</p>
 
           <h2 id="request">The request</h2>
-          <p>PaymentHood posts to your shop's events address, which the console sets on the shop's <strong>Events</strong> card (the account menu at the top right, <strong>Shops</strong>, the shop), by the pencil of <strong>Events address</strong>, or the shop's key with <code>PUT https://console-api.paymenthood.com/api/apps/{appId}/shops/{shopId}/event-subscription</code> (<a href="/developer/v2/#events">Version 2</a>):</p>
+          <p>PaymentHood posts to your shop's events address, which the console sets on the shop's <strong>Events</strong> card (the account menu at the top right, <strong>Shops</strong>, the shop), by the pencil of <strong>Events address</strong>, or the shop's key with <code>PUT https://merchant-api.paymenthood.com/v1/apps/{appId}/event-subscription</code> (<a href="/developer/v1/#events">Version 1</a>):</p>
 <pre class="code-block" tabindex="0"><code>POST /paymenthood/events HTTP/1.1
 Host: shop.example.com
 Content-Type: application/json; charset=utf-8
 User-Agent: PaymentHood-Webhooks
 webhook-id: msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60
 webhook-timestamp: 1795000000
-webhook-signature: v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=
+webhook-signature: v1,aG+e9kw6BA7OHLK769+tBhecyb866aC1J4UQnJJKC0E=
 
-{"specversion":"1.0","id":"5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11","source":"/v2/apps/3f6c1f0e-8a52-4d2b-9a3e-5b1c7d9e2f40_sandbox","type":"payment.updated","subject":"payments/06ABQ3Z1M8K2XRWD","time":"2026-11-18T11:06:39.6829715Z","datacontenttype":"application/json","data":{"paymentId":"06ABQ3Z1M8K2XRWD","revision":"639305967996812340"}}</code></pre>
+{"specversion":"1.0","id":"5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11","source":"/apps/3f6c1f0e-8a52-4d2b-9a3e-5b1c7d9e2f40_sandbox","type":"payment.updated","subject":"payments/06ABQ3Z1M8K2XRWD","time":"2026-11-18T11:06:39.6829715Z","datacontenttype":"application/json","data":{"paymentId":"06ABQ3Z1M8K2XRWD","revision":"639305967996812340"}}</code></pre>
           <div class="table-responsive">
             <table class="table">
               <thead><tr><th scope="col">Header</th><th scope="col">What it is</th></tr></thead>
@@ -55,7 +55,7 @@ webhook-signature: v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=
               <tbody>
                 <tr><td><code>specversion</code></td><td><code>1.0</code>.</td></tr>
                 <tr><td><code>id</code></td><td>The event's own id.</td></tr>
-                <tr><td><code>source</code></td><td><code>/v2/apps/{appId}</code>: the app the event is of, which tells a receiver that serves both apps whose secret to check it with.</td></tr>
+                <tr><td><code>source</code></td><td><code>/apps/{appId}</code>: the app the event is of, which tells a receiver that serves both apps whose secret to check it with.</td></tr>
                 <tr><td><code>type</code></td><td><code>payment.updated</code>, or <code>test</code>. Skip a type you don't know: more will come.</td></tr>
                 <tr><td><code>subject</code></td><td><code>payments/{paymentId}</code>, the payment that changed; <code>shops/{shopId}</code> for a test.</td></tr>
                 <tr><td><code>time</code></td><td>When the event was made, in UTC.</td></tr>
@@ -64,14 +64,14 @@ webhook-signature: v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=
               </tbody>
             </table>
           </div>
-          <p>The body says which payment changed, not what changed, and an event can be late or come out of order. Read the payment back (<code>GET /v2/apps/{appId}/payments/{paymentId}</code>) and act on what it is now.</p>
+          <p>The body says which payment changed, not what changed, and an event can be late or come out of order. Read the payment back (<code>GET /v1/apps/{appId}/payments/{paymentId}</code>) and act on what it is now.</p>
 
           <h2 id="events">When PaymentHood sends one</h2>
           <ul>
             <li><code>payment.updated</code>, at each change of a payment of your shop: its status, a refund, a dispute, a review hold or its release, anything a read of it shows.</li>
-            <li><code>test</code>, when a person sends one from the shop's <strong>Events</strong>, or your key asks for one (<code>POST …/event-subscription/test</code>), to show that the address takes events.</li>
+            <li><code>test</code>, when a person sends one from the shop's <strong>Events</strong>, or your key asks for one (<code>POST /v1/apps/{appId}/event-subscription/test</code>), to show that the address takes events.</li>
           </ul>
-          <p>An event is queued in the same database transaction as the change it tells of: there is never an event of a change that did not happen. A change made as the address changed, or whose event could not be queued, shows only when you list your payments changed since a time (<code>updateTimeFrom</code>), as <a href="/developer/v2/#read">Version 2</a> tells: list them now and then too.</p>
+          <p>An event is queued in the same database transaction as the change it tells of: there is never an event of a change that did not happen. A change made as the address changed, or whose event could not be queued, shows only when you list your payments changed since a time (<code>updateTimeFrom</code>), as <a href="/developer/v1/#read">Version 1</a> tells: list them now and then too.</p>
 
           <h2 id="signature">The signature</h2>
           <ol>
@@ -90,8 +90,8 @@ webhook-signature: v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=
                 <tr><th scope="row">Secret</th><td><code>whsec_TLuI2PYn+dZhuxsBf/1DBQD6OJIf6boLr4Lp/zk9GC0=</code></td></tr>
                 <tr><th scope="row"><code>webhook-id</code></th><td><code>msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60</code></td></tr>
                 <tr><th scope="row"><code>webhook-timestamp</code></th><td><code>1795000000</code></td></tr>
-                <tr><th scope="row">Body</th><td><code>{"specversion":"1.0","id":"5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11","source":"/v2/apps/3f6c1f0e-8a52-4d2b-9a3e-5b1c7d9e2f40_sandbox","type":"payment.updated","subject":"payments/06ABQ3Z1M8K2XRWD","time":"2026-11-18T11:06:39.6829715Z","datacontenttype":"application/json","data":{"paymentId":"06ABQ3Z1M8K2XRWD","revision":"639305967996812340"}}</code></td></tr>
-                <tr><th scope="row"><code>webhook-signature</code></th><td><code>v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=</code></td></tr>
+                <tr><th scope="row">Body</th><td><code>{"specversion":"1.0","id":"5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11","source":"/apps/3f6c1f0e-8a52-4d2b-9a3e-5b1c7d9e2f40_sandbox","type":"payment.updated","subject":"payments/06ABQ3Z1M8K2XRWD","time":"2026-11-18T11:06:39.6829715Z","datacontenttype":"application/json","data":{"paymentId":"06ABQ3Z1M8K2XRWD","revision":"639305967996812340"}}</code></td></tr>
+                <tr><th scope="row"><code>webhook-signature</code></th><td><code>v1,aG+e9kw6BA7OHLK769+tBhecyb866aC1J4UQnJJKC0E=</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -102,13 +102,13 @@ webhook-signature: v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=
           <p>The secret comes with <a href="/developer/#connect">a store's connection to its project</a>, beside its shop's key in each app. A person on the app's team can make a new one with <strong>New signing secret</strong> on the shop's <strong>Events</strong> card in the console, or through the console's API, <code>POST https://console-api.paymenthood.com/api/apps/{appId}/shops/{shopId}/webhook-signing-secret</code>, signed in as themselves; a shop's key is refused. The answer shows the new secret once, and from then on events are signed with it alone: put it in your receiver at once.</p>
 
           <h2 id="authorization">The Authorization header</h2>
-          <p>A shop's event subscription can also carry an <code>Authorization</code> header of your choice: a scheme, one word such as <code>Bearer</code>, and a token, set with the address, on the shop's <strong>Events</strong> card in the console, or by the shop's key through <code>PUT https://console-api.paymenthood.com/api/apps/{appId}/shops/{shopId}/event-subscription</code>. The plugins send a token of their own there and check it with the signature. The header goes to that address alone: a new address takes the header sent with it, or none. It is an extra check, never a substitute for the signature.</p>
+          <p>A shop's event subscription can also carry an <code>Authorization</code> header of your choice: a scheme, one word such as <code>Bearer</code>, and a token, set with the address, on the shop's <strong>Events</strong> card in the console, or by the shop's key through <code>PUT https://merchant-api.paymenthood.com/v1/apps/{appId}/event-subscription</code>. The plugins send a token of their own there and check it with the signature. The header goes to that address alone: a new address takes the header sent with it, or none. It is an extra check, never a substitute for the signature.</p>
 
           <h2 id="delivery">Delivery and retries</h2>
           <ul>
             <li>Answer with a <code>2xx</code> status within 15 seconds; what your answer's body says is not read. Do the slow work after answering, or keep it short.</li>
-            <li>Any other status, no answer within 15 seconds, or a connection that fails, and PaymentHood tries again after at least 5 seconds, 5 minutes, 30 minutes, 2 hours, 5 hours, 10 hours and 10 hours, then twice a day, for 10 days. Then the event fails; a person can send it again with <strong>Send again</strong> in the <strong>Events sent</strong> list of the shop's <strong>Events</strong> card, and the shop's key with <code>POST …/event-subscription/deliveries/{messageId}/retry</code>.</li>
-            <li>When your site is back after being down, <strong>Send all now</strong> on the shop's <strong>Events</strong> card sends its failed events again and its waiting ones at once; the shop's key does the same with <code>POST …/event-subscription/deliveries/send-now</code>.</li>
+            <li>Any other status, no answer within 15 seconds, or a connection that fails, and PaymentHood tries again after at least 5 seconds, 5 minutes, 30 minutes, 2 hours, 5 hours, 10 hours and 10 hours, then twice a day, for 10 days. Then the event fails; a person can send it again with <strong>Send again</strong> in the <strong>Events sent</strong> list of the shop's <strong>Events</strong> card.</li>
+            <li>When your site is back after being down, <strong>Send all now</strong> on the shop's <strong>Events</strong> card sends its failed events again and its waiting ones at once.</li>
             <li>Once an event has failed for a day, the app's alert emails get a mail that names it: set in the console's <strong>App settings</strong>, <strong>Alerts</strong>; by default, the person who made the app. Each failing event is named once, and a shop gets at most one such mail a day.</li>
             <li>An event and its attempts are kept 90 days after it was delivered or failed.</li>
             <li><code>410 Gone</code> gives the event up at once.</li>

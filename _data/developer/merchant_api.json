@@ -1,26 +1,85 @@
 {
   "title": "PaymentHood Merchant API",
-  "version": "1.0.0",
+  "version": "1",
   "openapi": "3.2.0",
   "groups": [
     {
-      "name": "Payments",
-      "operations": []
-    },
-    {
-      "name": "Customers",
-      "operations": []
-    },
-    {
-      "name": "Version 2",
+      "name": "Version 1",
       "operations": [
+        {
+          "id": "App_Get",
+          "method": "GET",
+          "path": "/v1/apps/{appId}",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Read the app and your key",
+          "description": "The app, whether it takes payments (<code>isActive</code>, false while its project is unpaid or closed), sandbox or live, its project's end and whether it is set up, and your key's own shop and scopes. Check it before you offer PaymentHood at your checkout.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "App",
+              "ref": "App"
+            }
+          ]
+        },
+        {
+          "id": "App_RetireKey",
+          "method": "DELETE",
+          "path": "/v1/apps/{appId}/key",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Retire your key",
+          "description": "Retires the key in the request's <code>Authorization</code> header: it works no more, from its next request. Call it when your store is disconnected, so the key it forgets works nowhere else. <code>204</code> where it is retired now, or was already (retired, or its shop removed), so a store asking again, its first answer lost, is answered alike; <code>401</code> where no key of PaymentHood's was sent; <code>403</code> under another app's id, its key kept. No scope is needed.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id: the key's own app."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "204",
+              "type": null,
+              "ref": null
+            },
+            {
+              "status": "401",
+              "type": null,
+              "ref": null
+            },
+            {
+              "status": "403",
+              "type": null,
+              "ref": null
+            }
+          ]
+        },
         {
           "id": "Payments_Create",
           "method": "POST",
-          "path": "/v2/apps/{appId}/payments",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments",
+          "group": "Version 1",
+          "key": true,
           "summary": "Create a payment",
-          "description": "Creates a payment with a shop's key and answers <code>201</code> with it, its address in <code>Location</code>. Sent again with the same input under its <code>referenceId</code> (amount, currency, customer, capture mode, gateways and order), it creates nothing and answers that payment with <code>200</code>; other input under a used reference is refused, <code>409</code> with the code <code>referenceConflict</code>. A currency no gateway of the app takes is refused, <code>400</code> <code>invalidPaymentProfile</code>, and so is any payment of an inactive app, <code>400</code> <code>appInactive</code>. A manual capture is refused where no gateway of the payment (for a saved method's charge, the method's own) holds the money until the capture, <code>400</code> <code>manualCaptureUnavailable</code>. Your ids are taken exactly as sent. Creating a payment calls no provider: send the payer to a <a href=\"#op-CheckoutSessions_Create\">checkout session</a>. <a href=\"/developer/v2/\">Version 2</a> tells the rest.",
+          "description": "Creates a payment with a shop's key and answers <code>201</code> with it, its address in <code>Location</code>. Sent again with the same input under its <code>referenceId</code> (amount, currency, customer, capture mode, gateways and order), it creates nothing and answers that payment with <code>200</code>; other input under a used reference is refused, <code>409</code> with the code <code>referenceConflict</code>. A currency no gateway of the app takes is refused, <code>400</code> <code>invalidGateway</code>, and so is any payment of an inactive app, <code>400</code> <code>appInactive</code>. A manual capture is refused where no gateway of the payment (for a saved method's charge, the method's own) holds the money until the capture, <code>400</code> <code>manualCaptureUnavailable</code>. Your ids are taken exactly as sent. Creating a payment calls no provider: send the payer to a <a href=\"#op-CheckoutSessions_Create\">checkout session</a>. One with <code>savedPaymentMethod</code> is no such payment: it charges the customer's saved method now (the one named, else their default of the kind named), a renewal with no checkout. <a href=\"/developer/v1/\">Version 1</a> tells the rest.",
           "params": [
             {
               "name": "appId",
@@ -55,8 +114,9 @@
         {
           "id": "Payments_Get",
           "method": "GET",
-          "path": "/v2/apps/{appId}/payments/{paymentId}",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments/{paymentId}",
+          "group": "Version 1",
+          "key": true,
           "summary": "Read a payment",
           "description": "The payment as PaymentHood holds it, with no call to its provider. Its <code>revision</code>, which changes at each change of the payment, is also the answer's <code>ETag</code>. Another shop's payment answers <code>404</code>.",
           "params": [
@@ -91,8 +151,9 @@
         {
           "id": "Payments_List",
           "method": "GET",
-          "path": "/v2/apps/{appId}/payments",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments",
+          "group": "Version 1",
+          "key": true,
           "summary": "List payments",
           "description": "Your shop's payments, the most recently changed first, a page at a time; send an answer's <code>nextPageToken</code> as <code>pageToken</code> for the next page. The list ends where an answer has no <code>nextPageToken</code>: a page filtered by <code>failed</code>, <code>canceled</code> or <code>expired</code> may hold fewer payments than its size, and still go on.",
           "params": [
@@ -181,8 +242,9 @@
         {
           "id": "Payments_Capture",
           "method": "POST",
-          "path": "/v2/apps/{appId}/payments/{paymentId}/capture",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments/{paymentId}/capture",
+          "group": "Version 1",
+          "key": true,
           "summary": "Capture a payment",
           "description": "Takes the money of an authorized payment of <code>manual</code> capture, and answers the payment. One captured already is answered as it is, with no call to its provider. With <code>If-Match</code>, the <code>ETag</code> a read answered, it is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since.",
           "params": [
@@ -226,8 +288,9 @@
         {
           "id": "Payments_Cancel",
           "method": "POST",
-          "path": "/v2/apps/{appId}/payments/{paymentId}/cancel",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments/{paymentId}/cancel",
+          "group": "Version 1",
+          "key": true,
           "summary": "Cancel a payment",
           "description": "Stops a payment not yet paid, or voids its authorization, and answers the payment. One ended already is answered as it is; a captured one is refused (<code>409</code>): refund it. <code>If-Match</code> as for a capture.",
           "params": [
@@ -271,8 +334,9 @@
         {
           "id": "Payments_ReleaseHold",
           "method": "POST",
-          "path": "/v2/apps/{appId}/payments/{paymentId}/release-hold",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments/{paymentId}/release-hold",
+          "group": "Version 1",
+          "key": true,
           "summary": "Release a held payment",
           "description": "Releases a payment PaymentHood held for review. A shop's key may release one only where its shop's scopes allow it, off by default. One not held is answered as it is; one its provider holds is released there (<code>409</code>, <code>heldByProvider</code>).",
           "params": [
@@ -316,8 +380,9 @@
         {
           "id": "Payments_Reconcile",
           "method": "POST",
-          "path": "/v2/apps/{appId}/payments/{paymentId}/reconcile",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments/{paymentId}/reconcile",
+          "group": "Version 1",
+          "key": true,
           "summary": "Read a payment at its provider now",
           "description": "Reads the payment at its provider now and records what its provider says, starting nothing there (no capture, void or retry), and answers it as it is then. A payment no gateway took yet is answered as it is. A <code>failed</code>, <code>canceled</code> or <code>expired</code> payment its provider shows paid after it ended is captured and held for review, with the reason (another amount or currency than the payment's too), at any provider; one its provider shows unpaid stays as it ended. PaymentHood reads such a payment again by itself an hour, six hours, a day and three days after it ended.",
           "params": [
@@ -359,10 +424,100 @@
           ]
         },
         {
+          "id": "CheckoutSessions_Create",
+          "method": "POST",
+          "path": "/v1/apps/{appId}/payments/{paymentId}/checkout-sessions",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Make a checkout link",
+          "description": "Makes the payer's link to pay the payment, for a payment that is <code>created</code> or <code>pending</code>; a paid, ended or expired one is refused, <code>409</code> with the code <code>paymentNotOpen</code>. Answers <code>201</code>. Send the payer's browser to its <code>url</code>, which takes them to the payment's checkout page while the session lasts and says it has expired after; the session's end ends its link alone, never the payment.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "paymentId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
+            }
+          ],
+          "body": {
+            "type": "CheckoutSessionCreateRequest",
+            "ref": "CheckoutSessionCreateRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "201",
+              "type": "CheckoutSession",
+              "ref": "CheckoutSession"
+            }
+          ]
+        },
+        {
+          "id": "CheckoutSessions_Get",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/payments/{paymentId}/checkout-sessions/{sessionId}",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Read a checkout session",
+          "description": "The session, <code>open</code> or <code>expired</code>, with its link.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "paymentId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The payment's id, from the answer that created it or a webhook."
+            },
+            {
+              "name": "sessionId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The session's id, from the answer that made it."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "CheckoutSession",
+              "ref": "CheckoutSession"
+            }
+          ]
+        },
+        {
           "id": "Refunds_Create",
           "method": "POST",
-          "path": "/v2/apps/{appId}/payments/{paymentId}/refunds",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments/{paymentId}/refunds",
+          "group": "Version 1",
+          "key": true,
           "summary": "Refund a payment",
           "description": "Refunds the payment's whole captured amount and answers the refund: <code>201</code>, or <code>202</code> where a shop's key asked above its shop's daily limits and the refund waits for a person's approval in the console. The same <code>referenceId</code> and input answer the refund it made (<code>200</code>), with no second call to the provider; the reference used otherwise is refused (<code>409</code>). A key needs its shop's <strong>Refund payments</strong> scope, off by default.",
           "params": [
@@ -413,8 +568,9 @@
         {
           "id": "Refunds_List",
           "method": "GET",
-          "path": "/v2/apps/{appId}/payments/{paymentId}/refunds",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments/{paymentId}/refunds",
+          "group": "Version 1",
+          "key": true,
           "summary": "List a payment's refunds",
           "description": "The payment's refunds, the newest first.",
           "params": [
@@ -449,8 +605,9 @@
         {
           "id": "Refunds_Get",
           "method": "GET",
-          "path": "/v2/apps/{appId}/payments/{paymentId}/refunds/{refundId}",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/payments/{paymentId}/refunds/{refundId}",
+          "group": "Version 1",
+          "key": true,
           "summary": "Read a refund",
           "description": "A refund of the payment, by its <code>refundId</code>.",
           "params": [
@@ -492,169 +649,11 @@
           ]
         },
         {
-          "id": "CheckoutSessions_Create",
-          "method": "POST",
-          "path": "/v2/apps/{appId}/payments/{paymentId}/checkout-sessions",
-          "group": "Version 2",
-          "summary": "Make a checkout link",
-          "description": "Makes the payer's link to pay the payment, for a payment that is <code>created</code> or <code>pending</code>; a paid, ended or expired one is refused, <code>409</code> with the code <code>paymentNotOpen</code>. Answers <code>201</code>. Send the payer's browser to its <code>url</code>, which takes them to the payment's checkout page while the session lasts and says it has expired after; the session's end ends its link alone, never the payment.",
-          "params": [
-            {
-              "name": "appId",
-              "in": "path",
-              "type": "string",
-              "ref": null,
-              "required": true,
-              "default": null,
-              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
-            },
-            {
-              "name": "paymentId",
-              "in": "path",
-              "type": "string",
-              "ref": null,
-              "required": true,
-              "default": null,
-              "description": "The payment's id, from the answer that created it or a webhook."
-            }
-          ],
-          "body": {
-            "type": "CheckoutSessionCreateRequest",
-            "ref": "CheckoutSessionCreateRequest",
-            "array": false,
-            "nullable": false,
-            "required": true
-          },
-          "responses": [
-            {
-              "status": "201",
-              "type": "CheckoutSession",
-              "ref": "CheckoutSession"
-            }
-          ]
-        },
-        {
-          "id": "CheckoutSessions_Get",
-          "method": "GET",
-          "path": "/v2/apps/{appId}/payments/{paymentId}/checkout-sessions/{sessionId}",
-          "group": "Version 2",
-          "summary": "Read a checkout session",
-          "description": "The session, <code>open</code> or <code>expired</code>, with its link.",
-          "params": [
-            {
-              "name": "appId",
-              "in": "path",
-              "type": "string",
-              "ref": null,
-              "required": true,
-              "default": null,
-              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
-            },
-            {
-              "name": "paymentId",
-              "in": "path",
-              "type": "string",
-              "ref": null,
-              "required": true,
-              "default": null,
-              "description": "The payment's id, from the answer that created it or a webhook."
-            },
-            {
-              "name": "sessionId",
-              "in": "path",
-              "type": "string",
-              "ref": null,
-              "required": true,
-              "default": null,
-              "description": "The session's id, from the answer that made it."
-            }
-          ],
-          "body": null,
-          "responses": [
-            {
-              "status": "200",
-              "type": "CheckoutSession",
-              "ref": "CheckoutSession"
-            }
-          ]
-        },
-        {
-          "id": "PaymentProfiles_List",
-          "method": "GET",
-          "path": "/v2/apps/{appId}/payment-profiles",
-          "group": "Version 2",
-          "summary": "List the gateways for a currency",
-          "description": "The app's active gateways (payment profiles) that take a payment in the currency, each with what it can do; their <code>profileId</code>s may limit a payment to them.",
-          "params": [
-            {
-              "name": "appId",
-              "in": "path",
-              "type": "string",
-              "ref": null,
-              "required": true,
-              "default": null,
-              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
-            },
-            {
-              "name": "currency",
-              "in": "query",
-              "type": "string",
-              "ref": null,
-              "required": true,
-              "default": null,
-              "description": "The currency's ISO 4217 code, as <code>USD</code>."
-            },
-            {
-              "name": "amount",
-              "in": "query",
-              "type": "string",
-              "ref": null,
-              "required": false,
-              "default": null,
-              "description": "An amount, a decimal string such as <code>12.50</code>, checked as a payment's would be."
-            }
-          ],
-          "body": null,
-          "responses": [
-            {
-              "status": "200",
-              "type": "Gateway[]",
-              "ref": "Gateway"
-            }
-          ]
-        },
-        {
-          "id": "App_Get",
-          "method": "GET",
-          "path": "/v2/apps/{appId}",
-          "group": "Version 2",
-          "summary": "Read the app and your key",
-          "description": "The app, whether it takes payments (<code>isActive</code>, false while its project is unpaid or closed), sandbox or live, its project's end and whether it is set up, and your key's own shop and scopes. Check it before you offer PaymentHood at your checkout.",
-          "params": [
-            {
-              "name": "appId",
-              "in": "path",
-              "type": "string",
-              "ref": null,
-              "required": true,
-              "default": null,
-              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
-            }
-          ],
-          "body": null,
-          "responses": [
-            {
-              "status": "200",
-              "type": "App",
-              "ref": "App"
-            }
-          ]
-        },
-        {
           "id": "Customers_Get",
           "method": "GET",
-          "path": "/v2/apps/{appId}/customers/{customerId}",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}",
+          "group": "Version 1",
+          "key": true,
           "summary": "Read a customer",
           "description": "A customer of your shop, by your own <code>customerId</code>.",
           "params": [
@@ -689,8 +688,9 @@
         {
           "id": "Customers_Patch",
           "method": "PATCH",
-          "path": "/v2/apps/{appId}/customers/{customerId}",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}",
+          "group": "Version 1",
+          "key": true,
           "summary": "Make or change a customer",
           "description": "Changes the customer as a JSON Merge Patch: a field you send is set, one you send <code>null</code> is cleared, one you leave out is kept, and an unknown one is refused (<code>400</code>). With <code>allowMissing=true</code> a missing customer is made (<code>201</code>); without it, refused (<code>404</code>). <code>blocked</code> and <code>fraudPolicyId</code> take your shop's <strong>A buyer's fraud settings</strong> scope, off by default.",
           "params": [
@@ -743,10 +743,11 @@
           ]
         },
         {
-          "id": "Customers_ListPaymentMethods",
+          "id": "PaymentMethods_List",
           "method": "GET",
-          "path": "/v2/apps/{appId}/customers/{customerId}/payment-methods",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}/payment-methods",
+          "group": "Version 1",
+          "key": true,
           "summary": "List a customer's saved methods",
           "description": "The customer's saved payment methods, the newest first, shown safely; a provider's token never leaves PaymentHood.",
           "params": [
@@ -769,7 +770,7 @@
               "description": "Your id for the customer, the <code>customerId</code> its payments named."
             },
             {
-              "name": "profileId",
+              "name": "gatewayId",
               "in": "query",
               "type": "string",
               "ref": null,
@@ -788,10 +789,11 @@
           ]
         },
         {
-          "id": "Customers_GetPaymentMethod",
+          "id": "PaymentMethods_Get",
           "method": "GET",
-          "path": "/v2/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
+          "group": "Version 1",
+          "key": true,
           "summary": "Read a saved method",
           "description": "One of the customer's saved methods, by its <code>paymentMethodId</code>.",
           "params": [
@@ -833,10 +835,11 @@
           ]
         },
         {
-          "id": "Customers_UpdatePaymentMethod",
+          "id": "PaymentMethods_Update",
           "method": "PATCH",
-          "path": "/v2/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
+          "group": "Version 1",
+          "key": true,
           "summary": "Rename a saved method, or make it the default",
           "description": "Sets or clears the method's <code>nickname</code>, or makes it the customer's default of its kind with <code>&quot;isDefault&quot;: true</code>; a default changes by making another method the default.",
           "params": [
@@ -884,10 +887,11 @@
           ]
         },
         {
-          "id": "Customers_DeletePaymentMethod",
+          "id": "PaymentMethods_Delete",
           "method": "DELETE",
-          "path": "/v2/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}/payment-methods/{paymentMethodId}",
+          "group": "Version 1",
+          "key": true,
           "summary": "Remove a saved method",
           "description": "Removes the method (<code>204</code>); it is charged no more, and the payments it paid keep it. Where its gateway's provider deletes a saved method (Stripe, Authorize.Net, Revolut, Klarna and PayPal), it is deleted there too, best effort: one the provider refuses, or does not answer for, is removed here all the same.",
           "params": [
@@ -929,10 +933,11 @@
           ]
         },
         {
-          "id": "Customers_ListMandates",
+          "id": "Mandates_List",
           "method": "GET",
-          "path": "/v2/apps/{appId}/customers/{customerId}/mandates",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}/mandates",
+          "group": "Version 1",
+          "key": true,
           "summary": "List a customer's mandates",
           "description": "The payer's consents to the charges you start, one for each saved method at each gateway, the newest first.",
           "params": [
@@ -965,10 +970,11 @@
           ]
         },
         {
-          "id": "Customers_RevokeMandate",
+          "id": "Mandates_Revoke",
           "method": "POST",
-          "path": "/v2/apps/{appId}/customers/{customerId}/mandates/{mandateId}/revoke",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}/mandates/{mandateId}/revoke",
+          "group": "Version 1",
+          "key": true,
           "summary": "Revoke a mandate",
           "description": "Revokes the mandate: a saved-method charge refuses it from then on, while the payer still pays with the method at the checkout. Sent again, it is answered as it is.",
           "params": [
@@ -1010,10 +1016,11 @@
           ]
         },
         {
-          "id": "Customers_CreatePaymentMethodSession",
+          "id": "PaymentMethodSessions_Create",
           "method": "POST",
-          "path": "/v2/apps/{appId}/customers/{customerId}/payment-method-sessions",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}/payment-method-sessions",
+          "group": "Version 1",
+          "key": true,
           "summary": "Make a link to a payer's saved methods",
           "description": "Makes the payer's link to PaymentHood's page for their saved methods (<code>201</code>): to add one without paying and come back (<code>add</code>), or to manage theirs (<code>manage</code>, the default). Send the payer's browser to its <code>url</code> while the session lasts; after, the link says it has expired.",
           "params": [
@@ -1052,10 +1059,11 @@
           ]
         },
         {
-          "id": "Customers_GetPaymentMethodSession",
+          "id": "PaymentMethodSessions_Get",
           "method": "GET",
-          "path": "/v2/apps/{appId}/customers/{customerId}/payment-method-sessions/{sessionId}",
-          "group": "Version 2",
+          "path": "/v1/apps/{appId}/customers/{customerId}/payment-method-sessions/{sessionId}",
+          "group": "Version 1",
+          "key": true,
           "summary": "Read a payment-method session",
           "description": "The session, <code>open</code> or <code>expired</code>, with its link.",
           "params": [
@@ -1093,6 +1101,194 @@
               "status": "200",
               "type": "PaymentMethodSession",
               "ref": "PaymentMethodSession"
+            }
+          ]
+        },
+        {
+          "id": "Gateways_List",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/gateways",
+          "group": "Version 1",
+          "key": true,
+          "summary": "List the gateways",
+          "description": "The app's active gateways, or with <code>currency</code> those that take it, each with its provider and how a payer pays through it on the checkout page (<code>waysToPay</code>): show a card row where one has <code>card</code>, a bank-account row where one has <code>bankAccount</code>, and a row of each provider whose gateway has <code>providerPage</code>, with its logo. Their <code>gatewayId</code>s may limit a payment to them. An <code>amount</code> is checked as a payment's would be, in the currency it names: one without a currency is refused, <code>400</code>. An app that takes no payments now (its project unpaid or closed) is refused, <code>400</code> <code>appInactive</code>, as its payments are: offer PaymentHood at your checkout only where this list answers.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "currency",
+              "in": "query",
+              "type": "string",
+              "ref": null,
+              "required": false,
+              "default": null,
+              "description": "The currency's ISO 4217 code, as <code>USD</code>; every gateway when left out."
+            },
+            {
+              "name": "amount",
+              "in": "query",
+              "type": "string",
+              "ref": null,
+              "required": false,
+              "default": null,
+              "description": "An amount, a decimal string such as <code>12.50</code>, checked as a payment's would be."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Gateway[]",
+              "ref": "Gateway"
+            }
+          ]
+        },
+        {
+          "id": "Gateways_ListProviders",
+          "method": "GET",
+          "path": "/v1/providers",
+          "group": "Version 1",
+          "key": false,
+          "summary": "List the providers",
+          "description": "Every provider PaymentHood offers, with its word (a payment's <code>provider.type</code>), its name and its logos. Open to anyone, no key needed; a store may keep it for an hour.",
+          "params": [],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Provider[]",
+              "ref": "Provider"
+            }
+          ]
+        },
+        {
+          "id": "Events_Get",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/event-subscription",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Read your event subscription",
+          "description": "Where your shop's events are posted, and the scheme of the header sent with them; never the header.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "EventSubscription",
+              "ref": "EventSubscription"
+            }
+          ]
+        },
+        {
+          "id": "Events_Set",
+          "method": "PUT",
+          "path": "/v1/apps/{appId}/event-subscription",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Set or end your event subscription",
+          "description": "Sets where your shop's events are posted and the <code>Authorization</code> header sent with them, together: a new address never takes the header set for another. <code>&quot;url&quot;: null</code> ends the subscription (<code>200</code>); events made meanwhile are not posted.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            }
+          ],
+          "body": {
+            "type": "EventSubscriptionRequest",
+            "ref": "EventSubscriptionRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "200",
+              "type": "EventSubscription",
+              "ref": "EventSubscription"
+            }
+          ]
+        },
+        {
+          "id": "Events_SendTest",
+          "method": "POST",
+          "path": "/v1/apps/{appId}/event-subscription/test",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Post a test event",
+          "description": "Posts a test event (<code>test</code>) to your subscription, as your shop's events are, signed and with its header: its delivery, pending. A shop with no subscription is refused, <code>409</code> with the code <code>noEventSubscription</code>.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "EventDelivery",
+              "ref": "EventDelivery"
+            }
+          ]
+        },
+        {
+          "id": "Connections_Create",
+          "method": "POST",
+          "path": "/v1/projects/{projectId}/connections",
+          "group": "Version 1",
+          "key": false,
+          "summary": "Trade a connection code for the store's keys",
+          "description": "Trades the code the console sent your store back with (its <code>authorizationCode</code>) and the secret your store made its challenge of (<code>codeVerifier</code>) for a key of your shop in each of the project's two apps, its live app and its sandbox app, with the secret your shop's events are signed with. A code works once, for a minute, and only with its secret: one that is no PaymentHood's or ran out answers <code>401</code>, one of another project's <code>403</code>, one used already <code>409</code> with the code <code>connectionCodeUsed</code>, and a plugin of an older protocol (<code>apiVersion</code> other than 3) <code>400</code>, to update first; a refused trade changes no key. A shop keeps its two newest keys: older ones stop working. No key is needed: the code is the request's own proof.",
+          "params": [
+            {
+              "name": "projectId",
+              "in": "path",
+              "type": "string (uuid)",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The project the console's return address names (its <code>projectId</code>)."
+            }
+          ],
+          "body": {
+            "type": "ConnectionCreateRequest",
+            "ref": "ConnectionCreateRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "200",
+              "type": "Connection",
+              "ref": "Connection"
             }
           ]
         }
@@ -1147,7 +1343,7 @@
           "description": "True once a gateway is connected and a payment was captured through it."
         },
         {
-          "name": "client",
+          "name": "key",
           "type": "AppKey",
           "ref": "AppKey",
           "nullable": true,
@@ -1253,6 +1449,118 @@
       ]
     },
     {
+      "name": "Connection",
+      "kind": "object",
+      "description": "A store connected to a project: a key of its shop in each of the project's two apps.",
+      "values": [],
+      "fields": [
+        {
+          "name": "projectId",
+          "type": "string (uuid)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The project the store is connected to."
+        },
+        {
+          "name": "projectName",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The project's name, as the store shows it."
+        },
+        {
+          "name": "apps",
+          "type": "ConnectionApp[]",
+          "ref": "ConnectionApp",
+          "nullable": false,
+          "required": true,
+          "description": "The project's live app and its sandbox app, each with the store's key of it."
+        }
+      ]
+    },
+    {
+      "name": "ConnectionApp",
+      "kind": "object",
+      "description": "One of a connected project's two apps, with the store's key of it.",
+      "values": [],
+      "fields": [
+        {
+          "name": "isSandbox",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "True for the sandbox app, false for the live app."
+        },
+        {
+          "name": "appId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The app's id, which every path of the app names."
+        },
+        {
+          "name": "shopId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The shop the store joined in this app, by its id: the key is that shop's."
+        },
+        {
+          "name": "apiKey",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The shop's key (ph_live_..., ph_sandbox_...), sent as <code>Authorization: Bearer</code>; shown this once."
+        },
+        {
+          "name": "webhookSigningSecret",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The secret the shop's events are signed with (whsec_...), per Standard Webhooks."
+        }
+      ]
+    },
+    {
+      "name": "ConnectionCreateRequest",
+      "kind": "object",
+      "description": "A store's connect: the code the console sent it back with, and the secret behind the challenge it was made for.",
+      "values": [],
+      "fields": [
+        {
+          "name": "authorizationCode",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The code, the <code>authorizationCode</code> of the console's return address. It works once, for a minute."
+        },
+        {
+          "name": "codeVerifier",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The secret the store made its challenge of, its SHA-256 in base64url (RFC 7636's S256)."
+        },
+        {
+          "name": "apiVersion",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The connect's protocol the plugin speaks: 3."
+        }
+      ]
+    },
+    {
       "name": "Customer",
       "kind": "object",
       "description": "A customer of your shop, as schema.org's Person.",
@@ -1333,18 +1641,194 @@
       ]
     },
     {
-      "name": "Gateway",
+      "name": "EventDelivery",
       "kind": "object",
-      "description": "A gateway that can take a payment.",
+      "description": "One of your shop's events and how its delivery stands: <code>pending</code> (an attempt ahead), <code>succeeded</code> or <code>failed</code> (given up).",
       "values": [],
       "fields": [
         {
-          "name": "profileId",
+          "name": "eventId",
           "type": "string",
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "The gateway's id."
+          "description": "The event's id, its CloudEvent <code>id</code>, as your server received it."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Its type, as <code>payment.updated</code>."
+        },
+        {
+          "name": "paymentId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "The payment it tells of; none for a test event."
+        },
+        {
+          "name": "url",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Where it is posted."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "<code>pending</code>, <code>succeeded</code> or <code>failed</code>."
+        },
+        {
+          "name": "attemptCount",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "How many times it was posted."
+        },
+        {
+          "name": "lastStatusCode",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "The status your server answered its last attempt with, where it answered."
+        },
+        {
+          "name": "lastError",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "What went wrong with its last attempt, where something did."
+        },
+        {
+          "name": "createTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "When it was made."
+        },
+        {
+          "name": "lastAttemptTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "When it was last posted."
+        },
+        {
+          "name": "nextAttemptTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "When it is posted next, while it is pending."
+        },
+        {
+          "name": "completeTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "When its delivery ended."
+        }
+      ]
+    },
+    {
+      "name": "EventSubscription",
+      "kind": "object",
+      "description": "Your shop's subscription to its payments' events: where they are posted, signed with your shop's secret per Standard Webhooks, and the <code>Authorization</code> header sent with them there; no address, no events.",
+      "values": [],
+      "fields": [
+        {
+          "name": "url",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "Where the events are posted; none while there is no subscription."
+        },
+        {
+          "name": "authorizationHeaderScheme",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "The scheme of the <code>Authorization</code> header sent with each event, as <code>Bearer</code>."
+        },
+        {
+          "name": "authorizationHeaderParameter",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "The header's value, masked: a secret, never read back whole."
+        },
+        {
+          "name": "isSigningEnabled",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Whether each event is signed with your shop's secret (its <code>webhook-signature</code> header)."
+        }
+      ]
+    },
+    {
+      "name": "EventSubscriptionRequest",
+      "kind": "object",
+      "description": "Your shop's subscription, set whole: its address and its header together, so a new address never takes a header set for another. No address ends the subscription. The masked header sent back as it was read keeps the header, for the same address alone.",
+      "values": [],
+      "fields": [
+        {
+          "name": "url",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": true,
+          "description": "Where to post the events, an https address; <code>null</code> to end the subscription. Always sent."
+        },
+        {
+          "name": "authorizationHeaderScheme",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The scheme of the <code>Authorization</code> header to send with each event, as <code>Bearer</code>."
+        },
+        {
+          "name": "authorizationHeaderParameter",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The header's value, which your server checks."
+        }
+      ]
+    },
+    {
+      "name": "Gateway",
+      "kind": "object",
+      "description": "A gateway: the app's connection to a provider, in one currency, which a payment may be paid through.",
+      "values": [],
+      "fields": [
+        {
+          "name": "gatewayId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The gateway's id, which a payment's <code>gatewayIds</code> may name."
         },
         {
           "name": "name",
@@ -1355,12 +1839,12 @@
           "description": "Its name in the console."
         },
         {
-          "name": "providerType",
-          "type": "string",
-          "ref": null,
+          "name": "provider",
+          "type": "Provider",
+          "ref": "Provider",
           "nullable": false,
           "required": true,
-          "description": "Its provider, as <code>Stripe</code> or <code>PayPal</code>."
+          "description": "The provider it connects to."
         },
         {
           "name": "currency",
@@ -1368,15 +1852,15 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "The currency it takes."
+          "description": "The currency it takes, its ISO 4217 code."
         },
         {
           "name": "paymentMethodType",
           "type": "string",
           "ref": null,
-          "nullable": true,
-          "required": false,
-          "description": "The kind of method it takes, where it names one."
+          "nullable": false,
+          "required": true,
+          "description": "The kind of method it takes, as <code>card</code>, <code>bankAccount</code>, <code>crypto</code> or <code>payPal</code>."
         },
         {
           "name": "canSaveMethods",
@@ -1385,6 +1869,14 @@
           "nullable": false,
           "required": true,
           "description": "Whether it keeps a payer's method for later charges."
+        },
+        {
+          "name": "waysToPay",
+          "type": "string[]",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "How a payer pays through it on PaymentHood's checkout page: <code>card</code>, the page's card form, which takes a card through one of the gateways that take cards; <code>providerPage</code>, the provider's own page; <code>bankAccount</code>, a bank account typed on the page. Empty for one the checkout page does not offer, as one the app's checkout methods leave out."
         }
       ]
     },
@@ -1411,7 +1903,7 @@
           "description": "The saved method it is for."
         },
         {
-          "name": "profileId",
+          "name": "gatewayId",
           "type": "string",
           "ref": null,
           "nullable": false,
@@ -1496,7 +1988,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "The money's lifecycle, <code>created</code>, <code>pending</code>, <code>authorized</code>, <code>captured</code>, <code>failed</code>, <code>canceled</code> or <code>expired</code>; <a href=\"/developer/v2/#status\">Version 2</a> tells each."
+          "description": "The money's lifecycle, <code>created</code>, <code>pending</code>, <code>authorized</code>, <code>captured</code>, <code>failed</code>, <code>canceled</code> or <code>expired</code>; <a href=\"/developer/v1/#status\">Version 1</a> tells each."
         },
         {
           "name": "amount",
@@ -1611,7 +2103,7 @@
           "description": "Changes at each change of the payment; also the read's <code>ETag</code>."
         },
         {
-          "name": "profileId",
+          "name": "gatewayId",
           "type": "string",
           "ref": null,
           "nullable": true,
@@ -1619,12 +2111,12 @@
           "description": "The gateway it was paid through, where it was."
         },
         {
-          "name": "gateway",
-          "type": "PaymentGateway",
-          "ref": "PaymentGateway",
+          "name": "provider",
+          "type": "PaymentProvider",
+          "ref": "PaymentProvider",
           "nullable": true,
           "required": false,
-          "description": "The gateway it was paid through and the gateway's own id of it."
+          "description": "The provider that took it, and the provider's own id of it."
         },
         {
           "name": "fees",
@@ -1707,12 +2199,12 @@
           "description": "Your order the payment is for. A changed amount is a new payment, with a new reference and the same order."
         },
         {
-          "name": "profileIds",
+          "name": "gatewayIds",
           "type": "string[]",
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "The gateways the payer may pay through, by their <code>profileId</code>; every gateway that takes the currency when left out."
+          "description": "The gateways the payer may pay through, by their <code>gatewayId</code>; every gateway that takes the currency when left out."
         },
         {
           "name": "returnUrl",
@@ -1835,12 +2327,12 @@
       "values": [],
       "fields": [
         {
-          "name": "appFee",
+          "name": "platformFee",
           "type": "Money",
           "ref": "Money",
           "nullable": false,
           "required": true,
-          "description": "PaymentHood's fee."
+          "description": "The platform's fee."
         },
         {
           "name": "providerFee",
@@ -1865,30 +2357,6 @@
           "nullable": false,
           "required": true,
           "description": "True once the gateway told its fee. It may turn true after the capture: the fee and what is left change and the payment's revision moves, with no event, as the order has nothing to do."
-        }
-      ]
-    },
-    {
-      "name": "PaymentGateway",
-      "kind": "object",
-      "description": "The gateway a payment was paid through.",
-      "values": [],
-      "fields": [
-        {
-          "name": "type",
-          "type": "string",
-          "ref": null,
-          "nullable": false,
-          "required": true,
-          "description": "The gateway's kind, as <code>Stripe</code> or <code>PayPal</code>."
-        },
-        {
-          "name": "transactionId",
-          "type": "string",
-          "ref": null,
-          "nullable": true,
-          "required": false,
-          "description": "The gateway's own id of the payment, where it told one."
         }
       ]
     },
@@ -1936,7 +2404,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "<code>card</code>, <code>bankAccount</code>, <code>crypto</code> or <code>paypal</code>."
+          "description": "<code>card</code>, <code>bankAccount</code>, <code>crypto</code> or <code>payPal</code>."
         },
         {
           "name": "display",
@@ -1987,7 +2455,7 @@
           "description": "True once it is verified."
         },
         {
-          "name": "profileIds",
+          "name": "gatewayIds",
           "type": "string[]",
           "ref": null,
           "nullable": false,
@@ -2149,6 +2617,30 @@
       ]
     },
     {
+      "name": "PaymentProvider",
+      "kind": "object",
+      "description": "The provider that took a payment.",
+      "values": [],
+      "fields": [
+        {
+          "name": "type",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The provider, as <code>stripe</code> or <code>payPal</code>: a word of the providers' list."
+        },
+        {
+          "name": "transactionId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The provider's own id of the payment, where it told one."
+        }
+      ]
+    },
+    {
       "name": "PaymentReview",
       "kind": "object",
       "description": "A payment's fraud review.",
@@ -2169,6 +2661,46 @@
           "nullable": false,
           "required": true,
           "description": "Why it is held."
+        }
+      ]
+    },
+    {
+      "name": "Provider",
+      "kind": "object",
+      "description": "A provider: a company that takes payments, which a gateway connects to.",
+      "values": [],
+      "fields": [
+        {
+          "name": "type",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Its word, as <code>stripe</code> or <code>payPal</code>, which a payment's <code>provider.type</code> names too."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Its name as it writes it, as <code>Authorize.Net</code>."
+        },
+        {
+          "name": "logo",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Its logo for a light background, a whole address (on the checkout page's host unless set elsewhere)."
+        },
+        {
+          "name": "darkLogo",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Its logo for a dark background, a whole address (on the checkout page's host unless set elsewhere)."
         }
       ]
     },
@@ -2208,7 +2740,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "<code>pending</code>, <code>awaitingApproval</code>, <code>succeeded</code>, <code>failed</code>, <code>rejected</code> or <code>unknown</code>; <a href=\"/developer/v2/#refunds\">Version 2</a> tells each."
+          "description": "<code>pending</code>, <code>awaitingApproval</code>, <code>succeeded</code>, <code>failed</code>, <code>rejected</code> or <code>unknown</code>; <a href=\"/developer/v1/#refunds\">Version 1</a> tells each."
         },
         {
           "name": "amount",

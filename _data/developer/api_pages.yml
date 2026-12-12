@@ -2,28 +2,44 @@
 # _plugins/developer-api-pages.rb from _data/developer/merchant_api.json, each with its operations in the data's order
 # and every type they use. `tags` are the controllers whose operations a page shows: the part of an operation id
 # before "_" (Payments_Create is Payments). An operation that no page claims stops the build; add its controller
-# to a page here. A page with no operation in the data is not made. `base` is the path every operation of the version
-# starts with, left out of the endpoint lists. English only, as every developer page.
-- slug: v2
-  title: Version 2
-  base: /v2/apps/{appId}
-  guide: /developer/v2/
+# to a page here. A page with no operation in the data is not made. `base` is the path the version's operations start
+# with, left out of the endpoint lists; one that starts elsewhere (/v1/providers, a store's connect) is shown whole.
+# The pages follow the API's own sections. English only, as every developer page.
+- slug: v1
+  title: Version 1
+  base: /v1/apps/{appId}
+  guide: /developer/v1/
   pages:
-    - slug: payments
-      title: Payments
-      tags: [Payments]
-    - slug: refunds
-      title: Refunds
-      tags: [Refunds]
-    - slug: checkout-sessions
-      title: Checkout sessions
-      tags: [CheckoutSessions]
-    - slug: customers
-      title: Customers
-      tags: [Customers]
-    - slug: payment-profiles
-      title: Payment profiles
-      tags: [PaymentProfiles]
     - slug: app
       title: App
       tags: [App]
+    - slug: payments
+      title: Payments
+      tags: [Payments]
+    - slug: checkout-sessions
+      title: Checkout sessions
+      tags: [CheckoutSessions]
+    - slug: refunds
+      title: Refunds
+      tags: [Refunds]
+    - slug: customers
+      title: Customers
+      tags: [Customers]
+    - slug: payment-methods
+      title: Payment methods
+      tags: [PaymentMethods]
+    - slug: mandates
+      title: Mandates
+      tags: [Mandates]
+    - slug: payment-method-sessions
+      title: Payment-method sessions
+      tags: [PaymentMethodSessions]
+    - slug: gateways
+      title: Gateways
+      tags: [Gateways]
+    - slug: events
+      title: Events
+      tags: [Events]
+    - slug: connections
+      title: Connections
+      tags: [Connections]

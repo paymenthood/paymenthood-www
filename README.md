@@ -26,8 +26,8 @@ the API's OpenAPI document, which PaymentHood's build writes to
    does not name stops the build: give the new controller a page there.
 2. The reference's words are the API's own doc comments, which the document carries and Scalar and the client show
    too: what an operation does (its `<summary>` its title, its `<remarks>` the rest), each parameter's `<param>`, and
-   each type's and field's `<summary>`, in PaymentHood's `src/PaymentHood.Merchant.Api/Controllers/V2` and
-   `src/PaymentHood.Services/Dtos/V2`. The script names every operation, parameter, type and field without words: write
+   each type's and field's `<summary>`, in PaymentHood's `src/PaymentHood.Merchant.Api/Controllers` and
+   `src/PaymentHood.Services/Dtos/Merchant`. The script names every operation, parameter, type and field without words: write
    them there, from the code, never here. A link in them is whole (`https://www.paymenthood.com/developer/...`), and
    one to `https://www.paymenthood.com/developer/api/#op-<id>` or `#type-<name>` reaches the page that shows it.
 3. Read the guides (quick start, payments, webhook signing) against what changed. The verification samples are in

@@ -16,16 +16,17 @@
 # itself, not a link to it: a hosted builder does not reliably open a link, and the rules that
 # keep money right (major units, the raw body, the read-back) work only in the text it reads.
 #
-# EVERY CONTRACT DETAIL is the merchant API version 2's, the only one, checked on 2026-12-02
-# against its developer page (/developer/v2/) and the reference data made from its OpenAPI
+# EVERY CONTRACT DETAIL is the merchant API version 1's, the only one, checked on 2026-12-11
+# against its developer page (/developer/v1/) and the reference data made from its OpenAPI
 # document (_data/developer/merchant_api.json; the API serves the document at
-# https://merchant-api.paymenthood.com/openapi/v1.json, "v1" being the document's name, not the
-# API's version). Version 2 refuses a field it does not know, so the prompts send only its own.
+# https://merchant-api.paymenthood.com/openapi/v1.json). Version 1 refuses a field it does not
+# know, so the prompts send only its own.
 # Re-check against them whenever the contract text changes.
 #
 # The self-check signature is the signing page's test vector (/developer/webhooks/signing/#test-vector),
 # made by GrayMint.Webhooks' own signing code and computed independently in Python and in Node,
-# all three agreeing. If the vector on that page changes, recompute it.
+# all three agreeing (again on 2026-12-11, when an event's source lost its version). If the vector
+# on that page changes, recompute it.
 #
 # NOTE: the per-tool adapters come from each vendor's own docs (see `sources` and `basis`), all
 # five re-read on 2026-12-09: Lovable's two stacks (TanStack Start since 2026-05-13, Supabase
@@ -59,7 +60,7 @@ contract:
   opening_agent: |
     Add PaymentHood checkout to this repository, using its existing stack and conventions. If the repository is empty, first make a small app in a stack you choose, with sign-in, the orders table below and a page that creates an order and pays it, so the whole flow can be tried. PaymentHood is a hosted checkout: the server creates a payment, the customer pays on a PaymentHood page, and PaymentHood reports the result to the server by webhook. Card details never touch this code.
 
-    Read these first: https://www.paymenthood.com/developer/quickstart/, https://www.paymenthood.com/developer/v2/, https://www.paymenthood.com/developer/payments/ and https://www.paymenthood.com/developer/webhooks/signing/. The OpenAPI spec at https://merchant-api.paymenthood.com/openapi/v1.json (the merchant API version 2; "v1" is only the document's name) is the contract if anything disagrees.
+    Read these first: https://www.paymenthood.com/developer/quickstart/, https://www.paymenthood.com/developer/v1/, https://www.paymenthood.com/developer/payments/ and https://www.paymenthood.com/developer/webhooks/signing/. The OpenAPI spec at https://merchant-api.paymenthood.com/openapi/v1.json (the merchant API version 1) is the contract if anything disagrees.
   build: |
     BUILD
     1. create-checkout (server): for the signed-in user's order, read the price from my database (never from the browser), create the payment, make its checkout session, and return the session's url. The browser then redirects to it.
@@ -80,7 +81,7 @@ contract:
     - Sandbox and live are separate PaymentHood apps with separate credentials. Start with sandbox.
   create: |
     CREATE THE PAYMENT
-    POST https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments
+    POST https://merchant-api.paymenthood.com/v1/apps/{APP_ID}/payments
     Headers: Authorization: Bearer {API_KEY} and Content-Type: application/json
     Send exactly these fields; the API refuses a field it does not know (400):
     {
@@ -95,19 +96,19 @@ contract:
     - referenceId is the idempotency key and is unique per shop. The same request sent again answers 200 with the payment it made, so a retry is safe. The same referenceId with another amount, currency or customer answers 409 with "code": "referenceConflict": never send an order's referenceId with a changed amount.
     - A refusal is application/problem+json: branch on its status and code; its detail is for the logs.
     THEN SEND THE CUSTOMER TO PAY
-    POST https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments/{paymentId}/checkout-sessions with the same headers and the body {}
+    POST https://merchant-api.paymenthood.com/v1/apps/{APP_ID}/payments/{paymentId}/checkout-sessions with the same headers and the body {}
     - Success is 201 Created. Redirect the browser to the url in the response exactly as given. It is a PaymentHood address that forwards to the payment's checkout page, which may be on another host or on my own checkout domain, so never check it against a fixed host.
     - A session lasts a day. A payment still created or pending takes a new one each time the customer comes back to pay; a paid or ended one answers 409 with "code": "paymentNotOpen": read the payment back (see the webhook steps) and set the order from it instead.
   webhook: |
     WEBHOOK (do these steps in this order)
-    PaymentHood POSTs a CloudEvent, {"specversion":"1.0","id":"...","source":"/v2/apps/<app id>","type":"payment.updated","subject":"payments/<paymentId>","time":"...","datacontenttype":"application/json","data":{"paymentId":"<paymentId>","revision":"..."}}, and nothing else, so the body only says which payment changed.
+    PaymentHood POSTs a CloudEvent, {"specversion":"1.0","id":"...","source":"/apps/<app id>","type":"payment.updated","subject":"payments/<paymentId>","time":"...","datacontenttype":"application/json","data":{"paymentId":"<paymentId>","revision":"..."}}, and nothing else, so the body only says which payment changed.
     1. Read the raw body as text before any JSON parsing. A re-serialised body never verifies.
     2. Read the headers webhook-id, webhook-timestamp (Unix seconds) and webhook-signature. Reject if webhook-timestamp is more than 300 seconds from the current Unix time.
     3. key = the base64 after "whsec_" in PAYMENTHOOD_WEBHOOK_SECRET, decoded to bytes. Do not use the secret's text itself as the key.
     4. expected = base64 of HMAC-SHA256 with that key over the string webhook-id + "." + webhook-timestamp + "." + rawBody.
     5. webhook-signature holds one or more entries separated by spaces, each like v1,<base64>. Accept if any v1 entry equals expected, compared in constant time. Treat a malformed header as a failed check, never as an exception. On failure answer 401 and stop.
     6. Only now parse the JSON. If its type is not payment.updated (PaymentHood also sends test events), answer 200 and stop.
-    7. GET https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments/{data.paymentId} with the same bearer header. Find the order by the payment's referenceId, and set it from that response, never from the event body.
+    7. GET https://merchant-api.paymenthood.com/v1/apps/{APP_ID}/payments/{data.paymentId} with the same bearer header. Find the order by the payment's referenceId, and set it from that response, never from the event body.
     8. Answer 200 once the order is updated. Keep all of this to a few seconds, because serverless functions can be stopped the moment the response is sent. If the read-back or the update fails, answer 500 so PaymentHood retries.
     The endpoint must not require a login, session or token from the caller. PaymentHood sends none; the signature is the authentication.
     PaymentHood posts only to my shop's events address, which I set in the PaymentHood Console (account menu, Shops, the shop, then Events address on its Events card); it is not sent with the payment.
@@ -118,10 +119,10 @@ contract:
     - Events are retried and can arrive out of order. The handler must be safe to run twice and must never move an order backwards, for example from paid to pending.
     - A declined card is not an HTTP error: the payment reads back with status failed. Branch on the payment's status, not on the HTTP status code.
     - The return URL is not proof of payment. The customer can close the tab, refresh it, or replay it.
-    - Refunds, only if I ask later: POST https://merchant-api.paymenthood.com/v2/apps/{APP_ID}/payments/{paymentId}/refunds with {"referenceId": "<a new uuid for this refund>"}, by the payment's paymentId, not its referenceId. The key needs its shop's Refund payments scope, which I turn on in the Console (403 otherwise). The answer is the refund, succeeded or pending (201), or awaitingApproval (202) until a person approves it in the Console; mark the order refunded from the payment read back, as above.
+    - Refunds, only if I ask later: POST https://merchant-api.paymenthood.com/v1/apps/{APP_ID}/payments/{paymentId}/refunds with {"referenceId": "<a new uuid for this refund>"}, by the payment's paymentId, not its referenceId. The key needs its shop's Refund payments scope, which I turn on in the Console (403 otherwise). The answer is the refund, succeeded or pending (201), or awaitingApproval (202) until a person approves it in the Console; mark the order refunded from the payment read back, as above.
   self_check: |
     SELF-CHECK
-    With secret whsec_TLuI2PYn+dZhuxsBf/1DBQD6OJIf6boLr4Lp/zk9GC0=, webhook-id msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60, webhook-timestamp 1795000000 and body {"specversion":"1.0","id":"5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11","source":"/v2/apps/3f6c1f0e-8a52-4d2b-9a3e-5b1c7d9e2f40_sandbox","type":"payment.updated","subject":"payments/06ABQ3Z1M8K2XRWD","time":"2026-11-18T11:06:39.6829715Z","datacontenttype":"application/json","data":{"paymentId":"06ABQ3Z1M8K2XRWD","revision":"639305967996812340"}}, the correct webhook-signature is v1,YLyQPkMpn04Dk1d7Z3hUOnEYWHuNnmsIT1PqybqHpuA=. Use this as a test; its timestamp is in the past, so skip the 300-second check for it.
+    With secret whsec_TLuI2PYn+dZhuxsBf/1DBQD6OJIf6boLr4Lp/zk9GC0=, webhook-id msg_2f1c5e8a9b7d4c3e8f6a1b2c3d4e5f60, webhook-timestamp 1795000000 and body {"specversion":"1.0","id":"5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11","source":"/apps/3f6c1f0e-8a52-4d2b-9a3e-5b1c7d9e2f40_sandbox","type":"payment.updated","subject":"payments/06ABQ3Z1M8K2XRWD","time":"2026-11-18T11:06:39.6829715Z","datacontenttype":"application/json","data":{"paymentId":"06ABQ3Z1M8K2XRWD","revision":"639305967996812340"}}, the correct webhook-signature is v1,aG+e9kw6BA7OHLK769+tBhecyb866aC1J4UQnJJKC0E=. Use this as a test; its timestamp is in the past, so skip the 300-second check for it.
   finish_app: |
     WHEN YOU ARE DONE
     List the secrets I still need to add, and give me the one URL PaymentHood will call, so I can set it as my shop's events address in the PaymentHood Console (account menu, Shops, the shop, then Events address on its Events card) and test on the deployed app.

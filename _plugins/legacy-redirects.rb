@@ -51,6 +51,13 @@ module PhLegacyRedirects
     "/blog/why-whmcs-recurring-payments-fail/" => "/docs/whmcs-renewals/",  # docs/whmcs-renewals/index.html
     "/blog/woocommerce-multiple-payment-gateways-one-plugin/" => "/integrations/woocommerce/",  # integrations/woocommerce/index.html
     "/contact-us.html" => "/contact-us/",  # contact-us.html
+    "/developer/api/v2/app/" => "/developer/api/v1/app/",  # the merchant API's version 1 (_plugins/developer-api-pages.rb)
+    "/developer/api/v2/checkout-sessions/" => "/developer/api/v1/checkout-sessions/",  # _plugins/developer-api-pages.rb
+    "/developer/api/v2/customers/" => "/developer/api/v1/customers/",  # _plugins/developer-api-pages.rb
+    "/developer/api/v2/payment-profiles/" => "/developer/api/v1/gateways/",  # _plugins/developer-api-pages.rb
+    "/developer/api/v2/payments/" => "/developer/api/v1/payments/",  # _plugins/developer-api-pages.rb
+    "/developer/api/v2/refunds/" => "/developer/api/v1/refunds/",  # _plugins/developer-api-pages.rb
+    "/developer/v2/" => "/developer/v1/",  # developer/v1/index.html
     "/features.html" => "/",  # index.html
     "/integrations/j2commerce/amazon-pay/" => "/providers/amazon-payment-services/",  # providers/amazon-payment-services/index.html
     "/integrations/phoca-cart/amazon-pay/" => "/providers/amazon-payment-services/",  # providers/amazon-payment-services/index.html
@@ -87,7 +94,9 @@ module PhLegacyRedirects
     "/woocommerce/installation/" => "/integrations/woocommerce/installation/",  # integrations/woocommerce/installation/index.html
   }.freeze
   # Every address above existed in English only: retired before the site had a second language,
-  # or a blog post, which was never translated. A URL retired from a translated page is not listed here.
+  # a blog post, which was never translated, or a developer page, which is English only (the
+  # merchant API's version 2 guide and reference pages, replaced by version 1's on 2026-12-11). A
+  # URL retired from a translated page is not listed here.
   ENGLISH_ONLY = REDIRECTS.keys.freeze
 
   class Generator < Jekyll::Generator

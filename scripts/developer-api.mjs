@@ -25,10 +25,18 @@ const reference = `${site}/developer/api/#`;
 
 // The order a reader looks for them in; an operation added later comes after these, in the document's order.
 const order = [
+  'App_Get', 'App_RetireKey',
   'Payments_Create', 'Payments_Get', 'Payments_List', 'Payments_Capture', 'Payments_Cancel', 'Payments_ReleaseHold',
-  'Payments_Reconcile', 'Refunds_Create', 'Refunds_List', 'Refunds_Get', 'CheckoutSessions_Create',
-  'CheckoutSessions_Get',
-  'PaymentProfiles_List'
+  'Payments_Reconcile',
+  'CheckoutSessions_Create', 'CheckoutSessions_Get',
+  'Refunds_Create', 'Refunds_List', 'Refunds_Get',
+  'Customers_Get', 'Customers_Patch',
+  'PaymentMethods_List', 'PaymentMethods_Get', 'PaymentMethods_Update', 'PaymentMethods_Delete',
+  'Mandates_List', 'Mandates_Revoke',
+  'PaymentMethodSessions_Create', 'PaymentMethodSessions_Get',
+  'Gateways_List', 'Gateways_ListProviders',
+  'Events_Get', 'Events_Set', 'Events_SendTest',
+  'Connections_Create'
 ];
 
 const doc = JSON.parse(readFileSync(source, 'utf8').replace(/^﻿/, ''));
@@ -100,8 +108,10 @@ for (const [path, item] of Object.entries(doc.paths ?? {})) {
     if (!op.operationId) continue;
     const entry = { id: op.operationId, method: method.toUpperCase(), path };
 
-    // version 2's operations, a shop's key's own contract, in a group of their own
-    entry.group = path.startsWith('/v2/') ? 'Version 2' : path.includes('/customers') ? 'Customers' : 'Payments';
+    // each operation in its version's group, by its path's start (/v1/...); and whether it takes a shop's key, as the
+    // document's security says (a store's connect and the providers' list take none)
+    entry.group = `Version ${path.match(/^\/v(\d+)\//)?.[1] ?? doc.info?.version ?? ''}`;
+    entry.key = (op.security ?? doc.security ?? []).length > 0;
     entry.summary = op.summary?.trim() || null;
     if (!entry.summary) missing.push(`operation ${op.operationId}: its summary`);
     entry.description = html(op.description, `operation ${op.operationId}: its description`);
@@ -153,7 +163,8 @@ writeFileSync(target, JSON.stringify({
   title: doc.info?.title ?? '',
   version: doc.info?.version ?? '',
   openapi: doc.openapi ?? '',
-  groups: ['Payments', 'Customers', 'Version 2'].map(name => ({ name, operations: operations.filter(o => o.group === name) })),
+  groups: [...new Set(operations.map(o => o.group))]
+    .map(name => ({ name, operations: operations.filter(o => o.group === name) })),
   types
 }, null, 2) + '\n');
 

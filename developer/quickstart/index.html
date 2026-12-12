@@ -34,7 +34,7 @@ description: From a new PaymentHood account to a first paid sandbox payment thro
           <p>Your server creates the payment, with its own reference for the order and the amount read from its own records, never from the buyer's browser:</p>
 {%- comment -%} email_off: Cloudflare's Email Obfuscation would serve the sample's address as a link to
   /cdn-cgi/l/email-protection, which a reader without JavaScript, an AI agent among them, copies as the code. {%- endcomment %}
-<!--email_off--><pre class="code-block" tabindex="0"><code>curl -X POST "https://merchant-api.paymenthood.com/v2/apps/$APP_ID/payments" \
+<!--email_off--><pre class="code-block" tabindex="0"><code>curl -X POST "https://merchant-api.paymenthood.com/v1/apps/$APP_ID/payments" \
   -H "Authorization: Bearer $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -67,7 +67,7 @@ description: From a new PaymentHood account to a first paid sandbox payment thro
 
           <h2 id="pay"><span class="dev-step" aria-hidden="true">4</span>Pay</h2>
           <p>Making a payment calls no provider: its payer pays through a checkout session, a link to the payment's checkout page.</p>
-<pre class="code-block" tabindex="0"><code>curl -X POST "https://merchant-api.paymenthood.com/v2/apps/$APP_ID/payments/$PAYMENT_ID/checkout-sessions" \
+<pre class="code-block" tabindex="0"><code>curl -X POST "https://merchant-api.paymenthood.com/v1/apps/$APP_ID/payments/$PAYMENT_ID/checkout-sessions" \
   -H "Authorization: Bearer $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{}'</code></pre>
@@ -75,16 +75,16 @@ description: From a new PaymentHood account to a first paid sandbox payment thro
           <p>Coming back to the return address proves nothing: anyone can open it. The next step is what tells you the payment is paid.</p>
 
           <h2 id="read"><span class="dev-step" aria-hidden="true">5</span>Read the payment back</h2>
-<pre class="code-block" tabindex="0"><code>curl "https://merchant-api.paymenthood.com/v2/apps/$APP_ID/payments/$PAYMENT_ID" \
+<pre class="code-block" tabindex="0"><code>curl "https://merchant-api.paymenthood.com/v1/apps/$APP_ID/payments/$PAYMENT_ID" \
   -H "Authorization: Bearer $API_KEY"</code></pre>
-          <p>Its <code>status</code> is now <code>captured</code> and its <code>readyForFulfillment</code> true: the money is taken. By your reference, <code>GET /v2/apps/$APP_ID/payments?referenceId=order-1001</code> lists it. Mark the order paid on <code>readyForFulfillment</code> only; <a href="/developer/payments/#states">a payment's status</a> says what the others mean. A payment you leave unpaid expires 15 minutes after its last change.</p>
+          <p>Its <code>status</code> is now <code>captured</code> and its <code>readyForFulfillment</code> true: the money is taken. By your reference, <code>GET /v1/apps/$APP_ID/payments?referenceId=order-1001</code> lists it. Mark the order paid on <code>readyForFulfillment</code> only; <a href="/developer/payments/#states">a payment's status</a> says what the others mean. A payment you leave unpaid expires 15 minutes after its last change.</p>
 
           <h2 id="webhook"><span class="dev-step" aria-hidden="true">6</span>Hear of it by event</h2>
-          <p>Your server should not have to ask. In the console, the shop's <strong>Events</strong> card (account menu, <strong>Shops</strong>, the shop) sets its events address, such as <code>https://shop.example.com/paymenthood/events</code>, by the pencil of <strong>Events address</strong>, and <strong>Send a test event</strong> tries it; your server can set it too, with its key, as <a href="/developer/v2/#events">Version 2</a> shows. PaymentHood then posts to it at each change of your shop's payments, a CloudEvent with the payment's id:</p>
+          <p>Your server should not have to ask. In the console, the shop's <strong>Events</strong> card (account menu, <strong>Shops</strong>, the shop) sets its events address, such as <code>https://shop.example.com/paymenthood/events</code>, by the pencil of <strong>Events address</strong>, and <strong>Send a test event</strong> tries it; your server can set it too, with its key, as <a href="/developer/v1/#events">Version 1</a> shows. PaymentHood then posts to it at each change of your shop's payments, a CloudEvent with the payment's id:</p>
 <pre class="code-block" tabindex="0"><code>{
   "specversion": "1.0",
   "id": "5f0c7f6e-2a8e-4c86-9a8c-0f1d4a0c2f11",
-  "source": "/v2/apps/{appId}",
+  "source": "/apps/{appId}",
   "type": "payment.updated",
   "subject": "payments/06ABQ3Z1M8K2XRWD",
   "time": "2026-11-18T11:06:39.6829715Z",

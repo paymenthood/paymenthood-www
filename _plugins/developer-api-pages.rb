@@ -12,8 +12,11 @@
 #   site.data["developer"]["api_reference"]  the versions, each with its pages, each with its operations and types
 #   site.data["developer"]["api_forward"]    "op-<id>" and "type-<name>" to the page that shows it, which the index
 #                                            uses to send a link of the one-page reference (#op-..., #type-...) on
-# Every operation gets "short_path", its path without its version's base ("/payments/{paymentId}"; "/" for the base);
-# its "summary", what it does, is the API's own, from the data (its id where it has none).
+# Every operation gets "short_path", its path without its version's base ("/payments/{paymentId}"; "/" for the base),
+# or its whole path where it starts elsewhere ("/v1/providers"); its "summary", what it does, is the API's own, from the
+# data (its id where it has none). A page and a version count the paths shown whole ("whole_paths") and those under the
+# base ("base_paths"), and a page its operations that take no shop's key ("keyless", the data's "key" false), so their
+# words say where a path starts and when a request carries a key.
 module PhDeveloperApi
   class Generator < Jekyll::Generator
     safe false
@@ -37,15 +40,19 @@ module PhDeveloperApi
 
           ops.each do |op|
             claimed[op["id"]] = true
-            short = op["path"].delete_prefix(version["base"])
-            op["short_path"] = short.empty? ? "/" : short
+            op["short_path"] = short_path(op["path"], version["base"])
             op["summary"] ||= op["id"]
           end
+          whole = ops.count { |op| !under?(op["path"], version["base"]) }
           pages << { "slug" => entry["slug"], "title" => entry["title"],
                      "url" => "/developer/api/#{version['slug']}/#{entry['slug']}/",
-                     "operations" => ops, "types" => used_types(ops, types) }
+                     "operations" => ops, "types" => used_types(ops, types),
+                     "whole_paths" => whole, "base_paths" => ops.size - whole,
+                     "keyless" => ops.count { |op| op["key"] == false } }
         end
-        versions << version.merge("pages" => pages) unless pages.empty?
+        unless pages.empty?
+          versions << version.merge("pages" => pages, "whole_paths" => pages.sum { |entry| entry["whole_paths"] })
+        end
       end
 
       missing = operations.reject { |op| claimed[op["id"]] }
@@ -77,6 +84,19 @@ module PhDeveloperApi
 
     def controller(op)
       op["id"].split("_").first
+    end
+
+    # a path as the endpoint lists show it: without its version's base ("/" for the base itself), or whole where it starts
+    # elsewhere, as the providers' list and a store's connect do
+    def short_path(path, base)
+      return path unless under?(path, base)
+
+      short = path.delete_prefix(base)
+      short.empty? ? "/" : short
+    end
+
+    def under?(path, base)
+      path == base || path.start_with?("#{base}/")
     end
 
     # Every type the operations name, in their parameters, bodies and answers, and every type those types' fields name,
