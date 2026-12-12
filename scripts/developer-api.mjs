@@ -25,10 +25,10 @@ const reference = `${site}/developer/api/#`;
 
 // The order a reader looks for them in; an operation added later comes after these, in the document's order.
 const order = [
-  'PaymentsV2_Create', 'PaymentsV2_Get', 'PaymentsV2_List', 'PaymentsV2_Capture', 'PaymentsV2_Cancel', 'PaymentsV2_ReleaseHold',
-  'PaymentsV2_Reconcile', 'RefundsV2_Create', 'RefundsV2_List', 'RefundsV2_Get', 'CheckoutSessionsV2_Create',
-  'CheckoutSessionsV2_Get',
-  'PaymentProfilesV2_List'
+  'Payments_Create', 'Payments_Get', 'Payments_List', 'Payments_Capture', 'Payments_Cancel', 'Payments_ReleaseHold',
+  'Payments_Reconcile', 'Refunds_Create', 'Refunds_List', 'Refunds_Get', 'CheckoutSessions_Create',
+  'CheckoutSessions_Get',
+  'PaymentProfiles_List'
 ];
 
 const doc = JSON.parse(readFileSync(source, 'utf8').replace(/^﻿/, ''));

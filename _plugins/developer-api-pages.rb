@@ -2,7 +2,7 @@
 # _data/developer/api_pages.yml: each with its operations from _data/developer/merchant_api.json (written by
 # scripts/developer-api.mjs) and every type they use, so no page carries the whole API (owner, 2026-12-02: the
 # reference was one very long page). An operation's resource is its controller, the part of its id before "_"
-# (PaymentsV2_Create is PaymentsV2), which api_pages.yml lists under `tags`. An operation no page claims stops the
+# (Payments_Create is Payments), which api_pages.yml lists under `tags`. An operation no page claims stops the
 # build, so a new controller never drops out of the reference unseen; a page none of whose controllers has an
 # operation in the data is not made.
 #
