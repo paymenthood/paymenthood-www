@@ -24,7 +24,7 @@
 # Re-check against them whenever the contract text changes.
 #
 # The self-check signature is the signing page's test vector (/developer/webhooks/signing/#test-vector),
-# made by GrayMint.Webhooks' own signing code and computed independently in Python and in Node,
+# made by PaymentHood's own signing code and computed independently in Python and in Node,
 # all three agreeing (again on 2026-12-11, when an event's source lost its version). If the vector
 # on that page changes, recompute it.
 #

@@ -6,7 +6,7 @@ description: What PaymentHood posts to your shop's events address, how each even
 {%- comment -%}
   English only, as every developer page (/developer/index.html says why). Read from PaymentHood's code
   (PaymentEvents, PaymentUpdaterService, PaymentWebhookSubscribers, ShopEventsService, WebhookSigningSecrets) and from
-  GrayMint.Webhooks, which signs and delivers them. The test vector is made by GrayMint.Webhooks' own signing code, and
+  the webhook library that signs and delivers them. The test vector is made by that library's own signing code, and
   every sample on /developer/webhooks/verification-samples/ verifies it; change it only with them.
 {%- endcomment -%}
 {% include header-secondary.html %}
