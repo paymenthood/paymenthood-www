@@ -11,7 +11,7 @@
   "methods.2.detail": "Cartes de débit et de crédit sur la page de PayPal, sans compte PayPal là où PayPal propose le paiement sans compte",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "Options de paiement en plusieurs fois que PayPal affiche sur sa page lorsque l'acheteur, le marchand et le montant sont éligibles",
-  "integration.auth": "Dans une application de production, l'identifiant client et le secret de votre application REST PayPal, conservés côté serveur dans PaymentHood et vérifiés auprès de PayPal lorsque vous les enregistrez. Dans une application sandbox, vous pouvez plutôt vous connecter à PayPal en une étape depuis la console PaymentHood : vous autorisez PaymentHood sur la page de PayPal, et PaymentHood appelle PayPal pour votre compte sans conserver aucun secret de votre part",
+  "integration.auth": "L'identifiant client et le secret de votre application REST PayPal, conservés côté serveur dans PaymentHood et vérifiés auprès de PayPal lorsque vous les enregistrez",
   "integration.webhook": "PaymentHood ne prend aucun webhook PayPal : aucune notification ne peut donc libérer une commande ; l'état de chaque commande est plutôt lu via l'API de PayPal",
   "integration.verification": "Capture de la commande et revérification de son statut côté serveur auprès de l'API PayPal avant l'exécution de la commande",
   "faqs.1.q": "Pourquoi proposer PayPal si j'accepte déjà les cartes ?",

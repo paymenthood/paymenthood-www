@@ -11,7 +11,7 @@
   "methods.2.detail": "بطاقات الخصم والائتمان على صفحة PayPal، دون حساب PayPal حيث تقدّم PayPal الدفع كزائر",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "خيارات التقسيط التي تعرضها PayPal على صفحتها حيث يكون المشتري والتاجر والمبلغ مؤهلين",
-  "integration.auth": "في التطبيق المباشر، معرّف العميل والسر لتطبيق REST الخاص بك في PayPal، محفوظان من جهة الخادم في PaymentHood وتتحقق PaymentHood منهما لدى PayPal عند حفظهما. وفي تطبيق الاختبار يمكنك بدلًا من ذلك الربط عبر PayPal بخطوة واحدة من لوحة تحكم PaymentHood: تمنح PaymentHood الإذن على صفحة PayPal، فتتصل PaymentHood بـ PayPal لحسابك دون تخزين أي سر خاص بك",
+  "integration.auth": "معرّف العميل والسر لتطبيق REST الخاص بك في PayPal، محفوظان من جهة الخادم في PaymentHood وتتحقق PaymentHood منهما لدى PayPal عند حفظهما",
   "integration.webhook": "لا تستقبل PaymentHood أي Webhook من PayPal، لذا لا يمكن لأي إشعار أن يحرر الطلب؛ بل تُقرأ حالة كل طلب من واجهة PayPal API",
   "integration.verification": "تحصيل الطلب وإعادة التحقق من حالته من جهة الخادم عبر واجهة PayPal API قبل تنفيذ الطلب",
   "faqs.1.q": "لماذا أقدّم PayPal وأنا أقبل البطاقات بالفعل؟",

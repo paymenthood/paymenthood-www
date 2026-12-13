@@ -11,7 +11,7 @@
   "methods.2.detail": "Carte di debito e di credito sulla pagina di PayPal, senza un account PayPal dove PayPal offre il checkout come ospite",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "Opzioni di pagamento a rate che PayPal mostra sulla sua pagina quando acquirente, esercente e importo sono idonei",
-  "integration.auth": "In un'app live, client ID e secret della tua app REST PayPal, custoditi lato server in PaymentHood e verificati con PayPal quando li salvi. In un'app sandbox puoi invece collegare PayPal in un solo passaggio dalla console di PaymentHood: autorizzi PaymentHood sulla pagina di PayPal e PaymentHood chiama PayPal per il tuo account senza custodire alcun tuo secret",
+  "integration.auth": "Client ID e secret della tua app REST PayPal, custoditi lato server in PaymentHood e verificati con PayPal quando li salvi",
   "integration.webhook": "PaymentHood non accetta webhook PayPal, quindi nessuna notifica può rilasciare un ordine; lo stato di ogni ordine viene invece letto dall'API di PayPal",
   "integration.verification": "Acquisizione lato server dell'ordine e nuova verifica dello stato tramite l'API di PayPal prima dell'evasione dell'ordine",
   "faqs.1.q": "Perché offrire PayPal se accetto già le carte?",

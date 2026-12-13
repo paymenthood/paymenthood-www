@@ -11,7 +11,7 @@
   "methods.2.detail": "PayPal'ın sayfasında banka ve kredi kartları; PayPal'ın misafir ödeme sunduğu yerlerde PayPal hesabı olmadan",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "Alıcı, üye işyeri ve tutar uygun olduğunda PayPal'ın kendi sayfasında gösterdiği taksit seçenekleri",
-  "integration.auth": "Canlı bir uygulamada, PayPal REST uygulamanızın istemci kimliği ve sırrı (PaymentHood'da sunucu tarafında saklanır, siz kaydettiğinizde PayPal ile kontrol edilir). Sandbox uygulamasında ise bunun yerine PaymentHood konsolundan tek adımda PayPal ile bağlanabilirsiniz: PayPal'ın sayfasında PaymentHood'a izin verirsiniz ve PaymentHood, sizin hiçbir sırrınızı saklamadan hesabınız adına PayPal'ı çağırır",
+  "integration.auth": "PayPal REST uygulamanızın istemci kimliği ve sırrı (PaymentHood'da sunucu tarafında saklanır, siz kaydettiğinizde PayPal ile kontrol edilir)",
   "integration.webhook": "PaymentHood hiçbir PayPal webhook'u almaz; bu yüzden hiçbir bildirim bir siparişi serbest bırakamaz. Bunun yerine her siparişin durumu PayPal API'sinden okunur",
   "integration.verification": "Sipariş teslim edilmeden önce siparişin PayPal API'si üzerinden sunucu tarafında tahsil edilmesi ve durumunun yeniden kontrol edilmesi",
   "faqs.1.q": "Zaten kart kabul ediyorsam neden PayPal sunayım?",

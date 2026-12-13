@@ -8,7 +8,7 @@
   "step1_title": "Open your account with the new provider",
   "step1_text": "Make sure it is approved for live payments in your currencies.",
   "step2_title": "Add it in the sandbox app, and test",
-  "step2_text": "<strong>Gateways</strong>, <strong>Add gateway</strong>, with the provider's sandbox keys, or <strong>Connect with PayPal</strong> for PayPal. Then <a href=\"/docs/test-your-checkout/\">test your checkout</a>.",
+  "step2_text": "<strong>Gateways</strong>, <strong>Add gateway</strong>, with the provider's sandbox keys. Then <a href=\"/docs/test-your-checkout/\">test your checkout</a>.",
   "step3_title": "Add it in the live app",
   "step3_text": "Use its live keys, or <strong>Connect with Stripe</strong>.",
   "step4_title": "Switch the old gateway off",

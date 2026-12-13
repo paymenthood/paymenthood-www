@@ -11,7 +11,7 @@
   "methods.2.detail": "Cartões de débito e crédito na página do PayPal, sem conta PayPal onde o PayPal oferece checkout como convidado",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "Opções de parcelamento que o PayPal mostra na página dele quando o comprador, o lojista e o valor são elegíveis",
-  "integration.auth": "Em um app de produção, o Client ID e o secret do seu app REST do PayPal, guardados no servidor do PaymentHood e validados com o PayPal quando você os salva. Em um app de sandbox, você pode, em vez disso, usar Conectar com PayPal em um só passo pelo console do PaymentHood: você autoriza o PaymentHood na página do PayPal, e o PaymentHood chama o PayPal pela sua conta sem guardar nenhum secret seu",
+  "integration.auth": "O Client ID e o secret do seu app REST do PayPal, guardados no servidor do PaymentHood e validados com o PayPal quando você os salva",
   "integration.webhook": "O PaymentHood não recebe nenhum webhook do PayPal, então nenhuma notificação pode liberar um pedido; em vez disso, o estado de cada pedido é lido na API do PayPal",
   "integration.verification": "Captura do pedido e nova verificação de status, no servidor, na API do PayPal antes de liberar o pedido",
   "faqs.1.q": "Por que oferecer PayPal se já aceito cartões?",

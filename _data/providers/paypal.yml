@@ -62,6 +62,8 @@ links:
 # PaymentHood as a partner) beside a REST app's keys.
 # 2026-12-08: Connect with PayPal works in sandbox apps only until PayPal approves PaymentHood (owner): a live app pastes
 # the REST app's client ID and secret (integration.auth, and the switch-providers guide's step 3).
+# 2026-12-12: Connect with PayPal removed (owner): every app, sandbox and live, pastes the REST app's client ID and
+# secret (integration.auth, and the switch-providers guide's steps 2 and 3).
 # integration: copy in _data/i18n/en/provider_paypal.json (integration.auth, integration.verification, integration.webhook)
 
 # faqs: copy in _data/i18n/en/provider_paypal.json (faqs.N.a, faqs.N.q)

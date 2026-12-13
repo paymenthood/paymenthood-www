@@ -11,7 +11,7 @@
   "methods.2.detail": "在 PayPal 页面上使用借记卡和信用卡；在 PayPal 提供访客结账的地区，无需 PayPal 账户",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "当买家、商户和金额均符合条件时，PayPal 在其页面上显示的分期选项",
-  "integration.auth": "在正式应用中，使用您 PayPal REST 应用的客户端 ID 和密钥，保存在 PaymentHood 服务器端，您保存时会向 PayPal 校验。在沙箱应用中，您也可以改为在 PaymentHood 控制台中一步完成“通过 PayPal 连接”：您在 PayPal 页面上授权 PaymentHood，PaymentHood 便为您的账户调用 PayPal，且不保存您的任何密钥",
+  "integration.auth": "您的 PayPal REST 应用的客户端 ID 和密钥，保存在 PaymentHood 服务器端，您保存时会向 PayPal 校验",
   "integration.webhook": "PaymentHood 不接收 PayPal Webhook，因此任何通知都无法放行订单；每笔订单的状态改为从 PayPal 的 API 读取",
   "integration.verification": "履约前通过 PayPal API 在服务器端对订单请款并重新核查状态",
   "faqs.1.q": "既然我已经接受银行卡，为什么还要提供 PayPal？",

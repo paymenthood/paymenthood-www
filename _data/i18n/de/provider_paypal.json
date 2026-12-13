@@ -11,7 +11,7 @@
   "methods.2.detail": "Debit- und Kreditkarten auf der Seite von PayPal, ohne PayPal-Konto, wo PayPal einen Gast-Checkout anbietet",
   "methods.3.label": "Pay Later",
   "methods.3.detail": "Ratenzahlungsoptionen, die PayPal auf seiner Seite anzeigt, wenn Käufer, Händler und Betrag berechtigt sind",
-  "integration.auth": "In einer Live-App Client-ID und Secret Ihrer PayPal-REST-App, serverseitig in PaymentHood gespeichert und beim Speichern bei PayPal geprüft. In einer Sandbox-App können Sie sich stattdessen mit „Mit PayPal verbinden“ in einem Schritt aus der PaymentHood-Konsole verbinden: Sie erlauben PaymentHood den Zugriff auf der Seite von PayPal, und PaymentHood ruft PayPal für Ihr Konto auf, ohne ein Secret von Ihnen zu speichern",
+  "integration.auth": "Client-ID und Secret Ihrer PayPal-REST-App, serverseitig in PaymentHood gespeichert und beim Speichern bei PayPal geprüft",
   "integration.webhook": "PaymentHood nimmt keinen PayPal-Webhook an, daher kann keine Zahlungsbenachrichtigung eine Bestellung freigeben; der Status jeder Bestellung wird stattdessen über die API von PayPal gelesen",
   "integration.verification": "Serverseitige Erfassung der Bestellung und erneute Statusprüfung über die API von PayPal vor der Auftragserfüllung",
   "faqs.1.q": "Warum PayPal anbieten, wenn ich bereits Karten akzeptiere?",
