@@ -25,7 +25,7 @@ description: What PaymentHood posts to your shop's events address, how each even
           <p class="doc-lead">An event tells your server that a payment of your shop changed. It is a webhook signed as the <a href="https://www.standardwebhooks.com/" rel="noopener">Standard Webhooks</a> specification has it, so any of that specification's libraries verifies it, and so do <a href="/developer/webhooks/verification-samples/">our samples</a>.</p>
 
           <h2 id="request">The request</h2>
-          <p>PaymentHood posts to your shop's events address, which the console sets on the shop's <strong>Events</strong> card (the account menu at the top right, <strong>Shops</strong>, the shop), by the pencil of <strong>Events address</strong>, or the shop's key with <code>PUT https://merchant-api.paymenthood.com/v1/apps/{appId}/event-subscription</code> (<a href="/developer/v1/#events">Version 1</a>):</p>
+          <p>PaymentHood posts to your shop's events address, which the console sets on the shop's <strong>Events</strong> card (the account menu at the top right, <strong>Shops</strong>, the shop), by the pencil of <strong>Events address</strong>, or the shop's key with <code>PUT https://merchant-api.paymenthood.com/v1/apps/{appId}/event-subscription</code> (<a href="/developer/v1/#events">How the API works</a>):</p>
 <pre class="code-block" tabindex="0"><code>POST /paymenthood/events HTTP/1.1
 Host: shop.example.com
 Content-Type: application/json; charset=utf-8
@@ -71,7 +71,7 @@ webhook-signature: v1,aG+e9kw6BA7OHLK769+tBhecyb866aC1J4UQnJJKC0E=
             <li><code>payment.updated</code>, at each change of a payment of your shop: its status, a refund, a dispute, a review hold or its release, anything a read of it shows.</li>
             <li><code>test</code>, when a person sends one from the shop's <strong>Events</strong>, or your key asks for one (<code>POST /v1/apps/{appId}/event-subscription/test</code>), to show that the address takes events.</li>
           </ul>
-          <p>An event is queued in the same database transaction as the change it tells of: there is never an event of a change that did not happen. A change made as the address changed, or whose event could not be queued, shows only when you list your payments changed since a time (<code>updateTimeFrom</code>), as <a href="/developer/v1/#read">Version 1</a> tells: list them now and then too.</p>
+          <p>An event is queued in the same database transaction as the change it tells of: there is never an event of a change that did not happen. A change made as the address changed, or whose event could not be queued, shows only when you list your payments changed since a time (<code>updateTimeFrom</code>), as <a href="/developer/v1/#read">How the API works</a> tells: list them now and then too.</p>
 
           <h2 id="signature">The signature</h2>
           <ol>

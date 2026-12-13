@@ -20,7 +20,9 @@
             {%- endif %}
             {%- if dev_in_api and item.url == '/developer/api/' %}
             {%- for version in site.data.developer.api_reference %}
+            {%- if version.named %}
             <p class="doc-nav-group">{{ version.title }}</p>
+            {%- endif %}
             <ul class="doc-nav-sub">
                 {%- for entry in version.pages %}
                 {%- if page.url == entry.url %}

@@ -79,7 +79,7 @@
           "group": "Version 1",
           "key": true,
           "summary": "Create a payment",
-          "description": "Creates a payment with a shop's key and answers <code>201</code> with it, its address in <code>Location</code>. Sent again with the same input under its <code>referenceId</code> (amount, currency, customer, capture mode, gateways and order), it creates nothing and answers that payment with <code>200</code>; other input under a used reference is refused, <code>409</code> with the code <code>referenceConflict</code>. A currency no gateway of the app takes is refused, <code>400</code> <code>invalidGateway</code>, and so is any payment of an inactive app, <code>400</code> <code>appInactive</code>. A manual capture is refused where no gateway of the payment (for a saved method's charge, the method's own) holds the money until the capture, <code>400</code> <code>manualCaptureUnavailable</code>. Your ids are taken exactly as sent. Creating a payment calls no provider: send the payer to a <a href=\"#op-CheckoutSessions_Create\">checkout session</a>. One with <code>savedPaymentMethod</code> is no such payment: it charges the customer's saved method now (the one named, else their default of the kind named), a renewal with no checkout. <a href=\"/developer/v1/\">Version 1</a> tells the rest.",
+          "description": "Creates a payment with a shop's key and answers <code>201</code> with it, its address in <code>Location</code>. Sent again with the same input under its <code>referenceId</code> (amount, currency, customer, capture mode, gateways and order), it creates nothing and answers that payment with <code>200</code>; other input under a used reference is refused, <code>409</code> with the code <code>referenceConflict</code>. A currency no gateway of the app takes is refused, <code>400</code> <code>invalidGateway</code>, and so is any payment of an inactive app, <code>400</code> <code>appInactive</code>. A manual capture is refused where no gateway of the payment (for a saved method's charge, the method's own) holds the money until the capture, <code>400</code> <code>manualCaptureUnavailable</code>. Your ids are taken exactly as sent. Creating a payment calls no provider: send the payer to a <a href=\"#op-CheckoutSessions_Create\">checkout session</a>. One with <code>savedPaymentMethod</code> is no such payment: it charges the customer's saved method now (the one named, else their default of the kind named), a renewal with no checkout. <a href=\"/developer/v1/\">How the API works</a> tells the rest.",
           "params": [
             {
               "name": "appId",
@@ -1988,7 +1988,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "The money's lifecycle, <code>created</code>, <code>pending</code>, <code>authorized</code>, <code>captured</code>, <code>failed</code>, <code>canceled</code> or <code>expired</code>; <a href=\"/developer/v1/#status\">Version 1</a> tells each."
+          "description": "The money's lifecycle, <code>created</code>, <code>pending</code>, <code>authorized</code>, <code>captured</code>, <code>failed</code>, <code>canceled</code> or <code>expired</code>; <a href=\"/developer/v1/#status\">How the API works</a> tells each."
         },
         {
           "name": "amount",
@@ -2740,7 +2740,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "<code>pending</code>, <code>awaitingApproval</code>, <code>succeeded</code>, <code>failed</code>, <code>rejected</code> or <code>unknown</code>; <a href=\"/developer/v1/#refunds\">Version 1</a> tells each."
+          "description": "<code>pending</code>, <code>awaitingApproval</code>, <code>succeeded</code>, <code>failed</code>, <code>rejected</code> or <code>unknown</code>; <a href=\"/developer/v1/#refunds\">How the API works</a> tells each."
         },
         {
           "name": "amount",

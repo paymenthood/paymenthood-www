@@ -4,7 +4,9 @@
 # before "_" (Payments_Create is Payments). An operation that no page claims stops the build; add its controller
 # to a page here. A page with no operation in the data is not made. `base` is the path the version's operations start
 # with, left out of the endpoint lists; one that starts elsewhere (/v1/providers, a store's connect) is shown whole.
-# The pages follow the API's own sections. English only, as every developer page.
+# The pages follow the API's own sections. English only, as every developer page. A version's `title` shows only where
+# two versions or more are listed (owner, 2026-12-12: no "version 1" while there is no other version): while there is
+# one, the menu, the index, the pages' titles and their crumbs name none.
 - slug: v1
   title: Version 1
   base: /v1/apps/{appId}

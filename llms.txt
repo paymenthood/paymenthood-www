@@ -34,13 +34,13 @@ Operated by OmegaHood LLC. Marketing site: {{ site.url }} · Developer documenta
 - [Overview]({{ site.url }}/developer/): The merchant API, apps and keys, sandbox and live, and errors.
 - [Quick start]({{ site.url }}/developer/quickstart/): From an account to a first paid sandbox payment through the hosted payment page.
 - [Payments]({{ site.url }}/developer/payments/): A payment's statuses, its checkout link, capture, cancel, refunds, reconcile, held payments, saved payment methods and their charges.
-- [API version 1]({{ site.url }}/developer/v1/): The merchant API's version 1: a shop's key, payments made once by their reference, the payer's checkout link, refunds, customers and saved methods, gateways and providers, events, a store's connect and its key's retirement, and errors as problem details.
+- [How the API works]({{ site.url }}/developer/v1/): The merchant API: a shop's key, payments made once by their reference, the payer's checkout link, refunds, customers and saved methods, gateways and providers, events, a store's connect and its key's retirement, and errors as problem details.
 - [Webhook signing]({{ site.url }}/developer/webhooks/signing/): The event PaymentHood posts (a CloudEvent), its Standard Webhooks signature, a test vector, and its retries.
 - [Verification samples]({{ site.url }}/developer/webhooks/verification-samples/): Signature checks in PHP, Node.js, Python and C#.
 - [Instructions for an AI that adds PaymentHood]({{ site.url }}/developer/ai-integration.txt): Plain text, the same instructions every AI builder's prompt carries: create the payment on the server, send the customer to pay, verify the signed event, read the payment back before an order is paid.
-- [API reference]({{ site.url }}/developer/api/): Every endpoint of the merchant API a shop calls, by version and resource.
+- [API reference]({{ site.url }}/developer/api/): Every endpoint of the merchant API a shop calls, by resource.
 {%- for version in site.data.developer.api_reference %}{% for entry in version.pages %}
-  - [{{ entry.title }}, {{ version.title | downcase }}]({{ site.url }}{{ entry.url }}): {% for op in entry.operations %}{{ op.method }} {{ op.path }}{% unless forloop.last %}; {% endunless %}{% endfor %}.
+  - [{{ entry.title }}{% if version.named %}, {{ version.title | downcase }}{% endif %}]({{ site.url }}{{ entry.url }}): {% for op in entry.operations %}{{ op.method }} {{ op.path }}{% unless forloop.last %}; {% endunless %}{% endfor %}.
 {%- endfor %}{% endfor %}
 
 ## Platform integrations

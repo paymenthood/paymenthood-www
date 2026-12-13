@@ -1,7 +1,7 @@
 ---
 layout: none
-title: Merchant API version 1
-description: Version 1 of PaymentHood's merchant API - a shop's key, payments made once by their reference, the payer's checkout link, gateways, events, a store's connect, and errors as problem details.
+title: How the merchant API works
+description: How PaymentHood's merchant API works - a shop's key, payments made once by their reference, the payer's checkout link, gateways, events, a store's connect, and errors as problem details.
 ---
 {%- comment -%}
   English only, as every developer page (/developer/index.html says why). Every statement was read from PaymentHood's
@@ -20,8 +20,8 @@ description: Version 1 of PaymentHood's merchant API - a shop's key, payments ma
         </div>
         <article class="col-lg-9 doc-article">
 
-          <h2 id="version-1">What version 1 is</h2>
-          <p class="doc-lead">Version 1 of the merchant API is at <code>https://merchant-api.paymenthood.com/v1/apps/{appId}</code>. It takes a shop's key, <code>ph_live_…</code> or <code>ph_sandbox_…</code>, from the console's Shops page or a store's connect (<a href="/developer/#apps-and-keys">Apps and keys</a>).</p>
+          <h2 id="basics">The basics</h2>
+          <p class="doc-lead">The merchant API is at <code>https://merchant-api.paymenthood.com/v1/apps/{appId}</code>. It takes a shop's key, <code>ph_live_…</code> or <code>ph_sandbox_…</code>, from the console's Shops page or a store's connect (<a href="/developer/#apps-and-keys">Apps and keys</a>).</p>
 <pre class="code-block" tabindex="0"><code>Authorization: Bearer ph_live_…</code></pre>
           <ul>
             <li>Every id is a string: a payment's is 16 characters, as <code>06ABQ3Z1M8K2XRWD</code>.</li>
@@ -29,6 +29,7 @@ description: Version 1 of PaymentHood's merchant API - a shop's key, payments ma
             <li>Times are RFC 3339 with their offset, as <code>2026-12-31T09:30:00Z</code>; a time without an offset is refused.</li>
             <li>PaymentHood's own values are words in camelCase: a provider's, as <code>stripe</code> or <code>payPal</code>, and a kind of payment method, <code>card</code>, <code>bankAccount</code>, <code>crypto</code> or <code>payPal</code>. A standard's code stays as the standard writes it, as a currency's <code>USD</code>.</li>
             <li>A refusal is a problem (RFC 9457), below.</li>
+            <li>Answers only gain: a new field or value may appear in them, so a client takes the ones it doesn't know. A request's field the API doesn't know is refused: send only the documented ones. A field removed or a meaning changed would come at a new path, run beside this one for a stated time.</li>
           </ul>
           <p>A key sees its own shop's payments alone: another shop's answers <code>404</code>. The merchant API takes a shop's key alone: a person's sign-in is the console's, and gets <code>401</code> here; an app's other tokens get <code>403</code>. Everything a store calls is here: the console's API takes people, and refuses a shop's key (<code>403</code>).</p>
           <p><code>GET /v1/apps/{appId}</code> answers the app and your key: <code>isActive</code> (false while its project is unpaid or closed, when it takes no payment), <code>isSandbox</code>, <code>projectEndTime</code>, <code>isSetupCompleted</code> (a gateway connected and a payment taken), and in <code>key</code> your key's <code>shopId</code> and <code>scopes</code>. Check it before you offer PaymentHood at your checkout.</p>

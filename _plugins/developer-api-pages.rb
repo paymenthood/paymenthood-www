@@ -9,7 +9,9 @@
 # The pages have no `i18n:` key, so i18n-pages.rb never clones them: English only, as every developer page. Their
 # body is _includes/developer-api-resource.html. The plugin also leaves, for the reference's index (/developer/api/)
 # and the developer menu (_includes/developer-nav.html):
-#   site.data["developer"]["api_reference"]  the versions, each with its pages, each with its operations and types
+#   site.data["developer"]["api_reference"]  the versions, each with its pages, each with its operations and types, and
+#                                            "named", true where there are two versions or more (a version's title shows
+#                                            only then)
 #   site.data["developer"]["api_forward"]    "op-<id>" and "type-<name>" to the page that shows it, which the index
 #                                            uses to send a link of the one-page reference (#op-..., #type-...) on
 # Every operation gets "short_path", its path without its version's base ("/payments/{paymentId}"; "/" for the base),
@@ -69,6 +71,9 @@ module PhDeveloperApi
           entry["types"].each { |type| forward["type-#{type['name']}"] ||= entry["url"] }
         end
       end
+      # a version is named (Version 1, Version 2) only once there are two: while the API has one, its pages, the menu and
+      # the titles name none (owner, 2026-12-12: "we don't have any other version yet, so mention version 1 means nothing")
+      versions.each { |version| version["named"] = versions.size > 1 }
       developer["api_reference"] = versions
       developer["api_forward"] = forward
 
@@ -121,8 +126,9 @@ module PhDeveloperApi
       page = Jekyll::PageWithoutAFile.new(site, site.source, dir, "index.html")
       page.content = "{% include developer-api-resource.html %}"
       page.data["layout"] = "none"
-      page.data["title"] = "#{entry['title']} API reference (#{version['title'].downcase})"
-      page.data["description"] = "#{entry['title']} in #{version['title'].downcase} of PaymentHood's merchant API: " \
+      named = version["named"] ? " (#{version['title'].downcase})" : ""
+      page.data["title"] = "#{entry['title']} API reference#{named}"
+      page.data["description"] = "#{entry['title']} in PaymentHood's merchant API#{named}: " \
                                  "each operation's parameters, body and answer, and the types they use."
       page.data["api_version"] = version
       page.data["api_page"] = entry

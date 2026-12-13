@@ -16,10 +16,10 @@
 # itself, not a link to it: a hosted builder does not reliably open a link, and the rules that
 # keep money right (major units, the raw body, the read-back) work only in the text it reads.
 #
-# EVERY CONTRACT DETAIL is the merchant API version 1's, the only one, checked on 2026-12-11
+# EVERY CONTRACT DETAIL is the merchant API's, checked on 2026-12-11
 # against its developer page (/developer/v1/) and the reference data made from its OpenAPI
 # document (_data/developer/merchant_api.json; the API serves the document at
-# https://merchant-api.paymenthood.com/openapi/v1.json). Version 1 refuses a field it does not
+# https://merchant-api.paymenthood.com/openapi/v1.json). The API refuses a field it does not
 # know, so the prompts send only its own.
 # Re-check against them whenever the contract text changes.
 #
@@ -60,7 +60,7 @@ contract:
   opening_agent: |
     Add PaymentHood checkout to this repository, using its existing stack and conventions. If the repository is empty, first make a small app in a stack you choose, with sign-in, the orders table below and a page that creates an order and pays it, so the whole flow can be tried. PaymentHood is a hosted checkout: the server creates a payment, the customer pays on a PaymentHood page, and PaymentHood reports the result to the server by webhook. Card details never touch this code.
 
-    Read these first: https://www.paymenthood.com/developer/quickstart/, https://www.paymenthood.com/developer/v1/, https://www.paymenthood.com/developer/payments/ and https://www.paymenthood.com/developer/webhooks/signing/. The OpenAPI spec at https://merchant-api.paymenthood.com/openapi/v1.json (the merchant API version 1) is the contract if anything disagrees.
+    Read these first: https://www.paymenthood.com/developer/quickstart/, https://www.paymenthood.com/developer/v1/, https://www.paymenthood.com/developer/payments/ and https://www.paymenthood.com/developer/webhooks/signing/. The OpenAPI spec at https://merchant-api.paymenthood.com/openapi/v1.json (the merchant API) is the contract if anything disagrees.
   build: |
     BUILD
     1. create-checkout (server): for the signed-in user's order, read the price from my database (never from the browser), create the payment, make its checkout session, and return the session's url. The browser then redirects to it.
