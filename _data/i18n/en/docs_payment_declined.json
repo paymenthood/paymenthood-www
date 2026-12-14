@@ -5,7 +5,7 @@
   "answer": "The payer's bank or your provider refused the payment. The console shows the reason the provider gave. Most declines are the payer's to fix: another card, or a call to their bank.",
   "art_alt": "The payer's bank refuses the card and gives a reason",
   "find_title": "Find the reason",
-  "find_text": "In the console, open <strong>Payments</strong> and the payment. Its <strong>Last error</strong> is the reason, in the provider's words, and its <strong>State logs</strong> show each step with its error. On the Stripe card form, a declined card doesn't end the payment: it stays <strong>Created</strong> while the payer tries another card, and fails only if they leave.",
+  "find_text": "In the console, open <strong>Payments</strong> and the payment. Its <strong>Last error</strong> is the reason, in the provider's words, and its <strong>Activity</strong> tab shows each step with its error. On the Stripe card form, a declined card doesn't end the payment: it stays <strong>Created</strong> while the payer tries another card, and fails only if they leave.",
   "reasons_title": "Common reasons",
   "why_h1": "The reason says",
   "why_h2": "What it means",
