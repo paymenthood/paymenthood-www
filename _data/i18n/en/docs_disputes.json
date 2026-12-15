@@ -8,7 +8,7 @@
   "step1_title": "See it",
   "step1_text": "Your provider emails you. With Stripe and Adyen, and PayPal in a live app, the payment also becomes <strong>Disputed</strong> in the console, with the provider's <strong>Reason</strong>, and your store hears of it: WooCommerce marks the order failed and emails you. A Paystack payment Paystack reversed becomes <strong>Disputed</strong> when PaymentHood next reads it.",
   "step2_title": "Answer it at the provider",
-  "step2_text": "In the provider's dashboard, send what proves the sale: the order, the delivery or usage record, your messages with the customer, your terms. Answer before the provider's deadline.",
+  "step2_text": "In the provider's dashboard, send what proves the sale: the order, the delivery or usage record, your messages with the customer, your terms. Answer before the provider's deadline. In the console, the payment's <strong>Provider</strong> tab opens it in your provider's dashboard, or gives the id to search for there.",
   "step3_title": "Mark it in the console",
   "step3_text": "For another provider, open the payment and use <strong>Mark as dispute</strong>, so your records and your store agree.",
   "step4_title": "See how it ends",

@@ -32,7 +32,7 @@
   "fraud_title": "Stop fraud <span class=\"txt-blue-200\">before it costs you</span>",
   "fraud_desc": "PaymentHood checks every checkout visit and every payment against the fraud policy you set, so a card tester is stopped while your real customers pay as usual.",
   "fraud_heading": "Checkout firewall",
-  "fraud_text": "Refuse visits by country, IP address or range, VPN, or the fraud score of the IP address, email or phone, VOIP numbers included.",
+  "fraud_text": "Refuse visits by country, IP address or range, VPN, or the fraud score of the IP address, email or phone, VOIP numbers included. The checks run on each visit, so you can also stop PaymentHood keeping your payers' IP addresses.",
   "fraud_heading_2": "Customer limits",
   "fraud_text_2": "Limit a customer's payments, declines, different cards or total amount over days, weeks or months, and refuse the payment or block the customer.",
   "fraud_heading_3": "Held, not lost",
