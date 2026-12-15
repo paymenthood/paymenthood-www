@@ -8,7 +8,7 @@
   "step1_title": "Davon erfahren",
   "step1_text": "Ihr Anbieter schickt Ihnen eine E-Mail. Bei Stripe und Adyen sowie bei PayPal in einer Live-App wechselt die Zahlung in der Konsole außerdem zu <strong>Angefochten</strong>, mit dem <strong>Grund</strong> des Anbieters, und Ihr Shop erfährt davon: WooCommerce markiert die Bestellung als fehlgeschlagen und schickt Ihnen eine E-Mail. Eine Paystack-Zahlung, die Paystack zurückgebucht hat, wechselt zu <strong>Angefochten</strong>, sobald PaymentHood sie das nächste Mal abruft.",
   "step2_title": "Beim Anbieter antworten",
-  "step2_text": "Senden Sie im Dashboard des Anbieters, was den Verkauf belegt: die Bestellung, den Liefer- oder Nutzungsnachweis, Ihre Nachrichten mit dem Kunden, Ihre AGB. Antworten Sie vor Ablauf der Frist des Anbieters.",
+  "step2_text": "Senden Sie im Dashboard des Anbieters, was den Verkauf belegt: die Bestellung, den Liefer- oder Nutzungsnachweis, Ihre Nachrichten mit dem Kunden, Ihre AGB. Antworten Sie vor Ablauf der Frist des Anbieters. In der Konsole öffnet der Tab <strong>Anbieter</strong> der Zahlung sie im Dashboard Ihres Anbieters oder nennt die ID, nach der Sie dort suchen.",
   "step3_title": "In der Konsole markieren",
   "step3_text": "Öffnen Sie bei einem anderen Anbieter die Zahlung und nutzen Sie <strong>Als angefochten markieren</strong>, damit Ihre Unterlagen und Ihr Shop übereinstimmen.",
   "step4_title": "Den Ausgang verfolgen",

@@ -32,7 +32,7 @@
   "fraud_title": "Frena el fraude <span class=\"txt-blue-200\">antes de que te cueste caro</span>",
   "fraud_desc": "PaymentHood comprueba cada visita a la página de pago y cada pago según la política antifraude que configures, así que se frena a quien prueba tarjetas robadas mientras tus clientes reales pagan como siempre.",
   "fraud_heading": "Firewall para el proceso de pago",
-  "fraud_text": "Rechaza visitas según el país, dirección o rango de IP, uso de VPN o la puntuación de riesgo de la IP, email o teléfono (incluidos números VoIP).",
+  "fraud_text": "Rechaza visitas según el país, dirección o rango de IP, uso de VPN o la puntuación de riesgo de la IP, email o teléfono (incluidos números VoIP). Las comprobaciones se hacen en cada visita, así que también puedes impedir que PaymentHood guarde las direcciones IP de tus pagadores.",
   "fraud_heading_2": "Límites por cliente",
   "fraud_text_2": "Establece límites por cliente para pagos, rechazos, tarjetas distintas o importe total a lo largo de días, semanas o meses, bloqueando el pago o al usuario infractor.",
   "fraud_heading_3": "Retenidos, nunca perdidos",

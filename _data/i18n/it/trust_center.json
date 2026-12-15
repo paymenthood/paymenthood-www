@@ -32,7 +32,7 @@
   "fraud_title": "Blocca le frodi <span class=\"txt-blue-200\">prima che ti costino caro</span>",
   "fraud_desc": "PaymentHood controlla ogni visita al checkout e ogni pagamento in base alla policy antifrode che imposti, così chi fa card testing viene fermato mentre i tuoi veri clienti pagano come sempre.",
   "fraud_heading": "Firewall per il checkout",
-  "fraud_text": "Blocca le visite in base al Paese, all'indirizzo o intervallo IP, all'uso di VPN o al punteggio di frode di IP, email e numero di telefono, inclusi i numeri VoIP.",
+  "fraud_text": "Blocca le visite in base al Paese, all'indirizzo o intervallo IP, all'uso di VPN o al punteggio di frode di IP, email e numero di telefono, inclusi i numeri VoIP. I controlli avvengono a ogni visita, quindi puoi anche impedire a PaymentHood di conservare gli indirizzi IP dei tuoi pagatori.",
   "fraud_heading_2": "Limiti per cliente",
   "fraud_text_2": "Imposta limiti su pagamenti, rifiuti, carte diverse utilizzate o importo totale nell'arco di giorni, settimane o mesi, per rifiutare la transazione o bloccare il cliente.",
   "fraud_heading_3": "Pagamenti sospesi, mai persi",

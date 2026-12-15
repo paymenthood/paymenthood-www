@@ -32,7 +32,7 @@
   "fraud_title": "<span class=\"txt-blue-200\">在造成损失之前</span>阻止欺诈",
   "fraud_desc": "PaymentHood 会根据您设定的反欺诈策略，核验每一次结账访问和每一笔支付，从而拦截盗卡测试者，而您的真实客户照常付款。",
   "fraud_heading": "结账防火墙",
-  "fraud_text": "可按国家/地区、IP 地址或网段、VPN，或根据 IP、邮箱或电话（包含 VOIP 号码）的欺诈评分拒绝访问。",
+  "fraud_text": "可按国家/地区、IP 地址或网段、VPN，或根据 IP、邮箱或电话（包含 VOIP 号码）的欺诈评分拒绝访问。检查在每次访问时进行，因此您也可以让 PaymentHood 不保存付款人的 IP 地址。",
   "fraud_heading_2": "客户额度限制",
   "fraud_text_2": "可限制客户在数天、数周或数月内的付款笔数、交易被拒次数、换卡数量或总金额，并可拒绝支付或封禁该客户。",
   "fraud_heading_3": "暂扣审核，避免流失",

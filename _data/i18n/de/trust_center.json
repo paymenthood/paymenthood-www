@@ -32,7 +32,7 @@
   "fraud_title": "Betrug stoppen, <span class=\"txt-blue-200\">bevor er Sie etwas kostet</span>",
   "fraud_desc": "PaymentHood prüft jeden Besuch des Checkouts und jede Zahlung anhand der Betrugsrichtlinie, die Sie festlegen. So wird ein Kartentester gestoppt, während Ihre echten Kunden wie gewohnt bezahlen.",
   "fraud_heading": "Checkout-Firewall",
-  "fraud_text": "Sperren Sie Zugriffe nach Land, IP-Adresse oder IP-Bereich, VPN oder nach dem Betrugsscore von IP-Adresse, E-Mail oder Telefonnummer (inklusive VoIP-Nummern).",
+  "fraud_text": "Sperren Sie Zugriffe nach Land, IP-Adresse oder IP-Bereich, VPN oder nach dem Betrugsscore von IP-Adresse, E-Mail oder Telefonnummer (inklusive VoIP-Nummern). Die Prüfungen laufen bei jedem Besuch, daher können Sie PaymentHood auch untersagen, die IP-Adressen Ihrer Zahler zu speichern.",
   "fraud_heading_2": "Kundenlimits",
   "fraud_text_2": "Begrenzen Sie Zahlungen, Ablehnungen, verschiedene Karten oder den Gesamtbetrag pro Kunde über Tage, Wochen oder Monate. Lehnen Sie Zahlungen bei Überschreitung automatisch ab oder sperren Sie den Kunden.",
   "fraud_heading_3": "Zurückgehalten statt verloren",

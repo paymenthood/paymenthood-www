@@ -8,7 +8,7 @@
   "step1_title": "Individuala",
   "step1_text": "Il tuo provider ti invia un'email. Con Stripe e Adyen, e con PayPal in un'app live, il pagamento diventa anche <strong>Contestato</strong> nella console, con il <strong>Motivo</strong> del provider, e il tuo negozio online ne viene informato: WooCommerce segna l'ordine come non riuscito e ti invia un'email. Un pagamento Paystack stornato da Paystack diventa <strong>Contestato</strong> alla successiva lettura da parte di PaymentHood.",
   "step2_title": "Rispondi presso il provider",
-  "step2_text": "Nella dashboard del provider, invia ciò che prova la vendita: l'ordine, la prova di consegna o di utilizzo, i tuoi messaggi con il cliente, le tue condizioni. Rispondi entro la scadenza del provider.",
+  "step2_text": "Nella dashboard del provider, invia ciò che prova la vendita: l'ordine, la prova di consegna o di utilizzo, i tuoi messaggi con il cliente, le tue condizioni. Rispondi entro la scadenza del provider. Nella console, la scheda <strong>Provider</strong> del pagamento lo apre nella dashboard del tuo provider, o ti dà l'id da cercare lì.",
   "step3_title": "Registrala nella console",
   "step3_text": "Con un altro provider, apri il pagamento e usa <strong>Segna come contestato</strong>, così i tuoi registri e il tuo negozio online coincidono.",
   "step4_title": "Segui l'esito",

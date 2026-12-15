@@ -8,7 +8,7 @@
   "step1_title": "查看争议",
   "step1_text": "服务商会给您发送邮件。对于 Stripe 和 Adyen，以及正式应用中的 PayPal，该支付在控制台中还会变为 <strong>有争议</strong>，并附上服务商给出的 <strong>原因</strong>；您的商店也会得知：WooCommerce 会将订单标记为失败，并给您发送邮件。被 Paystack 冲正的 Paystack 支付，会在 PaymentHood 下次读取它时变为 <strong>有争议</strong>。",
   "step2_title": "在服务商处回应",
-  "step2_text": "在服务商后台中，提交能证明这笔交易的材料：订单、交付或使用记录、您与客户的往来消息、您的条款。请在服务商规定的截止日期前回应。",
+  "step2_text": "在服务商后台中，提交能证明这笔交易的材料：订单、交付或使用记录、您与客户的往来消息、您的条款。请在服务商规定的截止日期前回应。在控制台中，该支付的 <strong>服务商</strong> 选项卡会在您的服务商后台中打开它，或给出在那里搜索的 ID。",
   "step3_title": "在控制台中标记",
   "step3_text": "对于其他服务商，请打开该支付并使用 <strong>标记为争议</strong>，使您的记录与商店保持一致。",
   "step4_title": "查看结果",

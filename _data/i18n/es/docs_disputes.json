@@ -8,7 +8,7 @@
   "step1_title": "Detéctala",
   "step1_text": "Tu proveedor te envía un correo. Con Stripe y Adyen, y con PayPal en una aplicación de producción, el pago también pasa a <strong>Disputado</strong> en la consola, con el <strong>Motivo</strong> del proveedor, y tu tienda se entera: WooCommerce marca el pedido como fallido y te envía un correo. Un pago de Paystack que Paystack ha revertido pasa a <strong>Disputado</strong> la próxima vez que PaymentHood lo lea.",
   "step2_title": "Respóndela en el proveedor",
-  "step2_text": "En el panel del proveedor, envía lo que demuestre la venta: el pedido, el registro de entrega o de uso, tus mensajes con el cliente, tus condiciones. Responde antes de que venza el plazo del proveedor.",
+  "step2_text": "En el panel del proveedor, envía lo que demuestre la venta: el pedido, el registro de entrega o de uso, tus mensajes con el cliente, tus condiciones. Responde antes de que venza el plazo del proveedor. En la consola, la pestaña <strong>Proveedor</strong> del pago lo abre en el panel de tu proveedor, o te da el id que buscar allí.",
   "step3_title": "Márcala en la consola",
   "step3_text": "Con otro proveedor, abre el pago y usa <strong>Marcar como disputa</strong>, para que tus registros y tu tienda coincidan.",
   "step4_title": "Mira cómo termina",

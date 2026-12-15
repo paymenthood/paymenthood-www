@@ -8,7 +8,7 @@
   "step1_title": "İtirazı fark edin",
   "step1_text": "Sağlayıcınız size e-posta gönderir. Stripe ve Adyen'de, ayrıca canlı uygulamadaki PayPal'da, ödeme konsolda da sağlayıcının <strong>Neden</strong> bilgisiyle birlikte <strong>İtiraz edildi</strong> durumuna geçer ve mağazanız bundan haberdar olur: WooCommerce siparişi başarısız olarak işaretler ve size e-posta gönderir. Paystack'in geri aldığı bir Paystack ödemesi ise PaymentHood onu bir sonraki okuduğunda <strong>İtiraz edildi</strong> durumuna geçer.",
   "step2_title": "Sağlayıcıda yanıtlayın",
-  "step2_text": "Sağlayıcının panelinde satışı kanıtlayanları gönderin: sipariş, teslimat veya kullanım kaydı, müşteriyle yazışmalarınız, koşullarınız. Sağlayıcının son tarihinden önce yanıtlayın.",
+  "step2_text": "Sağlayıcının panelinde satışı kanıtlayanları gönderin: sipariş, teslimat veya kullanım kaydı, müşteriyle yazışmalarınız, koşullarınız. Sağlayıcının son tarihinden önce yanıtlayın. Konsolda, ödemenin <strong>Sağlayıcı</strong> sekmesi onu sağlayıcınızın panelinde açar ya da orada aranacak kimliği verir.",
   "step3_title": "Konsolda işaretleyin",
   "step3_text": "Diğer sağlayıcılarda ödemeyi açın ve kayıtlarınızla mağazanızın uyuşması için <strong>İtiraz olarak işaretle</strong> seçeneğini kullanın.",
   "step4_title": "Nasıl sonuçlandığını görün",

@@ -8,7 +8,7 @@
   "step1_title": "Veja a contestação",
   "step1_text": "Seu provedor envia um e-mail a você. Com a Stripe e o Adyen, e com o PayPal em um app de produção, o pagamento também passa para <strong>Contestado</strong> no console, com o motivo dado pelo provedor em <strong>Motivo</strong>, e sua loja fica sabendo: o WooCommerce marca o pedido como malsucedido e envia um e-mail a você. Um pagamento do Paystack que o Paystack estornou passa para <strong>Contestado</strong> na próxima vez que o PaymentHood o consultar.",
   "step2_title": "Responda no provedor",
-  "step2_text": "No painel do provedor, envie o que comprova a venda: o pedido, o registro de entrega ou de uso, suas mensagens com o cliente, seus termos. Responda antes do prazo do provedor.",
+  "step2_text": "No painel do provedor, envie o que comprova a venda: o pedido, o registro de entrega ou de uso, suas mensagens com o cliente, seus termos. Responda antes do prazo do provedor. No console, a aba <strong>Provedor</strong> do pagamento o abre no painel do seu provedor, ou mostra o id a procurar lá.",
   "step3_title": "Marque no console",
   "step3_text": "Com outro provedor, abra o pagamento e use <strong>Marcar como contestado</strong>, para que seus registros e sua loja batam.",
   "step4_title": "Veja como termina",
