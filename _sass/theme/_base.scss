@@ -52,12 +52,14 @@ table {
 
 // ---- headings ----
 
+// Balanced: the lines come out about even, so no language or width leaves a word alone on the last one ("pay.").
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h5 {
   color: var(--blue-200);
   font-weight: 500;
   font-family: "Roboto", sans-serif;
   line-height: 1.45;
   margin-bottom: 0.5rem;
+  text-wrap: balance;
 }
 
 h1, h2, .h1, .h2 {

@@ -26,11 +26,6 @@
   }
 }
 
-// The slogan breaks into balanced lines, so a narrow column never leaves one word alone ("pay.").
-#homeHero h1 {
-  text-wrap: balance;
-}
-
 @media (min-width: 576px) {
   #homeHero .banner:before {
     min-height: 71px;
