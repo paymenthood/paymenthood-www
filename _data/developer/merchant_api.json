@@ -271,7 +271,7 @@
               "in": "header",
               "type": "string",
               "ref": null,
-              "required": true,
+              "required": false,
               "default": null,
               "description": "The <code>ETag</code> a read of the payment answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since."
             }
@@ -317,7 +317,7 @@
               "in": "header",
               "type": "string",
               "ref": null,
-              "required": true,
+              "required": false,
               "default": null,
               "description": "The <code>ETag</code> a read of the payment answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since."
             }
@@ -363,7 +363,7 @@
               "in": "header",
               "type": "string",
               "ref": null,
-              "required": true,
+              "required": false,
               "default": null,
               "description": "The <code>ETag</code> a read of the payment answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since."
             }
@@ -409,7 +409,7 @@
               "in": "header",
               "type": "string",
               "ref": null,
-              "required": true,
+              "required": false,
               "default": null,
               "description": "The <code>ETag</code> a read of the payment answered: the action is refused (<code>412</code>, <code>revisionMismatch</code>) where the payment changed since."
             }
@@ -2223,6 +2223,14 @@
           "description": "When the payment ends if it is not paid, RFC 3339 with its offset."
         },
         {
+          "name": "recurring",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Whether the checkout keeps the payer's method for your later charges (renewals, by <code>savedPaymentMethod</code>): <code>optional</code>, the default, lets the payer choose to pay once or recurring; <code>required</code> is for an order your payer agreed to renew, and offers only the ways to pay that keep the method, which becomes the customer's default; <code>none</code> takes this payment alone. A required one that none of its gateways can keep is refused, <code>400</code> <code>recurringUnavailable</code>."
+        },
+        {
           "name": "savedPaymentMethod",
           "type": "SavedPaymentMethod",
           "ref": "SavedPaymentMethod",
@@ -2613,6 +2621,14 @@
           "nullable": true,
           "required": false,
           "description": "What the payer is shown, 300 characters at most."
+        },
+        {
+          "name": "payOnce",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "<code>true</code> for an order to be paid once. A new payment of it first closes the order's payments that nobody paid yet, and is refused (<code>409</code>) while another one is on its way (<code>orderPaymentInProgress</code>) or has been paid and not refunded in full (<code>orderPaid</code>). So a customer who tries again, or two who pay at once, never pay an order twice. It needs the order's <code>id</code>."
         }
       ]
     },
