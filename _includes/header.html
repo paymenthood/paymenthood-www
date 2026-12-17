@@ -263,6 +263,30 @@
     {%- if ph_alternates != "" %}
     <link rel="alternate" hreflang="en" href="{{ ph_base_url | absolute_url }}">{{ ph_alternates }}
     <link rel="alternate" hreflang="x-default" href="{{ ph_base_url | absolute_url }}">
+    {%- unless page.lang %}
+    {%- comment -%} The switch to the visitor's language, as VpnHood.www's: the one chosen in the menu (lang.js keeps
+      it), or else the browser's. Only away from an English page, and only to a translation in the list above, so
+      never into a 404. A translated page never switches: Googlebot browses in English, and would drop it. Inline and
+      here, so it happens before anything is drawn; a deferred script showed the English page first, for over a
+      second on slow 4G. stop() leaves the rest of this page unloaded. Preview with ?ph_lang=fa. {%- endcomment %}
+    <script>
+        (function () {
+            var kept = null;
+            try { kept = localStorage.getItem("ph_lang"); } catch (e) {}
+            var want = (new URLSearchParams(location.search).get("ph_lang") || kept || navigator.language || "").toLowerCase();
+            var base = want.split("-")[0];
+            if (!base || base === "en") return;
+            var links = Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]'));
+            var find = function (tag) { return links.find(function (l) { return l.hreflang.toLowerCase() === tag; }); };
+            // The whole tag first, as pt-BR has its own pages, then the language alone (zh-TW reads zh).
+            var to = find(want) || find(base);
+            if (!to) return;
+            try { localStorage.setItem("ph_lang", to.hreflang); } catch (e) {}
+            window.stop();
+            location.replace(to.href + location.search + location.hash);
+        })();
+    </script>
+    {%- endunless -%}
     {%- assign ph_site_locale = site.locale | default: site.lang | replace: '-', '_' -%}
     {%- assign ph_this_locale = page.locale | default: ph_site_locale -%}
     {%- assign ph_lang_codes = ph_locales | split: ',' -%}
@@ -402,8 +426,8 @@
     <!-- Render-blocking CSS so the page paints fully styled on first frame (prevents FOUC) -->
     <link rel="stylesheet" href="{{ '/assets/css/vendor.bundle.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    {%- comment -%} Language preference (assets/js/lang.js, VpnHood.www's): only once a translation exists,
-      as it acts only through the hreflang links above. {%- endcomment -%}
+    {%- comment -%} Keeps the language picked in the menu, for the switch under the hreflang list above: only once
+      a translation exists. {%- endcomment -%}
     {%- if site.data.i18n.size > 1 %}
     <script defer src="/assets/js/lang.js"></script>
     {%- endif %}
