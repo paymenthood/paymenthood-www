@@ -81,6 +81,11 @@
       (sessionStorage ph_country), as VpnHood.www reads it. Preview with ?ph_geo=DE (banner) or ?ph_geo=US (none),
       or localStorage ph_geo.
 
+      A visitor the language switch moved is reported as coming from the page that sent them, not from the English
+      page they never saw: the switch keeps that page for the one they land on (sessionStorage ph_referrer, read
+      once there) only where the tag may run without asking (phConsent.mayMeasure), and the tag gets it as
+      page_referrer.
+
       When the tag loads it may measure (analytics_storage), and the advertising signals stay denied, as the site
       runs no Google Ads. It loads on the production site alone, so a local or preview build never reports into
       the production property, and only after the first interaction or 3 seconds, as loading it at once cost the
@@ -118,22 +123,29 @@
                 });
             }
 
-            var country = (function () {
-                var c = null;
-                try {
-                    c = new URLSearchParams(w.location.search).get('ph_geo') || w.localStorage.getItem('ph_geo') ||
-                        w.sessionStorage.getItem('ph_country');
-                } catch (e) {}
-                if (c) return Promise.resolve(String(c).toUpperCase());
-                return fetch('https://paymenthood.com/cdn-cgi/trace', { cache: 'no-store' })
-                    .then(function (r) { return r.ok ? r.text() : ''; })
-                    .then(function (t) {
-                        var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t || '');
-                        if (m) try { w.sessionStorage.setItem('ph_country', m[1]); } catch (e) {}
-                        return m ? m[1] : null;
-                    })
-                    .catch(function () { return null; });
-            })();
+            var known = null;
+            try {
+                known = new URLSearchParams(w.location.search).get('ph_geo') || w.localStorage.getItem('ph_geo') ||
+                    w.sessionStorage.getItem('ph_country');
+            } catch (e) {}
+            if (known) known = String(known).toUpperCase();
+            var country = known ? Promise.resolve(known) : fetch('https://paymenthood.com/cdn-cgi/trace', { cache: 'no-store' })
+                .then(function (r) { return r.ok ? r.text() : ''; })
+                .then(function (t) {
+                    var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t || '');
+                    if (m) try { w.sessionStorage.setItem('ph_country', m[1]); } catch (e) {}
+                    return m ? m[1] : null;
+                })
+                .catch(function () { return null; });
+
+            // The page that sent a visitor whom the language switch (under the hreflang list) moved here; read once, on
+            // the page they land on.
+            var referrer = null;
+            try {
+                var sent = w.sessionStorage.getItem('ph_referrer');
+                w.sessionStorage.removeItem('ph_referrer');
+                if (sent && d.referrer && new URL(d.referrer).host === w.location.host) referrer = sent;
+            } catch (e) {}
 
             function inject() {
                 if (injected) return;
@@ -163,7 +175,9 @@
                 ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', personalization_storage: 'denied'
             });
             gtag('js', new Date());
-            gtag('config', ID);
+            // A visitor the language switch moved: the page that sent them, where the tag would name the English page
+            // they never saw, our own site.
+            gtag('config', ID, referrer ? { page_referrer: referrer } : {});
 
             var choice = read();
             if (choice === 'granted') allow(false);
@@ -188,6 +202,20 @@
             w.phConsent = {
                 state: read,
                 inRegion: function () { return country.then(function (c) { return !!c && REGIONS.indexOf(c) >= 0; }); },
+                // Whether the tag may run for this visitor without asking, as far as is known now, for the language
+                // switch: their choice, else this session's country, else, on the first page of a visit, the browser's
+                // time zone, which may be none of Europe's but Russia's, Turkey's, Ukraine's and Belarus's, nor a
+                // consent region's elsewhere.
+                mayMeasure: function () {
+                    var choice = read(), tz = '';
+                    if (choice) return choice === 'granted';
+                    if (known) return REGIONS.indexOf(known) < 0;
+                    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+                    var europe = /^(Europe|Atlantic|Arctic)\//.test(tz) &&
+                        !/^Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Istanbul|Kyiv|Kiev|Minsk)$/.test(tz);
+                    return !!tz && !europe &&
+                        !/^(Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Martinique|Marigot)|Indian\/(Mayotte|Reunion))$/.test(tz);
+                },
                 accept: function () { write('granted'); gtag('consent', 'update', { analytics_storage: 'granted' }); allow(true); },
                 reject: function () {
                     write('denied');
@@ -282,6 +310,12 @@
             var to = find(want) || find(base);
             if (!to) return;
             try { localStorage.setItem("ph_lang", to.hreflang); } catch (e) {}
+            // Where the visitor came from, for Analytics on the page they land on, which would name this one: only
+            // another site, and only where the tag may run (window.phConsent, in the Google Analytics block above).
+            try {
+                var from = document.referrer;
+                if (from && new URL(from).host !== location.host && window.phConsent.mayMeasure()) sessionStorage.setItem("ph_referrer", from);
+            } catch (e) {}
             window.stop();
             location.replace(to.href + location.search + location.hash);
         })();
