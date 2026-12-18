@@ -2612,7 +2612,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "Your id of the order, 50 characters at most, taken exactly as sent; several payments of one order share it."
+          "description": "Your id of the order, 50 characters at most, taken exactly as sent; several payments of one order share it. An order with an id is paid once: a new payment of it is refused (<code>409</code>) while another one is on its way (<code>orderPaymentInProgress</code>) or has been paid and not refunded in full (<code>orderPaid</code>), and otherwise first closes the order's payments that nobody paid yet. So a customer who tries again, or two who pay at once, don't pay an order twice; a closed payment that its provider still takes is held for review. A renewal is an order of its own: give each billing period its own id."
         },
         {
           "name": "description",
@@ -2623,12 +2623,12 @@
           "description": "What the payer is shown, 300 characters at most."
         },
         {
-          "name": "payOnce",
+          "name": "allowMultiplePayments",
           "type": "boolean",
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "<code>true</code> for an order to be paid once. A new payment of it first closes the order's payments that nobody paid yet, and is refused (<code>409</code>) while another one is on its way (<code>orderPaymentInProgress</code>) or has been paid and not refunded in full (<code>orderPaid</code>). So a customer who tries again, or two who pay at once, never pay an order twice. It needs the order's <code>id</code>."
+          "description": "<code>true</code> for an order that takes several payments, such as installments or a deposit and its balance: its payments neither close nor refuse one another, so nothing guards the order, neither a payment made twice nor its total. Every payment of such an order sends it. It needs the order's <code>id</code>."
         }
       ]
     },
