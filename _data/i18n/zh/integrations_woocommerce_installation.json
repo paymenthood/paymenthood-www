@@ -34,7 +34,7 @@
   "installation_steps_1_heading_7": "配置您的网关",
   "installation_steps_1_text_10": "您的项目有两个应用，各有一张卡片：<strong>沙箱</strong> 用于测试，<strong>正式</strong> 用于真实付款。沙箱应用自带 <strong>Test Provider</strong>，因此其卡片会立即显示 <strong>Setup complete</strong>。<strong>Complete setup in Live</strong> 按钮会在 PaymentHood 控制台中打开正式应用，您可以在那里添加支付服务商。",
   "installation_steps_1_text_11": "<strong>我们强烈建议：</strong>正式上线前，先在沙箱应用中全面测试：用其 Test Provider 完成付款、拒绝和退款，具体做法见<a href=\"/docs/test-your-checkout/\">测试结账流程</a>。",
-  "installation_steps_1_text_refunds": "<strong>退款：</strong>WooCommerce 订单上的 <strong>退款</strong> 按钮，需要在 PaymentHood 中为该商店开启 <strong>为支付退款</strong> 权限，该权限默认关闭。在 PaymentHood 控制台中，打开右上角的账户菜单，然后打开 <strong>商店</strong> 并选择此商店，在 <strong>其密钥的权限</strong> 下勾选 <strong>为支付退款</strong>：在正式应用中勾选（如需试用退款，在沙箱应用中也勾选）。同时在此处设置该商店的每日退款限额：超出限额的退款，或未设置限额时的每一笔退款，都会在 <strong>商店</strong> 页面等待您批准。",
+  "installation_steps_1_text_refunds": "<strong>退款：</strong>WooCommerce 订单上的 <strong>退款</strong> 按钮，需要在 PaymentHood 中为该商店开启 <strong>为支付退款</strong> 权限，该权限默认关闭。在 PaymentHood 控制台中，在左侧菜单中打开 <strong>商店</strong> 并选择此商店，在 <strong>其密钥的权限</strong> 下勾选 <strong>为支付退款</strong>：在正式应用中勾选（如需试用退款，在沙箱应用中也勾选）。同时在此处设置该商店的每日退款限额：超出限额的退款，或未设置限额时的每一笔退款，都会在 <strong>商店</strong> 页面等待您批准。",
   "installation_steps_1_alt_6": "已连接到项目的 PaymentHood，显示 Sandbox 和 Live 配置卡片",
   "installation_steps_1_heading_8": "在结账时启用 PaymentHood",
   "installation_steps_1_text_12": "勾选 <strong>Enable PaymentHood at checkout</strong> 并保存。测试期间请保持勾选 <strong>Use sandbox credentials for checkout</strong>：这样结账时会通过您的沙箱应用付款。",

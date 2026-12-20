@@ -31,7 +31,7 @@
   "installation_guide_text_9": "<strong>提示：</strong>请在 15 分钟内、在开始连接的同一浏览器中完成连接。PaymentHood 会将您重定向回 WHMCS 的 <strong>System URL</strong>，因此请通过该地址打开管理面板。",
   "installation_guide_heading_6": "已可开始收款",
   "installation_guide_text_10": "该页面会显示此 WHMCS 所连接的项目及其正式应用和沙箱应用的 ID，并提供指向 PaymentHood 控制台中各应用网关的链接，您可以在那里添加支付服务商。",
-  "installation_guide_text_refunds": "<strong>退款：</strong>从 WHMCS 发起退款（账单上的 <strong>Refund through Gateway</strong>），需要在 PaymentHood 中为该商店开启 <strong>为支付退款</strong> 权限，该权限默认关闭。在 PaymentHood 控制台中，打开右上角的账户菜单，然后打开 <strong>商店</strong> 并选择此商店，在 <strong>其密钥的权限</strong> 下勾选 <strong>为支付退款</strong>：在正式应用中勾选（如需试用退款，在沙箱应用中也勾选）。同时在此处设置该商店的每日退款限额：超出限额的退款，或未设置限额时的每一笔退款，都会在 <strong>商店</strong> 页面等待您批准。",
+  "installation_guide_text_refunds": "<strong>退款：</strong>从 WHMCS 发起退款（账单上的 <strong>Refund through Gateway</strong>），需要在 PaymentHood 中为该商店开启 <strong>为支付退款</strong> 权限，该权限默认关闭。在 PaymentHood 控制台中，在左侧菜单中打开 <strong>商店</strong> 并选择此商店，在 <strong>其密钥的权限</strong> 下勾选 <strong>为支付退款</strong>：在正式应用中勾选（如需试用退款，在沙箱应用中也勾选）。同时在此处设置该商店的每日退款限额：超出限额的退款，或未设置限额时的每一笔退款，都会在 <strong>商店</strong> 页面等待您批准。",
   "installation_guide_text_renewals": "<strong>续费：</strong>为产品和服务开出的主机续费账单，会在 WHMCS 自身的 cron 每次运行后，自动从客户已保存的支付方式扣款，因此请保持其 cron 持续运行。只续费域名的账单不会自动扣款：由客户自行支付。",
   "installation_guide_alt_3": "已连接到 PaymentHood 项目的 WHMCS",
   "installation_guide_text_11": "<strong>一切就绪！</strong>首次连接的商店会以沙箱模式开始：先支付一张测试账单，然后在网关设置中取消勾选 <strong>Use Sandbox Mode</strong>，即可接受真实付款。",

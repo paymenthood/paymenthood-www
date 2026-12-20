@@ -78,7 +78,7 @@
   "faqs.5.a": "Sandbox. It is a separate app with its own App ID, API key and provider setup, and no live money moves. Undelivered sandbox webhooks stop retrying after 15 minutes, while live ones keep retrying for 10 days. Repeat the steps with your live app's credentials once the test passes.",
   "faqs.6.q": "Can I use this on Wix, Framer, Webflow or Squarespace?",
   "faqs.6.a": "Not with a prompt. Those products host the site and give you little or no place to run your own server code, which this integration needs. If your store runs on WooCommerce, WHMCS, VirtueMart, Phoca Cart or J2Commerce, the <a href=\"/integrations/\">plugins</a> do the same job without any code.",
-  "steps.1": "Your project's sandbox app comes with a Test Provider gateway. Switch to it with the Sandbox chip at the top of the console. Then, in the account menu, top right, copy the App ID from App settings, open Shops and the shop, and make a key with New key on its Keys card.",
+  "steps.1": "Your project's sandbox app comes with a Test Provider gateway. Switch to it with the Sandbox chip at the top of the console. Then, in the left menu, copy the App ID from Settings, open Shops and the shop, and make a key with New key on its Keys card.",
   "steps.2": "On the same shop's Events card, New signing secret shows its whsec_ secret once: copy it. When your app is deployed, set its webhook URL as the card's Events address, by its pencil.",
   "steps.3": "Pick your tool below, copy its prompt and paste it into the project that sells something.",
   "steps.4": "When it asks, add the three secrets through its secure form. Never paste them into the chat.",
