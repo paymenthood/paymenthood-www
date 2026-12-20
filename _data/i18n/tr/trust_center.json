@@ -49,6 +49,8 @@
   "faqs.4.a": "Evet. Hesabınızı etkileyen bir olay yaşanırsa sizinle doğrudan iletişime geçer; neler bildiğimizi, neler yaptığımızı ve sizin neler yapmanız gerektiğini iletiriz.",
   "faqs.5.q": "Bir olay tetiklendiğinde uç noktam çalışmıyorsa ne olur?",
   "faqs.5.a": "Olaylar sıraya alınır ve otomatik olarak yeniden denenir: canlı moddaki bir uygulamada 10 gün boyunca, sandbox uygulamasında ise 15 dakika boyunca. PaymentHood konsolunda, Mağazalar sayfasındaki her mağaza olay iletimlerini durumları, deneme sayıları ve sunucunuzun son yanıtıyla birlikte listeler; dilerseniz başarısız bir iletimi yeniden gönderebilirsiniz.",
+  "faqs.6.q": "Bir karttan neleri saklıyorsunuz?",
+  "faqs.6.a": "Yalnızca sağlayıcınızın kartı ayırt etmek için geri gönderdiklerini: kartın markasını ve en fazla ilk altı ile son dört hanesini gösteren maskelenmiş bir numarayı; bu, PCI DSS'in belirlediği sınırdır. Tam numarayı veya güvenlik kodunu asla saklamayız. Müşteriniz yalnızca son dört haneyi görür, örneğin Visa •••• 4242.",
   "next_heading": "Önce denemek ister misiniz?",
   "next_text": "Her projede, canlı moddan ayrı tutulan ve Test Provider içeren bir sandbox uygulaması bulunur: gerçek bir ödemeden önce ödeme, red ve iade adımlarını deneyin.",
   "next_link": "Ücretsiz Başlayın",

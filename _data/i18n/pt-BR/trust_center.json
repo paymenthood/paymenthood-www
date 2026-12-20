@@ -49,6 +49,8 @@
   "faqs.4.a": "Sim. Se um incidente afetar sua conta, entramos em contato diretamente com você para informar o que sabemos, o que já fizemos e o que você deve fazer.",
   "faqs.5.q": "O que acontece se meu endpoint estiver fora do ar quando um evento for disparado?",
   "faqs.5.a": "Os eventos entram em fila e passam por novas tentativas automáticas: por 10 dias em um app em modo de produção e por 15 minutos em um app sandbox. No console, cada loja na página Shops lista os envios de eventos com status, número de tentativas e a última resposta do seu servidor, permitindo reenviar envios que falharam.",
+  "faqs.6.q": "O que vocês guardam de um cartão?",
+  "faqs.6.a": "Só o que o seu provedor devolve para distinguir o cartão: a bandeira e um número mascarado que mostra no máximo os seis primeiros e os quatro últimos dígitos, o limite definido pelo PCI DSS, nunca o número completo nem o código de segurança. Seu cliente vê apenas os quatro últimos, como em Visa •••• 4242.",
   "next_heading": "Quer testar primeiro?",
   "next_text": "Todo projeto inclui um app de sandbox com um Test Provider, separado do modo de produção: teste pagamentos, recusas e reembolsos antes de um pagamento real.",
   "next_link": "Começar grátis",

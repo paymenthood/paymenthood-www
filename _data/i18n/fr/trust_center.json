@@ -49,6 +49,8 @@
   "faqs.4.a": "Oui. Si un incident touche votre compte, nous vous contactons directement pour vous dire ce que nous savons, ce que nous avons fait et ce que vous devez faire.",
   "faqs.5.q": "Que se passe-t-il si mon endpoint est indisponible au moment d'un événement ?",
   "faqs.5.a": "Les événements sont mis en file d'attente et réessayés automatiquement : pendant 10 jours en mode production, 15 minutes en sandbox. Dans la console, chaque boutique sur la page Shops affiche l'historique de distribution de ses événements (statut, nombre de tentatives, dernière réponse de votre serveur) et permet de relancer manuellement un envoi ayant échoué.",
+  "faqs.6.q": "Que conservez-vous d'une carte ?",
+  "faqs.6.a": "Seulement ce que votre prestataire renvoie pour distinguer la carte : sa marque et un numéro masqué qui montre au plus les six premiers et les quatre derniers chiffres, la limite fixée par PCI DSS, jamais le numéro complet ni le code de sécurité. Votre client ne voit que les quatre derniers, comme dans Visa •••• 4242.",
   "next_heading": "Vous voulez d'abord l'essayer ?",
   "next_text": "Chaque projet inclut une application sandbox avec un Test Provider, séparée de la production : payez, refusez et remboursez avant tout paiement réel.",
   "next_link": "Commencer gratuitement",

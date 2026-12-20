@@ -49,6 +49,8 @@
   "faqs.4.a": "Ja. Wenn ein Vorfall Ihr Konto betrifft, kontaktieren wir Sie direkt: mit dem, was wir wissen, was wir getan haben und was Sie tun sollten.",
   "faqs.5.q": "Was passiert, wenn mein Endpunkt nicht erreichbar ist, während ein Ereignis ausgelöst wird?",
   "faqs.5.a": "Ereignisse werden in eine Warteschlange eingereiht und automatisch erneut gesendet: bis zu 10 Tage lang in einer Live-App, 15 Minuten in einer Sandbox-App. In der Konsole zeigt jeder Shop auf der Seite <strong>Shops</strong> den Zustellverlauf aller Ereignisse – inklusive Status, Anzahl der Versuche und der letzten Antwort Ihres Servers – und ermöglicht es, fehlgeschlagene Zustellungen manuell erneut zu senden.",
+  "faqs.6.q": "Was speichern Sie von einer Karte?",
+  "faqs.6.a": "Nur, was Ihr Anbieter zurückgibt, um die Karte zu unterscheiden: ihre Marke und eine maskierte Nummer, die höchstens die ersten sechs und die letzten vier Ziffern zeigt, die Grenze, die PCI DSS setzt, nie die vollständige Nummer oder den Sicherheitscode. Ihr Kunde sieht nur die letzten vier, etwa Visa •••• 4242.",
   "next_heading": "Möchten Sie es zuerst ausprobieren?",
   "next_text": "Jedes Projekt enthält eine Sandbox-App mit einem Test Provider, getrennt vom Live-Modus: Testen Sie Zahlung, Ablehnung und Rückerstattung, bevor eine echte Zahlung fließt.",
   "next_link": "Kostenlos starten",

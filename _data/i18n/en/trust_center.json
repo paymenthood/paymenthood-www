@@ -49,6 +49,8 @@
   "faqs.4.a": "Yes. If an incident affects your account, we contact you directly with what we know, what we have done and what you should do.",
   "faqs.5.q": "What happens if my endpoint is down when an event fires?",
   "faqs.5.a": "Events are queued and tried again automatically: for 10 days in a live app, 15 minutes in a sandbox app. In the console, each shop on the Shops page lists its events' deliveries, with each one's status, number of tries and your server's last answer, and sends a failed one again.",
+  "faqs.6.q": "What do you keep of a card?",
+  "faqs.6.a": "Only what your provider sends back to tell the card apart: its brand and a masked number that shows the first six and the last four digits at most, the limit PCI DSS sets, never the full number or the security code. Your customer sees the last four alone, as in Visa •••• 4242.",
   "next_heading": "Want to try it first?",
   "next_text": "Every project includes a sandbox app with a Test Provider, kept apart from live: pay, decline and refund before a real payment.",
   "next_link": "Start Free",

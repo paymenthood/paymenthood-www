@@ -49,6 +49,8 @@
   "faqs.4.a": "Sì. Se un incidente riguarda il tuo account, ti contattiamo direttamente per dirti cosa sappiamo, cosa abbiamo fatto e cosa dovresti fare.",
   "faqs.5.q": "Cosa succede se il mio endpoint non è raggiungibile quando si verifica un evento?",
   "faqs.5.a": "Gli eventi vengono messi in coda e reinviati automaticamente: fino a 10 giorni nell'app live e per 15 minuti nell'app sandbox. Dalla console, nella pagina Shops di ciascun negozio online, puoi monitorare l'invio degli eventi con stato, tentativi effettuati e ultima risposta del tuo server, oltre a effettuare un nuovo tentativo manuale.",
+  "faqs.6.q": "Cosa conservate di una carta?",
+  "faqs.6.a": "Solo ciò che il tuo provider restituisce per distinguere la carta: il circuito e un numero mascherato che mostra al massimo le prime sei e le ultime quattro cifre, il limite fissato da PCI DSS, mai il numero completo né il codice di sicurezza. Il tuo cliente vede solo le ultime quattro, come in Visa •••• 4242.",
   "next_heading": "Vuoi provarlo prima?",
   "next_text": "Ogni progetto include un'app sandbox con un Test Provider, separata dall'app live: paga, rifiuta e rimborsa prima di un pagamento reale.",
   "next_link": "Inizia gratis",
