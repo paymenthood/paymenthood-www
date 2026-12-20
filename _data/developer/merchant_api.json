@@ -1407,6 +1407,14 @@
           "description": "The link to send the payer's browser to. It is a secret of the payer's."
         },
         {
+          "name": "theme",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "<code>system</code>, <code>light</code> or <code>dark</code>: the page's look."
+        },
+        {
           "name": "status",
           "type": "string",
           "ref": null,
@@ -1445,6 +1453,14 @@
           "nullable": true,
           "required": false,
           "description": "When its link ends, RFC 3339 with its offset, 5 minutes to 30 days ahead; a day when left out, and never past the payment's own expiry."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The page's look: <code>light</code> or <code>dark</code>, as your own pages show to this payer, or <code>system</code>, the default, which follows the payer's device."
         }
       ]
     },
@@ -2535,6 +2551,14 @@
           "description": "The link to send the payer's browser to. It is a secret of the payer's."
         },
         {
+          "name": "theme",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "<code>system</code>, <code>light</code> or <code>dark</code>: the page's look."
+        },
+        {
           "name": "status",
           "type": "string",
           "ref": null,
@@ -2597,6 +2621,14 @@
           "nullable": true,
           "required": false,
           "description": "When the link ends, 5 minutes to 30 days from now, RFC 3339 with its offset; a day when left out."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The page's look: <code>light</code> or <code>dark</code>, as your own pages show to this payer, or <code>system</code>, the default, which follows the payer's device."
         }
       ]
     },
