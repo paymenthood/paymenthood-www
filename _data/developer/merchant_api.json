@@ -1404,7 +1404,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "The link to send the payer's browser to. It is a secret of the payer's."
+          "description": "The link to send the payer's browser to. It is a secret of the payer's. Add <code>lang</code> to it for the language of your own pages (a language tag, as <code>?lang=de</code>) and the page shows in it where it has it; without it, in the payer's browser's language. <code>theme</code> (<code>light</code> or <code>dark</code>) there says the look over the session's own."
         },
         {
           "name": "theme",
@@ -2548,7 +2548,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "The link to send the payer's browser to. It is a secret of the payer's."
+          "description": "The link to send the payer's browser to. It is a secret of the payer's. Add <code>lang</code> to it for the language of your own pages (a language tag, as <code>?lang=de</code>) and the page shows in it where it has it; without it, in the payer's browser's language. <code>theme</code> (<code>light</code> or <code>dark</code>) there says the look over the session's own."
         },
         {
           "name": "theme",
