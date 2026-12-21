@@ -20,5 +20,6 @@
   "know_title": "Convém saber",
   "know_1": "Um método guardado pertence ao gateway em que foi guardado. Se desativar esse gateway enquanto outro na mesma moeda estiver ativo, cada renovação cobrada com esse método falha: a fatura fica em <strong>Unpaid</strong> e deixa de poder ser paga online através do PaymentHood.",
   "know_2": "Mantenha o cron do WHMCS a funcionar: as renovações só são cobradas quando ele é executado.",
-  "know_3": "As renovações do WooCommerce Subscriptions e as encomendas das lojas Joomla não são cobradas pelo PaymentHood: aí, cada pagamento é feito pelo cliente."
+  "know_3": "As renovações do WooCommerce Subscriptions e as encomendas das lojas Joomla não são cobradas pelo PaymentHood: aí, cada pagamento é feito pelo cliente.",
+  "know_4": "Um cartão que o cliente guarda com <strong>One-Time Payment</strong> e <strong>Save this card for future payments</strong> serve para os seus próprios pagamentos seguintes no checkout: nenhuma renovação é cobrada nesse cartão, mesmo depois de remover o cartão que era cobrado antes. As renovações passam a ser cobradas nele quando o cliente paga com ele através de <strong>Recurring Payment</strong>."
 }

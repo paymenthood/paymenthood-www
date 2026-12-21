@@ -22,6 +22,7 @@
     "know_title": "Good to know",
     "know_1": "A saved method belongs to the gateway it was saved with. Switch that gateway off while another in its currency is on, and each renewal charged with that method fails: the invoice stays <strong>Unpaid</strong> and can no longer be paid online through PaymentHood.",
     "know_2": "Keep the WHMCS cron running: renewals are charged only when it runs.",
-    "know_3": "WooCommerce Subscriptions renewals and the Joomla stores' orders are not charged by PaymentHood: every payment there is made by the customer."
+    "know_3": "WooCommerce Subscriptions renewals and the Joomla stores' orders are not charged by PaymentHood: every payment there is made by the customer.",
+    "know_4": "A card the customer keeps with <strong>One-Time Payment</strong> and <strong>Save this card for future payments</strong> is for their own later payments at the checkout: no renewal charges it, even after they remove the card charged before. It is charged once they pay with it by <strong>Recurring Payment</strong>."
   }
 }

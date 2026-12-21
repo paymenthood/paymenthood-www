@@ -20,5 +20,6 @@
   "know_title": "Bon à savoir",
   "know_1": "Un moyen enregistré appartient à la passerelle avec laquelle il a été enregistré. Désactivez cette passerelle alors qu'une autre est active dans sa devise, et chaque renouvellement débité avec ce moyen échoue : la facture reste <strong>Unpaid</strong> et ne peut plus être payée en ligne via PaymentHood.",
   "know_2": "Laissez tourner le cron de WHMCS : les renouvellements ne sont encaissés que lorsqu'il s'exécute.",
-  "know_3": "Les renouvellements de WooCommerce Subscriptions et les commandes des boutiques Joomla ne sont pas encaissés par PaymentHood : chaque paiement y est effectué par le client."
+  "know_3": "Les renouvellements de WooCommerce Subscriptions et les commandes des boutiques Joomla ne sont pas encaissés par PaymentHood : chaque paiement y est effectué par le client.",
+  "know_4": "Une carte que le client garde avec <strong>One-Time Payment</strong> et <strong>Save this card for future payments</strong> sert à ses propres paiements suivants sur la page de paiement : aucun renouvellement n'y est débité, même après qu'il a supprimé la carte débitée jusque-là. Elle est débitée dès qu'il paie avec elle par <strong>Recurring Payment</strong>."
 }

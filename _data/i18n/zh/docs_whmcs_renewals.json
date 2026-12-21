@@ -20,5 +20,6 @@
   "know_title": "注意事项",
   "know_1": "已保存的支付方式归属于保存它的网关。如果在同一币种的另一个网关开启时关闭该网关，使用该支付方式扣款的每次续费都会失败：账单保持 <strong>Unpaid</strong>，且无法再通过 PaymentHood 在线支付。",
   "know_2": "请保持 WHMCS cron 任务运行：只有它运行时才会为续费扣款。",
-  "know_3": "WooCommerce Subscriptions 的续费和 Joomla 商店的订单不由 PaymentHood 扣款：那里的每笔付款都由客户自行完成。"
+  "know_3": "WooCommerce Subscriptions 的续费和 Joomla 商店的订单不由 PaymentHood 扣款：那里的每笔付款都由客户自行完成。",
+  "know_4": "客户通过 <strong>One-Time Payment</strong> 并勾选 <strong>Save this card for future payments</strong> 保存的银行卡，仅用于其日后在结账页面自行付款：任何续费都不会从这张卡扣款，即使客户删除了之前用于扣款的银行卡也是如此。客户用这张卡通过 <strong>Recurring Payment</strong> 付款后，续费才会从这张卡扣款。"
 }

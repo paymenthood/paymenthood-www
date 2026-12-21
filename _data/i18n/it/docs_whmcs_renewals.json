@@ -20,5 +20,6 @@
   "know_title": "Buono a sapersi",
   "know_1": "Un metodo salvato appartiene al gateway con cui è stato salvato. Se disattivi quel gateway mentre un altro nella stessa valuta è attivo, ogni rinnovo addebitato con quel metodo fallisce: la fattura resta <strong>Unpaid</strong> e non può più essere pagata online tramite PaymentHood.",
   "know_2": "Mantieni attivo il cron di WHMCS: i rinnovi vengono addebitati solo quando viene eseguito.",
-  "know_3": "PaymentHood non addebita i rinnovi di WooCommerce Subscriptions né gli ordini dei negozi Joomla: lì ogni pagamento lo effettua il cliente."
+  "know_3": "PaymentHood non addebita i rinnovi di WooCommerce Subscriptions né gli ordini dei negozi Joomla: lì ogni pagamento lo effettua il cliente.",
+  "know_4": "Una carta che il cliente salva con <strong>One-Time Payment</strong> e <strong>Save this card for future payments</strong> serve per i suoi pagamenti successivi al checkout: nessun rinnovo viene addebitato su di essa, nemmeno dopo che ha rimosso la carta addebitata finora. I rinnovi vi vengono addebitati quando paga con essa tramite <strong>Recurring Payment</strong>."
 }

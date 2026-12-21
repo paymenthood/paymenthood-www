@@ -20,5 +20,6 @@
   "know_title": "Bom saber",
   "know_1": "Uma forma de pagamento salva pertence ao gateway em que foi salva. Se você desativar esse gateway enquanto outro na mesma moeda estiver ativo, cada renovação cobrada com essa forma de pagamento falha: a fatura continua <strong>Unpaid</strong> e não pode mais ser paga online pelo PaymentHood.",
   "know_2": "Mantenha o cron do WHMCS rodando: as renovações só são cobradas quando ele roda.",
-  "know_3": "As renovações do WooCommerce Subscriptions e os pedidos das lojas Joomla não são cobrados pelo PaymentHood: lá, todo pagamento é feito pelo cliente."
+  "know_3": "As renovações do WooCommerce Subscriptions e os pedidos das lojas Joomla não são cobrados pelo PaymentHood: lá, todo pagamento é feito pelo cliente.",
+  "know_4": "Um cartão que o cliente salva com <strong>One-Time Payment</strong> e <strong>Save this card for future payments</strong> é para os próprios pagamentos futuros dele no checkout: nenhuma renovação é cobrada nele, mesmo depois que ele remove o cartão que era cobrado antes. As renovações passam a ser cobradas nele quando o cliente paga com ele pelo <strong>Recurring Payment</strong>."
 }

@@ -20,5 +20,6 @@
   "know_title": "Gut zu wissen",
   "know_1": "Eine gespeicherte Zahlungsart gehört zu dem Gateway, mit dem sie gespeichert wurde. Wenn Sie dieses Gateway ausschalten, während ein anderes in seiner Währung eingeschaltet ist, schlägt jede Verlängerung fehl, die mit dieser Zahlungsart eingezogen wird: Die Rechnung bleibt <strong>Unpaid</strong> und kann nicht mehr online über PaymentHood bezahlt werden.",
   "know_2": "Lassen Sie den WHMCS-Cronjob laufen: Verlängerungen werden nur eingezogen, wenn er läuft.",
-  "know_3": "Verlängerungen von WooCommerce Subscriptions und Bestellungen der Joomla-Shops zieht PaymentHood nicht ein: Dort leistet der Kunde jede Zahlung selbst."
+  "know_3": "Verlängerungen von WooCommerce Subscriptions und Bestellungen der Joomla-Shops zieht PaymentHood nicht ein: Dort leistet der Kunde jede Zahlung selbst.",
+  "know_4": "Eine Karte, die der Kunde mit <strong>One-Time Payment</strong> und <strong>Save this card for future payments</strong> speichert, ist für seine eigenen späteren Zahlungen im Checkout gedacht: Keine Verlängerung wird von ihr eingezogen, auch nicht, nachdem er die bisher belastete Karte entfernt hat. Sie wird belastet, sobald er mit ihr per <strong>Recurring Payment</strong> bezahlt."
 }

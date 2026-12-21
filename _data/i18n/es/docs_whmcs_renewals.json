@@ -20,5 +20,6 @@
   "know_title": "A tener en cuenta",
   "know_1": "Un método guardado pertenece a la pasarela con la que se guardó. Si desactivas esa pasarela mientras otra en su moneda está activa, cada renovación que se cobre con ese método fallará: la factura se queda en <strong>Unpaid</strong> y ya no se puede pagar online a través de PaymentHood.",
   "know_2": "Mantén el cron de WHMCS en marcha: las renovaciones solo se cobran cuando se ejecuta.",
-  "know_3": "PaymentHood no cobra las renovaciones de WooCommerce Subscriptions ni los pedidos de las tiendas Joomla: allí, cada pago lo hace el cliente."
+  "know_3": "PaymentHood no cobra las renovaciones de WooCommerce Subscriptions ni los pedidos de las tiendas Joomla: allí, cada pago lo hace el cliente.",
+  "know_4": "Una tarjeta que el cliente guarda con <strong>One-Time Payment</strong> y <strong>Save this card for future payments</strong> es para sus propios pagos posteriores en la página de pago: ninguna renovación se cobra con ella, ni siquiera después de que elimine la tarjeta con la que se cobraban antes. Las renovaciones se cobran con ella cuando paga con ella mediante <strong>Recurring Payment</strong>."
 }

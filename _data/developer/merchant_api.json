@@ -841,7 +841,7 @@
           "group": "Version 1",
           "key": true,
           "summary": "Rename a saved method, or make it the default",
-          "description": "Sets or clears the method's <code>nickname</code>, or makes it the customer's default of its kind with <code>&quot;isDefault&quot;: true</code>; a default changes by making another method the default.",
+          "description": "Sets or clears the method's <code>nickname</code>, or makes it the customer's default of its kind with <code>&quot;isDefault&quot;: true</code>, which only a method with an active mandate can be; a default changes by making another method the default.",
           "params": [
             {
               "name": "appId",
@@ -939,7 +939,7 @@
           "group": "Version 1",
           "key": true,
           "summary": "List a customer's mandates",
-          "description": "The payer's consents to the charges you start, one for each saved method at each gateway, the newest first.",
+          "description": "The payer's consents to the charges you start, one for each saved method at each gateway they agreed to be charged with, the newest first. A method kept with One-Time Payment's &quot;Save this card&quot; has none until its payer pays with it by Recurring Payment.",
           "params": [
             {
               "name": "appId",
@@ -2063,6 +2063,14 @@
           "description": "Your order the payment is for."
         },
         {
+          "name": "recurringAgreed",
+          "type": "boolean",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Whether its payer agreed with it that their method pays your later charges: Recurring Payment at the checkout, or your <code>recurring</code> <code>required</code>. The method it kept or paid with becomes their default, which a charge naming none takes (<code>savedPaymentMethod</code>). False for a payment paid once, One-Time Payment, a method its payer saved with it for their own later payments at the checkout included: that one is no default, unless they make it one."
+        },
+        {
           "name": "review",
           "type": "PaymentReview",
           "ref": "PaymentReview",
@@ -2892,7 +2900,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "The method to charge; the customer's default when left out."
+          "description": "The method to charge, which needs an active mandate; the customer's default when left out."
         },
         {
           "name": "type",

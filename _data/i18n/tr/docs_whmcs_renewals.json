@@ -20,5 +20,6 @@
   "know_title": "Bilmenizde fayda var",
   "know_1": "Kayıtlı bir yöntem, kaydedildiği ödeme geçidine aittir. Aynı para biriminde başka bir ödeme geçidi açıkken o ödeme geçidini kapatırsanız, o yöntemle tahsil edilen her yenileme başarısız olur: fatura <strong>Unpaid</strong> olarak kalır ve artık PaymentHood üzerinden online ödenemez.",
   "know_2": "WHMCS cron'unu çalışır durumda tutun: yenilemeler yalnızca cron çalıştığında tahsil edilir.",
-  "know_3": "WooCommerce Subscriptions yenilemeleri ve Joomla mağazalarının siparişleri PaymentHood tarafından tahsil edilmez: oradaki her ödemeyi müşteri kendisi yapar."
+  "know_3": "WooCommerce Subscriptions yenilemeleri ve Joomla mağazalarının siparişleri PaymentHood tarafından tahsil edilmez: oradaki her ödemeyi müşteri kendisi yapar.",
+  "know_4": "Müşterinin <strong>One-Time Payment</strong> ve <strong>Save this card for future payments</strong> ile kaydettiği kart, ödeme sayfasındaki kendi sonraki ödemeleri içindir: daha önce tahsilat yapılan kartı kaldırsa bile hiçbir yenileme bu karttan tahsil edilmez. Müşteri bu kartla <strong>Recurring Payment</strong> ile ödeme yaptığında yenilemeler bu karttan tahsil edilir."
 }
