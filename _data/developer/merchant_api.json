@@ -519,7 +519,7 @@
           "group": "Version 1",
           "key": true,
           "summary": "Refund a payment",
-          "description": "Refunds the payment's whole captured amount and answers the refund: <code>201</code>, or <code>202</code> where a shop's key asked above its shop's daily limits and the refund waits for a person's approval in the console. The same <code>referenceId</code> and input answer the refund it made (<code>200</code>), with no second call to the provider; the reference used otherwise is refused (<code>409</code>). A key needs its shop's <strong>Refund payments</strong> scope, off by default.",
+          "description": "Refunds the payment and answers the refund: <code>201</code>, or <code>202</code> where a shop's key asked above its shop's daily limits and the refund waits for a person's approval in the console. With an <code>amount</code> it refunds that part, as often as something is left, one refund at a time; without, all that is left. More than is left is refused (<code>409</code>, <code>refundTooLarge</code>). The same <code>referenceId</code> and input answer the refund it made (<code>200</code>), with no second call to the provider; the reference used otherwise is refused (<code>409</code>). A key needs its shop's <strong>Refund payments</strong> scope, off by default.",
           "params": [
             {
               "name": "appId",
@@ -1291,6 +1291,650 @@
               "ref": "Connection"
             }
           ]
+        },
+        {
+          "id": "Credit_Get",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/customers/{customerId}/credit",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Read a customer's credit",
+          "description": "The customer's credit in each currency: what they have, what authorized payments hold of it, and what a new payment can take.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "CustomerCredit",
+              "ref": "CustomerCredit"
+            }
+          ]
+        },
+        {
+          "id": "Credit_List",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/credit/customers",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Read several customers' credit",
+          "description": "The credit of up to 100 customers of your shop in one read. A customer your shop does not have is left out.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "query",
+              "type": "string[]",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for a customer; send it once for each of them."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "CustomerCredit[]",
+              "ref": "CustomerCredit"
+            }
+          ]
+        },
+        {
+          "id": "Credit_GetTotals",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/credit/totals",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Read what your customers hold together",
+          "description": "The credit of all your shop's customers added up, a currency at a time: money you were paid for what you still owe.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "CreditTotal[]",
+              "ref": "CreditTotal"
+            }
+          ]
+        },
+        {
+          "id": "Credit_Add",
+          "method": "POST",
+          "path": "/v1/apps/{appId}/customers/{customerId}/credit/entries",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Add credit to a customer, or take it back",
+          "description": "Adds credit your customer paid you for outside PaymentHood, or that you give for free, or takes it back, and answers its entry: <code>201</code>, or <code>202</code> where your shop's keys would add, or take back, more than its daily limit, or it has none, and it waits for a person's approval in the console. The same <code>referenceId</code> and input answer the entry it made (<code>200</code>), and add nothing twice; the reference used otherwise is refused (<code>409</code>). A key needs its shop's <strong>Add credit</strong> scope, off by default.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for the customer, who is a customer of your shop already."
+            }
+          ],
+          "body": {
+            "type": "CreditEntryCreateRequest",
+            "ref": "CreditEntryCreateRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "200",
+              "type": "CreditEntry",
+              "ref": "CreditEntry"
+            },
+            {
+              "status": "201",
+              "type": "CreditEntry",
+              "ref": "CreditEntry"
+            },
+            {
+              "status": "202",
+              "type": "CreditEntry",
+              "ref": "CreditEntry"
+            }
+          ]
+        },
+        {
+          "id": "Credit_ListEntries",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/customers/{customerId}/credit/entries",
+          "group": "Version 1",
+          "key": true,
+          "summary": "List a customer's credit entries",
+          "description": "What changed the customer's credit, or may yet, the newest first, a page at a time; send an answer's <code>nextPageToken</code> as <code>pageToken</code> for the next page. Credit a canceled payment had held, and credit a person rejected, changed nothing and are left out: such an entry is read by its id.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
+            },
+            {
+              "name": "Currency",
+              "in": "query",
+              "type": "string",
+              "ref": null,
+              "required": false,
+              "default": null,
+              "description": "Entries of this currency, its ISO 4217 code in capitals."
+            },
+            {
+              "name": "PageSize",
+              "in": "query",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": false,
+              "default": null,
+              "description": "Entries a page holds, 1 to 100; 25 when left out."
+            },
+            {
+              "name": "PageToken",
+              "in": "query",
+              "type": "string",
+              "ref": null,
+              "required": false,
+              "default": null,
+              "description": "The <code>nextPageToken</code> of the page before."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "CreditEntryList",
+              "ref": "CreditEntryList"
+            }
+          ]
+        },
+        {
+          "id": "Credit_GetEntry",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/customers/{customerId}/credit/entries/{entryId}",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Read a credit entry",
+          "description": "An entry of the customer's credit, by its <code>entryId</code>: how credit that waited for a person ended, for one.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
+            },
+            {
+              "name": "entryId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The entry's id, from the answer that made it or a list."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "CreditEntry",
+              "ref": "CreditEntry"
+            }
+          ]
+        },
+        {
+          "id": "CreditPermissions_Create",
+          "method": "POST",
+          "path": "/v1/apps/{appId}/customers/{customerId}/credit/permissions",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Ask for a permission",
+          "description": "Asks that your customer may spend the credit of a customer of another shop (<code>201</code>). It waits a day for its approval. A key needs its shop's <strong>Spend credit</strong> scope, off by default.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for the customer who will spend the credit, a customer of your shop already."
+            }
+          ],
+          "body": {
+            "type": "CreditPermissionCreateRequest",
+            "ref": "CreditPermissionCreateRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "201",
+              "type": "CreditPermission",
+              "ref": "CreditPermission"
+            }
+          ]
+        },
+        {
+          "id": "CreditPermissions_List",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/customers/{customerId}/credit/permissions",
+          "group": "Version 1",
+          "key": true,
+          "summary": "List a customer's permissions",
+          "description": "The permissions your customer spends by, those by which others spend your customer's credit, and the ones your customer still waits for, the newest first. One that ended is read by its id.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for the customer."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "CreditPermission[]",
+              "ref": "CreditPermission"
+            }
+          ]
+        },
+        {
+          "id": "CreditPermissions_Get",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/credit/permissions/{permissionId}",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Read a permission",
+          "description": "The permission by its id: any shop of the app reads one until it is approved, to show it to the person who approves, and then its two shops alone.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "permissionId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The permission's id, from the answer that made it."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "CreditPermission",
+              "ref": "CreditPermission"
+            }
+          ]
+        },
+        {
+          "id": "CreditPermissions_Approve",
+          "method": "POST",
+          "path": "/v1/apps/{appId}/credit/permissions/{permissionId}/approve",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Approve a permission",
+          "description": "Lets the one who asked spend your customer's credit from now on. Show the person who approves its <code>description</code> and its <code>spender</code> first, and approve it only for someone who may spend that credit. Sent again with the same customer and limit, it is answered as it is; one that was approved otherwise, ended or ran out is refused (<code>409</code> <code>notAwaitingApproval</code>). A key needs its shop's <strong>Spend credit</strong> scope, off by default.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "permissionId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The permission's id, which the other shop's service sent the person with."
+            }
+          ],
+          "body": {
+            "type": "CreditPermissionApproveRequest",
+            "ref": "CreditPermissionApproveRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "200",
+              "type": "CreditPermission",
+              "ref": "CreditPermission"
+            }
+          ]
+        },
+        {
+          "id": "CreditPermissions_End",
+          "method": "POST",
+          "path": "/v1/apps/{appId}/credit/permissions/{permissionId}/end",
+          "group": "Version 1",
+          "key": true,
+          "summary": "End a permission",
+          "description": "Ends the permission, or declines one that waits: nothing more is spent by it, and its saved method is removed. It moves no money: a payment that holds credit by it is still captured or canceled as any other. Either shop ends it, and sent again it is answered as it is.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "permissionId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The permission's id."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "CreditPermission",
+              "ref": "CreditPermission"
+            }
+          ]
+        },
+        {
+          "id": "Customers_Delete",
+          "method": "DELETE",
+          "path": "/v1/apps/{appId}/customers/{customerId}",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Delete a customer",
+          "description": "Deletes who the customer is (<code>204</code>), as they may ask of you: their name, email, phone and address, and their saved payment methods, here and, best effort, at the gateways' providers that keep them. Your books stay: their payments, with no name, and their invoices as they were written. It can't be undone; a payment that names the same <code>customerId</code> later makes a new customer. Refused (<code>409</code>) while they have credit or owe some (<code>customerHasCredit</code>), or a payment of theirs is on its way, held, or in an open dispute (<code>customerHasOpenPayment</code>); one they never paid is canceled.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "204",
+              "type": null,
+              "ref": null
+            }
+          ]
+        },
+        {
+          "id": "Invoices_Get",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/invoices/{invoiceId}",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Read an invoice",
+          "description": "An invoice, a receipt or a credit note by its id: what it says, and the address of its page.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "invoiceId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The invoice's id, from the payment's <code>invoice</code> or a list."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "Invoice",
+              "ref": "Invoice"
+            }
+          ]
+        },
+        {
+          "id": "Invoices_List",
+          "method": "GET",
+          "path": "/v1/apps/{appId}/customers/{customerId}/invoices",
+          "group": "Version 1",
+          "key": true,
+          "summary": "List a customer's invoices",
+          "description": "The customer's invoices, receipts and credit notes, the newest first, a page at a time; send an answer's <code>nextPageToken</code> as <code>pageToken</code> for the next page.",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
+            },
+            {
+              "name": "PageSize",
+              "in": "query",
+              "type": "integer (int32)",
+              "ref": null,
+              "required": false,
+              "default": null,
+              "description": "Invoices a page holds, 1 to 100; 25 when left out."
+            },
+            {
+              "name": "PageToken",
+              "in": "query",
+              "type": "string",
+              "ref": null,
+              "required": false,
+              "default": null,
+              "description": "The <code>nextPageToken</code> of the page before."
+            }
+          ],
+          "body": null,
+          "responses": [
+            {
+              "status": "200",
+              "type": "InvoiceList",
+              "ref": "InvoiceList"
+            }
+          ]
+        },
+        {
+          "id": "Invoices_CreateOfPeriod",
+          "method": "POST",
+          "path": "/v1/apps/{appId}/customers/{customerId}/invoices",
+          "group": "Version 1",
+          "key": true,
+          "summary": "Invoice what a customer bought from credit",
+          "description": "Makes one invoice for all that the customer bought from their credit in a period, such as a month, by payments that were created with no <code>invoice</code> of their own: <code>201</code> with the invoice, or <code>204</code> where there is nothing to put in it. A purchase from before the period that is in no invoice yet is in it too, so none is missed. The same <code>referenceId</code> and input answer the invoice it made (<code>200</code>); the reference used otherwise is refused (<code>409</code>).",
+          "params": [
+            {
+              "name": "appId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "The app's id. A project has two apps, its sandbox app and its live app, each with its own id and keys."
+            },
+            {
+              "name": "customerId",
+              "in": "path",
+              "type": "string",
+              "ref": null,
+              "required": true,
+              "default": null,
+              "description": "Your id for the customer, the <code>customerId</code> its payments named."
+            }
+          ],
+          "body": {
+            "type": "PeriodInvoiceCreateRequest",
+            "ref": "PeriodInvoiceCreateRequest",
+            "array": false,
+            "nullable": false,
+            "required": true
+          },
+          "responses": [
+            {
+              "status": "200",
+              "type": "Invoice",
+              "ref": "Invoice"
+            },
+            {
+              "status": "201",
+              "type": "Invoice",
+              "ref": "Invoice"
+            },
+            {
+              "status": "204",
+              "type": null,
+              "ref": null
+            }
+          ]
         }
       ]
     }
@@ -1573,6 +2217,534 @@
           "nullable": false,
           "required": true,
           "description": "The connect's protocol the plugin speaks: 3."
+        },
+        {
+          "name": "platform",
+          "type": "ConnectionPlatform",
+          "ref": "ConnectionPlatform",
+          "nullable": true,
+          "required": false,
+          "description": "For a platform whose own product includes PaymentHood, by agreement. A store's own plugin leaves it out."
+        }
+      ]
+    },
+    {
+      "name": "ConnectionPlatform",
+      "kind": "object",
+      "description": "A platform whose own product includes PaymentHood, by agreement with PaymentHood, as it connects one of its customers.",
+      "values": [],
+      "fields": [
+        {
+          "name": "key",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The platform's key, which PaymentHood gave it."
+        },
+        {
+          "name": "includedWith",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "What the project is included in, as its owner knows it: your product's name, up to 100 characters. PaymentHood charges nothing for the project then, and says so with this name on its billing."
+        }
+      ]
+    },
+    {
+      "name": "CreditEntry",
+      "kind": "object",
+      "description": "One change of a customer's credit.",
+      "values": [],
+      "fields": [
+        {
+          "name": "entryId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The entry's id."
+        },
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Your id for the customer whose credit it is."
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "What changed the credit: <code>topUp</code>, a payment that bought it; <code>added</code>, credit you added, or took back; <code>payment</code>, a payment it paid; <code>paymentRefund</code>, the refund of one; <code>topUpReversal</code>, a top-up refunded, in part too, or charged back; <code>topUpRestored</code>, a top-up whose money is yours again, as after a dispute you won."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "<code>done</code>, <code>held</code> for a payment that is authorized, <code>released</code> for one that was canceled, <code>awaitingApproval</code> for credit a key added above its shop's daily limit, or <code>rejected</code> by the person who looked at it. Only <code>done</code> changed the credit."
+        },
+        {
+          "name": "amount",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "What it added, or below zero what it took."
+        },
+        {
+          "name": "freeAmount",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "The part of <code>amount</code> that is credit given for free."
+        },
+        {
+          "name": "lostAmount",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": true,
+          "required": false,
+          "description": "Of a reversal, what was spent or held before it and could not be taken back, which is your loss; below zero where that credit came back since, or the top-up's money did, and made it good."
+        },
+        {
+          "name": "balance",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": true,
+          "required": false,
+          "description": "The customer's credit in this currency after it, in a list alone; none for an entry that is not <code>done</code>."
+        },
+        {
+          "name": "paymentId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The payment it is of, where it is your shop's: the top-up, or the one the credit paid."
+        },
+        {
+          "name": "paymentReferenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Your reference for that payment."
+        },
+        {
+          "name": "spentBy",
+          "type": "CreditEntrySpender",
+          "ref": "CreditEntrySpender",
+          "nullable": true,
+          "required": false,
+          "description": "Who spent it, where that was another customer, by a permission."
+        },
+        {
+          "name": "referenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Your reference for credit you added."
+        },
+        {
+          "name": "externalReference",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The payment outside PaymentHood that added credit stands for, as you sent it."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Your note on added credit, which its customer is never shown."
+        },
+        {
+          "name": "createTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "When it was made."
+        },
+        {
+          "name": "settleTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "When held credit was taken or released, or credit that waited was approved or rejected."
+        }
+      ]
+    },
+    {
+      "name": "CreditEntryCreateRequest",
+      "kind": "object",
+      "description": "Credit to add to a customer, or to take back.",
+      "values": [],
+      "fields": [
+        {
+          "name": "referenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Your reference for it, 1 to 40 characters, unique in your shop, taken exactly as sent. It makes the request safe to send again."
+        },
+        {
+          "name": "amount",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "The amount, above zero."
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "<code>paid</code>, the default, for credit your customer paid you for outside PaymentHood, by a bank transfer or in cash, or <code>free</code> for credit you give. Free credit is spent first, and never becomes money."
+        },
+        {
+          "name": "takeBack",
+          "type": "boolean",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "True to take the amount back, as after a mistake: of the <code>kind</code> it is, and never more than the customer can spend of it, <code>400</code> <code>creditTooLow</code>."
+        },
+        {
+          "name": "externalReference",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The payment outside PaymentHood that it stands for, a bank transfer's number for one: up to 100 characters."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "A note for your own people, up to 500 characters."
+        }
+      ]
+    },
+    {
+      "name": "CreditEntryList",
+      "kind": "object",
+      "description": "A page of a customer's credit entries, the newest first.",
+      "values": [],
+      "fields": [
+        {
+          "name": "entries",
+          "type": "CreditEntry[]",
+          "ref": "CreditEntry",
+          "nullable": false,
+          "required": true,
+          "description": "The page's entries."
+        },
+        {
+          "name": "nextPageToken",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The next page's <code>pageToken</code>; none at the list's end."
+        }
+      ]
+    },
+    {
+      "name": "CreditEntrySpender",
+      "kind": "object",
+      "description": "Another customer, who spent the credit by a permission.",
+      "values": [],
+      "fields": [
+        {
+          "name": "permissionId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The permission they spent it by."
+        },
+        {
+          "name": "shopName",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The name of their shop."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Who they are, in the words of their shop."
+        }
+      ]
+    },
+    {
+      "name": "CreditPermission",
+      "kind": "object",
+      "description": "A customer's permission to spend another customer's credit with you, in one currency.",
+      "values": [],
+      "fields": [
+        {
+          "name": "permissionId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The permission's id. It is no secret: send it to the page where a person approves it."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "<code>requested</code> until it is approved, <code>active</code>, <code>ended</code>, or <code>expired</code> where nobody approved it in time."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The currency of the credit it spends."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Who will spend the credit, in the words of the shop that asked, for the person who approves."
+        },
+        {
+          "name": "spender",
+          "type": "CreditPermissionParty",
+          "ref": "CreditPermissionParty",
+          "nullable": false,
+          "required": true,
+          "description": "The one who spends by it."
+        },
+        {
+          "name": "owner",
+          "type": "CreditPermissionParty",
+          "ref": "CreditPermissionParty",
+          "nullable": true,
+          "required": false,
+          "description": "The one whose credit it is, once it is approved."
+        },
+        {
+          "name": "monthlyLimit",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": true,
+          "required": false,
+          "description": "The most it spends in a calendar month (UTC), after what was refunded in it; none where it may spend all there is."
+        },
+        {
+          "name": "available",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": true,
+          "required": false,
+          "description": "What a payment can take by it now, while it is active."
+        },
+        {
+          "name": "availableNextMonth",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": true,
+          "required": false,
+          "description": "What a payment can take by it once the next calendar month (UTC) begins, if its credit stays as it is now: a monthly limit is whole again then. For a payment that is due then, as a renewal."
+        },
+        {
+          "name": "paymentMethodId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The saved method that spends by it, which a payment names (<code>savedPaymentMethod.paymentMethodId</code>); told to the spender's shop alone, while it is active."
+        },
+        {
+          "name": "createTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "When it was asked for."
+        },
+        {
+          "name": "expireTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "When the request ends, if nobody approved it by then."
+        },
+        {
+          "name": "approveTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "When it was approved."
+        },
+        {
+          "name": "endTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "When it was ended."
+        }
+      ]
+    },
+    {
+      "name": "CreditPermissionApproveRequest",
+      "kind": "object",
+      "description": "A permission's approval, for the customer whose credit it will spend.",
+      "values": [],
+      "fields": [
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Your id for the customer whose credit it will spend."
+        },
+        {
+          "name": "monthlyLimit",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": true,
+          "required": false,
+          "description": "The most it may spend in a calendar month (UTC), in the permission's currency; all there is when left out."
+        },
+        {
+          "name": "agreedBy",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The person who approves, as you name them, up to 100 characters, for your own records."
+        }
+      ]
+    },
+    {
+      "name": "CreditPermissionCreateRequest",
+      "kind": "object",
+      "description": "A permission to ask for.",
+      "values": [],
+      "fields": [
+        {
+          "name": "currency",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The currency of the credit your customer will spend, its ISO 4217 code."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Who will spend the credit, up to 200 characters, as the person who approves will know them: the account's name in your service and the e-mail of who asks, for one."
+        },
+        {
+          "name": "agreedBy",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The person who asks, as you name them, up to 100 characters: the page where it is approved can tell whether the same person is there."
+        }
+      ]
+    },
+    {
+      "name": "CreditPermissionParty",
+      "kind": "object",
+      "description": "One side of a credit permission: a customer, and their shop.",
+      "values": [],
+      "fields": [
+        {
+          "name": "shopName",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The name of the customer's shop."
+        },
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Your id for the customer; told to the customer's own shop alone."
+        },
+        {
+          "name": "agreedBy",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The person who asked for the permission, or who approved it, as their shop named them."
+        }
+      ]
+    },
+    {
+      "name": "CreditTotal",
+      "kind": "object",
+      "description": "The credit your shop's customers hold together, in one currency.",
+      "values": [],
+      "fields": [
+        {
+          "name": "balance",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "The credit of the customers who have some, what payments under way hold of it included: what you still owe them in goods."
+        },
+        {
+          "name": "held",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "What authorized payments hold of it."
+        },
+        {
+          "name": "owed",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "What the customers below zero owe you; <code>balance</code> does not have it taken off."
         }
       ]
     },
@@ -1653,6 +2825,70 @@
           "nullable": false,
           "required": true,
           "description": "When the customer last changed."
+        }
+      ]
+    },
+    {
+      "name": "CustomerCredit",
+      "kind": "object",
+      "description": "The credit a customer holds with you: what they bought or were given, to spend with you later.",
+      "values": [],
+      "fields": [
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Your id for the customer."
+        },
+        {
+          "name": "balances",
+          "type": "CustomerCreditBalance[]",
+          "ref": "CustomerCreditBalance",
+          "nullable": false,
+          "required": true,
+          "description": "The credit in each currency the customer has had any in; none for a customer who never had credit. Credit of one currency is never changed into another."
+        }
+      ]
+    },
+    {
+      "name": "CustomerCreditBalance",
+      "kind": "object",
+      "description": "A customer's credit in one currency.",
+      "values": [],
+      "fields": [
+        {
+          "name": "balance",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "The credit the customer has, what payments under way hold of it included. Below zero, the customer owes it: a top-up they had spent was charged back, and their credit's settings allow it to go below zero."
+        },
+        {
+          "name": "held",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "What authorized payments hold of it until their capture or cancel."
+        },
+        {
+          "name": "available",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "What a new payment can take now: nothing where the customer owes."
+        },
+        {
+          "name": "free",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "The part of <code>balance</code> you gave for free. It is spent first, and never refunded as money."
         }
       ]
     },
@@ -1884,7 +3120,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "Whether it keeps a payer's method for later charges."
+          "description": "Whether it keeps a payer's method for later charges, as the app's fraud policy lets it."
         },
         {
           "name": "waysToPay",
@@ -1893,6 +3129,262 @@
           "nullable": false,
           "required": true,
           "description": "How a payer pays through it on PaymentHood's checkout page: <code>card</code>, the page's card form, which takes a card through one of the gateways that take cards; <code>providerPage</code>, the provider's own page; <code>bankAccount</code>, a bank account typed on the page. Empty for one the checkout page does not offer, as one the app's checkout methods leave out."
+        }
+      ]
+    },
+    {
+      "name": "Invoice",
+      "kind": "object",
+      "description": "An invoice of your shop's, a receipt or a credit note. It never changes once it is made.",
+      "values": [],
+      "fields": [
+        {
+          "name": "invoiceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The invoice's id."
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "<code>invoice</code> for what was bought; <code>receipt</code> for a credit top-up, for which nothing was bought yet; <code>creditNote</code> for money given back of either."
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Its number, as it is printed: <code>37</code>, or <code>K7Q4MX-0003</code> in a customer's own series; <code>R-12</code> for a receipt; and <code>37-CN-1</code> for a credit note, after what it corrects."
+        },
+        {
+          "name": "customerId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Your id of the customer it was made for."
+        },
+        {
+          "name": "amount",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "What it comes to; below zero on a credit note."
+        },
+        {
+          "name": "seller",
+          "type": "InvoiceParty",
+          "ref": "InvoiceParty",
+          "nullable": false,
+          "required": true,
+          "description": "Who sells, as it was then."
+        },
+        {
+          "name": "buyer",
+          "type": "InvoiceParty",
+          "ref": "InvoiceParty",
+          "nullable": false,
+          "required": true,
+          "description": "Who buys, as it was then."
+        },
+        {
+          "name": "lines",
+          "type": "InvoiceLine[]",
+          "ref": "InvoiceLine",
+          "nullable": false,
+          "required": true,
+          "description": "What was bought, or given back."
+        },
+        {
+          "name": "paymentId",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The payment it is of; none for one of a period."
+        },
+        {
+          "name": "correctedNumber",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The number of the invoice or the receipt that a credit note corrects."
+        },
+        {
+          "name": "periodStartTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Of an invoice of a period: when the period begins."
+        },
+        {
+          "name": "periodEndTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Of an invoice of a period: when it ends, which is no part of it."
+        },
+        {
+          "name": "url",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Its page, for your customer to read, print or save: whoever has the address can read it."
+        },
+        {
+          "name": "createTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "When it was made."
+        }
+      ]
+    },
+    {
+      "name": "InvoiceLine",
+      "kind": "object",
+      "description": "A line of an invoice: what was bought, or given back.",
+      "values": [],
+      "fields": [
+        {
+          "name": "description",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "What it is, 300 characters at most."
+        },
+        {
+          "name": "quantity",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "How many of it; one when left out."
+        },
+        {
+          "name": "amount",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "What all of them cost; below zero for what is taken off, as a discount, and on a credit note."
+        }
+      ]
+    },
+    {
+      "name": "InvoiceList",
+      "kind": "object",
+      "description": "A page of invoices, the newest first.",
+      "values": [],
+      "fields": [
+        {
+          "name": "invoices",
+          "type": "Invoice[]",
+          "ref": "Invoice",
+          "nullable": false,
+          "required": true,
+          "description": "The page's invoices, receipts and credit notes."
+        },
+        {
+          "name": "nextPageToken",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "What the next page is asked for with; none on the last one."
+        }
+      ]
+    },
+    {
+      "name": "InvoiceParty",
+      "kind": "object",
+      "description": "Who sells or who buys, as an invoice prints them.",
+      "values": [],
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The name, 200 characters at most."
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "The e-mail, 254 characters at most."
+        },
+        {
+          "name": "details",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Lines of your own under the name, 500 characters at most: a legal name, an address, a tax number. A line break starts a new line."
+        }
+      ]
+    },
+    {
+      "name": "InvoiceRequest",
+      "kind": "object",
+      "description": "What the invoice of a payment says, and how it is numbered.",
+      "values": [],
+      "fields": [
+        {
+          "name": "numbering",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "<code>shop</code>, the default, for one series of numbers for your shop (1, 2, 3); <code>customer</code> for a series for each customer, after a random prefix of theirs (K7Q4MX-0003), so no number tells how many you make."
+        },
+        {
+          "name": "firstNumber",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "Where your shop's series begins, when you numbered your invoices yourself before: it counts for the first one alone."
+        },
+        {
+          "name": "seller",
+          "type": "InvoiceParty",
+          "ref": "InvoiceParty",
+          "nullable": false,
+          "required": true,
+          "description": "Who sells: you, by the name and the details your invoices need."
+        },
+        {
+          "name": "buyer",
+          "type": "InvoiceParty",
+          "ref": "InvoiceParty",
+          "nullable": true,
+          "required": false,
+          "description": "Who buys; the payment's customer, by their name and e-mail, when left out."
+        },
+        {
+          "name": "lines",
+          "type": "InvoiceLine[]",
+          "ref": "InvoiceLine",
+          "nullable": true,
+          "required": false,
+          "description": "What was bought, 100 lines at most, which add up to the payment's amount; one line with the order's description when left out."
         }
       ]
     },
@@ -2047,6 +3539,14 @@
           "description": "<code>automatic</code> or <code>manual</code>."
         },
         {
+          "name": "purpose",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "<code>purchase</code>, or <code>creditTopUp</code> for one that buys the customer credit."
+        },
+        {
           "name": "customer",
           "type": "PaymentCustomerRef",
           "ref": "PaymentCustomerRef",
@@ -2069,6 +3569,14 @@
           "nullable": false,
           "required": true,
           "description": "Whether its payer agreed with it that their method pays your later charges: Recurring Payment at the checkout, or your <code>recurring</code> <code>required</code>. The method it kept or paid with becomes their default, which a charge naming none takes (<code>savedPaymentMethod</code>). False for a payment paid once, One-Time Payment, a method its payer saved with it for their own later payments at the checkout included: that one is no default, unless they make it one."
+        },
+        {
+          "name": "invoice",
+          "type": "PaymentInvoice",
+          "ref": "PaymentInvoice",
+          "nullable": true,
+          "required": false,
+          "description": "The invoice it is in, or a top-up's receipt, from when it is ready for fulfillment; none where none was asked for."
         },
         {
           "name": "review",
@@ -2207,6 +3715,14 @@
           "description": "<code>automatic</code>, the default, to take the money as soon as the payment is authorized; <code>manual</code> to capture it yourself. A manual payment is offered only the gateways that hold the money until you capture it (most take it at once), and one none of its gateways can hold is refused, <code>400</code> <code>manualCaptureUnavailable</code>."
         },
         {
+          "name": "purpose",
+          "type": "string",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "What the payment is for: <code>purchase</code>, the default, or <code>creditTopUp</code>, credit the customer buys to spend with you later (<code>savedPaymentMethod</code> of the type <code>credit</code>, or at your checkout). The credit is the customer's once the payment is captured, and is taken back if the payment is refunded or disputed; a refund is refused, <code>400</code> <code>creditTooLow</code>, once the credit is spent. A top-up is paid at the checkout, by crypto alone unless the customer's credit settings allow cards and the other ways too, in a currency with a daily limit: with no gateway that may take it, it is refused, <code>400</code> <code>topUpUnavailable</code>, and past what the customer may buy in a day, <code>400</code> <code>topUpLimitReached</code>. A customer has one unpaid top-up of a currency at a time: a new one closes the one before that nobody tried to pay."
+        },
+        {
           "name": "customer",
           "type": "PaymentCustomer",
           "ref": "PaymentCustomer",
@@ -2253,6 +3769,14 @@
           "nullable": true,
           "required": false,
           "description": "Whether the checkout keeps the payer's method for your later charges (renewals, by <code>savedPaymentMethod</code>): <code>optional</code>, the default, lets the payer choose to pay once or recurring; <code>required</code> is for an order your payer agreed to renew, and offers only the ways to pay that keep the method, which becomes the customer's default; <code>none</code> takes this payment alone. A required one that none of its gateways can keep is refused, <code>400</code> <code>recurringUnavailable</code>."
+        },
+        {
+          "name": "invoice",
+          "type": "InvoiceRequest",
+          "ref": "InvoiceRequest",
+          "nullable": true,
+          "required": false,
+          "description": "Makes an invoice for your customer as the payment is paid, or a receipt for a credit top-up, and a credit note when money of it is given back; no such thing when left out. A create sent again keeps the first one's."
         },
         {
           "name": "savedPaymentMethod",
@@ -2393,6 +3917,38 @@
       ]
     },
     {
+      "name": "PaymentInvoice",
+      "kind": "object",
+      "description": "The invoice a payment is in, or the receipt of a credit top-up.",
+      "values": [],
+      "fields": [
+        {
+          "name": "invoiceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The invoice's id."
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Its number, as it is printed."
+        },
+        {
+          "name": "url",
+          "type": "string (uri)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Its page, for your customer: whoever has the address can read it."
+        }
+      ]
+    },
+    {
       "name": "PaymentList",
       "kind": "object",
       "description": "A page of payments, the most recently changed first.",
@@ -2436,7 +3992,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "<code>card</code>, <code>bankAccount</code>, <code>crypto</code> or <code>payPal</code>."
+          "description": "<code>card</code>, <code>bankAccount</code>, <code>crypto</code>, <code>payPal</code> or <code>credit</code>."
         },
         {
           "name": "display",
@@ -2444,7 +4000,7 @@
           "ref": null,
           "nullable": false,
           "required": true,
-          "description": "Its last digits, as every screen shows them."
+          "description": "Its last digits, as every screen shows them; a credit's currency."
         },
         {
           "name": "bank",
@@ -2721,6 +4277,54 @@
       ]
     },
     {
+      "name": "PeriodInvoiceCreateRequest",
+      "kind": "object",
+      "description": "An invoice of what a customer bought from their credit in a period, such as a month.",
+      "values": [],
+      "fields": [
+        {
+          "name": "referenceId",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "Your reference for the invoice, 1 to 40 characters, unique in your shop, taken exactly as sent. It makes the request safe to send again."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "The currency of the purchases, its ISO 4217 code."
+        },
+        {
+          "name": "periodStartTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "When the period begins, RFC 3339 with its offset."
+        },
+        {
+          "name": "periodEndTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "When it ends, which is no part of it, RFC 3339 with its offset; it has ended by now."
+        },
+        {
+          "name": "invoice",
+          "type": "InvoiceRequest",
+          "ref": "InvoiceRequest",
+          "nullable": false,
+          "required": true,
+          "description": "What the invoice says, and how it is numbered. Its lines are the purchases: it takes none."
+        }
+      ]
+    },
+    {
       "name": "Provider",
       "kind": "object",
       "description": "A provider: a company that takes payments, which a gateway connects to.",
@@ -2763,7 +4367,7 @@
     {
       "name": "Refund",
       "kind": "object",
-      "description": "A refund of a payment, of its whole captured amount.",
+      "description": "A refund of a payment, of all that was left of it or of a part.",
       "values": [],
       "fields": [
         {
@@ -2868,7 +4472,7 @@
           "ref": "Money",
           "nullable": true,
           "required": false,
-          "description": "The payment's whole captured amount, to make sure of it; another is refused."
+          "description": "How much to refund, in the payment's currency: a part, or all that is left. Leave it out to refund all that is left. A gateway whose provider takes no refund of a part refuses one (<code>providerCapability</code>)."
         },
         {
           "name": "reason",
@@ -2900,7 +4504,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "The method to charge, which needs an active mandate; the customer's default when left out."
+          "description": "The method to charge, which needs an active mandate; the customer's default when left out. Another customer's credit is charged by its permission's method."
         },
         {
           "name": "type",
@@ -2908,7 +4512,7 @@
           "ref": null,
           "nullable": true,
           "required": false,
-          "description": "<code>card</code> or <code>bankAccount</code>; the customer's default of this kind, where no method is named."
+          "description": "Where no method is named: <code>card</code> or <code>bankAccount</code>, the customer's default of this kind, or <code>credit</code>, the credit of their own with you in the payment's currency. Charging credit takes your shop's <strong>Spend credit</strong> scope, off by default."
         }
       ]
     }

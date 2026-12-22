@@ -1,14 +1,14 @@
 {
   "meta_title": "Eine Zahlung erstatten",
-  "meta_description": "Erstatten Sie im Shop oder in der Konsole. PaymentHood erstattet die ganze Zahlung über den Anbieter, der sie annahm; Teilerstattungen erfolgen beim Anbieter.",
+  "meta_description": "Erstatten Sie im Shop oder in der Konsole: die ganze Zahlung oder einen Teil davon, über den Anbieter, der sie annahm.",
   "nav_title": "Rückerstattungen",
-  "answer": "Erstatten Sie über die Bestellung in Ihrem Shop oder über die Zahlung in der Konsole. PaymentHood erstattet die gesamte Zahlung, über den Anbieter, der sie angenommen hat. Für eine Teilerstattung nutzen Sie das Dashboard Ihres Anbieters und tragen sie danach selbst in Ihrem Shop ein.",
+  "answer": "Erstatten Sie über die Bestellung in Ihrem Shop oder über die Zahlung in der Konsole. Das Geld geht über den Anbieter zurück, der es angenommen hat. Die Konsole erstattet auch einen Teil einer Zahlung, bei den Anbietern, die das können; einen Teil tragen Sie selbst in Ihrem Shop ein.",
   "art_alt": "Geld fließt vom Shop zurück auf die Karte des Zahlers",
   "how_title": "So erstatten Sie",
   "how1_title": "Über Ihren Shop",
   "how1_text": "Erstatten Sie in WooCommerce oder WHMCS die Bestellung bzw. die Rechnung mit dem vollen Betrag: Ein kleinerer Betrag wird abgelehnt. Ihr Shop kann erst erstatten, wenn <strong>Zahlungen erstatten</strong> für ihn auf der Seite <strong>Shops</strong> der Konsole aktiviert ist. VirtueMart, Phoca Cart und J2Commerce haben keine Schaltfläche zum Erstatten: Nutzen Sie die Konsole.",
   "how2_title": "Oder über die Konsole",
-  "how2_text": "Öffnen Sie <strong>Zahlungen</strong>, die Zahlung, dann <strong>Erstatten</strong>. Ihre App bittet Sie möglicherweise, sich zuerst bei PaymentHood ID zu bestätigen.",
+  "how2_text": "Öffnen Sie <strong>Zahlungen</strong>, die Zahlung, dann <strong>Erstatten</strong>, und geben Sie an, wie viel: alles, was noch übrig ist, oder weniger für einen Teil. Stripe, PayPal, Klarna, Braintree, PayTabs und Tpay erstatten auch einen Teil; bei einem anderen Anbieter nehmen Sie ihn in dessen Dashboard vor. Ihre App bittet Sie möglicherweise, sich zuerst bei PaymentHood ID zu bestätigen.",
   "how3_title": "Auf den Anbieter warten",
   "how3_text": "Die Zahlung zeigt <strong>Wird erstattet</strong>, dann <strong>Erstattet</strong>, sobald der Anbieter bestätigt, und die Bestellung in Ihrem Shop zieht nach.",
   "trouble_title": "Wenn eine Rückerstattung nicht durchgeht",
@@ -18,7 +18,7 @@
   "trouble_4": "<strong>P2Flux:</strong> Senden Sie die USDC aus Ihrer Wallet zurück und nutzen Sie dann <strong>Als erstattet markieren</strong>. Erstatten Sie eine P2Flux-Zahlung nicht mit <strong>Erstatten</strong> oder über Ihren Shop: Die Zahlung bliebe auf <strong>Wird erstattet</strong> und ließe sich nicht mehr markieren.",
   "trouble_5": "<strong>Der Anbieter hat sie nach einer Woche noch nicht abgeschlossen</strong> (bei PayPal nach 15 Tagen): Die Zahlung bleibt auf <strong>Wird erstattet</strong>, PaymentHood sendet nichts mehr für sie, und die <strong>Warnungs-E-Mails</strong> Ihrer App erhalten eine E-Mail, die sie nennt. Suchen Sie die Rückerstattung im Dashboard Ihres Anbieters; <strong>Erneut prüfen</strong> bei der Zahlung, wo die Schaltfläche erscheint, fragt die Zahlung sofort ab.",
   "know_title": "Gut zu wissen",
-  "know_1": "Rückerstattungen aus Ihrem Shop werden sofort ausgeführt, solange sie innerhalb der Limits <strong>Rückerstattungen pro Tag</strong> und <strong>Beträge pro Tag</strong> bleiben, die für ihn auf der Seite <strong>Shops</strong> festgelegt sind; eine Rückerstattung darüber wartet dort unter <strong>Rückerstattungen, die auf Freigabe warten</strong>, bis eine Person sie freigibt; ist kein Limit festgelegt, wartet jede. In der Konsole begrenzt <strong>Einstellungen</strong>, <strong>Max. Anzahl Rückerstattungen (täglich)</strong> die Rückerstattungen pro Tag für die gesamte App – ein Schutz vor einem Versehen.",
+  "know_1": "Rückerstattungen aus Ihrem Shop werden sofort ausgeführt, solange sie innerhalb der Limits <strong>Rückerstattungen pro Tag</strong> und <strong>Beträge pro Tag</strong> bleiben, die für ihn auf der Seite <strong>Shops</strong> festgelegt sind; eine Rückerstattung darüber wartet unter <strong>Handlungsbedarf</strong>, bis eine Person sie freigibt; ist kein Limit festgelegt, wartet jede. In der Konsole begrenzt <strong>Einstellungen</strong>, <strong>Max. Anzahl Rückerstattungen (täglich)</strong> die Rückerstattungen pro Tag für die gesamte App – ein Schutz vor einem Versehen.",
   "know_2": "Der Zahler erhält zurück, was er bezahlt hat, in der Währung, in der er bezahlt hat. Hat Ihr Anbieter den Betrag für Ihre Auszahlung umgerechnet, kann das, was von Ihrem Guthaben abgeht, etwas abweichen.",
   "know_3": "Die Bank des Zahlers entscheidet, wann das Geld auf seinem Kontoauszug erscheint, oft erst einige Tage später."
 }
