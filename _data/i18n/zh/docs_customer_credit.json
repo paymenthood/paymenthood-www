@@ -1,0 +1,19 @@
+{
+  "meta_title": "为客户充值余额",
+  "meta_description": "将赠送的金额或客户预付的款项存入其账户余额，让客户在结账时使用。",
+  "nav_title": "客户余额",
+  "answer": "在控制台中为客户增加余额：客户预付给您的款项，或您赠送的金额。客户会在结账页面看到 <strong>您的余额</strong>，并可用它付款。PaymentHood 会记录每位客户的余额；客户付的钱已经属于您。",
+  "art_alt": "硬币落入客户的钱包，旁边是客户付款的商店",
+  "how_title": "如何充值余额",
+  "how1_title": "允许您的商店使用余额",
+  "how1_text": "打开 <strong>商店</strong> 和您的商店，在 <strong>其密钥的权限</strong> 下勾选 <strong>使用客户的余额</strong>。否则，您商店的结账页面不会提供余额付款。",
+  "how2_title": "为客户增加余额",
+  "how2_text": "依次打开 <strong>客户</strong>、该客户、<strong>余额</strong>，然后点击 <strong>增加余额</strong>。收到的款项请选择 <strong>在 PaymentHood 之外付给您</strong>，赠送的金额请选择 <strong>免费赠送</strong>。您的应用可能会先要求您在 PaymentHood ID 确认身份。",
+  "how3_title": "客户用余额付款",
+  "how3_text": "结账页面会首先列出 <strong>您的余额</strong> 及剩余金额。金额超过余额的订单需用其他方式付款。",
+  "know_title": "须知",
+  "know_1": "免费赠送的余额会最先使用，且永远不会退为现金。退还用余额支付的款项时，客户会重新获得相应余额。",
+  "know_2": "余额有固定货币，只能用于该货币的付款。",
+  "know_3": "<strong>收回余额</strong> 用于更正错误，收回的金额不会超过客户的剩余余额。",
+  "know_4": "如果您的商店或应用通过 <a href=\"/developer/v1/#credit\">PaymentHood 的 API</a> 提供此功能，客户也可以自行购买余额。客户的 <strong>余额</strong> 标签页可设置其购买方式和每日上限。"
+}

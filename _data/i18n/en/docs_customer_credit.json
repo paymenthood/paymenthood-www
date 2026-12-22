@@ -1,0 +1,19 @@
+{
+  "meta_title": "Give a customer credit",
+  "meta_description": "Put credit on a customer's account, a gift or money they paid you in advance, and let them pay with it at the checkout.",
+  "nav_title": "Customer credit",
+  "answer": "Add credit to a customer in the console: money they paid you in advance, or a gift. They find it at the checkout as <strong>Your credit</strong> and pay with it. PaymentHood keeps count of what each customer has; the money they paid is already yours.",
+  "art_alt": "Coins going into a customer's wallet, beside the store they pay in",
+  "how_title": "How to give credit",
+  "how1_title": "Let your store take credit",
+  "how1_text": "Open <strong>Shops</strong>, your store's shop, and tick <strong>Spend a customer's credit</strong> under <strong>What its keys may do</strong>. Without it, your store's checkout doesn't offer credit.",
+  "how2_title": "Add it to the customer",
+  "how2_text": "Open <strong>Customers</strong>, the customer, <strong>Credit</strong>, then <strong>Add credit</strong>. Choose <strong>Paid to you outside PaymentHood</strong> for money you received, or <strong>Given for free</strong> for a gift. Your app may ask you to confirm it's you at PaymentHood ID first.",
+  "how3_title": "They pay with it",
+  "how3_text": "The checkout lists <strong>Your credit</strong> first, with how much is left. An order that costs more than that is paid in another way.",
+  "know_title": "Good to know",
+  "know_1": "Credit you gave for free is spent first and never refunded as money. When you refund a payment made with credit, the customer gets the credit back.",
+  "know_2": "Credit has a currency and pays only in it.",
+  "know_3": "<strong>Take back credit</strong> corrects a mistake. It takes back no more than the customer has left.",
+  "know_4": "Customers can also buy credit themselves, where your store or app offers it through <a href=\"/developer/v1/#credit\">PaymentHood's API</a>. Their <strong>Credit</strong> tab sets how they may buy it, and how much in a day."
+}

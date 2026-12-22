@@ -341,6 +341,25 @@ def refunds():
 
 
 @pic
+def customer_credit():
+    s = Pic("customer-credit", "Coins go into a customer's wallet, beside the store they pay in")
+    s.person(110, 120, 1.5)
+    s.card(60, 205, 230, 150, r=22, solid=True, so=".55")
+    s.path("M60 245 H290", LINE, 3, ".35")
+    s.add(f'<rect x="222" y="272" width="84" height="46" rx="14" fill="{NAVY}" stroke="{LINE}" stroke-opacity=".7" stroke-width="3"/>')
+    s.add(f'<circle cx="248" cy="295" r="8" fill="{AMBER}"/>')
+    s.bars(84, 276, [104, 76], 24, 10)
+    s.money(232, 92, 28, "$", AMBER)
+    s.money(196, 164, 22, "$", AMBER)
+    s.badge(300, 205, 22, "plus", GREEN)
+    s.store(400, 150, 150, 140)
+    s.path("M320 295 C 345 295, 355 250, 388 240", GREEN, 5, ".95")
+    s.arrow_head(390, 239, -15, GREEN, 13, 5)
+    s.badge(545, 300, 22, "check")
+    return s
+
+
+@pic
 def whmcs_renewals():
     s = Pic("whmcs-renewals", "A saved card is charged again each month")
     s.calendar(50, 95, 200, 200, mark=(3, 1))

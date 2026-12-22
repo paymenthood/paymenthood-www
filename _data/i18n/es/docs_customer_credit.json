@@ -1,0 +1,19 @@
+{
+  "meta_title": "Dar crédito a un cliente",
+  "meta_description": "Añade crédito a la cuenta de un cliente, como regalo o por dinero pagado por adelantado, y deja que pague con él en el checkout.",
+  "nav_title": "Crédito de clientes",
+  "answer": "Añade crédito a un cliente en la consola: dinero que te pagó por adelantado, o un regalo. Lo encuentra en la página de pago como <strong>Su crédito</strong> y paga con él. PaymentHood lleva la cuenta de lo que tiene cada cliente; el dinero que pagó ya es tuyo.",
+  "art_alt": "Monedas que entran en la cartera de un cliente, junto a la tienda donde paga",
+  "how_title": "Cómo dar crédito",
+  "how1_title": "Deja que tu tienda acepte crédito",
+  "how1_text": "Abre <strong>Tiendas</strong>, tu tienda, y marca <strong>Gastar el crédito de un cliente</strong> en <strong>Qué pueden hacer sus claves</strong>. Sin eso, la página de pago de tu tienda no ofrece el crédito.",
+  "how2_title": "Añádelo al cliente",
+  "how2_text": "Abre <strong>Clientes</strong>, el cliente, <strong>Crédito</strong> y luego <strong>Añadir crédito</strong>. Elige <strong>Te lo han pagado fuera de PaymentHood</strong> para dinero que has recibido, o <strong>Regalado</strong> para un regalo. Puede que tu aplicación te pida antes confirmar que eres tú en PaymentHood ID.",
+  "how3_title": "El cliente paga con él",
+  "how3_text": "La página de pago muestra <strong>Su crédito</strong> en primer lugar, con lo que queda. Un pedido que cuesta más se paga de otra forma.",
+  "know_title": "Conviene saber",
+  "know_1": "El crédito regalado se gasta primero y nunca se reembolsa en dinero. Si reembolsas un pago hecho con crédito, el cliente recupera el crédito.",
+  "know_2": "El crédito tiene una moneda y solo paga en ella.",
+  "know_3": "<strong>Retirar crédito</strong> corrige un error. No retira más de lo que le queda al cliente.",
+  "know_4": "Los clientes también pueden comprar crédito por su cuenta, si tu tienda o tu app lo ofrece con <a href=\"/developer/v1/#credit\">la API de PaymentHood</a>. Su pestaña <strong>Crédito</strong> fija cómo pueden comprarlo y cuánto al día."
+}

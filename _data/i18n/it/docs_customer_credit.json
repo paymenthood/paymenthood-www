@@ -1,0 +1,19 @@
+{
+  "meta_title": "Dare credito a un cliente",
+  "meta_description": "Accredita un importo sul conto di un cliente, come regalo o per denaro pagato in anticipo, e lascia che paghi con quello al checkout.",
+  "nav_title": "Credito cliente",
+  "answer": "Aggiungi credito a un cliente nella console: denaro che ti ha pagato in anticipo, o un regalo. Lo trova nella pagina di pagamento come <strong>Il suo credito</strong> e paga con quello. PaymentHood tiene il conto di quanto ha ogni cliente; il denaro che ha pagato è già tuo.",
+  "art_alt": "Monete che entrano nel portafoglio di un cliente, accanto al negozio in cui paga",
+  "how_title": "Come dare credito",
+  "how1_title": "Permetti al tuo negozio di accettare il credito",
+  "how1_text": "Apri <strong>Negozi</strong>, il tuo negozio, e spunta <strong>Spendere il credito di un cliente</strong> in <strong>Cosa possono fare le sue chiavi</strong>. Senza questa opzione, la pagina di pagamento del tuo negozio non propone il credito.",
+  "how2_title": "Aggiungilo al cliente",
+  "how2_text": "Apri <strong>Clienti</strong>, il cliente, <strong>Credito</strong>, poi <strong>Aggiungi credito</strong>. Scegli <strong>Pagato a te fuori da PaymentHood</strong> per denaro che hai ricevuto, o <strong>Regalato</strong> per un regalo. La tua app può chiederti prima di confermare la tua identità su PaymentHood ID.",
+  "how3_title": "Il cliente paga con quello",
+  "how3_text": "La pagina di pagamento mostra per primo <strong>Il suo credito</strong>, con quanto ne resta. Un ordine che costa di più si paga in un altro modo.",
+  "know_title": "Buono a sapersi",
+  "know_1": "Il credito regalato si spende per primo e non viene mai rimborsato in denaro. Se rimborsi un pagamento fatto con il credito, il cliente riottiene il credito.",
+  "know_2": "Il credito ha una valuta e paga solo in quella.",
+  "know_3": "<strong>Riprendi credito</strong> corregge un errore. Non riprende più di quanto resta al cliente.",
+  "know_4": "I clienti possono anche comprare credito da soli, se il tuo negozio o la tua app lo offre tramite <a href=\"/developer/v1/#credit\">l'API di PaymentHood</a>. La loro scheda <strong>Credito</strong> stabilisce come possono comprarlo e quanto al giorno."
+}

@@ -11,7 +11,7 @@ groups:
   - key: start
     articles: [test-your-checkout, stop-card-testing, pci-compliance]
   - key: run
-    articles: [refunds, whmcs-renewals, switch-providers, accept-crypto, match-payouts]
+    articles: [refunds, customer-credit, whmcs-renewals, switch-providers, accept-crypto, match-payouts]
   - key: fix
     articles: [order-still-pending, not-at-checkout, payment-declined, disputes, payers-leave-checkout, payouts-on-hold]
 

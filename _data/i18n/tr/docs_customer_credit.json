@@ -1,0 +1,19 @@
+{
+  "meta_title": "Bir müşteriye kredi verin",
+  "meta_description": "Müşterinin hesabına, hediye olarak ya da önceden ödediği para için kredi ekleyin; ödeme sayfasında bununla ödesin.",
+  "nav_title": "Müşteri kredisi",
+  "answer": "Konsolda bir müşteriye kredi ekleyin: size önceden ödediği para ya da bir hediye. Müşteri bunu ödeme sayfasında <strong>Krediniz</strong> olarak bulur ve onunla öder. PaymentHood her müşterinin ne kadar kredisi olduğunu tutar; ödediği para zaten sizindir.",
+  "art_alt": "Ödeme yaptığı mağazanın yanında, bir müşterinin cüzdanına giren paralar",
+  "how_title": "Nasıl kredi verilir",
+  "how1_title": "Mağazanızın kredi almasına izin verin",
+  "how1_text": "<strong>Mağazalar</strong> sayfasını, ardından mağazanızı açın ve <strong>Anahtarlarının yapabilecekleri</strong> altında <strong>Müşterinin kredisini harcama</strong> seçeneğini işaretleyin. Bu olmadan mağazanızın ödeme sayfası krediyi sunmaz.",
+  "how2_title": "Krediyi müşteriye ekleyin",
+  "how2_text": "<strong>Müşteriler</strong> sayfasını, müşteriyi, <strong>Kredi</strong> sekmesini açın, ardından <strong>Kredi ekle</strong> seçeneğini kullanın. Aldığınız para için <strong>Size PaymentHood dışında ödendi</strong>, hediye için <strong>Ücretsiz verildi</strong> seçin. Uygulamanız önce PaymentHood ID'de kimliğinizi doğrulamanızı isteyebilir.",
+  "how3_title": "Müşteri onunla öder",
+  "how3_text": "Ödeme sayfası <strong>Krediniz</strong> seçeneğini, kalan tutarla birlikte en başta gösterir. Bundan pahalı bir sipariş başka bir yolla ödenir.",
+  "know_title": "Bilmekte fayda var",
+  "know_1": "Ücretsiz verdiğiniz kredi önce harcanır ve hiçbir zaman para olarak iade edilmez. Krediyle yapılan bir ödemeyi iade ettiğinizde müşteri kredisini geri alır.",
+  "know_2": "Kredinin bir para birimi vardır ve yalnızca o birimde ödeme yapar.",
+  "know_3": "<strong>Krediyi geri al</strong> bir hatayı düzeltir. Müşteride kalandan fazlasını geri almaz.",
+  "know_4": "Mağazanız ya da uygulamanız bunu <a href=\"/developer/v1/#credit\">PaymentHood'un API'si</a> ile sunuyorsa müşteriler krediyi kendileri de satın alabilir. Müşterinin <strong>Kredi</strong> sekmesi, nasıl ve günde ne kadar satın alabileceğini belirler."
+}

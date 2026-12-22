@@ -144,7 +144,7 @@ Content-Type: application/merge-patch+json
           <p>A mandate is the payer's consent to the charges you start, one for each saved method at each gateway, which its <code>gatewayId</code> names. <code>GET …/customers/{customerId}/mandates</code> lists them, <code>active</code> or <code>revoked</code>; <code>POST …/mandates/{mandateId}/revoke</code> revokes one, after which a saved-method charge refuses it while the payer still pays with the method at the checkout. Sent again, a revoke is answered as it is.</p>
 
           <h2 id="credit">A customer's credit</h2>
-          <p>A customer may hold credit with you: money they paid ahead to spend with you later, or that you gave them. The money of the credit they buy is in your own account at your provider, as any payment's is; PaymentHood keeps what you owe them, in each currency apart. A key spends credit only where its shop's <strong>Spend credit</strong> scope is on, and adds it only where <strong>Add credit</strong> is, both off by default.</p>
+          <p>A customer may hold credit with you: money they paid ahead to spend with you later, or that you gave them. The money of the credit they buy is in your own account at your provider, as any payment's is; PaymentHood keeps what you owe them, in each currency apart. A key spends credit only where its shop's <strong>Spend a customer's credit</strong> scope is on, and adds it only where <strong>Add credit to a customer</strong> is, both off by default.</p>
           <h3 id="credit-top-up">Let a customer buy credit</h3>
 <pre class="code-block" tabindex="0"><code>POST /v1/apps/{appId}/payments
 

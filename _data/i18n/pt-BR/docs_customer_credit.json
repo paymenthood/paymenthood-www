@@ -1,0 +1,19 @@
+{
+  "meta_title": "Dar crédito a um cliente",
+  "meta_description": "Coloque crédito na conta de um cliente, como presente ou por dinheiro pago adiantado, e deixe que ele pague com isso no checkout.",
+  "nav_title": "Crédito de clientes",
+  "answer": "Adicione crédito a um cliente no console: dinheiro que ele pagou adiantado, ou um presente. Ele o encontra na página de pagamento como <strong>Seu crédito</strong> e paga com ele. O PaymentHood mantém a conta do que cada cliente tem; o dinheiro que ele pagou já é seu.",
+  "art_alt": "Moedas entrando na carteira de um cliente, ao lado da loja em que ele paga",
+  "how_title": "Como dar crédito",
+  "how1_title": "Deixe sua loja aceitar crédito",
+  "how1_text": "Abra <strong>Lojas</strong>, a sua loja, e marque <strong>Gastar o crédito de um cliente</strong> em <strong>O que as chaves podem fazer</strong>. Sem isso, a página de pagamento da sua loja não oferece o crédito.",
+  "how2_title": "Adicione ao cliente",
+  "how2_text": "Abra <strong>Clientes</strong>, o cliente, <strong>Crédito</strong> e depois <strong>Adicionar crédito</strong>. Escolha <strong>Pago a você fora do PaymentHood</strong> para dinheiro que você recebeu, ou <strong>Dado de graça</strong> para um presente. Seu app pode pedir que você confirme sua identidade no PaymentHood ID antes.",
+  "how3_title": "O cliente paga com ele",
+  "how3_text": "A página de pagamento mostra <strong>Seu crédito</strong> primeiro, com quanto resta. Um pedido que custa mais do que isso é pago de outra forma.",
+  "know_title": "Bom saber",
+  "know_1": "O crédito dado de graça é gasto primeiro e nunca é reembolsado em dinheiro. Quando você reembolsa um pagamento feito com crédito, o cliente recebe o crédito de volta.",
+  "know_2": "O crédito tem uma moeda e só paga nela.",
+  "know_3": "<strong>Retirar crédito</strong> corrige um erro. Não retira mais do que resta ao cliente.",
+  "know_4": "Os clientes também podem comprar crédito por conta própria, quando sua loja ou seu app o oferece pela <a href=\"/developer/v1/#credit\">API do PaymentHood</a>. A aba <strong>Crédito</strong> deles define como podem comprar e quanto por dia."
+}

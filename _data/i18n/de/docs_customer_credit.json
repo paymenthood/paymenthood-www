@@ -1,0 +1,19 @@
+{
+  "meta_title": "Einem Kunden Guthaben geben",
+  "meta_description": "Schreiben Sie einem Kunden Guthaben gut, als Geschenk oder für im Voraus bezahltes Geld, und lassen Sie ihn damit im Checkout bezahlen.",
+  "nav_title": "Kundenguthaben",
+  "answer": "Fügen Sie einem Kunden in der Konsole Guthaben hinzu: Geld, das er Ihnen im Voraus bezahlt hat, oder ein Geschenk. Er findet es im Checkout als <strong>Ihr Guthaben</strong> und bezahlt damit. PaymentHood führt Buch, wie viel jeder Kunde hat; das bezahlte Geld gehört bereits Ihnen.",
+  "art_alt": "Münzen wandern in die Geldbörse eines Kunden, neben dem Shop, in dem er bezahlt",
+  "how_title": "So geben Sie Guthaben",
+  "how1_title": "Lassen Sie Ihren Shop Guthaben annehmen",
+  "how1_text": "Öffnen Sie <strong>Shops</strong>, den Shop Ihres Onlineshops, und aktivieren Sie <strong>Guthaben eines Kunden ausgeben</strong> unter <strong>Was seine Schlüssel dürfen</strong>. Ohne das bietet der Checkout Ihres Shops kein Guthaben an.",
+  "how2_title": "Fügen Sie es dem Kunden hinzu",
+  "how2_text": "Öffnen Sie <strong>Kunden</strong>, den Kunden, <strong>Guthaben</strong>, dann <strong>Guthaben hinzufügen</strong>. Wählen Sie <strong>Außerhalb von PaymentHood an Sie bezahlt</strong> für erhaltenes Geld oder <strong>Geschenkt</strong> für ein Geschenk. Ihre App bittet Sie möglicherweise, sich zuerst bei PaymentHood ID zu bestätigen.",
+  "how3_title": "Der Kunde bezahlt damit",
+  "how3_text": "Der Checkout zeigt <strong>Ihr Guthaben</strong> zuerst, mit dem verbleibenden Betrag. Eine Bestellung, die mehr kostet, wird auf andere Weise bezahlt.",
+  "know_title": "Gut zu wissen",
+  "know_1": "Geschenktes Guthaben wird zuerst verbraucht und nie als Geld erstattet. Erstatten Sie eine mit Guthaben bezahlte Zahlung, erhält der Kunde das Guthaben zurück.",
+  "know_2": "Guthaben hat eine Währung und bezahlt nur in dieser.",
+  "know_3": "<strong>Guthaben zurücknehmen</strong> korrigiert einen Fehler. Es nimmt nicht mehr zurück, als der Kunde noch hat.",
+  "know_4": "Kunden können Guthaben auch selbst kaufen, wenn Ihr Shop oder Ihre App es über <a href=\"/developer/v1/#credit\">die API von PaymentHood</a> anbietet. Auf ihrem Tab <strong>Guthaben</strong> legen Sie fest, wie sie es kaufen können und wie viel pro Tag."
+}

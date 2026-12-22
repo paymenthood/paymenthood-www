@@ -1,0 +1,19 @@
+{
+  "meta_title": "Donner du crédit à un client",
+  "meta_description": "Créditez le compte d'un client, en cadeau ou pour de l'argent payé d'avance, et laissez-le payer avec à la page de paiement.",
+  "nav_title": "Crédit client",
+  "answer": "Ajoutez du crédit à un client dans la console : de l'argent qu'il vous a payé d'avance, ou un cadeau. Il le retrouve à la page de paiement sous <strong>Votre crédit</strong> et paie avec. PaymentHood tient le compte de ce que chaque client possède ; l'argent versé est déjà à vous.",
+  "art_alt": "Des pièces entrent dans le portefeuille d'un client, à côté de la boutique où il paie",
+  "how_title": "Comment donner du crédit",
+  "how1_title": "Autorisez votre boutique à prendre le crédit",
+  "how1_text": "Ouvrez <strong>Boutiques</strong>, votre boutique, et cochez <strong>Dépenser le crédit d'un client</strong> sous <strong>Ce que ses clés peuvent faire</strong>. Sans cela, la page de paiement de votre boutique ne propose pas le crédit.",
+  "how2_title": "Ajoutez-le au client",
+  "how2_text": "Ouvrez <strong>Clients</strong>, le client, <strong>Crédit</strong>, puis <strong>Ajouter du crédit</strong>. Choisissez <strong>Payé à vous, hors de PaymentHood</strong> pour de l'argent reçu, ou <strong>Offert</strong> pour un cadeau. Votre application peut d'abord vous demander de confirmer votre identité sur PaymentHood ID.",
+  "how3_title": "Il paie avec",
+  "how3_text": "La page de paiement affiche <strong>Votre crédit</strong> en premier, avec ce qu'il en reste. Une commande qui coûte plus cher se paie autrement.",
+  "know_title": "Bon à savoir",
+  "know_1": "Le crédit offert est dépensé en premier et n'est jamais remboursé en argent. Si vous remboursez un paiement fait avec du crédit, le client récupère son crédit.",
+  "know_2": "Le crédit a une devise et ne paie que dans celle-ci.",
+  "know_3": "<strong>Reprendre du crédit</strong> corrige une erreur. Il ne reprend pas plus que ce qui reste au client.",
+  "know_4": "Les clients peuvent aussi acheter du crédit eux-mêmes, si votre boutique ou votre application le propose via <a href=\"/developer/v1/#credit\">l'API de PaymentHood</a>. Leur onglet <strong>Crédit</strong> fixe comment ils peuvent l'acheter, et combien par jour."
+}
