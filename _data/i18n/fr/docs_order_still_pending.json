@@ -22,5 +22,6 @@
   "why_5": "Le plugin est désactivé.",
   "why_log": "Votre boutique doit répondre avec un statut 2xx. Le journal de votre serveur web indique ce qu'elle a répondu.",
   "unpaid_title": "Si le paiement n'est pas réglé",
-  "unpaid_text": "Un paiement que personne ne termine échoue une heure après sa dernière modification, ou après 15 minutes dans la sandbox, et la commande n'est pas payée. Le payeur peut commander à nouveau. Pour savoir pourquoi un paiement a échoué, lisez <a href=\"/docs/payment-declined/\">pourquoi un paiement a été refusé</a>."
+  "unpaid_text": "Un paiement que personne ne termine échoue une heure après sa dernière modification, ou après 15 minutes dans la sandbox, et la commande n'est pas payée. Le payeur peut commander à nouveau. Pour savoir pourquoi un paiement a échoué, lisez <a href=\"/docs/payment-declined/\">pourquoi un paiement a été refusé</a>.",
+  "unpaid_keys": "Si le payeur a bien payé, votre prestataire n'accepte peut-être plus les clés de la passerelle, parce qu'elles ont expiré ou ont été révoquées : PaymentHood ne peut alors plus y voir le paiement. La page de la passerelle, dans <strong>Passerelles</strong>, l'indique, et les <strong>E-mails d'alerte</strong> de votre application reçoivent un e-mail. Saisissez des clés valides sous <strong>Informations du compte</strong>, ou reconnectez Stripe, et PaymentHood relit les paiements de la passerelle dans les dix minutes environ ; d'ici là, toutes les six heures."
 }

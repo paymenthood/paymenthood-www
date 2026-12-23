@@ -22,5 +22,6 @@
   "why_5": "Il plugin è disattivato.",
   "why_log": "Il tuo negozio online deve rispondere con uno stato 2xx. Il log del tuo server web mostra cosa ha risposto.",
   "unpaid_title": "Se il pagamento non è stato completato",
-  "unpaid_text": "Un pagamento che nessuno completa fallisce un'ora dopo la sua ultima modifica, o dopo 15 minuti nella sandbox, e l'ordine non risulta pagato. Il pagatore può ordinare di nuovo. Per capire perché un pagamento è fallito, leggi <a href=\"/docs/payment-declined/\">perché un pagamento è stato rifiutato</a>."
+  "unpaid_text": "Un pagamento che nessuno completa fallisce un'ora dopo la sua ultima modifica, o dopo 15 minuti nella sandbox, e l'ordine non risulta pagato. Il pagatore può ordinare di nuovo. Per capire perché un pagamento è fallito, leggi <a href=\"/docs/payment-declined/\">perché un pagamento è stato rifiutato</a>.",
+  "unpaid_keys": "Se il pagatore ha davvero pagato, il tuo provider potrebbe non accettare più le chiavi del gateway, perché sono scadute o sono state revocate: in quel caso PaymentHood non può vedere lì il pagamento. La pagina del gateway in <strong>Gateway</strong> lo segnala, e le <strong>Email di avviso</strong> della tua app ricevono un'email. Inserisci chiavi valide in <strong>Dati dell'account</strong>, oppure collega di nuovo Stripe, e PaymentHood ricontrolla i pagamenti del gateway entro una decina di minuti; fino ad allora, ogni sei ore."
 }

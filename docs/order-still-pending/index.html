@@ -7,7 +7,8 @@ nav_active: docs
   Help: Paid, but the order is still pending. Facts: the plugins' webhook and return paths (each re-reads the
   payment), the console's payment page (its Activity tab's Webhooks card, Send webhooks again in its header), a live
   shop's retries (about 10 days, then
-  failed, "Send all now"; 15 seconds each), the 1-hour expiry. The frame and the parts are _includes/docs-*.html; the
+  failed, "Send all now"; 15 seconds each), the 1-hour expiry, and a gateway whose keys its provider refuses
+  (PaymentReadSchedule.Refused; new keys: the gateway page's Account details; read again on the refresh's next run, every 10 minutes in production). The frame and the parts are _includes/docs-*.html; the
   rules are .claude/rules/docs-pages.md.
 {%- endcomment -%}
 {% include docs-article-start.html slug='order-still-pending' %}
@@ -28,5 +29,6 @@ nav_active: docs
 
           <h2 id="unpaid">{% include docs-s.html k='unpaid_title' %}</h2>
           <p>{% include docs-s.html k='unpaid_text' %}</p>
+          <p>{% include docs-s.html k='unpaid_keys' %}</p>
 
 {% include docs-article-end.html related='payment-declined,payers-leave-checkout,test-your-checkout' %}

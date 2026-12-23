@@ -22,5 +22,6 @@
   "why_5": "Eklenti kapalı.",
   "why_log": "Mağazanızın 2xx durum koduyla yanıt vermesi gerekir. Ne yanıt verdiğini web sunucunuzun logu gösterir.",
   "unpaid_title": "Ödeme yapılmadıysa",
-  "unpaid_text": "Kimsenin tamamlamadığı bir ödeme, son değişikliğinden bir saat sonra, sandbox'ta ise 15 dakika sonra başarısız olur ve sipariş ödenmez. Ödemeyi yapan yeniden sipariş verebilir. Bir ödemenin neden başarısız olduğunu görmek için <a href=\"/docs/payment-declined/\">reddedilen ödemeler</a> sayfasını okuyun."
+  "unpaid_text": "Kimsenin tamamlamadığı bir ödeme, son değişikliğinden bir saat sonra, sandbox'ta ise 15 dakika sonra başarısız olur ve sipariş ödenmez. Ödemeyi yapan yeniden sipariş verebilir. Bir ödemenin neden başarısız olduğunu görmek için <a href=\"/docs/payment-declined/\">reddedilen ödemeler</a> sayfasını okuyun.",
+  "unpaid_keys": "Ödemeyi yapan gerçekten ödediyse, sağlayıcınız ödeme geçidinin anahtarlarını süreleri dolduğu ya da iptal edildikleri için artık kabul etmiyor olabilir: bu durumda PaymentHood ödemeyi orada göremez. Ödeme geçidinin <strong>Ödeme geçitleri</strong> içindeki sayfası bunu belirtir ve uygulamanızın <strong>Uyarı e-postaları</strong> adreslerine e-posta gönderilir. <strong>Hesap bilgileri</strong> altına geçerli anahtarlar girin ya da Stripe'ı yeniden bağlayın; PaymentHood ödeme geçidinin ödemelerini yaklaşık on dakika içinde yeniden sorgular, o zamana kadar altı saatte bir."
 }

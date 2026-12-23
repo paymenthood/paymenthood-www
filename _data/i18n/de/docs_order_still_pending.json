@@ -22,5 +22,6 @@
   "why_5": "Das Plugin ist deaktiviert.",
   "why_log": "Ihr Shop muss mit einem 2xx-Status antworten. Das Log Ihres Webservers zeigt, was er geantwortet hat.",
   "unpaid_title": "Wenn die Zahlung nicht zustande kommt",
-  "unpaid_text": "Eine Zahlung, die niemand abschließt, schlägt eine Stunde nach ihrer letzten Änderung fehl, in der Sandbox nach 15 Minuten, und die Bestellung ist nicht bezahlt. Der Zahler kann erneut bestellen. Woran eine Zahlung gescheitert ist, erfahren Sie unter <a href=\"/docs/payment-declined/\">Warum eine Zahlung abgelehnt wurde</a>."
+  "unpaid_text": "Eine Zahlung, die niemand abschließt, schlägt eine Stunde nach ihrer letzten Änderung fehl, in der Sandbox nach 15 Minuten, und die Bestellung ist nicht bezahlt. Der Zahler kann erneut bestellen. Woran eine Zahlung gescheitert ist, erfahren Sie unter <a href=\"/docs/payment-declined/\">Warum eine Zahlung abgelehnt wurde</a>.",
+  "unpaid_keys": "Hat der Zahler doch bezahlt, nimmt Ihr Anbieter die Schlüssel des Gateways vielleicht nicht mehr an, weil sie abgelaufen sind oder widerrufen wurden: PaymentHood kann die Zahlung dort dann nicht sehen. Die Seite des Gateways unter <strong>Gateways</strong> weist darauf hin, und die <strong>Warnungs-E-Mails</strong> Ihrer App erhalten eine E-Mail. Geben Sie unter <strong>Kontodaten</strong> gültige Schlüssel ein oder verbinden Sie Stripe erneut, dann fragt PaymentHood die Zahlungen des Gateways innerhalb von etwa zehn Minuten wieder ab; bis dahin alle sechs Stunden."
 }

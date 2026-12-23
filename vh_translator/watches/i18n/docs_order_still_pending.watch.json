@@ -24,6 +24,7 @@
     "why_5": "The plugin is switched off.",
     "why_log": "Your store has to answer with a 2xx status. Your web server's log shows what it answered.",
     "unpaid_title": "If the payment isn't paid",
-    "unpaid_text": "A payment nobody finishes fails an hour after its last change, or after 15 minutes in the sandbox, and the order isn't paid. The payer can order again. To see why a payment failed, read <a href=\"/docs/payment-declined/\">why a payment was declined</a>."
+    "unpaid_text": "A payment nobody finishes fails an hour after its last change, or after 15 minutes in the sandbox, and the order isn't paid. The payer can order again. To see why a payment failed, read <a href=\"/docs/payment-declined/\">why a payment was declined</a>.",
+    "unpaid_keys": "If the payer did pay, your provider may have stopped taking the gateway's keys, because they expired or were revoked: PaymentHood can't see the payment there then. The gateway's page in <strong>Gateways</strong> says so, and your app's <strong>Alert emails</strong> get a mail. Enter keys that work under <strong>Account details</strong>, or connect Stripe again, and PaymentHood reads the gateway's payments again within about ten minutes; until then, every six hours."
   }
 }

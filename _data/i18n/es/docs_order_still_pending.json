@@ -22,5 +22,6 @@
   "why_5": "El plugin está desactivado.",
   "why_log": "Tu tienda tiene que responder con un estado 2xx. El registro de tu servidor web muestra qué respondió.",
   "unpaid_title": "Si el pago no se ha cobrado",
-  "unpaid_text": "Un pago que nadie completa falla una hora después de su último cambio, o a los 15 minutos en el sandbox, y el pedido no se paga. El pagador puede volver a hacer el pedido. Para ver por qué falló un pago, lee <a href=\"/docs/payment-declined/\">por qué se rechazó un pago</a>."
+  "unpaid_text": "Un pago que nadie completa falla una hora después de su último cambio, o a los 15 minutos en el sandbox, y el pedido no se paga. El pagador puede volver a hacer el pedido. Para ver por qué falló un pago, lee <a href=\"/docs/payment-declined/\">por qué se rechazó un pago</a>.",
+  "unpaid_keys": "Si el pagador sí pagó, puede que tu proveedor ya no acepte las claves de la pasarela porque caducaron o fueron revocadas: en ese caso, PaymentHood no puede ver el pago allí. La página de la pasarela en <strong>Pasarelas</strong> lo indica, y los <strong>Correos de alerta</strong> de tu aplicación reciben un correo. Introduce claves válidas en <strong>Datos de la cuenta</strong>, o vuelve a conectar Stripe, y PaymentHood consulta de nuevo los pagos de la pasarela en unos diez minutos; hasta entonces, cada seis horas."
 }
