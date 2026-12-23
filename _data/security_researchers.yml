@@ -14,8 +14,13 @@
 # listed as "Anonymous" — a running count of unnamed entries would leak how
 # many issues we have had.
 #
-# Deliberately no severity, no vulnerability class, and no date beyond the
-# year. A public list of what broke and when is a map for the next attacker.
+# `url` is the page the researcher asked us to link, left out where they named
+# none. `product` is the product they reported on, a key of
+# _data/i18n/en/disclosure.json (owner, 2026-12-23).
+#
+# Deliberately no severity, no vulnerability class, not even a word on the flaw,
+# and no date beyond the year. A public list of what broke and when is a map for
+# the next attacker, and a store may still run the old version.
 #
 # Newest year first. Within a year, keep names in the order they were credited.
 # A year whose list is empty is skipped when rendering, so leaving the current
@@ -24,4 +29,6 @@
 years:
   - year: 2026
     researchers:
-      - kta1kri
+      - name: kta1kri
+        url: https://github.com/kta1kri
+        product: hall_fame_product_woocommerce

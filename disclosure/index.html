@@ -183,7 +183,7 @@ nav_active: security
             <h3 class="h5 txt-blue-600 mb-3">{{ group.year }}</h3>
             <ul class="chip-row">
               {%- for researcher in group.researchers %}
-              <li class="chip">{{ researcher }}</li>
+              <li class="chip"><span>{% if researcher.url %}<a href="{{ researcher.url }}" rel="noopener nofollow"><bdi>{{ researcher.name }}</bdi></a>{% else %}<bdi>{{ researcher.name }}</bdi>{% endif %}{% if researcher.product %} · {{ t[researcher.product] }}{% endif %}</span></li>
               {%- endfor %}
             </ul>
           </div>
