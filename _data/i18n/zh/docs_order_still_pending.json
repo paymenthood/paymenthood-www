@@ -8,7 +8,7 @@
   "find1_title": "找到该支付",
   "find1_text": "在控制台中打开 <strong>支付</strong>，然后用 <strong>Search</strong> 搜索订单号或账单号。",
   "find2_title": "查看其状态",
-  "find2_text": "<strong>已请款</strong>：款项已收取。<strong>已创建</strong> 或 <strong>授权中</strong>：付款人尚未完成，或服务商尚未确认。未成功的支付会显示其结束方式：<strong>已过期</strong>（付款人未按时付款）、<strong>已取消</strong>、<strong>被拒</strong>（服务商或付款人的银行拒绝）、<strong>已拦截</strong>（您的欺诈规则或防火墙）或 <strong>失败</strong>（出错），<strong>最近错误</strong> 会说明更多。<strong>请款中</strong> 或 <strong>退款中</strong>：服务商仍在收取款项，或在退还款项。如果一周后（PayPal 为 15 天）仍处于该状态，该支付会被暂扣，交由您处理：PaymentHood 不会为其发送任何内容，每六小时重新查看一次，并向您应用的 <strong>警报邮箱</strong> 发送注明该支付的邮件；其 <strong>最近错误</strong> 会说明服务商显示的内容。请在服务商后台中查看该支付：您在那里的操作，会在 PaymentHood 下次获知该支付的消息时生效；如果该支付上显示 <strong>重新核查</strong>，点击它即可立即读取。",
+  "find2_text": "<strong>已请款</strong>：款项已收取。<strong>已创建</strong> 或 <strong>授权中</strong>：付款人尚未完成，或服务商尚未确认。未成功的支付会显示其结束方式：<strong>已过期</strong>（付款人未按时付款）、<strong>已取消</strong>、<strong>被拒</strong>（服务商或付款人的银行拒绝）、<strong>已拦截</strong>（您的欺诈规则或防火墙）或 <strong>失败</strong>（出错），其 <strong>原因</strong> 会说明更多。<strong>请款中</strong> 或 <strong>退款中</strong>：服务商仍在收取款项，或在退还款项。如果一周后（PayPal 为 15 天）仍处于该状态，该支付会被暂扣，交由您处理：PaymentHood 不会为其发送任何内容，每六小时重新查看一次，并向您应用的 <strong>警报邮箱</strong> 发送注明该支付的邮件；其 <strong>原因</strong> 会说明服务商显示的内容。请在服务商后台中查看该支付：您在那里的操作，会在 PaymentHood 下次获知该支付的消息时生效；如果该支付上显示 <strong>重新核查</strong>，点击它即可立即读取。",
   "find3_title": "检查其 Webhook",
   "find3_text": "在该支付的 <strong>动态</strong> 选项卡的 <strong>Webhook</strong> 卡片中，标记为 <strong>failed</strong> 或 <strong>pending</strong> 的 Webhook 尚未送达您的商店。点击其时间，可查看其 <strong>响应</strong>（您的商店的回复）、错误和 <strong>重试次数</strong>。",
   "find4_title": "重新发送",
