@@ -3771,6 +3771,14 @@
           "description": "Whether the checkout keeps the payer's method for your later charges (renewals, by <code>savedPaymentMethod</code>): <code>optional</code>, the default, lets the payer choose to pay once or recurring; <code>required</code> is for an order your payer agreed to renew, and offers only the ways to pay that keep the method, which becomes the customer's default; <code>none</code> takes this payment alone. A required one that none of its gateways can keep is refused, <code>400</code> <code>recurringUnavailable</code>."
         },
         {
+          "name": "recurringTerms",
+          "type": "RecurringTerms",
+          "ref": "RecurringTerms",
+          "nullable": true,
+          "required": false,
+          "description": "What you charge later when the payer chooses Recurring Payment: the checkout says it under that button, in the payer's language, so they read what they agree to where they agree to it, and under One-Time Payment that nothing is charged later. Left out, the checkout shows the two buttons alone. You charge each later payment yourself, by <code>savedPaymentMethod</code>. Not taken with <code>recurring</code> <code>none</code>, a credit top-up or a <code>savedPaymentMethod</code>. A create sent again keeps the first one's."
+        },
+        {
           "name": "invoice",
           "type": "InvoiceRequest",
           "ref": "InvoiceRequest",
@@ -4361,6 +4369,54 @@
           "nullable": true,
           "required": false,
           "description": "Its logo for a dark background, a whole address (on the checkout page's host unless set elsewhere)."
+        }
+      ]
+    },
+    {
+      "name": "RecurringTerms",
+      "kind": "object",
+      "description": "What you charge later when the payer chooses Recurring Payment.",
+      "values": [],
+      "fields": [
+        {
+          "name": "amount",
+          "type": "Money",
+          "ref": "Money",
+          "nullable": false,
+          "required": true,
+          "description": "Each later payment, in the payment's currency."
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "How often you charge: <code>day</code>, <code>week</code>, <code>month</code> or <code>year</code>."
+        },
+        {
+          "name": "intervalCount",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "How many intervals are between two payments, 1 to 366; 1 when left out. Every three months is <code>month</code> with 3."
+        },
+        {
+          "name": "nextPaymentTime",
+          "type": "string (date-time)",
+          "ref": null,
+          "nullable": false,
+          "required": true,
+          "description": "When you charge next if the payer pays now, RFC 3339 with its offset; the checkout shows its day."
+        },
+        {
+          "name": "introductoryPayments",
+          "type": "integer (int32)",
+          "ref": null,
+          "nullable": true,
+          "required": false,
+          "description": "For an offer: how many payments, this one among them, are of this payment's amount before the later ones; 1 when left out."
         }
       ]
     },
