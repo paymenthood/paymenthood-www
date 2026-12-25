@@ -1,4 +1,4 @@
-*Effective: 2026-12-11.*
+*Effective: 2026-12-25.*
 
 **OmegaHood LLC** ("we", "us", or "our") is the controller of the data described in this policy. This policy applies to **PaymentHood**: the hosted service for accepting payments, with its console at **console.paymenthood.com**, its checkout pages, its APIs and plugins, the **PaymentHood ID** you sign in with at **id.paymenthood.com**, and our website at **www.paymenthood.com**. It is for the people who use them: whoever owns a PaymentHood account, whoever works in an account's team, and whoever visits our website.
 
@@ -18,7 +18,7 @@ We never sell your data, and PaymentHood shows no ads.
 - **Two-factor confirmations** — where an app of an account asks its people to confirm it's them at your PaymentHood ID for a refund or another action that takes a confirmation of its own, we keep when you confirmed and the ID your PaymentHood ID knows you by, for a day, so that one confirmation is never used for two such actions.
 - **Someone adds you to a team** — they type your email address, and we keep it so that you get into that account when you sign in with it.
 - **Premium** — the plan of each project that has it, and its payments and invoices.
-- **Your messages** — what you write to us, and our replies.
+- **Your messages** — what you write to us, by email or on a project's Support page in the console, with the files you attach, and our replies. In that project, whoever may ask us reads its questions and our replies too.
 - **Your device and connection** — your IP address and the details of each request, such as the page and the time, are used for a short while to deliver the pages and to protect accounts, for example to slow down or stop repeated sign-in attempts. Our service does not store them with your account.
 
 ## Cookies and Browser Storage
@@ -61,7 +61,7 @@ Every page and connection is encrypted. Passwords are kept only in scrambled for
 
 ## How Long We Keep Data
 
-We keep your account until you delete it, and a project until one of its owners deletes it. A deleted account can be restored by signing in for 30 days; then it is deleted for good, with every way to sign in to it and the projects it alone owned. A deleted project stops taking payments at once and can be restored by any of its owners for 30 days; then it is deleted for good, with its payments, customers and saved payment methods, gateways and their keys, shops and their keys, fraud rules and team. Our invoices to you for Premium stay as our accounting records, with the project's name. Deleted data stays in our encrypted backups for up to 14 days. Your payment providers keep their own records of your payments, under their own policies.
+We keep your account until you delete it, and a project until one of its owners deletes it. A deleted account can be restored by signing in for 30 days; then it is deleted for good, with every way to sign in to it and the projects it alone owned. A deleted project stops taking payments at once and can be restored by any of its owners for 30 days; then it is deleted for good, with its payments, customers and saved payment methods, gateways and their keys, shops and their keys, fraud rules, support questions and team. The files in a support question are deleted 6 months after it was closed. Our invoices to you for Premium stay as our accounting records, with the project's name. Deleted data stays in our encrypted backups for up to 14 days. Your payment providers keep their own records of your payments, under their own policies.
 
 ## Delete a Project or Your Account
 
