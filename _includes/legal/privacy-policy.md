@@ -18,7 +18,7 @@ We never sell your data, and PaymentHood shows no ads.
 - **Two-factor confirmations** — where an app of an account asks its people to confirm it's them at your PaymentHood ID for a refund or another action that takes a confirmation of its own, we keep when you confirmed and the ID your PaymentHood ID knows you by, for a day, so that one confirmation is never used for two such actions.
 - **Someone adds you to a team** — they type your email address, and we keep it so that you get into that account when you sign in with it.
 - **Premium** — the plan of each project that has it, and its payments and invoices.
-- **Your messages** — what you write to us, by email or on a project's Support page in the console, with the files you attach, and our replies. In that project, whoever may ask us reads its questions and our replies too.
+- **Your messages** — what you write to us, by email or on a project's Support page in the console, with the files you attach, and our replies. In that project, whoever may ask us reads its questions and our replies too. We also email a reply on that page to whoever of you wrote there, in the language you use the console in, which we keep for that.
 - **Your device and connection** — your IP address and the details of each request, such as the page and the time, are used for a short while to deliver the pages and to protect accounts, for example to slow down or stop repeated sign-in attempts. Our service does not store them with your account.
 
 ## Cookies and Browser Storage
