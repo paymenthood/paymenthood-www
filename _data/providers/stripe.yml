@@ -33,8 +33,8 @@ accent_text: "#6159f9"   # computed: 4.88 on white, 4.63 on bg-light
 # coverage: copy in _data/i18n/en/provider_stripe.json
 # coverage_short: copy in _data/i18n/en/provider_stripe.json
 
-# The currencies the console offers a Stripe gateway (PaymentHood.Data/Persistence/AppDbSeeder.cs, case Stripe), 2026-12-05.
-currencies: [USD, EUR, GBP, AUD, CAD, AED, CZK, DKK, HUF, MXN, NZD, NOK, PLN, RON, SEK, CHF, JPY]
+# The currencies the console offers a Stripe gateway (PaymentHood.Data/Persistence/AppDbSeeder.cs, case Stripe), 2026-12-05; CNY since 2026-12-27.
+currencies: [USD, EUR, GBP, AUD, CAD, AED, CZK, DKK, HUF, MXN, NZD, NOK, PLN, RON, SEK, CHF, JPY, CNY]
 
 methods:
   # detail, label: copy in _data/i18n/en/provider_stripe.json (methods.N.<field>)
